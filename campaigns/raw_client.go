@@ -94,13 +94,238 @@ func (r *RawClient) CampaignControllerCreate(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	headers.Add("Content-Type", "application/json")
 	var response *serversdkgo.Campaign
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
 			URL:             endpointURL,
 			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.Campaign]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerFindAllV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerFindAllV2Request,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.CampaignSummaryPaginatedResponse], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := baseURL + "/v2/campaign"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response *serversdkgo.CampaignSummaryPaginatedResponse
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.CampaignSummaryPaginatedResponse]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerCreateV2(
+	ctx context.Context,
+	request *serversdkgo.CreateCampaignDto,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.Campaign], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := baseURL + "/v2/campaign"
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response *serversdkgo.Campaign
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.Campaign]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerFindOneV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerFindOneV2Request,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.CampaignSummary], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := internal.EncodeURL(
+		baseURL+"/v2/campaign/%v",
+		request.Id,
+	)
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response *serversdkgo.CampaignSummary
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.CampaignSummary]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerRemoveV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerRemoveV2Request,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.Campaign], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := internal.EncodeURL(
+		baseURL+"/v2/campaign/%v",
+		request.Id,
+	)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response *serversdkgo.Campaign
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodDelete,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.Campaign]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerUpdateV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerUpdateV2Request,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.Campaign], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := internal.EncodeURL(
+		baseURL+"/v2/campaign/%v",
+		request.Id,
+	)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response *serversdkgo.Campaign
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPatch,
 			Headers:         headers,
 			MaxAttempts:     options.MaxAttempts,
 			BodyProperties:  options.BodyProperties,
@@ -208,7 +433,7 @@ func (r *RawClient) CampaignControllerRemove(
 
 func (r *RawClient) CampaignControllerUpdate(
 	ctx context.Context,
-	request *serversdkgo.UpdateCampaignDto,
+	request *serversdkgo.CampaignControllerUpdateRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[*serversdkgo.Campaign], error) {
 	options := core.NewRequestOptions(opts...)
@@ -245,6 +470,56 @@ func (r *RawClient) CampaignControllerUpdate(
 		return nil, err
 	}
 	return &core.Response[*serversdkgo.Campaign]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}
+
+func (r *RawClient) CampaignControllerGetCampaignV2Contacts(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerGetCampaignV2ContactsRequest,
+	opts ...option.RequestOption,
+) (*core.Response[*serversdkgo.CampaignContactPaginatedResponse], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.vapi.ai",
+	)
+	endpointURL := internal.EncodeURL(
+		baseURL+"/v2/campaign/%v/contacts",
+		request.Id,
+	)
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	var response *serversdkgo.CampaignContactPaginatedResponse
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodGet,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Response:        &response,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*serversdkgo.CampaignContactPaginatedResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,

@@ -101,6 +101,14 @@ func TestSettersMarkExplicitGetSquadsRequest(t *testing.T) {
 }
 
 func TestSettersListSquadsRequest(t *testing.T) {
+	t.Run("SetIdAny", func(t *testing.T) {
+		obj := &ListSquadsRequest{}
+		var fernTestValueIdAny []*string
+		obj.SetIdAny(fernTestValueIdAny)
+		assert.Equal(t, fernTestValueIdAny, obj.IdAny)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &ListSquadsRequest{}
 		var fernTestValueLimit *float64
@@ -176,6 +184,37 @@ func TestSettersListSquadsRequest(t *testing.T) {
 }
 
 func TestSettersMarkExplicitListSquadsRequest(t *testing.T) {
+	t.Run("SetIdAny_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListSquadsRequest{}
+		var fernTestValueIdAny []*string
+
+		// Act
+		obj.SetIdAny(fernTestValueIdAny)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetLimit_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -458,6 +497,22 @@ func TestSettersMarkExplicitListSquadsRequest(t *testing.T) {
 }
 
 func TestSettersSquad(t *testing.T) {
+	t.Run("SetLatestVersion", func(t *testing.T) {
+		obj := &Squad{}
+		var fernTestValueLatestVersion *string
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+		assert.Equal(t, fernTestValueLatestVersion, obj.LatestVersion)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModelDeprecations", func(t *testing.T) {
+		obj := &Squad{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
+		assert.Equal(t, fernTestValueModelDeprecations, obj.ModelDeprecations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetName", func(t *testing.T) {
 		obj := &Squad{}
 		var fernTestValueName *string
@@ -517,6 +572,72 @@ func TestSettersSquad(t *testing.T) {
 }
 
 func TestGettersSquad(t *testing.T) {
+	t.Run("GetLatestVersion", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		var expected *string
+		obj.LatestVersion = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLatestVersion(), "getter should return the property value")
+	})
+
+	t.Run("GetLatestVersion_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		obj.LatestVersion = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLatestVersion(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLatestVersion_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Squad
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLatestVersion() // Should return zero value
+	})
+
+	t.Run("GetModelDeprecations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		var expected []*ModelDeprecationNotice
+		obj.ModelDeprecations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModelDeprecations(), "getter should return the property value")
+	})
+
+	t.Run("GetModelDeprecations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		obj.ModelDeprecations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModelDeprecations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModelDeprecations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Squad
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModelDeprecations() // Should return zero value
+	})
+
 	t.Run("GetName", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -711,6 +832,68 @@ func TestGettersSquad(t *testing.T) {
 }
 
 func TestSettersMarkExplicitSquad(t *testing.T) {
+	t.Run("SetLatestVersion_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		var fernTestValueLatestVersion *string
+
+		// Act
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModelDeprecations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Squad{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+
+		// Act
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
