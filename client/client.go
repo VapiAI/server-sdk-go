@@ -5,6 +5,7 @@ package client
 import (
 	analytics "github.com/VapiAI/server-sdk-go/v2/analytics"
 	assistants "github.com/VapiAI/server-sdk-go/v2/assistants"
+	board "github.com/VapiAI/server-sdk-go/v2/board"
 	calls "github.com/VapiAI/server-sdk-go/v2/calls"
 	campaigns "github.com/VapiAI/server-sdk-go/v2/campaigns"
 	chats "github.com/VapiAI/server-sdk-go/v2/chats"
@@ -13,32 +14,47 @@ import (
 	files "github.com/VapiAI/server-sdk-go/v2/files"
 	insight "github.com/VapiAI/server-sdk-go/v2/insight"
 	internal "github.com/VapiAI/server-sdk-go/v2/internal"
+	knowledgebasesv2 "github.com/VapiAI/server-sdk-go/v2/knowledgebasesv2"
 	observabilityscorecard "github.com/VapiAI/server-sdk-go/v2/observabilityscorecard"
 	option "github.com/VapiAI/server-sdk-go/v2/option"
 	phonenumbers "github.com/VapiAI/server-sdk-go/v2/phonenumbers"
 	providerresources "github.com/VapiAI/server-sdk-go/v2/providerresources"
 	sessions "github.com/VapiAI/server-sdk-go/v2/sessions"
+	simulationpersonalities "github.com/VapiAI/server-sdk-go/v2/simulationpersonalities"
+	simulationruns "github.com/VapiAI/server-sdk-go/v2/simulationruns"
+	simulations "github.com/VapiAI/server-sdk-go/v2/simulations"
+	simulationscenarios "github.com/VapiAI/server-sdk-go/v2/simulationscenarios"
+	simulationsuites "github.com/VapiAI/server-sdk-go/v2/simulationsuites"
 	squads "github.com/VapiAI/server-sdk-go/v2/squads"
 	structuredoutputs "github.com/VapiAI/server-sdk-go/v2/structuredoutputs"
 	tools "github.com/VapiAI/server-sdk-go/v2/tools"
+	trafficallocations "github.com/VapiAI/server-sdk-go/v2/trafficallocations"
 )
 
 type Client struct {
-	Assistants             *assistants.Client
-	Squads                 *squads.Client
-	Calls                  *calls.Client
-	Chats                  *chats.Client
-	Campaigns              *campaigns.Client
-	Sessions               *sessions.Client
-	PhoneNumbers           *phonenumbers.Client
-	Tools                  *tools.Client
-	Files                  *files.Client
-	StructuredOutputs      *structuredoutputs.Client
-	Insight                *insight.Client
-	Eval                   *eval.Client
-	ObservabilityScorecard *observabilityscorecard.Client
-	ProviderResources      *providerresources.Client
-	Analytics              *analytics.Client
+	Assistants              *assistants.Client
+	Squads                  *squads.Client
+	Calls                   *calls.Client
+	Chats                   *chats.Client
+	Campaigns               *campaigns.Client
+	Sessions                *sessions.Client
+	TrafficAllocations      *trafficallocations.Client
+	PhoneNumbers            *phonenumbers.Client
+	Tools                   *tools.Client
+	Files                   *files.Client
+	KnowledgeBasesV2        *knowledgebasesv2.Client
+	StructuredOutputs       *structuredoutputs.Client
+	SimulationPersonalities *simulationpersonalities.Client
+	SimulationScenarios     *simulationscenarios.Client
+	SimulationRuns          *simulationruns.Client
+	SimulationSuites        *simulationsuites.Client
+	Simulations             *simulations.Client
+	Insight                 *insight.Client
+	Board                   *board.Client
+	Eval                    *eval.Client
+	ObservabilityScorecard  *observabilityscorecard.Client
+	ProviderResources       *providerresources.Client
+	Analytics               *analytics.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -48,23 +64,31 @@ type Client struct {
 func NewClient(opts ...option.RequestOption) *Client {
 	options := core.NewRequestOptions(opts...)
 	return &Client{
-		Assistants:             assistants.NewClient(options),
-		Squads:                 squads.NewClient(options),
-		Calls:                  calls.NewClient(options),
-		Chats:                  chats.NewClient(options),
-		Campaigns:              campaigns.NewClient(options),
-		Sessions:               sessions.NewClient(options),
-		PhoneNumbers:           phonenumbers.NewClient(options),
-		Tools:                  tools.NewClient(options),
-		Files:                  files.NewClient(options),
-		StructuredOutputs:      structuredoutputs.NewClient(options),
-		Insight:                insight.NewClient(options),
-		Eval:                   eval.NewClient(options),
-		ObservabilityScorecard: observabilityscorecard.NewClient(options),
-		ProviderResources:      providerresources.NewClient(options),
-		Analytics:              analytics.NewClient(options),
-		options:                options,
-		baseURL:                options.BaseURL,
+		Assistants:              assistants.NewClient(options),
+		Squads:                  squads.NewClient(options),
+		Calls:                   calls.NewClient(options),
+		Chats:                   chats.NewClient(options),
+		Campaigns:               campaigns.NewClient(options),
+		Sessions:                sessions.NewClient(options),
+		TrafficAllocations:      trafficallocations.NewClient(options),
+		PhoneNumbers:            phonenumbers.NewClient(options),
+		Tools:                   tools.NewClient(options),
+		Files:                   files.NewClient(options),
+		KnowledgeBasesV2:        knowledgebasesv2.NewClient(options),
+		StructuredOutputs:       structuredoutputs.NewClient(options),
+		SimulationPersonalities: simulationpersonalities.NewClient(options),
+		SimulationScenarios:     simulationscenarios.NewClient(options),
+		SimulationRuns:          simulationruns.NewClient(options),
+		SimulationSuites:        simulationsuites.NewClient(options),
+		Simulations:             simulations.NewClient(options),
+		Insight:                 insight.NewClient(options),
+		Board:                   board.NewClient(options),
+		Eval:                    eval.NewClient(options),
+		ObservabilityScorecard:  observabilityscorecard.NewClient(options),
+		ProviderResources:       providerresources.NewClient(options),
+		Analytics:               analytics.NewClient(options),
+		options:                 options,
+		baseURL:                 options.BaseURL,
 		caller: internal.NewCaller(
 			&internal.CallerParams{
 				Client:      options.HTTPClient,
