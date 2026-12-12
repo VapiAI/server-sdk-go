@@ -100,6 +100,51 @@ func TestSettersMarkExplicitGetFilesRequest(t *testing.T) {
 
 }
 
+func TestSettersListFilesRequest(t *testing.T) {
+	t.Run("SetPurpose", func(t *testing.T) {
+		obj := &ListFilesRequest{}
+		var fernTestValuePurpose *ListFilesRequestPurpose
+		obj.SetPurpose(fernTestValuePurpose)
+		assert.Equal(t, fernTestValuePurpose, obj.Purpose)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitListFilesRequest(t *testing.T) {
+	t.Run("SetPurpose_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListFilesRequest{}
+		var fernTestValuePurpose *ListFilesRequestPurpose
+
+		// Act
+		obj.SetPurpose(fernTestValuePurpose)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersFile(t *testing.T) {
 	t.Run("SetObject", func(t *testing.T) {
 		obj := &File{}
@@ -1498,6 +1543,42 @@ func TestStringFile(t *testing.T) {
 	})
 }
 
+func TestEnumCreateFilesRequestPurpose(t *testing.T) {
+	t.Run("NewFromString_assistant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateFilesRequestPurposeFromString("assistant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateFilesRequestPurpose("assistant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_composer_attachment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateFilesRequestPurposeFromString("composer-attachment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateFilesRequestPurpose("composer-attachment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_knowledge_base_v2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateFilesRequestPurposeFromString("knowledge-base-v2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateFilesRequestPurpose("knowledge-base-v2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateFilesRequestPurposeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateFilesRequestPurposeFromString("assistant")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumFileObject(t *testing.T) {
 	t.Run("NewFromString_file", func(t *testing.T) {
 		t.Parallel()
@@ -1549,6 +1630,42 @@ func TestEnumFileStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewFileStatusFromString("processing")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListFilesRequestPurpose(t *testing.T) {
+	t.Run("NewFromString_assistant", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListFilesRequestPurposeFromString("assistant")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListFilesRequestPurpose("assistant"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_composer_attachment", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListFilesRequestPurposeFromString("composer-attachment")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListFilesRequestPurpose("composer-attachment"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_knowledge_base_v2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListFilesRequestPurposeFromString("knowledge-base-v2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListFilesRequestPurpose("knowledge-base-v2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListFilesRequestPurposeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListFilesRequestPurposeFromString("assistant")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

@@ -107,6 +107,7 @@ func (r *RawClient) StructuredOutputControllerCreate(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -193,6 +194,7 @@ func (r *RawClient) StructuredOutputControllerRemove(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -245,6 +247,7 @@ func (r *RawClient) StructuredOutputControllerUpdate(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -261,7 +264,7 @@ func (r *RawClient) StructuredOutputControllerRun(
 	ctx context.Context,
 	request *serversdkgo.StructuredOutputRunDto,
 	opts ...option.RequestOption,
-) (*core.Response[*serversdkgo.StructuredOutput], error) {
+) (*core.Response[*serversdkgo.StructuredOutputControllerRunResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -274,7 +277,7 @@ func (r *RawClient) StructuredOutputControllerRun(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response *serversdkgo.StructuredOutput
+	var response *serversdkgo.StructuredOutputControllerRunResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -292,7 +295,7 @@ func (r *RawClient) StructuredOutputControllerRun(
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*serversdkgo.StructuredOutput]{
+	return &core.Response[*serversdkgo.StructuredOutputControllerRunResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,

@@ -35,6 +35,14 @@ func TestSettersInsightControllerFindAllRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &InsightControllerFindAllRequest{}
+		var fernTestValueSortBy *InsightControllerFindAllRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &InsightControllerFindAllRequest{}
 		var fernTestValueLimit *float64
@@ -180,6 +188,37 @@ func TestSettersMarkExplicitInsightControllerFindAllRequest(t *testing.T) {
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InsightControllerFindAllRequest{}
+		var fernTestValueSortBy *InsightControllerFindAllRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -599,6 +638,14 @@ func TestSettersInsightRunDto(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAssistantId", func(t *testing.T) {
+		obj := &InsightRunDto{}
+		var fernTestValueAssistantId *string
+		obj.SetAssistantId(fernTestValueAssistantId)
+		assert.Equal(t, fernTestValueAssistantId, obj.AssistantId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitInsightRunDto(t *testing.T) {
@@ -672,6 +719,37 @@ func TestSettersMarkExplicitInsightRunDto(t *testing.T) {
 
 		// Act
 		obj.SetTimeRangeOverride(fernTestValueTimeRangeOverride)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAssistantId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InsightRunDto{}
+		var fernTestValueAssistantId *string
+
+		// Act
+		obj.SetAssistantId(fernTestValueAssistantId)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -820,6 +898,14 @@ func TestSettersBarInsight(t *testing.T) {
 		var fernTestValueUpdatedAt time.Time
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
 		assert.Equal(t, fernTestValueUpdatedAt, obj.UpdatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSystemKey", func(t *testing.T) {
+		obj := &BarInsight{}
+		var fernTestValueSystemKey *string
+		obj.SetSystemKey(fernTestValueSystemKey)
+		assert.Equal(t, fernTestValueSystemKey, obj.SystemKey)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -1116,6 +1202,39 @@ func TestGettersBarInsight(t *testing.T) {
 		_ = obj.GetUpdatedAt() // Should return zero value
 	})
 
+	t.Run("GetSystemKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BarInsight{}
+		var expected *string
+		obj.SystemKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSystemKey(), "getter should return the property value")
+	})
+
+	t.Run("GetSystemKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BarInsight{}
+		obj.SystemKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSystemKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSystemKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BarInsight
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSystemKey() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitBarInsight(t *testing.T) {
@@ -1406,6 +1525,37 @@ func TestSettersMarkExplicitBarInsight(t *testing.T) {
 
 		// Act
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSystemKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BarInsight{}
+		var fernTestValueSystemKey *string
+
+		// Act
+		obj.SetSystemKey(fernTestValueSystemKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3052,6 +3202,39 @@ func TestGettersCreateLineInsightFromCallTableDtoQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateLineInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateLineInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateLineInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersCreatePieInsightFromCallTableDto(t *testing.T) {
@@ -3523,6 +3706,39 @@ func TestGettersCreatePieInsightFromCallTableDtoQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePieInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreatePieInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreatePieInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersCreateTextInsightFromCallTableDto(t *testing.T) {
@@ -3920,6 +4136,39 @@ func TestGettersCreateTextInsightFromCallTableDtoQueriesItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
+	})
+
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateTextInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateTextInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateTextInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
 	})
 
 }
@@ -5758,6 +6007,14 @@ func TestSettersInsight(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSystemKey", func(t *testing.T) {
+		obj := &Insight{}
+		var fernTestValueSystemKey *string
+		obj.SetSystemKey(fernTestValueSystemKey)
+		assert.Equal(t, fernTestValueSystemKey, obj.SystemKey)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersInsight(t *testing.T) {
@@ -5907,6 +6164,39 @@ func TestGettersInsight(t *testing.T) {
 			}
 		}()
 		_ = obj.GetUpdatedAt() // Should return zero value
+	})
+
+	t.Run("GetSystemKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Insight{}
+		var expected *string
+		obj.SystemKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSystemKey(), "getter should return the property value")
+	})
+
+	t.Run("GetSystemKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Insight{}
+		obj.SystemKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSystemKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSystemKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Insight
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSystemKey() // Should return zero value
 	})
 
 }
@@ -6075,6 +6365,37 @@ func TestSettersMarkExplicitInsight(t *testing.T) {
 
 		// Act
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSystemKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Insight{}
+		var fernTestValueSystemKey *string
+
+		// Act
+		obj.SetSystemKey(fernTestValueSystemKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6992,303 +7313,6 @@ func TestSettersMarkExplicitInsightTimeRange(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &InsightTimeRange{}
-		var fernTestValueTimezone *string
-
-		// Act
-		obj.SetTimezone(fernTestValueTimezone)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("SetStep", func(t *testing.T) {
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueStep *InsightTimeRangeWithStepStep
-		obj.SetStep(fernTestValueStep)
-		assert.Equal(t, fernTestValueStep, obj.Step)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetStart", func(t *testing.T) {
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueStart map[string]any
-		obj.SetStart(fernTestValueStart)
-		assert.Equal(t, fernTestValueStart, obj.Start)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetEnd", func(t *testing.T) {
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueEnd map[string]any
-		obj.SetEnd(fernTestValueEnd)
-		assert.Equal(t, fernTestValueEnd, obj.End)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTimezone", func(t *testing.T) {
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueTimezone *string
-		obj.SetTimezone(fernTestValueTimezone)
-		assert.Equal(t, fernTestValueTimezone, obj.Timezone)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("GetStep", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var expected *InsightTimeRangeWithStepStep
-		obj.Step = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetStep(), "getter should return the property value")
-	})
-
-	t.Run("GetStep_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		obj.Step = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetStep(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetStep_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetStep() // Should return zero value
-	})
-
-	t.Run("GetStart", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var expected map[string]any
-		obj.Start = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetStart(), "getter should return the property value")
-	})
-
-	t.Run("GetStart_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		obj.Start = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetStart(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetStart_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetStart() // Should return zero value
-	})
-
-	t.Run("GetEnd", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var expected map[string]any
-		obj.End = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetEnd(), "getter should return the property value")
-	})
-
-	t.Run("GetEnd_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		obj.End = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetEnd(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetEnd_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetEnd() // Should return zero value
-	})
-
-	t.Run("GetTimezone", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var expected *string
-		obj.Timezone = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTimezone(), "getter should return the property value")
-	})
-
-	t.Run("GetTimezone_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		obj.Timezone = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTimezone(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTimezone_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTimezone() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("SetStep_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueStep *InsightTimeRangeWithStepStep
-
-		// Act
-		obj.SetStep(fernTestValueStep)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetStart_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueStart map[string]any
-
-		// Act
-		obj.SetStart(fernTestValueStart)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetEnd_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-		var fernTestValueEnd map[string]any
-
-		// Act
-		obj.SetEnd(fernTestValueEnd)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTimezone_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
 		var fernTestValueTimezone *string
 
 		// Act
@@ -9149,6 +9173,14 @@ func TestSettersJsonQueryOnEventsTable(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetColumn", func(t *testing.T) {
+		obj := &JsonQueryOnEventsTable{}
+		var fernTestValueColumn *string
+		obj.SetColumn(fernTestValueColumn)
+		assert.Equal(t, fernTestValueColumn, obj.Column)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetOperation", func(t *testing.T) {
 		obj := &JsonQueryOnEventsTable{}
 		var fernTestValueOperation JsonQueryOnEventsTableOperation
@@ -9243,6 +9275,39 @@ func TestGettersJsonQueryOnEventsTable(t *testing.T) {
 			}
 		}()
 		_ = obj.GetOn() // Should return zero value
+	})
+
+	t.Run("GetColumn", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JsonQueryOnEventsTable{}
+		var expected *string
+		obj.Column = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetColumn(), "getter should return the property value")
+	})
+
+	t.Run("GetColumn_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JsonQueryOnEventsTable{}
+		obj.Column = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetColumn(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetColumn_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *JsonQueryOnEventsTable
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetColumn() // Should return zero value
 	})
 
 	t.Run("GetOperation", func(t *testing.T) {
@@ -9407,6 +9472,37 @@ func TestSettersMarkExplicitJsonQueryOnEventsTable(t *testing.T) {
 
 		// Act
 		obj.SetOn(fernTestValueOn)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetColumn_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &JsonQueryOnEventsTable{}
+		var fernTestValueColumn *string
+
+		// Act
+		obj.SetColumn(fernTestValueColumn)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9708,6 +9804,14 @@ func TestSettersLineInsight(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSystemKey", func(t *testing.T) {
+		obj := &LineInsight{}
+		var fernTestValueSystemKey *string
+		obj.SetSystemKey(fernTestValueSystemKey)
+		assert.Equal(t, fernTestValueSystemKey, obj.SystemKey)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersLineInsight(t *testing.T) {
@@ -10001,6 +10105,39 @@ func TestGettersLineInsight(t *testing.T) {
 		_ = obj.GetUpdatedAt() // Should return zero value
 	})
 
+	t.Run("GetSystemKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LineInsight{}
+		var expected *string
+		obj.SystemKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSystemKey(), "getter should return the property value")
+	})
+
+	t.Run("GetSystemKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LineInsight{}
+		obj.SystemKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSystemKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSystemKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LineInsight
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSystemKey() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitLineInsight(t *testing.T) {
@@ -10291,6 +10428,37 @@ func TestSettersMarkExplicitLineInsight(t *testing.T) {
 
 		// Act
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSystemKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LineInsight{}
+		var fernTestValueSystemKey *string
+
+		// Act
+		obj.SetSystemKey(fernTestValueSystemKey)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -10785,6 +10953,39 @@ func TestGettersLineInsightQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LineInsightQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &LineInsightQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *LineInsightQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersPieInsight(t *testing.T) {
@@ -10857,6 +11058,14 @@ func TestSettersPieInsight(t *testing.T) {
 		var fernTestValueUpdatedAt time.Time
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
 		assert.Equal(t, fernTestValueUpdatedAt, obj.UpdatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSystemKey", func(t *testing.T) {
+		obj := &PieInsight{}
+		var fernTestValueSystemKey *string
+		obj.SetSystemKey(fernTestValueSystemKey)
+		assert.Equal(t, fernTestValueSystemKey, obj.SystemKey)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -11118,6 +11327,39 @@ func TestGettersPieInsight(t *testing.T) {
 			}
 		}()
 		_ = obj.GetUpdatedAt() // Should return zero value
+	})
+
+	t.Run("GetSystemKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PieInsight{}
+		var expected *string
+		obj.SystemKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSystemKey(), "getter should return the property value")
+	})
+
+	t.Run("GetSystemKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PieInsight{}
+		obj.SystemKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSystemKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSystemKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PieInsight
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSystemKey() // Should return zero value
 	})
 
 }
@@ -11402,6 +11644,37 @@ func TestSettersMarkExplicitPieInsight(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSystemKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PieInsight{}
+		var fernTestValueSystemKey *string
+
+		// Act
+		obj.SetSystemKey(fernTestValueSystemKey)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestGettersPieInsightQueriesItem(t *testing.T) {
@@ -11504,6 +11777,39 @@ func TestGettersPieInsightQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PieInsightQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PieInsightQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PieInsightQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersTextInsight(t *testing.T) {
@@ -11568,6 +11874,14 @@ func TestSettersTextInsight(t *testing.T) {
 		var fernTestValueUpdatedAt time.Time
 		obj.SetUpdatedAt(fernTestValueUpdatedAt)
 		assert.Equal(t, fernTestValueUpdatedAt, obj.UpdatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSystemKey", func(t *testing.T) {
+		obj := &TextInsight{}
+		var fernTestValueSystemKey *string
+		obj.SetSystemKey(fernTestValueSystemKey)
+		assert.Equal(t, fernTestValueSystemKey, obj.SystemKey)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -11796,6 +12110,39 @@ func TestGettersTextInsight(t *testing.T) {
 			}
 		}()
 		_ = obj.GetUpdatedAt() // Should return zero value
+	})
+
+	t.Run("GetSystemKey", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TextInsight{}
+		var expected *string
+		obj.SystemKey = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSystemKey(), "getter should return the property value")
+	})
+
+	t.Run("GetSystemKey_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TextInsight{}
+		obj.SystemKey = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSystemKey(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSystemKey_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TextInsight
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSystemKey() // Should return zero value
 	})
 
 }
@@ -12049,6 +12396,37 @@ func TestSettersMarkExplicitTextInsight(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSystemKey_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TextInsight{}
+		var fernTestValueSystemKey *string
+
+		// Act
+		obj.SetSystemKey(fernTestValueSystemKey)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestGettersTextInsightQueriesItem(t *testing.T) {
@@ -12149,6 +12527,39 @@ func TestGettersTextInsightQueriesItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
+	})
+
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TextInsightQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TextInsightQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TextInsightQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
 	})
 
 }
@@ -13270,6 +13681,39 @@ func TestGettersUpdateLineInsightFromCallTableDtoQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateLineInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateLineInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateLineInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersUpdatePieInsightFromCallTableDto(t *testing.T) {
@@ -13741,6 +14185,39 @@ func TestGettersUpdatePieInsightFromCallTableDtoQueriesItem(t *testing.T) {
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
 	})
 
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdatePieInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdatePieInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdatePieInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
+	})
+
 }
 
 func TestSettersUpdateTextInsightFromCallTableDto(t *testing.T) {
@@ -14138,6 +14615,39 @@ func TestGettersUpdateTextInsightFromCallTableDtoQueriesItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetJsonQueryOnCallTableWithStructuredOutputColumn() // Should return zero value
+	})
+
+	t.Run("GetJsonQueryOnEventsTable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTextInsightFromCallTableDtoQueriesItem{}
+		var expected *JsonQueryOnEventsTable
+		obj.JsonQueryOnEventsTable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetJsonQueryOnEventsTable(), "getter should return the property value")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateTextInsightFromCallTableDtoQueriesItem{}
+		obj.JsonQueryOnEventsTable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetJsonQueryOnEventsTable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetJsonQueryOnEventsTable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateTextInsightFromCallTableDtoQueriesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetJsonQueryOnEventsTable() // Should return zero value
 	})
 
 }
@@ -15941,39 +16451,6 @@ func TestJSONMarshalingInsightTimeRange(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &InsightTimeRangeWithStep{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled InsightTimeRangeWithStep
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj InsightTimeRangeWithStep
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj InsightTimeRangeWithStep
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingJsonQueryOnCallTableWithNumberTypeColumn(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -16701,22 +17178,6 @@ func TestStringInsightTimeRange(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *InsightTimeRange
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &InsightTimeRangeWithStep{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -18039,6 +18500,42 @@ func TestEnumFilterStructuredOutputColumnOnCallTableOperator(t *testing.T) {
 	})
 }
 
+func TestEnumInsightControllerFindAllRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInsightControllerFindAllRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InsightControllerFindAllRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInsightControllerFindAllRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InsightControllerFindAllRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInsightControllerFindAllRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InsightControllerFindAllRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewInsightControllerFindAllRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewInsightControllerFindAllRequestSortByFromString("createdAt")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumInsightControllerFindAllRequestSortOrder(t *testing.T) {
 	t.Run("NewFromString_ASC", func(t *testing.T) {
 		t.Parallel()
@@ -18097,70 +18594,6 @@ func TestEnumInsightRunFormatPlanFormat(t *testing.T) {
 	})
 }
 
-func TestEnumInsightTimeRangeWithStepStep(t *testing.T) {
-	t.Run("NewFromString_minute", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("minute")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("minute"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_hour", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("hour")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("hour"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_day", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("day")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("day"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_week", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("week")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("week"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_month", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("month")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("month"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_quarter", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("quarter")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("quarter"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_year", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewInsightTimeRangeWithStepStepFromString("year")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, InsightTimeRangeWithStepStep("year"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewInsightTimeRangeWithStepStepFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewInsightTimeRangeWithStepStepFromString("minute")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestEnumInsightType(t *testing.T) {
 	t.Run("NewFromString_bar", func(t *testing.T) {
 		t.Parallel()
@@ -18205,6 +18638,27 @@ func TestEnumInsightType(t *testing.T) {
 }
 
 func TestEnumJsonQueryOnCallTableWithNumberTypeColumnColumn(t *testing.T) {
+	t.Run("NewFromString_averageGptLiveHandoffLatency", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("averageGptLiveHandoffLatency")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnCallTableWithNumberTypeColumnColumn("averageGptLiveHandoffLatency"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_averageGptLiveReasonerStepLatency", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("averageGptLiveReasonerStepLatency")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnCallTableWithNumberTypeColumnColumn("averageGptLiveReasonerStepLatency"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_averageGptLiveToolLatency", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("averageGptLiveToolLatency")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnCallTableWithNumberTypeColumnColumn("averageGptLiveToolLatency"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_cost", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("cost")
@@ -18267,7 +18721,7 @@ func TestEnumJsonQueryOnCallTableWithNumberTypeColumnColumn(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("cost")
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString("averageGptLiveHandoffLatency")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -18276,6 +18730,13 @@ func TestEnumJsonQueryOnCallTableWithNumberTypeColumnColumn(t *testing.T) {
 }
 
 func TestEnumJsonQueryOnCallTableWithNumberTypeColumnOperation(t *testing.T) {
+	t.Run("NewFromString_count", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnOperationFromString("count")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnCallTableWithNumberTypeColumnOperation("count"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_average", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnOperationFromString("average")
@@ -18310,7 +18771,7 @@ func TestEnumJsonQueryOnCallTableWithNumberTypeColumnOperation(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnOperationFromString("average")
+		val, err := NewJsonQueryOnCallTableWithNumberTypeColumnOperationFromString("count")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -18791,6 +19252,20 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		assert.Equal(t, JsonQueryOnEventsTableOn("call.hookFailed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_serverMessage_requestSucceeded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("serverMessage.requestSucceeded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("serverMessage.requestSucceeded"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_serverMessage_requestFailed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("serverMessage.requestFailed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("serverMessage.requestFailed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_call_statusReceived", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewJsonQueryOnEventsTableOnFromString("call.statusReceived")
@@ -18959,6 +19434,13 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.model.requestAttemptFailed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_assistant_knowledgeBase_requestSucceeded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.knowledgeBase.requestSucceeded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.knowledgeBase.requestSucceeded"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_assistant_model_connectionOpened", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.model.connectionOpened")
@@ -18999,6 +19481,13 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.model.responseFailed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.model.responseFailed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_model_responseEmpty", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.model.responseEmpty")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.model.responseEmpty"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_assistant_model_toolCallsReceived", func(t *testing.T) {
@@ -19069,6 +19558,13 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.tool.asyncCallbackReceived")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.tool.asyncCallbackReceived"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_skill_loaded", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.skill.loaded")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.skill.loaded"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_assistant_transcriber_requestStarted", func(t *testing.T) {
@@ -19162,11 +19658,39 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.transcriber.languageSwitched"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_assistant_analysis_structuredOutputRequest", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.analysis.structuredOutputRequest")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.analysis.structuredOutputRequest"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_analysis_structuredOutputResponse", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.analysis.structuredOutputResponse")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.analysis.structuredOutputResponse"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_analysis_structuredOutputError", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.analysis.structuredOutputError")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.analysis.structuredOutputError"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_assistant_analysis_structuredOutputGenerated", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.analysis.structuredOutputGenerated")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.analysis.structuredOutputGenerated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_analysis_structuredOutputSkipped", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("assistant.analysis.structuredOutputSkipped")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("assistant.analysis.structuredOutputSkipped"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_pipeline_turnStarted", func(t *testing.T) {
@@ -19230,6 +19754,13 @@ func TestEnumJsonQueryOnEventsTableOn(t *testing.T) {
 		val, err := NewJsonQueryOnEventsTableOnFromString("pipeline.firstMessageCompleted")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, JsonQueryOnEventsTableOn("pipeline.firstMessageCompleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pipeline_denoiserFailed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewJsonQueryOnEventsTableOnFromString("pipeline.denoiserFailed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, JsonQueryOnEventsTableOn("pipeline.denoiserFailed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -20187,29 +20718,6 @@ func TestExtraPropertiesInsightTimeRange(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *InsightTimeRange
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesInsightTimeRangeWithStep(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &InsightTimeRangeWithStep{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *InsightTimeRangeWithStep
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

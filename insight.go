@@ -14,23 +14,27 @@ var (
 	insightControllerFindAllRequestFieldId          = big.NewInt(1 << 0)
 	insightControllerFindAllRequestFieldPage        = big.NewInt(1 << 1)
 	insightControllerFindAllRequestFieldSortOrder   = big.NewInt(1 << 2)
-	insightControllerFindAllRequestFieldLimit       = big.NewInt(1 << 3)
-	insightControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 4)
-	insightControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 5)
-	insightControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 6)
-	insightControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 7)
-	insightControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 8)
-	insightControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 9)
-	insightControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 10)
-	insightControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 11)
+	insightControllerFindAllRequestFieldSortBy      = big.NewInt(1 << 3)
+	insightControllerFindAllRequestFieldLimit       = big.NewInt(1 << 4)
+	insightControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 5)
+	insightControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 6)
+	insightControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 7)
+	insightControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 8)
+	insightControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
+	insightControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
+	insightControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
+	insightControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
 )
 
 type InsightControllerFindAllRequest struct {
+	// Filters reporting insights by ID.
 	Id *string `json:"-" url:"id,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *InsightControllerFindAllRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *InsightControllerFindAllRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -80,6 +84,13 @@ func (i *InsightControllerFindAllRequest) SetPage(page *float64) {
 func (i *InsightControllerFindAllRequest) SetSortOrder(sortOrder *InsightControllerFindAllRequestSortOrder) {
 	i.SortOrder = sortOrder
 	i.require(insightControllerFindAllRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InsightControllerFindAllRequest) SetSortBy(sortBy *InsightControllerFindAllRequestSortBy) {
+	i.SortBy = sortBy
+	i.require(insightControllerFindAllRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -150,6 +161,7 @@ var (
 )
 
 type InsightControllerFindOneRequest struct {
+	// The unique identifier of the reporting insight.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -175,6 +187,7 @@ var (
 )
 
 type InsightControllerRemoveRequest struct {
+	// The unique identifier of the reporting insight.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -199,10 +212,13 @@ var (
 	insightRunDtoFieldId                = big.NewInt(1 << 0)
 	insightRunDtoFieldFormatPlan        = big.NewInt(1 << 1)
 	insightRunDtoFieldTimeRangeOverride = big.NewInt(1 << 2)
+	insightRunDtoFieldAssistantId       = big.NewInt(1 << 3)
 )
 
 type InsightRunDto struct {
-	Id         string                `json:"-" url:"-"`
+	// The unique identifier of the reporting insight.
+	Id string `json:"-" url:"-"`
+	// Output-formatting instructions applied to the insight run.
 	FormatPlan *InsightRunFormatPlan `json:"formatPlan,omitempty" url:"-"`
 	// This is the optional time range override for the insight.
 	// If provided, overrides every field in the insight's timeRange.
@@ -212,6 +228,9 @@ type InsightRunDto struct {
 	// step default - "day"
 	// For Pie and Text Insights, step will be ignored even if provided.
 	TimeRangeOverride *InsightTimeRangeWithStep `json:"timeRangeOverride,omitempty" url:"-"`
+	// Optional runtime assistant scope for dashboards.
+	// This is applied to call-table queries without mutating the saved insight.
+	AssistantId *string `json:"assistantId,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -245,6 +264,13 @@ func (i *InsightRunDto) SetTimeRangeOverride(timeRangeOverride *InsightTimeRange
 	i.require(insightRunDtoFieldTimeRangeOverride)
 }
 
+// SetAssistantId sets the AssistantId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InsightRunDto) SetAssistantId(assistantId *string) {
+	i.AssistantId = assistantId
+	i.require(insightRunDtoFieldAssistantId)
+}
+
 func (i *InsightRunDto) UnmarshalJSON(data []byte) error {
 	type unmarshaler InsightRunDto
 	var body unmarshaler
@@ -271,6 +297,7 @@ var (
 )
 
 type InsightControllerUpdateRequest struct {
+	// The unique identifier of the reporting insight.
 	Id   string                              `json:"-" url:"-"`
 	Body *InsightControllerUpdateRequestBody `json:"-" url:"-"`
 
@@ -305,6 +332,7 @@ func (i *InsightControllerUpdateRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(i.Body)
 }
 
+// A saved bar-chart insight containing its call-data queries, formulas, grouping, stepped time range, metadata, and lifecycle information.
 var (
 	barInsightFieldName      = big.NewInt(1 << 0)
 	barInsightFieldFormulas  = big.NewInt(1 << 1)
@@ -316,6 +344,7 @@ var (
 	barInsightFieldOrgId     = big.NewInt(1 << 7)
 	barInsightFieldCreatedAt = big.NewInt(1 << 8)
 	barInsightFieldUpdatedAt = big.NewInt(1 << 9)
+	barInsightFieldSystemKey = big.NewInt(1 << 10)
 )
 
 type BarInsight struct {
@@ -338,7 +367,8 @@ type BarInsight struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *BarInsightMetadata       `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *BarInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the bar-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -354,6 +384,8 @@ type BarInsight struct {
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
 	// This is the ISO 8601 date-time string of when the Insight was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// Stable server-owned identifier for system-created insights.
+	SystemKey *string `json:"systemKey,omitempty" url:"systemKey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -430,6 +462,13 @@ func (b *BarInsight) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return b.UpdatedAt
+}
+
+func (b *BarInsight) GetSystemKey() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SystemKey
 }
 
 func (b *BarInsight) GetExtraProperties() map[string]interface{} {
@@ -514,6 +553,13 @@ func (b *BarInsight) SetCreatedAt(createdAt time.Time) {
 func (b *BarInsight) SetUpdatedAt(updatedAt time.Time) {
 	b.UpdatedAt = updatedAt
 	b.require(barInsightFieldUpdatedAt)
+}
+
+// SetSystemKey sets the SystemKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BarInsight) SetSystemKey(systemKey *string) {
+	b.SystemKey = systemKey
+	b.require(barInsightFieldSystemKey)
 }
 
 func (b *BarInsight) UnmarshalJSON(data []byte) error {
@@ -616,6 +662,7 @@ func (b BarInsightGroupBy) Ptr() *BarInsightGroupBy {
 	return &b
 }
 
+// Display settings for a bar insight, including chart name, axis labels, and optional y-axis bounds.
 var (
 	barInsightMetadataFieldXAxisLabel = big.NewInt(1 << 0)
 	barInsightMetadataFieldYAxisLabel = big.NewInt(1 << 1)
@@ -625,11 +672,16 @@ var (
 )
 
 type BarInsightMetadata struct {
-	XAxisLabel *string  `json:"xAxisLabel,omitempty" url:"xAxisLabel,omitempty"`
-	YAxisLabel *string  `json:"yAxisLabel,omitempty" url:"yAxisLabel,omitempty"`
-	YAxisMin   *float64 `json:"yAxisMin,omitempty" url:"yAxisMin,omitempty"`
-	YAxisMax   *float64 `json:"yAxisMax,omitempty" url:"yAxisMax,omitempty"`
-	Name       *string  `json:"name,omitempty" url:"name,omitempty"`
+	// Label displayed on the chart's x-axis.
+	XAxisLabel *string `json:"xAxisLabel,omitempty" url:"xAxisLabel,omitempty"`
+	// Label displayed on the chart's y-axis.
+	YAxisLabel *string `json:"yAxisLabel,omitempty" url:"yAxisLabel,omitempty"`
+	// Minimum value displayed on the chart's y-axis.
+	YAxisMin *float64 `json:"yAxisMin,omitempty" url:"yAxisMin,omitempty"`
+	// Maximum value displayed on the chart's y-axis.
+	YAxisMax *float64 `json:"yAxisMax,omitempty" url:"yAxisMax,omitempty"`
+	// Display name for the insight chart.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -868,6 +920,7 @@ func (b *BarInsightQueriesItem) Accept(visitor BarInsightQueriesItemVisitor) err
 	return fmt.Errorf("type %T does not include a non-empty union type", b)
 }
 
+// Configuration used to create a bar-chart insight from call data using metric queries, formulas, grouping, and a stepped time range.
 var (
 	createBarInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	createBarInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -897,7 +950,8 @@ type CreateBarInsightFromCallTableDto struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *BarInsightMetadata       `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *BarInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the bar-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -1203,6 +1257,7 @@ func (c *CreateBarInsightFromCallTableDtoQueriesItem) Accept(visitor CreateBarIn
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
+// Configuration used to create a line-chart insight from call data using metric queries, formulas, grouping, and a stepped time range.
 var (
 	createLineInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	createLineInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -1232,7 +1287,8 @@ type CreateLineInsightFromCallTableDto struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *LineInsightMetadata      `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *LineInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the line-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -1438,6 +1494,7 @@ type CreateLineInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -1463,6 +1520,13 @@ func (c *CreateLineInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWi
 	return c.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (c *CreateLineInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if c == nil {
+		return nil
+	}
+	return c.JsonQueryOnEventsTable
+}
+
 func (c *CreateLineInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -1482,6 +1546,12 @@ func (c *CreateLineInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte
 		c.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		c.typ = "JsonQueryOnEventsTable"
+		c.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
 }
 
@@ -1495,6 +1565,9 @@ func (c CreateLineInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, err
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return json.Marshal(c.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
@@ -1502,6 +1575,7 @@ type CreateLineInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (c *CreateLineInsightFromCallTableDtoQueriesItem) Accept(visitor CreateLineInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -1514,9 +1588,13 @@ func (c *CreateLineInsightFromCallTableDtoQueriesItem) Accept(visitor CreateLine
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(c.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
+// Configuration used to create a pie-chart insight from call data using metric queries, formulas, grouping, and a time range.
 var (
 	createPieInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	createPieInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -1543,7 +1621,8 @@ type CreatePieInsightFromCallTableDto struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formulas  []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	// The time range used to query the pie-chart data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -1735,6 +1814,7 @@ type CreatePieInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -1760,6 +1840,13 @@ func (c *CreatePieInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWit
 	return c.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (c *CreatePieInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if c == nil {
+		return nil
+	}
+	return c.JsonQueryOnEventsTable
+}
+
 func (c *CreatePieInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -1779,6 +1866,12 @@ func (c *CreatePieInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte)
 		c.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		c.typ = "JsonQueryOnEventsTable"
+		c.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
 }
 
@@ -1792,6 +1885,9 @@ func (c CreatePieInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, erro
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return json.Marshal(c.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
@@ -1799,6 +1895,7 @@ type CreatePieInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (c *CreatePieInsightFromCallTableDtoQueriesItem) Accept(visitor CreatePieInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -1811,9 +1908,13 @@ func (c *CreatePieInsightFromCallTableDtoQueriesItem) Accept(visitor CreatePieIn
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(c.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
+// Configuration used to create a text-value insight from call data using metric queries, a formula, and a time range.
 var (
 	createTextInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	createTextInsightFromCallTableDtoFieldFormula   = big.NewInt(1 << 1)
@@ -1839,7 +1940,8 @@ type CreateTextInsightFromCallTableDto struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formula   map[string]any    `json:"formula,omitempty" url:"formula,omitempty"`
+	Formula map[string]any `json:"formula,omitempty" url:"formula,omitempty"`
+	// The time range used to query the text-value data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// These are the queries to run to generate the insight.
 	// For Text Insights, we only allow a single query, or require a formula if multiple queries are provided
@@ -1968,6 +2070,7 @@ type CreateTextInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -1993,6 +2096,13 @@ func (c *CreateTextInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWi
 	return c.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (c *CreateTextInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if c == nil {
+		return nil
+	}
+	return c.JsonQueryOnEventsTable
+}
+
 func (c *CreateTextInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -2012,6 +2122,12 @@ func (c *CreateTextInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte
 		c.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		c.typ = "JsonQueryOnEventsTable"
+		c.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
 }
 
@@ -2025,6 +2141,9 @@ func (c CreateTextInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, err
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return json.Marshal(c.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
@@ -2032,6 +2151,7 @@ type CreateTextInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (c *CreateTextInsightFromCallTableDtoQueriesItem) Accept(visitor CreateTextInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -2044,9 +2164,13 @@ func (c *CreateTextInsightFromCallTableDtoQueriesItem) Accept(visitor CreateText
 	if c.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || c.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(c.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if c.typ == "JsonQueryOnEventsTable" || c.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(c.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
+// Filters event data by comparing a boolean field with an expected value.
 var (
 	eventsTableBooleanConditionFieldColumn   = big.NewInt(1 << 0)
 	eventsTableBooleanConditionFieldOperator = big.NewInt(1 << 1)
@@ -2186,6 +2310,7 @@ func (e EventsTableBooleanConditionOperator) Ptr() *EventsTableBooleanConditionO
 	return &e
 }
 
+// Filters event data by comparing a numeric field with a value.
 var (
 	eventsTableNumberConditionFieldColumn   = big.NewInt(1 << 0)
 	eventsTableNumberConditionFieldOperator = big.NewInt(1 << 1)
@@ -2340,6 +2465,7 @@ func (e EventsTableNumberConditionOperator) Ptr() *EventsTableNumberConditionOpe
 	return &e
 }
 
+// Filters event data by comparing or searching a string field.
 var (
 	eventsTableStringConditionFieldColumn   = big.NewInt(1 << 0)
 	eventsTableStringConditionFieldOperator = big.NewInt(1 << 1)
@@ -2488,6 +2614,7 @@ func (e EventsTableStringConditionOperator) Ptr() *EventsTableStringConditionOpe
 	return &e
 }
 
+// Filters call records by comparing a start or end timestamp with a date.
 var (
 	filterDateTypeColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterDateTypeColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -2672,6 +2799,7 @@ func (f FilterDateTypeColumnOnCallTableOperator) Ptr() *FilterDateTypeColumnOnCa
 	return &f
 }
 
+// Filters numeric call fields using a list of values or an emptiness test.
 var (
 	filterNumberArrayTypeColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterNumberArrayTypeColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -2864,6 +2992,7 @@ func (f FilterNumberArrayTypeColumnOnCallTableOperator) Ptr() *FilterNumberArray
 	return &f
 }
 
+// Filters call records by comparing a numeric field with a value.
 var (
 	filterNumberTypeColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterNumberTypeColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -3062,6 +3191,7 @@ func (f FilterNumberTypeColumnOnCallTableOperator) Ptr() *FilterNumberTypeColumn
 	return &f
 }
 
+// Filters string-valued call fields using a list of values or an emptiness test.
 var (
 	filterStringArrayTypeColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterStringArrayTypeColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -3263,6 +3393,7 @@ func (f FilterStringArrayTypeColumnOnCallTableOperator) Ptr() *FilterStringArray
 	return &f
 }
 
+// Filters call records by comparing or searching a string-valued field.
 var (
 	filterStringTypeColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterStringTypeColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -3464,6 +3595,7 @@ func (f FilterStringTypeColumnOnCallTableOperator) Ptr() *FilterStringTypeColumn
 	return &f
 }
 
+// Filters a structured-output value stored on a call using comparison, membership, containment, or emptiness operators.
 var (
 	filterStructuredOutputColumnOnCallTableFieldColumn   = big.NewInt(1 << 0)
 	filterStructuredOutputColumnOnCallTableFieldOperator = big.NewInt(1 << 1)
@@ -3667,6 +3799,7 @@ func (f FilterStructuredOutputColumnOnCallTableOperator) Ptr() *FilterStructured
 	return &f
 }
 
+// A saved insight returned by the API, including its visualization type, identity, organization, and lifecycle timestamps.
 var (
 	insightFieldName      = big.NewInt(1 << 0)
 	insightFieldType      = big.NewInt(1 << 1)
@@ -3674,6 +3807,7 @@ var (
 	insightFieldOrgId     = big.NewInt(1 << 3)
 	insightFieldCreatedAt = big.NewInt(1 << 4)
 	insightFieldUpdatedAt = big.NewInt(1 << 5)
+	insightFieldSystemKey = big.NewInt(1 << 6)
 )
 
 type Insight struct {
@@ -3689,6 +3823,8 @@ type Insight struct {
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
 	// This is the ISO 8601 date-time string of when the Insight was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// Stable server-owned identifier for system-created insights.
+	SystemKey *string `json:"systemKey,omitempty" url:"systemKey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3737,6 +3873,13 @@ func (i *Insight) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return i.UpdatedAt
+}
+
+func (i *Insight) GetSystemKey() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SystemKey
 }
 
 func (i *Insight) GetExtraProperties() map[string]interface{} {
@@ -3795,6 +3938,13 @@ func (i *Insight) SetUpdatedAt(updatedAt time.Time) {
 	i.require(insightFieldUpdatedAt)
 }
 
+// SetSystemKey sets the SystemKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Insight) SetSystemKey(systemKey *string) {
+	i.SystemKey = systemKey
+	i.require(insightFieldSystemKey)
+}
+
 func (i *Insight) UnmarshalJSON(data []byte) error {
 	type embed Insight
 	var unmarshaler = struct {
@@ -3849,6 +3999,7 @@ func (i *Insight) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// A formula used to calculate an insight from its query results, with an optional display name.
 var (
 	insightFormulaFieldName    = big.NewInt(1 << 0)
 	insightFormulaFieldFormula = big.NewInt(1 << 1)
@@ -3957,13 +4108,16 @@ func (i *InsightFormula) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// A paginated collection of saved reporting insights and metadata describing the result set.
 var (
 	insightPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	insightPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type InsightPaginatedResponse struct {
-	Results  []*Insight      `json:"results" url:"results"`
+	// The reporting insights returned for the current page.
+	Results []*Insight `json:"results" url:"results"`
+	// Pagination metadata for the insight result set.
 	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -4057,6 +4211,7 @@ func (i *InsightPaginatedResponse) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Selects whether an insight run returns raw data or Recharts-formatted data.
 var (
 	insightRunFormatPlanFieldFormat = big.NewInt(1 << 0)
 )
@@ -4171,6 +4326,7 @@ func (i InsightRunFormatPlanFormat) Ptr() *InsightRunFormatPlanFormat {
 	return &i
 }
 
+// Metadata identifying a saved insight run and its lifecycle timestamps.
 var (
 	insightRunResponseFieldId        = big.NewInt(1 << 0)
 	insightRunResponseFieldInsightId = big.NewInt(1 << 1)
@@ -4180,10 +4336,15 @@ var (
 )
 
 type InsightRunResponse struct {
-	Id        string    `json:"id" url:"id"`
-	InsightId string    `json:"insightId" url:"insightId"`
-	OrgId     string    `json:"orgId" url:"orgId"`
+	// The unique identifier for the insight run.
+	Id string `json:"id" url:"id"`
+	// The unique identifier for the insight that was run.
+	InsightId string `json:"insightId" url:"insightId"`
+	// The unique identifier for the organization that owns the run.
+	OrgId string `json:"orgId" url:"orgId"`
+	// The ISO 8601 timestamp when the insight run was created.
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// The ISO 8601 timestamp when the insight run was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -4331,6 +4492,7 @@ func (i *InsightRunResponse) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// Start, end, and timezone used to limit an insight query by time.
 var (
 	insightTimeRangeFieldStart    = big.NewInt(1 << 0)
 	insightTimeRangeFieldEnd      = big.NewInt(1 << 1)
@@ -4476,210 +4638,6 @@ func (i *InsightTimeRange) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
-var (
-	insightTimeRangeWithStepFieldStep     = big.NewInt(1 << 0)
-	insightTimeRangeWithStepFieldStart    = big.NewInt(1 << 1)
-	insightTimeRangeWithStepFieldEnd      = big.NewInt(1 << 2)
-	insightTimeRangeWithStepFieldTimezone = big.NewInt(1 << 3)
-)
-
-type InsightTimeRangeWithStep struct {
-	// This is the group by step for aggregation.
-	//
-	// If not provided, defaults to group by day.
-	Step *InsightTimeRangeWithStepStep `json:"step,omitempty" url:"step,omitempty"`
-	// This is the start date for the time range.
-	//
-	// Should be a valid ISO 8601 date-time string or relative time string.
-	// If not provided, defaults to the 7 days ago.
-	//
-	// Relative time strings of the format "-{number}{unit}" are allowed.
-	//
-	// Valid units are:
-	// - d: days
-	// - h: hours
-	// - w: weeks
-	// - m: months
-	// - y: years
-	Start map[string]any `json:"start,omitempty" url:"start,omitempty"`
-	// This is the end date for the time range.
-	//
-	// Should be a valid ISO 8601 date-time string or relative time string.
-	// If not provided, defaults to now.
-	//
-	// Relative time strings of the format "-{number}{unit}" are allowed.
-	//
-	// Valid units are:
-	// - d: days
-	// - h: hours
-	// - w: weeks
-	// - m: months
-	// - y: years
-	End map[string]any `json:"end,omitempty" url:"end,omitempty"`
-	// This is the timezone you want to set for the query.
-	//
-	// If not provided, defaults to UTC.
-	Timezone *string `json:"timezone,omitempty" url:"timezone,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (i *InsightTimeRangeWithStep) GetStep() *InsightTimeRangeWithStepStep {
-	if i == nil {
-		return nil
-	}
-	return i.Step
-}
-
-func (i *InsightTimeRangeWithStep) GetStart() map[string]any {
-	if i == nil {
-		return nil
-	}
-	return i.Start
-}
-
-func (i *InsightTimeRangeWithStep) GetEnd() map[string]any {
-	if i == nil {
-		return nil
-	}
-	return i.End
-}
-
-func (i *InsightTimeRangeWithStep) GetTimezone() *string {
-	if i == nil {
-		return nil
-	}
-	return i.Timezone
-}
-
-func (i *InsightTimeRangeWithStep) GetExtraProperties() map[string]interface{} {
-	if i == nil {
-		return nil
-	}
-	return i.extraProperties
-}
-
-func (i *InsightTimeRangeWithStep) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
-	}
-	i.explicitFields.Or(i.explicitFields, field)
-}
-
-// SetStep sets the Step field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *InsightTimeRangeWithStep) SetStep(step *InsightTimeRangeWithStepStep) {
-	i.Step = step
-	i.require(insightTimeRangeWithStepFieldStep)
-}
-
-// SetStart sets the Start field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *InsightTimeRangeWithStep) SetStart(start map[string]any) {
-	i.Start = start
-	i.require(insightTimeRangeWithStepFieldStart)
-}
-
-// SetEnd sets the End field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *InsightTimeRangeWithStep) SetEnd(end map[string]any) {
-	i.End = end
-	i.require(insightTimeRangeWithStepFieldEnd)
-}
-
-// SetTimezone sets the Timezone field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (i *InsightTimeRangeWithStep) SetTimezone(timezone *string) {
-	i.Timezone = timezone
-	i.require(insightTimeRangeWithStepFieldTimezone)
-}
-
-func (i *InsightTimeRangeWithStep) UnmarshalJSON(data []byte) error {
-	type unmarshaler InsightTimeRangeWithStep
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*i = InsightTimeRangeWithStep(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *i)
-	if err != nil {
-		return err
-	}
-	i.extraProperties = extraProperties
-	i.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (i *InsightTimeRangeWithStep) MarshalJSON() ([]byte, error) {
-	type embed InsightTimeRangeWithStep
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*i),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (i *InsightTimeRangeWithStep) String() string {
-	if i == nil {
-		return "<nil>"
-	}
-	if len(i.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(i); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", i)
-}
-
-// This is the group by step for aggregation.
-//
-// If not provided, defaults to group by day.
-type InsightTimeRangeWithStepStep string
-
-const (
-	InsightTimeRangeWithStepStepMinute  InsightTimeRangeWithStepStep = "minute"
-	InsightTimeRangeWithStepStepHour    InsightTimeRangeWithStepStep = "hour"
-	InsightTimeRangeWithStepStepDay     InsightTimeRangeWithStepStep = "day"
-	InsightTimeRangeWithStepStepWeek    InsightTimeRangeWithStepStep = "week"
-	InsightTimeRangeWithStepStepMonth   InsightTimeRangeWithStepStep = "month"
-	InsightTimeRangeWithStepStepQuarter InsightTimeRangeWithStepStep = "quarter"
-	InsightTimeRangeWithStepStepYear    InsightTimeRangeWithStepStep = "year"
-)
-
-func NewInsightTimeRangeWithStepStepFromString(s string) (InsightTimeRangeWithStepStep, error) {
-	switch s {
-	case "minute":
-		return InsightTimeRangeWithStepStepMinute, nil
-	case "hour":
-		return InsightTimeRangeWithStepStepHour, nil
-	case "day":
-		return InsightTimeRangeWithStepStepDay, nil
-	case "week":
-		return InsightTimeRangeWithStepStepWeek, nil
-	case "month":
-		return InsightTimeRangeWithStepStepMonth, nil
-	case "quarter":
-		return InsightTimeRangeWithStepStepQuarter, nil
-	case "year":
-		return InsightTimeRangeWithStepStepYear, nil
-	}
-	var t InsightTimeRangeWithStepStep
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (i InsightTimeRangeWithStepStep) Ptr() *InsightTimeRangeWithStepStep {
-	return &i
-}
-
 // This is the type of the Insight.
 type InsightType string
 
@@ -4709,6 +4667,7 @@ func (i InsightType) Ptr() *InsightType {
 	return &i
 }
 
+// VapiQL JSON query that aggregates a numeric call-table column with optional call filters.
 var (
 	jsonQueryOnCallTableWithNumberTypeColumnFieldType      = big.NewInt(1 << 0)
 	jsonQueryOnCallTableWithNumberTypeColumnFieldTable     = big.NewInt(1 << 1)
@@ -4732,6 +4691,7 @@ type JsonQueryOnCallTableWithNumberTypeColumn struct {
 	Column JsonQueryOnCallTableWithNumberTypeColumnColumn `json:"column" url:"column"`
 	// This is the aggregation operation to perform on the column.
 	// When the column is a number type, the operation must be one of the following:
+	// - count
 	// - average
 	// - sum
 	// - min
@@ -4894,6 +4854,9 @@ func (j *JsonQueryOnCallTableWithNumberTypeColumn) String() string {
 type JsonQueryOnCallTableWithNumberTypeColumnColumn string
 
 const (
+	JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveHandoffLatency      JsonQueryOnCallTableWithNumberTypeColumnColumn = "averageGptLiveHandoffLatency"
+	JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveReasonerStepLatency JsonQueryOnCallTableWithNumberTypeColumnColumn = "averageGptLiveReasonerStepLatency"
+	JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveToolLatency         JsonQueryOnCallTableWithNumberTypeColumnColumn = "averageGptLiveToolLatency"
 	JsonQueryOnCallTableWithNumberTypeColumnColumnCost                              JsonQueryOnCallTableWithNumberTypeColumnColumn = "cost"
 	JsonQueryOnCallTableWithNumberTypeColumnColumnDuration                          JsonQueryOnCallTableWithNumberTypeColumnColumn = "duration"
 	JsonQueryOnCallTableWithNumberTypeColumnColumnAverageModelLatency               JsonQueryOnCallTableWithNumberTypeColumnColumn = "averageModelLatency"
@@ -4906,6 +4869,12 @@ const (
 
 func NewJsonQueryOnCallTableWithNumberTypeColumnColumnFromString(s string) (JsonQueryOnCallTableWithNumberTypeColumnColumn, error) {
 	switch s {
+	case "averageGptLiveHandoffLatency":
+		return JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveHandoffLatency, nil
+	case "averageGptLiveReasonerStepLatency":
+		return JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveReasonerStepLatency, nil
+	case "averageGptLiveToolLatency":
+		return JsonQueryOnCallTableWithNumberTypeColumnColumnAverageGptLiveToolLatency, nil
 	case "cost":
 		return JsonQueryOnCallTableWithNumberTypeColumnColumnCost, nil
 	case "duration":
@@ -5079,6 +5048,7 @@ func (j *JsonQueryOnCallTableWithNumberTypeColumnFiltersItem) Accept(visitor Jso
 
 // This is the aggregation operation to perform on the column.
 // When the column is a number type, the operation must be one of the following:
+// - count
 // - average
 // - sum
 // - min
@@ -5086,6 +5056,7 @@ func (j *JsonQueryOnCallTableWithNumberTypeColumnFiltersItem) Accept(visitor Jso
 type JsonQueryOnCallTableWithNumberTypeColumnOperation string
 
 const (
+	JsonQueryOnCallTableWithNumberTypeColumnOperationCount   JsonQueryOnCallTableWithNumberTypeColumnOperation = "count"
 	JsonQueryOnCallTableWithNumberTypeColumnOperationAverage JsonQueryOnCallTableWithNumberTypeColumnOperation = "average"
 	JsonQueryOnCallTableWithNumberTypeColumnOperationSum     JsonQueryOnCallTableWithNumberTypeColumnOperation = "sum"
 	JsonQueryOnCallTableWithNumberTypeColumnOperationMin     JsonQueryOnCallTableWithNumberTypeColumnOperation = "min"
@@ -5094,6 +5065,8 @@ const (
 
 func NewJsonQueryOnCallTableWithNumberTypeColumnOperationFromString(s string) (JsonQueryOnCallTableWithNumberTypeColumnOperation, error) {
 	switch s {
+	case "count":
+		return JsonQueryOnCallTableWithNumberTypeColumnOperationCount, nil
 	case "average":
 		return JsonQueryOnCallTableWithNumberTypeColumnOperationAverage, nil
 	case "sum":
@@ -5151,6 +5124,7 @@ func (j JsonQueryOnCallTableWithNumberTypeColumnType) Ptr() *JsonQueryOnCallTabl
 	return &j
 }
 
+// VapiQL JSON query that counts values from a string-valued call-table column with optional call filters.
 var (
 	jsonQueryOnCallTableWithStringTypeColumnFieldType      = big.NewInt(1 << 0)
 	jsonQueryOnCallTableWithStringTypeColumnFieldTable     = big.NewInt(1 << 1)
@@ -5558,6 +5532,7 @@ func (j JsonQueryOnCallTableWithStringTypeColumnType) Ptr() *JsonQueryOnCallTabl
 	return &j
 }
 
+// VapiQL JSON query that aggregates or counts a structured-output value stored on call records.
 var (
 	jsonQueryOnCallTableWithStructuredOutputColumnFieldType      = big.NewInt(1 << 0)
 	jsonQueryOnCallTableWithStructuredOutputColumnFieldTable     = big.NewInt(1 << 1)
@@ -5976,13 +5951,15 @@ func (j JsonQueryOnCallTableWithStructuredOutputColumnType) Ptr() *JsonQueryOnCa
 	return &j
 }
 
+// VapiQL JSON query that counts or calculates the percentage of matching events using optional typed event-data filters.
 var (
 	jsonQueryOnEventsTableFieldType      = big.NewInt(1 << 0)
 	jsonQueryOnEventsTableFieldTable     = big.NewInt(1 << 1)
 	jsonQueryOnEventsTableFieldOn        = big.NewInt(1 << 2)
-	jsonQueryOnEventsTableFieldOperation = big.NewInt(1 << 3)
-	jsonQueryOnEventsTableFieldFilters   = big.NewInt(1 << 4)
-	jsonQueryOnEventsTableFieldName      = big.NewInt(1 << 5)
+	jsonQueryOnEventsTableFieldColumn    = big.NewInt(1 << 3)
+	jsonQueryOnEventsTableFieldOperation = big.NewInt(1 << 4)
+	jsonQueryOnEventsTableFieldFilters   = big.NewInt(1 << 5)
+	jsonQueryOnEventsTableFieldName      = big.NewInt(1 << 6)
 )
 
 type JsonQueryOnEventsTable struct {
@@ -5993,6 +5970,8 @@ type JsonQueryOnEventsTable struct {
 	Table JsonQueryOnEventsTableTable `json:"table" url:"table"`
 	// The event type to query
 	On JsonQueryOnEventsTableOn `json:"on" url:"on"`
+	// The structured output an evaluation monitor tracks, as artifact.structuredOutputs[OutputID]
+	Column *string `json:"column,omitempty" url:"column,omitempty"`
 	// This is the operation to perform on matching events.
 	// - "count": Returns the raw count of matching events
 	// - "percentage": Returns (count of matching events / total calls) * 100
@@ -6030,6 +6009,13 @@ func (j *JsonQueryOnEventsTable) GetOn() JsonQueryOnEventsTableOn {
 		return ""
 	}
 	return j.On
+}
+
+func (j *JsonQueryOnEventsTable) GetColumn() *string {
+	if j == nil {
+		return nil
+	}
+	return j.Column
 }
 
 func (j *JsonQueryOnEventsTable) GetOperation() JsonQueryOnEventsTableOperation {
@@ -6086,6 +6072,13 @@ func (j *JsonQueryOnEventsTable) SetTable(table JsonQueryOnEventsTableTable) {
 func (j *JsonQueryOnEventsTable) SetOn(on JsonQueryOnEventsTableOn) {
 	j.On = on
 	j.require(jsonQueryOnEventsTableFieldOn)
+}
+
+// SetColumn sets the Column field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (j *JsonQueryOnEventsTable) SetColumn(column *string) {
+	j.Column = column
+	j.require(jsonQueryOnEventsTableFieldColumn)
 }
 
 // SetOperation sets the Operation field and marks it as non-optional;
@@ -6269,6 +6262,8 @@ const (
 	JsonQueryOnEventsTableOnCallHookTriggered                          JsonQueryOnEventsTableOn = "call.hookTriggered"
 	JsonQueryOnEventsTableOnCallHookSucceeded                          JsonQueryOnEventsTableOn = "call.hookSucceeded"
 	JsonQueryOnEventsTableOnCallHookFailed                             JsonQueryOnEventsTableOn = "call.hookFailed"
+	JsonQueryOnEventsTableOnServerMessageRequestSucceeded              JsonQueryOnEventsTableOn = "serverMessage.requestSucceeded"
+	JsonQueryOnEventsTableOnServerMessageRequestFailed                 JsonQueryOnEventsTableOn = "serverMessage.requestFailed"
 	JsonQueryOnEventsTableOnCallStatusReceived                         JsonQueryOnEventsTableOn = "call.statusReceived"
 	JsonQueryOnEventsTableOnCallSilenceTimeout                         JsonQueryOnEventsTableOn = "call.silenceTimeout"
 	JsonQueryOnEventsTableOnCallMicrophoneTimeout                      JsonQueryOnEventsTableOn = "call.microphoneTimeout"
@@ -6293,12 +6288,14 @@ const (
 	JsonQueryOnEventsTableOnAssistantModelRequestAttemptStarted        JsonQueryOnEventsTableOn = "assistant.model.requestAttemptStarted"
 	JsonQueryOnEventsTableOnAssistantModelRequestAttemptSucceeded      JsonQueryOnEventsTableOn = "assistant.model.requestAttemptSucceeded"
 	JsonQueryOnEventsTableOnAssistantModelRequestAttemptFailed         JsonQueryOnEventsTableOn = "assistant.model.requestAttemptFailed"
+	JsonQueryOnEventsTableOnAssistantKnowledgeBaseRequestSucceeded     JsonQueryOnEventsTableOn = "assistant.knowledgeBase.requestSucceeded"
 	JsonQueryOnEventsTableOnAssistantModelConnectionOpened             JsonQueryOnEventsTableOn = "assistant.model.connectionOpened"
 	JsonQueryOnEventsTableOnAssistantModelConnectionClosed             JsonQueryOnEventsTableOn = "assistant.model.connectionClosed"
 	JsonQueryOnEventsTableOnAssistantModelFirstTokenReceived           JsonQueryOnEventsTableOn = "assistant.model.firstTokenReceived"
 	JsonQueryOnEventsTableOnAssistantModelTokenReceived                JsonQueryOnEventsTableOn = "assistant.model.tokenReceived"
 	JsonQueryOnEventsTableOnAssistantModelResponseSucceeded            JsonQueryOnEventsTableOn = "assistant.model.responseSucceeded"
 	JsonQueryOnEventsTableOnAssistantModelResponseFailed               JsonQueryOnEventsTableOn = "assistant.model.responseFailed"
+	JsonQueryOnEventsTableOnAssistantModelResponseEmpty                JsonQueryOnEventsTableOn = "assistant.model.responseEmpty"
 	JsonQueryOnEventsTableOnAssistantModelToolCallsReceived            JsonQueryOnEventsTableOn = "assistant.model.toolCallsReceived"
 	JsonQueryOnEventsTableOnAssistantModelReconnecting                 JsonQueryOnEventsTableOn = "assistant.model.reconnecting"
 	JsonQueryOnEventsTableOnAssistantModelCleanup                      JsonQueryOnEventsTableOn = "assistant.model.cleanup"
@@ -6309,6 +6306,7 @@ const (
 	JsonQueryOnEventsTableOnAssistantToolDelayedMessageSent            JsonQueryOnEventsTableOn = "assistant.tool.delayedMessageSent"
 	JsonQueryOnEventsTableOnAssistantToolTimeout                       JsonQueryOnEventsTableOn = "assistant.tool.timeout"
 	JsonQueryOnEventsTableOnAssistantToolAsyncCallbackReceived         JsonQueryOnEventsTableOn = "assistant.tool.asyncCallbackReceived"
+	JsonQueryOnEventsTableOnAssistantSkillLoaded                       JsonQueryOnEventsTableOn = "assistant.skill.loaded"
 	JsonQueryOnEventsTableOnAssistantTranscriberRequestStarted         JsonQueryOnEventsTableOn = "assistant.transcriber.requestStarted"
 	JsonQueryOnEventsTableOnAssistantTranscriberRequestSucceeded       JsonQueryOnEventsTableOn = "assistant.transcriber.requestSucceeded"
 	JsonQueryOnEventsTableOnAssistantTranscriberRequestFailed          JsonQueryOnEventsTableOn = "assistant.transcriber.requestFailed"
@@ -6322,7 +6320,11 @@ const (
 	JsonQueryOnEventsTableOnAssistantTranscriberClearing               JsonQueryOnEventsTableOn = "assistant.transcriber.clearing"
 	JsonQueryOnEventsTableOnAssistantTranscriberTranscriptIgnored      JsonQueryOnEventsTableOn = "assistant.transcriber.transcriptIgnored"
 	JsonQueryOnEventsTableOnAssistantTranscriberLanguageSwitched       JsonQueryOnEventsTableOn = "assistant.transcriber.languageSwitched"
+	JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputRequest   JsonQueryOnEventsTableOn = "assistant.analysis.structuredOutputRequest"
+	JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputResponse  JsonQueryOnEventsTableOn = "assistant.analysis.structuredOutputResponse"
+	JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputError     JsonQueryOnEventsTableOn = "assistant.analysis.structuredOutputError"
 	JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputGenerated JsonQueryOnEventsTableOn = "assistant.analysis.structuredOutputGenerated"
+	JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputSkipped   JsonQueryOnEventsTableOn = "assistant.analysis.structuredOutputSkipped"
 	JsonQueryOnEventsTableOnPipelineTurnStarted                        JsonQueryOnEventsTableOn = "pipeline.turnStarted"
 	JsonQueryOnEventsTableOnPipelineCleared                            JsonQueryOnEventsTableOn = "pipeline.cleared"
 	JsonQueryOnEventsTableOnPipelineBotSpeechStarted                   JsonQueryOnEventsTableOn = "pipeline.botSpeechStarted"
@@ -6332,6 +6334,7 @@ const (
 	JsonQueryOnEventsTableOnPipelineEndpointingTriggered               JsonQueryOnEventsTableOn = "pipeline.endpointingTriggered"
 	JsonQueryOnEventsTableOnPipelineFirstMessageStarted                JsonQueryOnEventsTableOn = "pipeline.firstMessageStarted"
 	JsonQueryOnEventsTableOnPipelineFirstMessageCompleted              JsonQueryOnEventsTableOn = "pipeline.firstMessageCompleted"
+	JsonQueryOnEventsTableOnPipelineDenoiserFailed                     JsonQueryOnEventsTableOn = "pipeline.denoiserFailed"
 )
 
 func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, error) {
@@ -6398,6 +6401,10 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnCallHookSucceeded, nil
 	case "call.hookFailed":
 		return JsonQueryOnEventsTableOnCallHookFailed, nil
+	case "serverMessage.requestSucceeded":
+		return JsonQueryOnEventsTableOnServerMessageRequestSucceeded, nil
+	case "serverMessage.requestFailed":
+		return JsonQueryOnEventsTableOnServerMessageRequestFailed, nil
 	case "call.statusReceived":
 		return JsonQueryOnEventsTableOnCallStatusReceived, nil
 	case "call.silenceTimeout":
@@ -6446,6 +6453,8 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnAssistantModelRequestAttemptSucceeded, nil
 	case "assistant.model.requestAttemptFailed":
 		return JsonQueryOnEventsTableOnAssistantModelRequestAttemptFailed, nil
+	case "assistant.knowledgeBase.requestSucceeded":
+		return JsonQueryOnEventsTableOnAssistantKnowledgeBaseRequestSucceeded, nil
 	case "assistant.model.connectionOpened":
 		return JsonQueryOnEventsTableOnAssistantModelConnectionOpened, nil
 	case "assistant.model.connectionClosed":
@@ -6458,6 +6467,8 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnAssistantModelResponseSucceeded, nil
 	case "assistant.model.responseFailed":
 		return JsonQueryOnEventsTableOnAssistantModelResponseFailed, nil
+	case "assistant.model.responseEmpty":
+		return JsonQueryOnEventsTableOnAssistantModelResponseEmpty, nil
 	case "assistant.model.toolCallsReceived":
 		return JsonQueryOnEventsTableOnAssistantModelToolCallsReceived, nil
 	case "assistant.model.reconnecting":
@@ -6478,6 +6489,8 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnAssistantToolTimeout, nil
 	case "assistant.tool.asyncCallbackReceived":
 		return JsonQueryOnEventsTableOnAssistantToolAsyncCallbackReceived, nil
+	case "assistant.skill.loaded":
+		return JsonQueryOnEventsTableOnAssistantSkillLoaded, nil
 	case "assistant.transcriber.requestStarted":
 		return JsonQueryOnEventsTableOnAssistantTranscriberRequestStarted, nil
 	case "assistant.transcriber.requestSucceeded":
@@ -6504,8 +6517,16 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnAssistantTranscriberTranscriptIgnored, nil
 	case "assistant.transcriber.languageSwitched":
 		return JsonQueryOnEventsTableOnAssistantTranscriberLanguageSwitched, nil
+	case "assistant.analysis.structuredOutputRequest":
+		return JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputRequest, nil
+	case "assistant.analysis.structuredOutputResponse":
+		return JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputResponse, nil
+	case "assistant.analysis.structuredOutputError":
+		return JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputError, nil
 	case "assistant.analysis.structuredOutputGenerated":
 		return JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputGenerated, nil
+	case "assistant.analysis.structuredOutputSkipped":
+		return JsonQueryOnEventsTableOnAssistantAnalysisStructuredOutputSkipped, nil
 	case "pipeline.turnStarted":
 		return JsonQueryOnEventsTableOnPipelineTurnStarted, nil
 	case "pipeline.cleared":
@@ -6524,6 +6545,8 @@ func NewJsonQueryOnEventsTableOnFromString(s string) (JsonQueryOnEventsTableOn, 
 		return JsonQueryOnEventsTableOnPipelineFirstMessageStarted, nil
 	case "pipeline.firstMessageCompleted":
 		return JsonQueryOnEventsTableOnPipelineFirstMessageCompleted, nil
+	case "pipeline.denoiserFailed":
+		return JsonQueryOnEventsTableOnPipelineDenoiserFailed, nil
 	}
 	var t JsonQueryOnEventsTableOn
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -6599,6 +6622,7 @@ func (j JsonQueryOnEventsTableType) Ptr() *JsonQueryOnEventsTableType {
 	return &j
 }
 
+// A saved line-chart insight containing its call-data queries, formulas, grouping, stepped time range, metadata, and lifecycle information.
 var (
 	lineInsightFieldName      = big.NewInt(1 << 0)
 	lineInsightFieldFormulas  = big.NewInt(1 << 1)
@@ -6610,6 +6634,7 @@ var (
 	lineInsightFieldOrgId     = big.NewInt(1 << 7)
 	lineInsightFieldCreatedAt = big.NewInt(1 << 8)
 	lineInsightFieldUpdatedAt = big.NewInt(1 << 9)
+	lineInsightFieldSystemKey = big.NewInt(1 << 10)
 )
 
 type LineInsight struct {
@@ -6632,7 +6657,8 @@ type LineInsight struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *LineInsightMetadata      `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *LineInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the line-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -6648,6 +6674,8 @@ type LineInsight struct {
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
 	// This is the ISO 8601 date-time string of when the Insight was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// Stable server-owned identifier for system-created insights.
+	SystemKey *string `json:"systemKey,omitempty" url:"systemKey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6724,6 +6752,13 @@ func (l *LineInsight) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return l.UpdatedAt
+}
+
+func (l *LineInsight) GetSystemKey() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SystemKey
 }
 
 func (l *LineInsight) GetExtraProperties() map[string]interface{} {
@@ -6808,6 +6843,13 @@ func (l *LineInsight) SetCreatedAt(createdAt time.Time) {
 func (l *LineInsight) SetUpdatedAt(updatedAt time.Time) {
 	l.UpdatedAt = updatedAt
 	l.require(lineInsightFieldUpdatedAt)
+}
+
+// SetSystemKey sets the SystemKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LineInsight) SetSystemKey(systemKey *string) {
+	l.SystemKey = systemKey
+	l.require(lineInsightFieldSystemKey)
 }
 
 func (l *LineInsight) UnmarshalJSON(data []byte) error {
@@ -6910,6 +6952,7 @@ func (l LineInsightGroupBy) Ptr() *LineInsightGroupBy {
 	return &l
 }
 
+// Display settings for a line insight, including chart name, axis labels, and optional y-axis bounds.
 var (
 	lineInsightMetadataFieldXAxisLabel = big.NewInt(1 << 0)
 	lineInsightMetadataFieldYAxisLabel = big.NewInt(1 << 1)
@@ -6919,11 +6962,16 @@ var (
 )
 
 type LineInsightMetadata struct {
-	XAxisLabel *string  `json:"xAxisLabel,omitempty" url:"xAxisLabel,omitempty"`
-	YAxisLabel *string  `json:"yAxisLabel,omitempty" url:"yAxisLabel,omitempty"`
-	YAxisMin   *float64 `json:"yAxisMin,omitempty" url:"yAxisMin,omitempty"`
-	YAxisMax   *float64 `json:"yAxisMax,omitempty" url:"yAxisMax,omitempty"`
-	Name       *string  `json:"name,omitempty" url:"name,omitempty"`
+	// Label displayed on the chart's x-axis.
+	XAxisLabel *string `json:"xAxisLabel,omitempty" url:"xAxisLabel,omitempty"`
+	// Label displayed on the chart's y-axis.
+	YAxisLabel *string `json:"yAxisLabel,omitempty" url:"yAxisLabel,omitempty"`
+	// Minimum value displayed on the chart's y-axis.
+	YAxisMin *float64 `json:"yAxisMin,omitempty" url:"yAxisMin,omitempty"`
+	// Maximum value displayed on the chart's y-axis.
+	YAxisMax *float64 `json:"yAxisMax,omitempty" url:"yAxisMax,omitempty"`
+	// Display name for the insight chart.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7062,6 +7110,7 @@ type LineInsightQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -7087,6 +7136,13 @@ func (l *LineInsightQueriesItem) GetJsonQueryOnCallTableWithStructuredOutputColu
 	return l.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (l *LineInsightQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if l == nil {
+		return nil
+	}
+	return l.JsonQueryOnEventsTable
+}
+
 func (l *LineInsightQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -7106,6 +7162,12 @@ func (l *LineInsightQueriesItem) UnmarshalJSON(data []byte) error {
 		l.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		l.typ = "JsonQueryOnEventsTable"
+		l.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, l)
 }
 
@@ -7119,6 +7181,9 @@ func (l LineInsightQueriesItem) MarshalJSON() ([]byte, error) {
 	if l.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || l.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(l.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if l.typ == "JsonQueryOnEventsTable" || l.JsonQueryOnEventsTable != nil {
+		return json.Marshal(l.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", l)
 }
 
@@ -7126,6 +7191,7 @@ type LineInsightQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (l *LineInsightQueriesItem) Accept(visitor LineInsightQueriesItemVisitor) error {
@@ -7138,9 +7204,13 @@ func (l *LineInsightQueriesItem) Accept(visitor LineInsightQueriesItemVisitor) e
 	if l.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || l.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(l.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if l.typ == "JsonQueryOnEventsTable" || l.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(l.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", l)
 }
 
+// A saved pie-chart insight containing its call-data queries, formulas, grouping, time range, and lifecycle information.
 var (
 	pieInsightFieldName      = big.NewInt(1 << 0)
 	pieInsightFieldFormulas  = big.NewInt(1 << 1)
@@ -7151,6 +7221,7 @@ var (
 	pieInsightFieldOrgId     = big.NewInt(1 << 6)
 	pieInsightFieldCreatedAt = big.NewInt(1 << 7)
 	pieInsightFieldUpdatedAt = big.NewInt(1 << 8)
+	pieInsightFieldSystemKey = big.NewInt(1 << 9)
 )
 
 type PieInsight struct {
@@ -7171,7 +7242,8 @@ type PieInsight struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formulas  []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	// The time range used to query the pie-chart data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -7187,6 +7259,8 @@ type PieInsight struct {
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
 	// This is the ISO 8601 date-time string of when the Insight was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// Stable server-owned identifier for system-created insights.
+	SystemKey *string `json:"systemKey,omitempty" url:"systemKey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7256,6 +7330,13 @@ func (p *PieInsight) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return p.UpdatedAt
+}
+
+func (p *PieInsight) GetSystemKey() *string {
+	if p == nil {
+		return nil
+	}
+	return p.SystemKey
 }
 
 func (p *PieInsight) GetExtraProperties() map[string]interface{} {
@@ -7333,6 +7414,13 @@ func (p *PieInsight) SetCreatedAt(createdAt time.Time) {
 func (p *PieInsight) SetUpdatedAt(updatedAt time.Time) {
 	p.UpdatedAt = updatedAt
 	p.require(pieInsightFieldUpdatedAt)
+}
+
+// SetSystemKey sets the SystemKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PieInsight) SetSystemKey(systemKey *string) {
+	p.SystemKey = systemKey
+	p.require(pieInsightFieldSystemKey)
 }
 
 func (p *PieInsight) UnmarshalJSON(data []byte) error {
@@ -7439,6 +7527,7 @@ type PieInsightQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -7464,6 +7553,13 @@ func (p *PieInsightQueriesItem) GetJsonQueryOnCallTableWithStructuredOutputColum
 	return p.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (p *PieInsightQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if p == nil {
+		return nil
+	}
+	return p.JsonQueryOnEventsTable
+}
+
 func (p *PieInsightQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -7483,6 +7579,12 @@ func (p *PieInsightQueriesItem) UnmarshalJSON(data []byte) error {
 		p.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		p.typ = "JsonQueryOnEventsTable"
+		p.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, p)
 }
 
@@ -7496,6 +7598,9 @@ func (p PieInsightQueriesItem) MarshalJSON() ([]byte, error) {
 	if p.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || p.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(p.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if p.typ == "JsonQueryOnEventsTable" || p.JsonQueryOnEventsTable != nil {
+		return json.Marshal(p.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", p)
 }
 
@@ -7503,6 +7608,7 @@ type PieInsightQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (p *PieInsightQueriesItem) Accept(visitor PieInsightQueriesItemVisitor) error {
@@ -7515,9 +7621,13 @@ func (p *PieInsightQueriesItem) Accept(visitor PieInsightQueriesItemVisitor) err
 	if p.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || p.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(p.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if p.typ == "JsonQueryOnEventsTable" || p.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(p.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", p)
 }
 
+// A saved text-value insight containing its call-data queries, formula, time range, and lifecycle information.
 var (
 	textInsightFieldName      = big.NewInt(1 << 0)
 	textInsightFieldFormula   = big.NewInt(1 << 1)
@@ -7527,6 +7637,7 @@ var (
 	textInsightFieldOrgId     = big.NewInt(1 << 5)
 	textInsightFieldCreatedAt = big.NewInt(1 << 6)
 	textInsightFieldUpdatedAt = big.NewInt(1 << 7)
+	textInsightFieldSystemKey = big.NewInt(1 << 8)
 )
 
 type TextInsight struct {
@@ -7547,7 +7658,8 @@ type TextInsight struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formula   map[string]any    `json:"formula,omitempty" url:"formula,omitempty"`
+	Formula map[string]any `json:"formula,omitempty" url:"formula,omitempty"`
+	// The time range used to query the text-value data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// These are the queries to run to generate the insight.
 	// For Text Insights, we only allow a single query, or require a formula if multiple queries are provided
@@ -7560,6 +7672,8 @@ type TextInsight struct {
 	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
 	// This is the ISO 8601 date-time string of when the Insight was last updated.
 	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// Stable server-owned identifier for system-created insights.
+	SystemKey *string `json:"systemKey,omitempty" url:"systemKey,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7622,6 +7736,13 @@ func (t *TextInsight) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return t.UpdatedAt
+}
+
+func (t *TextInsight) GetSystemKey() *string {
+	if t == nil {
+		return nil
+	}
+	return t.SystemKey
 }
 
 func (t *TextInsight) GetExtraProperties() map[string]interface{} {
@@ -7694,6 +7815,13 @@ func (t *TextInsight) SetUpdatedAt(updatedAt time.Time) {
 	t.require(textInsightFieldUpdatedAt)
 }
 
+// SetSystemKey sets the SystemKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TextInsight) SetSystemKey(systemKey *string) {
+	t.SystemKey = systemKey
+	t.require(textInsightFieldSystemKey)
+}
+
 func (t *TextInsight) UnmarshalJSON(data []byte) error {
 	type embed TextInsight
 	var unmarshaler = struct {
@@ -7752,6 +7880,7 @@ type TextInsightQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -7777,6 +7906,13 @@ func (t *TextInsightQueriesItem) GetJsonQueryOnCallTableWithStructuredOutputColu
 	return t.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (t *TextInsightQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if t == nil {
+		return nil
+	}
+	return t.JsonQueryOnEventsTable
+}
+
 func (t *TextInsightQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -7796,6 +7932,12 @@ func (t *TextInsightQueriesItem) UnmarshalJSON(data []byte) error {
 		t.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		t.typ = "JsonQueryOnEventsTable"
+		t.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, t)
 }
 
@@ -7809,6 +7951,9 @@ func (t TextInsightQueriesItem) MarshalJSON() ([]byte, error) {
 	if t.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || t.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(t.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if t.typ == "JsonQueryOnEventsTable" || t.JsonQueryOnEventsTable != nil {
+		return json.Marshal(t.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", t)
 }
 
@@ -7816,6 +7961,7 @@ type TextInsightQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (t *TextInsightQueriesItem) Accept(visitor TextInsightQueriesItemVisitor) error {
@@ -7828,9 +7974,13 @@ func (t *TextInsightQueriesItem) Accept(visitor TextInsightQueriesItemVisitor) e
 	if t.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || t.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(t.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if t.typ == "JsonQueryOnEventsTable" || t.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(t.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", t)
 }
 
+// Fields used to update a bar-chart insight, including its queries, formulas, grouping, time range, metadata, and name.
 var (
 	updateBarInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	updateBarInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -7860,7 +8010,8 @@ type UpdateBarInsightFromCallTableDto struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *BarInsightMetadata       `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *BarInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the bar-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -8166,6 +8317,7 @@ func (u *UpdateBarInsightFromCallTableDtoQueriesItem) Accept(visitor UpdateBarIn
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
+// Fields used to update a line-chart insight, including its queries, formulas, grouping, time range, metadata, and name.
 var (
 	updateLineInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	updateLineInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -8195,7 +8347,8 @@ type UpdateLineInsightFromCallTableDto struct {
 	// You can also use the query names as the variable in the formula.
 	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
 	// This is the metadata for the insight.
-	Metadata  *LineInsightMetadata      `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata *LineInsightMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// The time range and interval used to aggregate the line-chart data.
 	TimeRange *InsightTimeRangeWithStep `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -8401,6 +8554,7 @@ type UpdateLineInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -8426,6 +8580,13 @@ func (u *UpdateLineInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWi
 	return u.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (u *UpdateLineInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if u == nil {
+		return nil
+	}
+	return u.JsonQueryOnEventsTable
+}
+
 func (u *UpdateLineInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -8445,6 +8606,12 @@ func (u *UpdateLineInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte
 		u.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		u.typ = "JsonQueryOnEventsTable"
+		u.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
 }
 
@@ -8458,6 +8625,9 @@ func (u UpdateLineInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, err
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(u.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return json.Marshal(u.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
@@ -8465,6 +8635,7 @@ type UpdateLineInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (u *UpdateLineInsightFromCallTableDtoQueriesItem) Accept(visitor UpdateLineInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -8477,9 +8648,13 @@ func (u *UpdateLineInsightFromCallTableDtoQueriesItem) Accept(visitor UpdateLine
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(u.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(u.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
+// Fields used to update a pie-chart insight, including its queries, formulas, grouping, time range, and name.
 var (
 	updatePieInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	updatePieInsightFromCallTableDtoFieldFormulas  = big.NewInt(1 << 1)
@@ -8506,7 +8681,8 @@ type UpdatePieInsightFromCallTableDto struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formulas  []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	Formulas []*InsightFormula `json:"formulas,omitempty" url:"formulas,omitempty"`
+	// The time range used to query the pie-chart data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// This is the group by column for the insight when table is `call`.
 	// These are the columns to group the results by.
@@ -8698,6 +8874,7 @@ type UpdatePieInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -8723,6 +8900,13 @@ func (u *UpdatePieInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWit
 	return u.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (u *UpdatePieInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if u == nil {
+		return nil
+	}
+	return u.JsonQueryOnEventsTable
+}
+
 func (u *UpdatePieInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -8742,6 +8926,12 @@ func (u *UpdatePieInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte)
 		u.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		u.typ = "JsonQueryOnEventsTable"
+		u.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
 }
 
@@ -8755,6 +8945,9 @@ func (u UpdatePieInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, erro
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(u.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return json.Marshal(u.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
@@ -8762,6 +8955,7 @@ type UpdatePieInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (u *UpdatePieInsightFromCallTableDtoQueriesItem) Accept(visitor UpdatePieInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -8774,9 +8968,13 @@ func (u *UpdatePieInsightFromCallTableDtoQueriesItem) Accept(visitor UpdatePieIn
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(u.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(u.JsonQueryOnEventsTable)
+	}
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
+// Fields used to update a text-value insight, including its queries, formula, time range, and name.
 var (
 	updateTextInsightFromCallTableDtoFieldName      = big.NewInt(1 << 0)
 	updateTextInsightFromCallTableDtoFieldFormula   = big.NewInt(1 << 1)
@@ -8802,7 +9000,8 @@ type UpdateTextInsightFromCallTableDto struct {
 	// This will take the
 	//
 	// You can also use the query names as the variable in the formula.
-	Formula   map[string]any    `json:"formula,omitempty" url:"formula,omitempty"`
+	Formula map[string]any `json:"formula,omitempty" url:"formula,omitempty"`
+	// The time range used to query the text-value data.
 	TimeRange *InsightTimeRange `json:"timeRange,omitempty" url:"timeRange,omitempty"`
 	// These are the queries to run to generate the insight.
 	// For Text Insights, we only allow a single query, or require a formula if multiple queries are provided
@@ -8931,6 +9130,7 @@ type UpdateTextInsightFromCallTableDtoQueriesItem struct {
 	JsonQueryOnCallTableWithStringTypeColumn       *JsonQueryOnCallTableWithStringTypeColumn
 	JsonQueryOnCallTableWithNumberTypeColumn       *JsonQueryOnCallTableWithNumberTypeColumn
 	JsonQueryOnCallTableWithStructuredOutputColumn *JsonQueryOnCallTableWithStructuredOutputColumn
+	JsonQueryOnEventsTable                         *JsonQueryOnEventsTable
 
 	typ string
 }
@@ -8956,6 +9156,13 @@ func (u *UpdateTextInsightFromCallTableDtoQueriesItem) GetJsonQueryOnCallTableWi
 	return u.JsonQueryOnCallTableWithStructuredOutputColumn
 }
 
+func (u *UpdateTextInsightFromCallTableDtoQueriesItem) GetJsonQueryOnEventsTable() *JsonQueryOnEventsTable {
+	if u == nil {
+		return nil
+	}
+	return u.JsonQueryOnEventsTable
+}
+
 func (u *UpdateTextInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte) error {
 	valueJsonQueryOnCallTableWithStringTypeColumn := new(JsonQueryOnCallTableWithStringTypeColumn)
 	if err := json.Unmarshal(data, &valueJsonQueryOnCallTableWithStringTypeColumn); err == nil {
@@ -8975,6 +9182,12 @@ func (u *UpdateTextInsightFromCallTableDtoQueriesItem) UnmarshalJSON(data []byte
 		u.JsonQueryOnCallTableWithStructuredOutputColumn = valueJsonQueryOnCallTableWithStructuredOutputColumn
 		return nil
 	}
+	valueJsonQueryOnEventsTable := new(JsonQueryOnEventsTable)
+	if err := json.Unmarshal(data, &valueJsonQueryOnEventsTable); err == nil {
+		u.typ = "JsonQueryOnEventsTable"
+		u.JsonQueryOnEventsTable = valueJsonQueryOnEventsTable
+		return nil
+	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, u)
 }
 
@@ -8988,6 +9201,9 @@ func (u UpdateTextInsightFromCallTableDtoQueriesItem) MarshalJSON() ([]byte, err
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return json.Marshal(u.JsonQueryOnCallTableWithStructuredOutputColumn)
 	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return json.Marshal(u.JsonQueryOnEventsTable)
+	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", u)
 }
 
@@ -8995,6 +9211,7 @@ type UpdateTextInsightFromCallTableDtoQueriesItemVisitor interface {
 	VisitJsonQueryOnCallTableWithStringTypeColumn(*JsonQueryOnCallTableWithStringTypeColumn) error
 	VisitJsonQueryOnCallTableWithNumberTypeColumn(*JsonQueryOnCallTableWithNumberTypeColumn) error
 	VisitJsonQueryOnCallTableWithStructuredOutputColumn(*JsonQueryOnCallTableWithStructuredOutputColumn) error
+	VisitJsonQueryOnEventsTable(*JsonQueryOnEventsTable) error
 }
 
 func (u *UpdateTextInsightFromCallTableDtoQueriesItem) Accept(visitor UpdateTextInsightFromCallTableDtoQueriesItemVisitor) error {
@@ -9006,6 +9223,9 @@ func (u *UpdateTextInsightFromCallTableDtoQueriesItem) Accept(visitor UpdateText
 	}
 	if u.typ == "JsonQueryOnCallTableWithStructuredOutputColumn" || u.JsonQueryOnCallTableWithStructuredOutputColumn != nil {
 		return visitor.VisitJsonQueryOnCallTableWithStructuredOutputColumn(u.JsonQueryOnCallTableWithStructuredOutputColumn)
+	}
+	if u.typ == "JsonQueryOnEventsTable" || u.JsonQueryOnEventsTable != nil {
+		return visitor.VisitJsonQueryOnEventsTable(u.JsonQueryOnEventsTable)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", u)
 }
@@ -9338,6 +9558,31 @@ func (i *InsightControllerCreateResponse) validate() error {
 		}
 	}
 	return nil
+}
+
+type InsightControllerFindAllRequestSortBy string
+
+const (
+	InsightControllerFindAllRequestSortByCreatedAt InsightControllerFindAllRequestSortBy = "createdAt"
+	InsightControllerFindAllRequestSortByDuration  InsightControllerFindAllRequestSortBy = "duration"
+	InsightControllerFindAllRequestSortByCost      InsightControllerFindAllRequestSortBy = "cost"
+)
+
+func NewInsightControllerFindAllRequestSortByFromString(s string) (InsightControllerFindAllRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return InsightControllerFindAllRequestSortByCreatedAt, nil
+	case "duration":
+		return InsightControllerFindAllRequestSortByDuration, nil
+	case "cost":
+		return InsightControllerFindAllRequestSortByCost, nil
+	}
+	var t InsightControllerFindAllRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i InsightControllerFindAllRequestSortBy) Ptr() *InsightControllerFindAllRequestSortBy {
+	return &i
 }
 
 type InsightControllerFindAllRequestSortOrder string

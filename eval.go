@@ -15,6 +15,7 @@ var (
 )
 
 type EvalControllerGetRequest struct {
+	// The unique identifier of the eval definition.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -39,23 +40,27 @@ var (
 	evalControllerGetPaginatedRequestFieldId          = big.NewInt(1 << 0)
 	evalControllerGetPaginatedRequestFieldPage        = big.NewInt(1 << 1)
 	evalControllerGetPaginatedRequestFieldSortOrder   = big.NewInt(1 << 2)
-	evalControllerGetPaginatedRequestFieldLimit       = big.NewInt(1 << 3)
-	evalControllerGetPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 4)
-	evalControllerGetPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 5)
-	evalControllerGetPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 6)
-	evalControllerGetPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 7)
-	evalControllerGetPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 8)
-	evalControllerGetPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 9)
-	evalControllerGetPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 10)
-	evalControllerGetPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 11)
+	evalControllerGetPaginatedRequestFieldSortBy      = big.NewInt(1 << 3)
+	evalControllerGetPaginatedRequestFieldLimit       = big.NewInt(1 << 4)
+	evalControllerGetPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 5)
+	evalControllerGetPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 6)
+	evalControllerGetPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 7)
+	evalControllerGetPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 8)
+	evalControllerGetPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
+	evalControllerGetPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
+	evalControllerGetPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
+	evalControllerGetPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
 )
 
 type EvalControllerGetPaginatedRequest struct {
+	// Filters eval definitions by ID.
 	Id *string `json:"-" url:"id,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *EvalControllerGetPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *EvalControllerGetPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -105,6 +110,13 @@ func (e *EvalControllerGetPaginatedRequest) SetPage(page *float64) {
 func (e *EvalControllerGetPaginatedRequest) SetSortOrder(sortOrder *EvalControllerGetPaginatedRequestSortOrder) {
 	e.SortOrder = sortOrder
 	e.require(evalControllerGetPaginatedRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalControllerGetPaginatedRequest) SetSortBy(sortBy *EvalControllerGetPaginatedRequestSortBy) {
+	e.SortBy = sortBy
+	e.require(evalControllerGetPaginatedRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -175,6 +187,7 @@ var (
 )
 
 type EvalControllerGetRunRequest struct {
+	// The unique identifier of the eval run.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -196,9 +209,9 @@ func (e *EvalControllerGetRunRequest) SetId(id string) {
 }
 
 var (
-	evalControllerGetRunsPaginatedRequestFieldId          = big.NewInt(1 << 0)
-	evalControllerGetRunsPaginatedRequestFieldPage        = big.NewInt(1 << 1)
-	evalControllerGetRunsPaginatedRequestFieldSortOrder   = big.NewInt(1 << 2)
+	evalControllerGetRunsPaginatedRequestFieldSortBy      = big.NewInt(1 << 0)
+	evalControllerGetRunsPaginatedRequestFieldSearch      = big.NewInt(1 << 1)
+	evalControllerGetRunsPaginatedRequestFieldId          = big.NewInt(1 << 2)
 	evalControllerGetRunsPaginatedRequestFieldLimit       = big.NewInt(1 << 3)
 	evalControllerGetRunsPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 4)
 	evalControllerGetRunsPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 5)
@@ -208,14 +221,16 @@ var (
 	evalControllerGetRunsPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 9)
 	evalControllerGetRunsPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 10)
 	evalControllerGetRunsPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 11)
+	evalControllerGetRunsPaginatedRequestFieldPage        = big.NewInt(1 << 12)
+	evalControllerGetRunsPaginatedRequestFieldSortOrder   = big.NewInt(1 << 13)
 )
 
 type EvalControllerGetRunsPaginatedRequest struct {
+	SortBy *EvalControllerGetRunsPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
+	// Literal, case-insensitive search across eval and assistant names.
+	Search *string `json:"-" url:"search,omitempty"`
+	// Filters eval runs by ID.
 	Id *string `json:"-" url:"id,omitempty"`
-	// This is the page number to return. Defaults to 1.
-	Page *float64 `json:"-" url:"page,omitempty"`
-	// This is the sort order for pagination. Defaults to 'DESC'.
-	SortOrder *EvalControllerGetRunsPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -234,6 +249,10 @@ type EvalControllerGetRunsPaginatedRequest struct {
 	UpdatedAtGe *time.Time `json:"-" url:"updatedAtGe,omitempty"`
 	// This will return items where the updatedAt is less than or equal to the specified value.
 	UpdatedAtLe *time.Time `json:"-" url:"updatedAtLe,omitempty"`
+	// This is the page number to return. Defaults to 1.
+	Page *float64 `json:"-" url:"page,omitempty"`
+	// This is the sort order for pagination. Defaults to 'DESC'.
+	SortOrder *EvalControllerGetRunsPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -246,25 +265,25 @@ func (e *EvalControllerGetRunsPaginatedRequest) require(field *big.Int) {
 	e.explicitFields.Or(e.explicitFields, field)
 }
 
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalControllerGetRunsPaginatedRequest) SetSortBy(sortBy *EvalControllerGetRunsPaginatedRequestSortBy) {
+	e.SortBy = sortBy
+	e.require(evalControllerGetRunsPaginatedRequestFieldSortBy)
+}
+
+// SetSearch sets the Search field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalControllerGetRunsPaginatedRequest) SetSearch(search *string) {
+	e.Search = search
+	e.require(evalControllerGetRunsPaginatedRequestFieldSearch)
+}
+
 // SetId sets the Id field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (e *EvalControllerGetRunsPaginatedRequest) SetId(id *string) {
 	e.Id = id
 	e.require(evalControllerGetRunsPaginatedRequestFieldId)
-}
-
-// SetPage sets the Page field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EvalControllerGetRunsPaginatedRequest) SetPage(page *float64) {
-	e.Page = page
-	e.require(evalControllerGetRunsPaginatedRequestFieldPage)
-}
-
-// SetSortOrder sets the SortOrder field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EvalControllerGetRunsPaginatedRequest) SetSortOrder(sortOrder *EvalControllerGetRunsPaginatedRequestSortOrder) {
-	e.SortOrder = sortOrder
-	e.require(evalControllerGetRunsPaginatedRequestFieldSortOrder)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -330,11 +349,26 @@ func (e *EvalControllerGetRunsPaginatedRequest) SetUpdatedAtLe(updatedAtLe *time
 	e.require(evalControllerGetRunsPaginatedRequestFieldUpdatedAtLe)
 }
 
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalControllerGetRunsPaginatedRequest) SetPage(page *float64) {
+	e.Page = page
+	e.require(evalControllerGetRunsPaginatedRequestFieldPage)
+}
+
+// SetSortOrder sets the SortOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalControllerGetRunsPaginatedRequest) SetSortOrder(sortOrder *EvalControllerGetRunsPaginatedRequestSortOrder) {
+	e.SortOrder = sortOrder
+	e.require(evalControllerGetRunsPaginatedRequestFieldSortOrder)
+}
+
 var (
 	evalControllerRemoveRequestFieldId = big.NewInt(1 << 0)
 )
 
 type EvalControllerRemoveRequest struct {
+	// The unique identifier of the eval definition.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -360,6 +394,7 @@ var (
 )
 
 type EvalControllerRemoveRunRequest struct {
+	// The unique identifier of the eval run.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -467,6 +502,7 @@ var (
 )
 
 type UpdateEvalDto struct {
+	// The unique identifier of the eval definition.
 	Id string `json:"-" url:"-"`
 	// This is the mock conversation that will be used to evaluate the flow of the conversation.
 	//
@@ -551,6 +587,7 @@ func (u *UpdateEvalDto) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
+// Controls how an evaluation proceeds after judging an assistant message, including failure handling and optional message overrides.
 var (
 	assistantMessageEvaluationContinuePlanFieldExitOnFailureEnabled = big.NewInt(1 << 0)
 	assistantMessageEvaluationContinuePlanFieldContentOverride      = big.NewInt(1 << 1)
@@ -674,6 +711,7 @@ func (a *AssistantMessageEvaluationContinuePlan) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// Evaluates an assistant message with an LLM judge and a configured evaluation model.
 var (
 	assistantMessageJudgePlanAiFieldModel                     = big.NewInt(1 << 0)
 	assistantMessageJudgePlanAiFieldType                      = big.NewInt(1 << 1)
@@ -999,6 +1037,7 @@ func (a AssistantMessageJudgePlanAiType) Ptr() *AssistantMessageJudgePlanAiType 
 	return &a
 }
 
+// Evaluates an assistant message using case-insensitive exact content matching and expected tool calls.
 var (
 	assistantMessageJudgePlanExactFieldContent   = big.NewInt(1 << 0)
 	assistantMessageJudgePlanExactFieldToolCalls = big.NewInt(1 << 1)
@@ -1113,6 +1152,7 @@ func (a *AssistantMessageJudgePlanExact) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// Evaluates assistant-message content and tool-call arguments using regular-expression patterns.
 var (
 	assistantMessageJudgePlanRegexFieldContent   = big.NewInt(1 << 0)
 	assistantMessageJudgePlanRegexFieldToolCalls = big.NewInt(1 << 1)
@@ -1230,6 +1270,7 @@ func (a *AssistantMessageJudgePlanRegex) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// An expected assistant turn in an evaluation, including the judge plan and how the evaluation should continue afterward.
 var (
 	chatEvalAssistantMessageEvaluationFieldRole         = big.NewInt(1 << 0)
 	chatEvalAssistantMessageEvaluationFieldJudgePlan    = big.NewInt(1 << 1)
@@ -1518,6 +1559,7 @@ func (c ChatEvalAssistantMessageEvaluationRole) Ptr() *ChatEvalAssistantMessageE
 	return &c
 }
 
+// A simulated assistant turn in an evaluation conversation, with optional message content and tool calls.
 var (
 	chatEvalAssistantMessageMockFieldRole      = big.NewInt(1 << 0)
 	chatEvalAssistantMessageMockFieldContent   = big.NewInt(1 << 1)
@@ -1662,6 +1704,7 @@ func (c ChatEvalAssistantMessageMockRole) Ptr() *ChatEvalAssistantMessageMockRol
 	return &c
 }
 
+// A simulated assistant tool call with the tool name and optional arguments.
 var (
 	chatEvalAssistantMessageMockToolCallFieldName      = big.NewInt(1 << 0)
 	chatEvalAssistantMessageMockToolCallFieldArguments = big.NewInt(1 << 1)
@@ -1765,6 +1808,7 @@ func (c *ChatEvalAssistantMessageMockToolCall) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// A simulated system message in an evaluation conversation.
 var (
 	chatEvalSystemMessageMockFieldRole    = big.NewInt(1 << 0)
 	chatEvalSystemMessageMockFieldContent = big.NewInt(1 << 1)
@@ -1892,6 +1936,7 @@ func (c ChatEvalSystemMessageMockRole) Ptr() *ChatEvalSystemMessageMockRole {
 	return &c
 }
 
+// An expected tool-response turn evaluated by a configured LLM judge.
 var (
 	chatEvalToolResponseMessageEvaluationFieldRole      = big.NewInt(1 << 0)
 	chatEvalToolResponseMessageEvaluationFieldJudgePlan = big.NewInt(1 << 1)
@@ -2019,6 +2064,7 @@ func (c ChatEvalToolResponseMessageEvaluationRole) Ptr() *ChatEvalToolResponseMe
 	return &c
 }
 
+// A simulated tool response in an evaluation conversation.
 var (
 	chatEvalToolResponseMessageMockFieldRole    = big.NewInt(1 << 0)
 	chatEvalToolResponseMessageMockFieldContent = big.NewInt(1 << 1)
@@ -2145,6 +2191,7 @@ func (c ChatEvalToolResponseMessageMockRole) Ptr() *ChatEvalToolResponseMessageM
 	return &c
 }
 
+// A simulated user message in an evaluation conversation.
 var (
 	chatEvalUserMessageMockFieldRole    = big.NewInt(1 << 0)
 	chatEvalUserMessageMockFieldContent = big.NewInt(1 << 1)
@@ -2272,6 +2319,7 @@ func (c ChatEvalUserMessageMockRole) Ptr() *ChatEvalUserMessageMockRole {
 	return &c
 }
 
+// Configuration used to create a reusable eval containing a mock conversation and checkpoints for assessing assistant responses and tool calls.
 var (
 	createEvalDtoFieldMessages    = big.NewInt(1 << 0)
 	createEvalDtoFieldName        = big.NewInt(1 << 1)
@@ -2582,6 +2630,7 @@ func (c CreateEvalDtoType) Ptr() *CreateEvalDtoType {
 	return &c
 }
 
+// A saved eval definition containing its mock conversation, checkpoints, descriptive metadata, type, and lifecycle information.
 var (
 	evalFieldMessages    = big.NewInt(1 << 0)
 	evalFieldId          = big.NewInt(1 << 1)
@@ -2599,11 +2648,15 @@ type Eval struct {
 	// # Mock Messages are used to simulate the flow of the conversation
 	//
 	// Evaluation Messages are used as checkpoints in the flow where the model's response to previous conversation needs to be evaluated to check the content and tool calls
-	Messages  []*EvalMessagesItem `json:"messages" url:"messages"`
-	Id        string              `json:"id" url:"id"`
-	OrgId     string              `json:"orgId" url:"orgId"`
-	CreatedAt time.Time           `json:"createdAt" url:"createdAt"`
-	UpdatedAt time.Time           `json:"updatedAt" url:"updatedAt"`
+	Messages []*EvalMessagesItem `json:"messages" url:"messages"`
+	// The unique identifier for the eval.
+	Id string `json:"id" url:"id"`
+	// The unique identifier for the organization that owns the eval.
+	OrgId string `json:"orgId" url:"orgId"`
+	// The ISO 8601 timestamp when the eval was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// The ISO 8601 timestamp when the eval was last updated.
+	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
 	// This is the name of the eval.
 	// It helps identify what the eval is checking for.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
@@ -2801,18 +2854,25 @@ func (e *Eval) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+// Anthropic model configuration for an LLM judge, including its messages, generation settings, and optional extended thinking.
 var (
-	evalAnthropicModelFieldModel       = big.NewInt(1 << 0)
-	evalAnthropicModelFieldThinking    = big.NewInt(1 << 1)
-	evalAnthropicModelFieldTemperature = big.NewInt(1 << 2)
-	evalAnthropicModelFieldMaxTokens   = big.NewInt(1 << 3)
-	evalAnthropicModelFieldMessages    = big.NewInt(1 << 4)
+	evalAnthropicModelFieldModel           = big.NewInt(1 << 0)
+	evalAnthropicModelFieldReasoningEffort = big.NewInt(1 << 1)
+	evalAnthropicModelFieldThinking        = big.NewInt(1 << 2)
+	evalAnthropicModelFieldTemperature     = big.NewInt(1 << 3)
+	evalAnthropicModelFieldMaxTokens       = big.NewInt(1 << 4)
+	evalAnthropicModelFieldMessages        = big.NewInt(1 << 5)
 )
 
 type EvalAnthropicModel struct {
 	// This is the specific model that will be used.
 	Model EvalAnthropicModelModel `json:"model" url:"model"`
+	// Reasoning effort for the judge on claude-haiku-5-5. `none` turns thinking
+	// off. `low` to `max` let the judge think before it submits its verdict.
+	// Unset means `none`. Rejected for every other model.
+	ReasoningEffort *EvalAnthropicModelReasoningEffort `json:"reasoningEffort,omitempty" url:"reasoningEffort,omitempty"`
 	// This is the optional configuration for Anthropic's thinking feature.
+	// claude-haiku-5-5 uses `reasoningEffort` instead.
 	//
 	// - If provided, `maxTokens` must be greater than `thinking.budgetTokens`.
 	Thinking *AnthropicThinkingConfig `json:"thinking,omitempty" url:"thinking,omitempty"`
@@ -2842,6 +2902,13 @@ func (e *EvalAnthropicModel) GetModel() EvalAnthropicModelModel {
 		return ""
 	}
 	return e.Model
+}
+
+func (e *EvalAnthropicModel) GetReasoningEffort() *EvalAnthropicModelReasoningEffort {
+	if e == nil {
+		return nil
+	}
+	return e.ReasoningEffort
 }
 
 func (e *EvalAnthropicModel) GetThinking() *AnthropicThinkingConfig {
@@ -2891,6 +2958,13 @@ func (e *EvalAnthropicModel) require(field *big.Int) {
 func (e *EvalAnthropicModel) SetModel(model EvalAnthropicModelModel) {
 	e.Model = model
 	e.require(evalAnthropicModelFieldModel)
+}
+
+// SetReasoningEffort sets the ReasoningEffort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EvalAnthropicModel) SetReasoningEffort(reasoningEffort *EvalAnthropicModelReasoningEffort) {
+	e.ReasoningEffort = reasoningEffort
+	e.require(evalAnthropicModelFieldReasoningEffort)
 }
 
 // SetThinking sets the Thinking field and marks it as non-optional;
@@ -2980,7 +3054,10 @@ const (
 	EvalAnthropicModelModelClaudeSonnet420250514  EvalAnthropicModelModel = "claude-sonnet-4-20250514"
 	EvalAnthropicModelModelClaudeSonnet4520250929 EvalAnthropicModelModel = "claude-sonnet-4-5-20250929"
 	EvalAnthropicModelModelClaudeSonnet46         EvalAnthropicModelModel = "claude-sonnet-4-6"
+	EvalAnthropicModelModelClaudeSonnet5          EvalAnthropicModelModel = "claude-sonnet-5"
+	EvalAnthropicModelModelClaudeSonnet55         EvalAnthropicModelModel = "claude-sonnet-5-5"
 	EvalAnthropicModelModelClaudeHaiku4520251001  EvalAnthropicModelModel = "claude-haiku-4-5-20251001"
+	EvalAnthropicModelModelClaudeHaiku55          EvalAnthropicModelModel = "claude-haiku-5-5"
 )
 
 func NewEvalAnthropicModelModelFromString(s string) (EvalAnthropicModelModel, error) {
@@ -3011,8 +3088,14 @@ func NewEvalAnthropicModelModelFromString(s string) (EvalAnthropicModelModel, er
 		return EvalAnthropicModelModelClaudeSonnet4520250929, nil
 	case "claude-sonnet-4-6":
 		return EvalAnthropicModelModelClaudeSonnet46, nil
+	case "claude-sonnet-5":
+		return EvalAnthropicModelModelClaudeSonnet5, nil
+	case "claude-sonnet-5-5":
+		return EvalAnthropicModelModelClaudeSonnet55, nil
 	case "claude-haiku-4-5-20251001":
 		return EvalAnthropicModelModelClaudeHaiku4520251001, nil
+	case "claude-haiku-5-5":
+		return EvalAnthropicModelModelClaudeHaiku55, nil
 	}
 	var t EvalAnthropicModelModel
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3022,6 +3105,44 @@ func (e EvalAnthropicModelModel) Ptr() *EvalAnthropicModelModel {
 	return &e
 }
 
+// Reasoning effort for the judge on claude-haiku-5-5. `none` turns thinking
+// off. `low` to `max` let the judge think before it submits its verdict.
+// Unset means `none`. Rejected for every other model.
+type EvalAnthropicModelReasoningEffort string
+
+const (
+	EvalAnthropicModelReasoningEffortNone   EvalAnthropicModelReasoningEffort = "none"
+	EvalAnthropicModelReasoningEffortLow    EvalAnthropicModelReasoningEffort = "low"
+	EvalAnthropicModelReasoningEffortMedium EvalAnthropicModelReasoningEffort = "medium"
+	EvalAnthropicModelReasoningEffortHigh   EvalAnthropicModelReasoningEffort = "high"
+	EvalAnthropicModelReasoningEffortXhigh  EvalAnthropicModelReasoningEffort = "xhigh"
+	EvalAnthropicModelReasoningEffortMax    EvalAnthropicModelReasoningEffort = "max"
+)
+
+func NewEvalAnthropicModelReasoningEffortFromString(s string) (EvalAnthropicModelReasoningEffort, error) {
+	switch s {
+	case "none":
+		return EvalAnthropicModelReasoningEffortNone, nil
+	case "low":
+		return EvalAnthropicModelReasoningEffortLow, nil
+	case "medium":
+		return EvalAnthropicModelReasoningEffortMedium, nil
+	case "high":
+		return EvalAnthropicModelReasoningEffortHigh, nil
+	case "xhigh":
+		return EvalAnthropicModelReasoningEffortXhigh, nil
+	case "max":
+		return EvalAnthropicModelReasoningEffortMax, nil
+	}
+	var t EvalAnthropicModelReasoningEffort
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EvalAnthropicModelReasoningEffort) Ptr() *EvalAnthropicModelReasoningEffort {
+	return &e
+}
+
+// OpenAI-compatible custom model configuration for an LLM judge, including its endpoint, headers, messages, and generation settings.
 var (
 	evalCustomModelFieldUrl            = big.NewInt(1 << 0)
 	evalCustomModelFieldHeaders        = big.NewInt(1 << 1)
@@ -3216,6 +3337,7 @@ func (e *EvalCustomModel) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+// Google model configuration for an LLM judge, including its messages and generation settings.
 var (
 	evalGoogleModelFieldModel       = big.NewInt(1 << 0)
 	evalGoogleModelFieldTemperature = big.NewInt(1 << 1)
@@ -3363,6 +3485,9 @@ func (e *EvalGoogleModel) String() string {
 type EvalGoogleModelModel string
 
 const (
+	EvalGoogleModelModelGemini38Flash            EvalGoogleModelModel = "gemini-3.8-flash"
+	EvalGoogleModelModelGemini35Flash            EvalGoogleModelModel = "gemini-3.5-flash"
+	EvalGoogleModelModelGemini31FlashLite        EvalGoogleModelModel = "gemini-3.1-flash-lite"
 	EvalGoogleModelModelGemini3FlashPreview      EvalGoogleModelModel = "gemini-3-flash-preview"
 	EvalGoogleModelModelGemini25Pro              EvalGoogleModelModel = "gemini-2.5-pro"
 	EvalGoogleModelModelGemini25Flash            EvalGoogleModelModel = "gemini-2.5-flash"
@@ -3382,6 +3507,12 @@ const (
 
 func NewEvalGoogleModelModelFromString(s string) (EvalGoogleModelModel, error) {
 	switch s {
+	case "gemini-3.8-flash":
+		return EvalGoogleModelModelGemini38Flash, nil
+	case "gemini-3.5-flash":
+		return EvalGoogleModelModelGemini35Flash, nil
+	case "gemini-3.1-flash-lite":
+		return EvalGoogleModelModelGemini31FlashLite, nil
 	case "gemini-3-flash-preview":
 		return EvalGoogleModelModelGemini3FlashPreview, nil
 	case "gemini-2.5-pro":
@@ -3567,6 +3698,7 @@ func (e *EvalMessagesItem) Accept(visitor EvalMessagesItemVisitor) error {
 	return fmt.Errorf("type %T does not include a non-empty union type", e)
 }
 
+// OpenAI model configuration for an LLM judge, including its messages and generation settings.
 var (
 	evalOpenAiModelFieldModel       = big.NewInt(1 << 0)
 	evalOpenAiModelFieldTemperature = big.NewInt(1 << 1)
@@ -3720,6 +3852,13 @@ func (e *EvalOpenAiModel) String() string {
 type EvalOpenAiModelModel string
 
 const (
+	EvalOpenAiModelModelGpt61Terra                          EvalOpenAiModelModel = "gpt-6.1-terra"
+	EvalOpenAiModelModelGpt6Luna                            EvalOpenAiModelModel = "gpt-6-luna"
+	EvalOpenAiModelModelGpt56Sol                            EvalOpenAiModelModel = "gpt-5.6-sol"
+	EvalOpenAiModelModelGpt56Terra                          EvalOpenAiModelModel = "gpt-5.6-terra"
+	EvalOpenAiModelModelGpt56Luna                           EvalOpenAiModelModel = "gpt-5.6-luna"
+	EvalOpenAiModelModelGpt55                               EvalOpenAiModelModel = "gpt-5.5"
+	EvalOpenAiModelModelChatLatest                          EvalOpenAiModelModel = "chat-latest"
 	EvalOpenAiModelModelGpt54                               EvalOpenAiModelModel = "gpt-5.4"
 	EvalOpenAiModelModelGpt54Mini                           EvalOpenAiModelModel = "gpt-5.4-mini"
 	EvalOpenAiModelModelGpt54Nano                           EvalOpenAiModelModel = "gpt-5.4-nano"
@@ -3761,6 +3900,35 @@ const (
 	EvalOpenAiModelModelGpt35Turbo1106                      EvalOpenAiModelModel = "gpt-3.5-turbo-1106"
 	EvalOpenAiModelModelGpt35Turbo16K                       EvalOpenAiModelModel = "gpt-3.5-turbo-16k"
 	EvalOpenAiModelModelGpt35Turbo0613                      EvalOpenAiModelModel = "gpt-3.5-turbo-0613"
+	EvalOpenAiModelModelGpt56LunaWestus3                    EvalOpenAiModelModel = "gpt-5.6-luna:westus3"
+	EvalOpenAiModelModelGpt56TerraWestus3                   EvalOpenAiModelModel = "gpt-5.6-terra:westus3"
+	EvalOpenAiModelModelGpt56SolWestus3                     EvalOpenAiModelModel = "gpt-5.6-sol:westus3"
+	EvalOpenAiModelModelGpt54Eastus2                        EvalOpenAiModelModel = "gpt-5.4:eastus2"
+	EvalOpenAiModelModelGpt54Swedencentral                  EvalOpenAiModelModel = "gpt-5.4:swedencentral"
+	EvalOpenAiModelModelGpt54MiniEastus2                    EvalOpenAiModelModel = "gpt-5.4-mini:eastus2"
+	EvalOpenAiModelModelGpt54MiniSwedencentral              EvalOpenAiModelModel = "gpt-5.4-mini:swedencentral"
+	EvalOpenAiModelModelGpt54NanoEastus2                    EvalOpenAiModelModel = "gpt-5.4-nano:eastus2"
+	EvalOpenAiModelModelGpt54NanoSwedencentral              EvalOpenAiModelModel = "gpt-5.4-nano:swedencentral"
+	EvalOpenAiModelModelGpt52Eastus2                        EvalOpenAiModelModel = "gpt-5.2:eastus2"
+	EvalOpenAiModelModelGpt52Swedencentral                  EvalOpenAiModelModel = "gpt-5.2:swedencentral"
+	EvalOpenAiModelModelGpt51Eastus2                        EvalOpenAiModelModel = "gpt-5.1:eastus2"
+	EvalOpenAiModelModelGpt51Swedencentral                  EvalOpenAiModelModel = "gpt-5.1:swedencentral"
+	EvalOpenAiModelModelGpt5Eastus2                         EvalOpenAiModelModel = "gpt-5:eastus2"
+	EvalOpenAiModelModelGpt5Swedencentral                   EvalOpenAiModelModel = "gpt-5:swedencentral"
+	EvalOpenAiModelModelGpt5Canadaeast                      EvalOpenAiModelModel = "gpt-5:canadaeast"
+	EvalOpenAiModelModelGpt5Eastus                          EvalOpenAiModelModel = "gpt-5:eastus"
+	EvalOpenAiModelModelGpt5Westeurope                      EvalOpenAiModelModel = "gpt-5:westeurope"
+	EvalOpenAiModelModelGpt5Germanywestcentral              EvalOpenAiModelModel = "gpt-5:germanywestcentral"
+	EvalOpenAiModelModelGpt5Polandcentral                   EvalOpenAiModelModel = "gpt-5:polandcentral"
+	EvalOpenAiModelModelGpt5Spaincentral                    EvalOpenAiModelModel = "gpt-5:spaincentral"
+	EvalOpenAiModelModelGpt5MiniEastus2                     EvalOpenAiModelModel = "gpt-5-mini:eastus2"
+	EvalOpenAiModelModelGpt5MiniSwedencentral               EvalOpenAiModelModel = "gpt-5-mini:swedencentral"
+	EvalOpenAiModelModelGpt5MiniWesteurope                  EvalOpenAiModelModel = "gpt-5-mini:westeurope"
+	EvalOpenAiModelModelGpt5MiniGermanywestcentral          EvalOpenAiModelModel = "gpt-5-mini:germanywestcentral"
+	EvalOpenAiModelModelGpt5MiniPolandcentral               EvalOpenAiModelModel = "gpt-5-mini:polandcentral"
+	EvalOpenAiModelModelGpt5MiniSpaincentral                EvalOpenAiModelModel = "gpt-5-mini:spaincentral"
+	EvalOpenAiModelModelGpt5NanoEastus2                     EvalOpenAiModelModel = "gpt-5-nano:eastus2"
+	EvalOpenAiModelModelGpt5NanoSwedencentral               EvalOpenAiModelModel = "gpt-5-nano:swedencentral"
 	EvalOpenAiModelModelGpt4120250414Westus                 EvalOpenAiModelModel = "gpt-4.1-2025-04-14:westus"
 	EvalOpenAiModelModelGpt4120250414Eastus2                EvalOpenAiModelModel = "gpt-4.1-2025-04-14:eastus2"
 	EvalOpenAiModelModelGpt4120250414Eastus                 EvalOpenAiModelModel = "gpt-4.1-2025-04-14:eastus"
@@ -3833,10 +4001,29 @@ const (
 	EvalOpenAiModelModelGpt35Turbo0125Southcentralus        EvalOpenAiModelModel = "gpt-3.5-turbo-0125:southcentralus"
 	EvalOpenAiModelModelGpt35Turbo1106Canadaeast            EvalOpenAiModelModel = "gpt-3.5-turbo-1106:canadaeast"
 	EvalOpenAiModelModelGpt35Turbo1106Westus                EvalOpenAiModelModel = "gpt-3.5-turbo-1106:westus"
+	EvalOpenAiModelModelGpt41Australiaeast                  EvalOpenAiModelModel = "gpt-4.1:australiaeast"
+	EvalOpenAiModelModelGpt4OAustraliaeast                  EvalOpenAiModelModel = "gpt-4o:australiaeast"
+	EvalOpenAiModelModelGpt54MiniAustraliaeast              EvalOpenAiModelModel = "gpt-5.4-mini:australiaeast"
+	EvalOpenAiModelModelGpt56LunaAustraliaeast              EvalOpenAiModelModel = "gpt-5.6-luna:australiaeast"
+	EvalOpenAiModelModelGpt6LunaAustraliaeast               EvalOpenAiModelModel = "gpt-6-luna:australiaeast"
 )
 
 func NewEvalOpenAiModelModelFromString(s string) (EvalOpenAiModelModel, error) {
 	switch s {
+	case "gpt-6.1-terra":
+		return EvalOpenAiModelModelGpt61Terra, nil
+	case "gpt-6-luna":
+		return EvalOpenAiModelModelGpt6Luna, nil
+	case "gpt-5.6-sol":
+		return EvalOpenAiModelModelGpt56Sol, nil
+	case "gpt-5.6-terra":
+		return EvalOpenAiModelModelGpt56Terra, nil
+	case "gpt-5.6-luna":
+		return EvalOpenAiModelModelGpt56Luna, nil
+	case "gpt-5.5":
+		return EvalOpenAiModelModelGpt55, nil
+	case "chat-latest":
+		return EvalOpenAiModelModelChatLatest, nil
 	case "gpt-5.4":
 		return EvalOpenAiModelModelGpt54, nil
 	case "gpt-5.4-mini":
@@ -3919,6 +4106,64 @@ func NewEvalOpenAiModelModelFromString(s string) (EvalOpenAiModelModel, error) {
 		return EvalOpenAiModelModelGpt35Turbo16K, nil
 	case "gpt-3.5-turbo-0613":
 		return EvalOpenAiModelModelGpt35Turbo0613, nil
+	case "gpt-5.6-luna:westus3":
+		return EvalOpenAiModelModelGpt56LunaWestus3, nil
+	case "gpt-5.6-terra:westus3":
+		return EvalOpenAiModelModelGpt56TerraWestus3, nil
+	case "gpt-5.6-sol:westus3":
+		return EvalOpenAiModelModelGpt56SolWestus3, nil
+	case "gpt-5.4:eastus2":
+		return EvalOpenAiModelModelGpt54Eastus2, nil
+	case "gpt-5.4:swedencentral":
+		return EvalOpenAiModelModelGpt54Swedencentral, nil
+	case "gpt-5.4-mini:eastus2":
+		return EvalOpenAiModelModelGpt54MiniEastus2, nil
+	case "gpt-5.4-mini:swedencentral":
+		return EvalOpenAiModelModelGpt54MiniSwedencentral, nil
+	case "gpt-5.4-nano:eastus2":
+		return EvalOpenAiModelModelGpt54NanoEastus2, nil
+	case "gpt-5.4-nano:swedencentral":
+		return EvalOpenAiModelModelGpt54NanoSwedencentral, nil
+	case "gpt-5.2:eastus2":
+		return EvalOpenAiModelModelGpt52Eastus2, nil
+	case "gpt-5.2:swedencentral":
+		return EvalOpenAiModelModelGpt52Swedencentral, nil
+	case "gpt-5.1:eastus2":
+		return EvalOpenAiModelModelGpt51Eastus2, nil
+	case "gpt-5.1:swedencentral":
+		return EvalOpenAiModelModelGpt51Swedencentral, nil
+	case "gpt-5:eastus2":
+		return EvalOpenAiModelModelGpt5Eastus2, nil
+	case "gpt-5:swedencentral":
+		return EvalOpenAiModelModelGpt5Swedencentral, nil
+	case "gpt-5:canadaeast":
+		return EvalOpenAiModelModelGpt5Canadaeast, nil
+	case "gpt-5:eastus":
+		return EvalOpenAiModelModelGpt5Eastus, nil
+	case "gpt-5:westeurope":
+		return EvalOpenAiModelModelGpt5Westeurope, nil
+	case "gpt-5:germanywestcentral":
+		return EvalOpenAiModelModelGpt5Germanywestcentral, nil
+	case "gpt-5:polandcentral":
+		return EvalOpenAiModelModelGpt5Polandcentral, nil
+	case "gpt-5:spaincentral":
+		return EvalOpenAiModelModelGpt5Spaincentral, nil
+	case "gpt-5-mini:eastus2":
+		return EvalOpenAiModelModelGpt5MiniEastus2, nil
+	case "gpt-5-mini:swedencentral":
+		return EvalOpenAiModelModelGpt5MiniSwedencentral, nil
+	case "gpt-5-mini:westeurope":
+		return EvalOpenAiModelModelGpt5MiniWesteurope, nil
+	case "gpt-5-mini:germanywestcentral":
+		return EvalOpenAiModelModelGpt5MiniGermanywestcentral, nil
+	case "gpt-5-mini:polandcentral":
+		return EvalOpenAiModelModelGpt5MiniPolandcentral, nil
+	case "gpt-5-mini:spaincentral":
+		return EvalOpenAiModelModelGpt5MiniSpaincentral, nil
+	case "gpt-5-nano:eastus2":
+		return EvalOpenAiModelModelGpt5NanoEastus2, nil
+	case "gpt-5-nano:swedencentral":
+		return EvalOpenAiModelModelGpt5NanoSwedencentral, nil
 	case "gpt-4.1-2025-04-14:westus":
 		return EvalOpenAiModelModelGpt4120250414Westus, nil
 	case "gpt-4.1-2025-04-14:eastus2":
@@ -4063,6 +4308,16 @@ func NewEvalOpenAiModelModelFromString(s string) (EvalOpenAiModelModel, error) {
 		return EvalOpenAiModelModelGpt35Turbo1106Canadaeast, nil
 	case "gpt-3.5-turbo-1106:westus":
 		return EvalOpenAiModelModelGpt35Turbo1106Westus, nil
+	case "gpt-4.1:australiaeast":
+		return EvalOpenAiModelModelGpt41Australiaeast, nil
+	case "gpt-4o:australiaeast":
+		return EvalOpenAiModelModelGpt4OAustraliaeast, nil
+	case "gpt-5.4-mini:australiaeast":
+		return EvalOpenAiModelModelGpt54MiniAustraliaeast, nil
+	case "gpt-5.6-luna:australiaeast":
+		return EvalOpenAiModelModelGpt56LunaAustraliaeast, nil
+	case "gpt-6-luna:australiaeast":
+		return EvalOpenAiModelModelGpt6LunaAustraliaeast, nil
 	}
 	var t EvalOpenAiModelModel
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4072,13 +4327,16 @@ func (e EvalOpenAiModelModel) Ptr() *EvalOpenAiModelModel {
 	return &e
 }
 
+// A paginated collection of saved eval definitions and metadata describing the result set.
 var (
 	evalPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	evalPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type EvalPaginatedResponse struct {
-	Results  []*Eval         `json:"results" url:"results"`
+	// The eval definitions returned for the current page.
+	Results []*Eval `json:"results" url:"results"`
+	// Pagination metadata for the eval result set.
 	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -4172,6 +4430,7 @@ func (e *EvalPaginatedResponse) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+// A record of an eval execution, including its target, status, results, costs, completion details, and lifecycle timestamps.
 var (
 	evalRunFieldStatus       = big.NewInt(1 << 0)
 	evalRunFieldEndedReason  = big.NewInt(1 << 1)
@@ -4204,20 +4463,24 @@ type EvalRun struct {
 	// This is the transient eval that will be run
 	Eval *CreateEvalDto `json:"eval,omitempty" url:"eval,omitempty"`
 	// This is the target that will be run against the eval
-	Target    *EvalRunTarget `json:"target" url:"target"`
-	Id        string         `json:"id" url:"id"`
-	OrgId     string         `json:"orgId" url:"orgId"`
-	CreatedAt time.Time      `json:"createdAt" url:"createdAt"`
-	StartedAt time.Time      `json:"startedAt" url:"startedAt"`
-	EndedAt   time.Time      `json:"endedAt" url:"endedAt"`
+	Target *EvalRunTarget `json:"target" url:"target"`
+	// The unique identifier for the eval run.
+	Id string `json:"id" url:"id"`
+	// The unique identifier for the organization that owns the run.
+	OrgId string `json:"orgId" url:"orgId"`
+	// The ISO 8601 timestamp when the eval run was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// The ISO 8601 timestamp when the eval run started.
+	StartedAt time.Time `json:"startedAt" url:"startedAt"`
+	// The ISO 8601 timestamp when the eval run ended.
+	EndedAt time.Time `json:"endedAt" url:"endedAt"`
 	// This is the ended message when the eval run ended for any reason apart from mockConversation.done
 	EndedMessage *string `json:"endedMessage,omitempty" url:"endedMessage,omitempty"`
-	// This is the results of the eval or suite run.
-	// The array will have a single item for an eval run, and multiple items each corresponding to the an eval in a suite run in the same order as the evals in the suite.
+	// Results for this individual Eval. Check them after status is ended. An Eval that finishes normally contains one result; it passes only when all judged checkpoints pass. Grouping multiple Evals requires your own orchestration, not an Eval suite.
 	Results []*EvalRunResult `json:"results" url:"results"`
-	// This is the cost of the eval or suite run in USD.
+	// The cost of this Eval run in USD.
 	Cost float64 `json:"cost" url:"cost"`
-	// This is the break up of costs of the eval or suite run.
+	// The cost breakdown for this Eval run.
 	Costs []map[string]any `json:"costs" url:"costs"`
 	// This is the type of the run.
 	// Currently it is fixed to `eval`.
@@ -4551,13 +4814,16 @@ func (e EvalRunEndedReason) Ptr() *EvalRunEndedReason {
 	return &e
 }
 
+// A paginated collection of eval runs and metadata describing the result set.
 var (
 	evalRunPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	evalRunPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type EvalRunPaginatedResponse struct {
-	Results  []*EvalRun      `json:"results" url:"results"`
+	// The eval runs returned for the current page.
+	Results []*EvalRun `json:"results" url:"results"`
+	// Pagination metadata for the eval-run result set.
 	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -4651,6 +4917,7 @@ func (e *EvalRunPaginatedResponse) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+// The pass or fail result of an evaluation run, including its conversation messages and timing.
 var (
 	evalRunResultFieldStatus    = big.NewInt(1 << 0)
 	evalRunResultFieldMessages  = big.NewInt(1 << 1)
@@ -5137,6 +5404,7 @@ func (e *EvalRunTarget) validate() error {
 	return nil
 }
 
+// An assistant evaluation target provided as a saved assistant ID or a transient assistant, with optional assistant overrides.
 var (
 	evalRunTargetAssistantFieldAssistant          = big.NewInt(1 << 0)
 	evalRunTargetAssistantFieldAssistantOverrides = big.NewInt(1 << 1)
@@ -5145,7 +5413,7 @@ var (
 
 type EvalRunTargetAssistant struct {
 	// This is the transient assistant that will be run against the eval
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
 	// This is the overrides that will be applied to the assistant.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
 	// This is the id of the assistant that will be run against the eval
@@ -5158,7 +5426,7 @@ type EvalRunTargetAssistant struct {
 	rawJSON         json.RawMessage
 }
 
-func (e *EvalRunTargetAssistant) GetAssistant() *CreateAssistantDto {
+func (e *EvalRunTargetAssistant) GetAssistant() *TransientAssistantDto {
 	if e == nil {
 		return nil
 	}
@@ -5195,7 +5463,7 @@ func (e *EvalRunTargetAssistant) require(field *big.Int) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EvalRunTargetAssistant) SetAssistant(assistant *CreateAssistantDto) {
+func (e *EvalRunTargetAssistant) SetAssistant(assistant *TransientAssistantDto) {
 	e.Assistant = assistant
 	e.require(evalRunTargetAssistantFieldAssistant)
 }
@@ -5256,6 +5524,7 @@ func (e *EvalRunTargetAssistant) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+// A squad evaluation target provided as a saved squad ID or a transient squad, with optional assistant overrides.
 var (
 	evalRunTargetSquadFieldSquad              = big.NewInt(1 << 0)
 	evalRunTargetSquadFieldAssistantOverrides = big.NewInt(1 << 1)
@@ -5556,6 +5825,31 @@ func (c CreateEvalRunDtoType) Ptr() *CreateEvalRunDtoType {
 	return &c
 }
 
+type EvalControllerGetPaginatedRequestSortBy string
+
+const (
+	EvalControllerGetPaginatedRequestSortByCreatedAt EvalControllerGetPaginatedRequestSortBy = "createdAt"
+	EvalControllerGetPaginatedRequestSortByDuration  EvalControllerGetPaginatedRequestSortBy = "duration"
+	EvalControllerGetPaginatedRequestSortByCost      EvalControllerGetPaginatedRequestSortBy = "cost"
+)
+
+func NewEvalControllerGetPaginatedRequestSortByFromString(s string) (EvalControllerGetPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return EvalControllerGetPaginatedRequestSortByCreatedAt, nil
+	case "duration":
+		return EvalControllerGetPaginatedRequestSortByDuration, nil
+	case "cost":
+		return EvalControllerGetPaginatedRequestSortByCost, nil
+	}
+	var t EvalControllerGetPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EvalControllerGetPaginatedRequestSortBy) Ptr() *EvalControllerGetPaginatedRequestSortBy {
+	return &e
+}
+
 type EvalControllerGetPaginatedRequestSortOrder string
 
 const (
@@ -5575,6 +5869,25 @@ func NewEvalControllerGetPaginatedRequestSortOrderFromString(s string) (EvalCont
 }
 
 func (e EvalControllerGetPaginatedRequestSortOrder) Ptr() *EvalControllerGetPaginatedRequestSortOrder {
+	return &e
+}
+
+type EvalControllerGetRunsPaginatedRequestSortBy string
+
+const (
+	EvalControllerGetRunsPaginatedRequestSortByCreatedAt EvalControllerGetRunsPaginatedRequestSortBy = "createdAt"
+)
+
+func NewEvalControllerGetRunsPaginatedRequestSortByFromString(s string) (EvalControllerGetRunsPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return EvalControllerGetRunsPaginatedRequestSortByCreatedAt, nil
+	}
+	var t EvalControllerGetRunsPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EvalControllerGetRunsPaginatedRequestSortBy) Ptr() *EvalControllerGetRunsPaginatedRequestSortBy {
 	return &e
 }
 
