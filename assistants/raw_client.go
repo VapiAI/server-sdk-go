@@ -82,7 +82,7 @@ func (r *RawClient) Create(
 	ctx context.Context,
 	request *serversdkgo.CreateAssistantDto,
 	opts ...option.RequestOption,
-) (*core.Response[*serversdkgo.Assistant], error) {
+) (*core.Response[*serversdkgo.AssistantSaveResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -94,7 +94,7 @@ func (r *RawClient) Create(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *serversdkgo.Assistant
+	var response *serversdkgo.AssistantSaveResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -112,7 +112,7 @@ func (r *RawClient) Create(
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*serversdkgo.Assistant]{
+	return &core.Response[*serversdkgo.AssistantSaveResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -193,6 +193,7 @@ func (r *RawClient) Delete(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -209,7 +210,7 @@ func (r *RawClient) Update(
 	ctx context.Context,
 	request *serversdkgo.UpdateAssistantDto,
 	opts ...option.RequestOption,
-) (*core.Response[*serversdkgo.Assistant], error) {
+) (*core.Response[*serversdkgo.AssistantSaveResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -225,7 +226,7 @@ func (r *RawClient) Update(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response *serversdkgo.Assistant
+	var response *serversdkgo.AssistantSaveResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -238,12 +239,13 @@ func (r *RawClient) Update(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*serversdkgo.Assistant]{
+	return &core.Response[*serversdkgo.AssistantSaveResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,

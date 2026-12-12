@@ -57,7 +57,8 @@ type ProviderResourceControllerDeleteProviderResourceRequest struct {
 	Provider ProviderResourceControllerDeleteProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerDeleteProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                              `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -102,7 +103,8 @@ type ProviderResourceControllerGetProviderResourceRequest struct {
 	Provider ProviderResourceControllerGetProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerGetProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                           `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -143,15 +145,16 @@ var (
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldResourceId   = big.NewInt(1 << 3)
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldPage         = big.NewInt(1 << 4)
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortOrder    = big.NewInt(1 << 5)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldLimit        = big.NewInt(1 << 6)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGt  = big.NewInt(1 << 7)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLt  = big.NewInt(1 << 8)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGe  = big.NewInt(1 << 9)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLe  = big.NewInt(1 << 10)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGt  = big.NewInt(1 << 11)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLt  = big.NewInt(1 << 12)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGe  = big.NewInt(1 << 13)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLe  = big.NewInt(1 << 14)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortBy       = big.NewInt(1 << 6)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldLimit        = big.NewInt(1 << 7)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGt  = big.NewInt(1 << 8)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLt  = big.NewInt(1 << 9)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGe  = big.NewInt(1 << 10)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLe  = big.NewInt(1 << 11)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGt  = big.NewInt(1 << 12)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLt  = big.NewInt(1 << 13)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGe  = big.NewInt(1 << 14)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLe  = big.NewInt(1 << 15)
 )
 
 type ProviderResourceControllerGetProviderResourcesPaginatedRequest struct {
@@ -159,12 +162,16 @@ type ProviderResourceControllerGetProviderResourcesPaginatedRequest struct {
 	Provider ProviderResourceControllerGetProviderResourcesPaginatedRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName `json:"-" url:"-"`
-	Id           *string                                                                    `json:"-" url:"id,omitempty"`
-	ResourceId   *string                                                                    `json:"-" url:"resourceId,omitempty"`
+	// Filters provider resources by their resource ID.
+	Id *string `json:"-" url:"id,omitempty"`
+	// Filters provider resources by their provider-specific resource ID.
+	ResourceId *string `json:"-" url:"resourceId,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -235,6 +242,13 @@ func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetPage
 func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetSortOrder(sortOrder *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder) {
 	p.SortOrder = sortOrder
 	p.require(providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetSortBy(sortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy) {
+	p.SortBy = sortBy
+	p.require(providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -311,7 +325,8 @@ type ProviderResourceControllerUpdateProviderResourceRequest struct {
 	Provider ProviderResourceControllerUpdateProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerUpdateProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                              `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -345,6 +360,7 @@ func (p *ProviderResourceControllerUpdateProviderResourceRequest) SetId(id strin
 	p.require(providerResourceControllerUpdateProviderResourceRequestFieldId)
 }
 
+// A provider-managed pronunciation-dictionary resource mirrored in Vapi, including its provider identifiers, resource data, and lifecycle information.
 var (
 	providerResourceFieldId           = big.NewInt(1 << 0)
 	providerResourceFieldOrgId        = big.NewInt(1 << 1)
@@ -561,14 +577,17 @@ func (p *ProviderResource) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
+// A paginated collection of provider resources and metadata describing the result set.
 var (
 	providerResourcePaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	providerResourcePaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type ProviderResourcePaginatedResponse struct {
-	Results  []*ProviderResource `json:"results" url:"results"`
-	Metadata *PaginationMeta     `json:"metadata" url:"metadata"`
+	// The provider resources returned for the current page.
+	Results []*ProviderResource `json:"results" url:"results"`
+	// Pagination metadata for the provider-resource result set.
+	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -865,6 +884,31 @@ func NewProviderResourceControllerGetProviderResourcesPaginatedRequestResourceNa
 }
 
 func (p ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName) Ptr() *ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName {
+	return &p
+}
+
+type ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy string
+
+const (
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCreatedAt ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "createdAt"
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByDuration  ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "duration"
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCost      ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "cost"
+)
+
+func NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString(s string) (ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCreatedAt, nil
+	case "duration":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByDuration, nil
+	case "cost":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCost, nil
+	}
+	var t ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy) Ptr() *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy {
 	return &p
 }
 

@@ -7,7 +7,31 @@ import (
 	core "github.com/VapiAI/server-sdk-go/v2/core"
 )
 
-// Invalid file
+// The model failed to generate a usable result. Retry.
+type BadGatewayError struct {
+	*core.APIError
+	Body any
+}
+
+func (b *BadGatewayError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	b.StatusCode = 502
+	b.Body = body
+	return nil
+}
+
+func (b *BadGatewayError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(b.Body)
+}
+
+func (b *BadGatewayError) Unwrap() error {
+	return b.APIError
+}
+
+// Client/policy failure (limits, validation, missing resources)
 type BadRequestError struct {
 	*core.APIError
 	Body any
@@ -31,7 +55,103 @@ func (b *BadRequestError) Unwrap() error {
 	return b.APIError
 }
 
-// Provider resource not found
+// One of its versions is pinned (see AssistantPinnedConflictResponseDTO), or Vapi for CX manages the assistant (see AssistantManagedConflictResponseDTO).
+type ConflictError struct {
+	*core.APIError
+	Body any
+}
+
+func (c *ConflictError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	c.StatusCode = 409
+	c.Body = body
+	return nil
+}
+
+func (c *ConflictError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(c.Body)
+}
+
+func (c *ConflictError) Unwrap() error {
+	return c.APIError
+}
+
+// Traffic splitting is not enabled for your organization. The feature is in beta, rolling out to select organizations.
+type ForbiddenError struct {
+	*core.APIError
+	Body any
+}
+
+func (f *ForbiddenError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	f.StatusCode = 403
+	f.Body = body
+	return nil
+}
+
+func (f *ForbiddenError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(f.Body)
+}
+
+func (f *ForbiddenError) Unwrap() error {
+	return f.APIError
+}
+
+// Drafting took too long. Retry.
+type GatewayTimeoutError struct {
+	*core.APIError
+	Body any
+}
+
+func (g *GatewayTimeoutError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	g.StatusCode = 504
+	g.Body = body
+	return nil
+}
+
+func (g *GatewayTimeoutError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(g.Body)
+}
+
+func (g *GatewayTimeoutError) Unwrap() error {
+	return g.APIError
+}
+
+// System failure (database, queue, or internal infra)
+type InternalServerError struct {
+	*core.APIError
+	Body any
+}
+
+func (i *InternalServerError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	i.StatusCode = 500
+	i.Body = body
+	return nil
+}
+
+func (i *InternalServerError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(i.Body)
+}
+
+func (i *InternalServerError) Unwrap() error {
+	return i.APIError
+}
+
+// Artifact not found.
 type NotFoundError struct {
 	*core.APIError
 	Body any
@@ -53,4 +173,124 @@ func (n *NotFoundError) MarshalJSON() ([]byte, error) {
 
 func (n *NotFoundError) Unwrap() error {
 	return n.APIError
+}
+
+// The organization is not eligible to start this run.
+type PaymentRequiredError struct {
+	*core.APIError
+	Body *SimulationRunPaymentRequiredResponse
+}
+
+func (p *PaymentRequiredError) UnmarshalJSON(data []byte) error {
+	var body *SimulationRunPaymentRequiredResponse
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	p.StatusCode = 402
+	p.Body = body
+	return nil
+}
+
+func (p *PaymentRequiredError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(p.Body)
+}
+
+func (p *PaymentRequiredError) Unwrap() error {
+	return p.APIError
+}
+
+// Failed to erase call recordings; the call was not deleted. Retry the request.
+type ServiceUnavailableError struct {
+	*core.APIError
+	Body any
+}
+
+func (s *ServiceUnavailableError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	s.StatusCode = 503
+	s.Body = body
+	return nil
+}
+
+func (s *ServiceUnavailableError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.Body)
+}
+
+func (s *ServiceUnavailableError) Unwrap() error {
+	return s.APIError
+}
+
+// `SIMULATION_ONBOARDING_QUOTA_EXCEEDED`: the org drafted 60 times today. Don't retry; the limit resets at 00:00 UTC (`Retry-After`).
+type TooManyRequestsError struct {
+	*core.APIError
+	Body *SimulationOnboardingErrorDto
+}
+
+func (t *TooManyRequestsError) UnmarshalJSON(data []byte) error {
+	var body *SimulationOnboardingErrorDto
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	t.StatusCode = 429
+	t.Body = body
+	return nil
+}
+
+func (t *TooManyRequestsError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(t.Body)
+}
+
+func (t *TooManyRequestsError) Unwrap() error {
+	return t.APIError
+}
+
+// Unauthorized — missing or invalid API token.
+type UnauthorizedError struct {
+	*core.APIError
+	Body any
+}
+
+func (u *UnauthorizedError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	u.StatusCode = 401
+	u.Body = body
+	return nil
+}
+
+func (u *UnauthorizedError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(u.Body)
+}
+
+func (u *UnauthorizedError) Unwrap() error {
+	return u.APIError
+}
+
+// None of the requirements can be checked in a chat simulation, or an MCP server's tools could not be listed, so simulations would call them for real. Fix the requirements or the server and retry.
+type UnprocessableEntityError struct {
+	*core.APIError
+	Body any
+}
+
+func (u *UnprocessableEntityError) UnmarshalJSON(data []byte) error {
+	var body any
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	u.StatusCode = 422
+	u.Body = body
+	return nil
+}
+
+func (u *UnprocessableEntityError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(u.Body)
+}
+
+func (u *UnprocessableEntityError) Unwrap() error {
+	return u.APIError
 }

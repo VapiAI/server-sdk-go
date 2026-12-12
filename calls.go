@@ -11,26 +11,218 @@ import (
 )
 
 var (
-	createCallDtoFieldCustomers          = big.NewInt(1 << 0)
-	createCallDtoFieldName               = big.NewInt(1 << 1)
-	createCallDtoFieldSchedulePlan       = big.NewInt(1 << 2)
-	createCallDtoFieldTransport          = big.NewInt(1 << 3)
-	createCallDtoFieldAssistantId        = big.NewInt(1 << 4)
-	createCallDtoFieldAssistant          = big.NewInt(1 << 5)
-	createCallDtoFieldAssistantOverrides = big.NewInt(1 << 6)
-	createCallDtoFieldSquadId            = big.NewInt(1 << 7)
-	createCallDtoFieldSquad              = big.NewInt(1 << 8)
-	createCallDtoFieldSquadOverrides     = big.NewInt(1 << 9)
-	createCallDtoFieldWorkflowId         = big.NewInt(1 << 10)
-	createCallDtoFieldWorkflow           = big.NewInt(1 << 11)
-	createCallDtoFieldWorkflowOverrides  = big.NewInt(1 << 12)
-	createCallDtoFieldPhoneNumberId      = big.NewInt(1 << 13)
-	createCallDtoFieldPhoneNumber        = big.NewInt(1 << 14)
-	createCallDtoFieldCustomerId         = big.NewInt(1 << 15)
-	createCallDtoFieldCustomer           = big.NewInt(1 << 16)
+	callArtifactControllerAssistantRecordingDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerAssistantRecordingDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerAssistantRecordingDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerAssistantRecordingDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerAssistantRecordingDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerCallLogsDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerCallLogsDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerCallLogsDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerCallLogsDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerCallLogsDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerCustomerRecordingDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerCustomerRecordingDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerCustomerRecordingDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerCustomerRecordingDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerCustomerRecordingDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerMonoRecordingDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerMonoRecordingDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerMonoRecordingDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerMonoRecordingDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerMonoRecordingDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerPcapDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerPcapDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerPcapDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerPcapDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerPcapDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerStereoRecordingDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerStereoRecordingDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerStereoRecordingDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerStereoRecordingDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerStereoRecordingDownloadRequestFieldId)
+}
+
+var (
+	callArtifactControllerVideoRecordingDownloadRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CallArtifactControllerVideoRecordingDownloadRequest struct {
+	// Call ID
+	Id string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CallArtifactControllerVideoRecordingDownloadRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CallArtifactControllerVideoRecordingDownloadRequest) SetId(id string) {
+	c.Id = id
+	c.require(callArtifactControllerVideoRecordingDownloadRequestFieldId)
+}
+
+var (
+	createCallDtoFieldAssistantVersion   = big.NewInt(1 << 0)
+	createCallDtoFieldSquadVersion       = big.NewInt(1 << 1)
+	createCallDtoFieldTransport          = big.NewInt(1 << 2)
+	createCallDtoFieldCustomers          = big.NewInt(1 << 3)
+	createCallDtoFieldName               = big.NewInt(1 << 4)
+	createCallDtoFieldSchedulePlan       = big.NewInt(1 << 5)
+	createCallDtoFieldAssistantId        = big.NewInt(1 << 6)
+	createCallDtoFieldAssistant          = big.NewInt(1 << 7)
+	createCallDtoFieldAssistantOverrides = big.NewInt(1 << 8)
+	createCallDtoFieldSquadId            = big.NewInt(1 << 9)
+	createCallDtoFieldSquad              = big.NewInt(1 << 10)
+	createCallDtoFieldSquadOverrides     = big.NewInt(1 << 11)
+	createCallDtoFieldWorkflowId         = big.NewInt(1 << 12)
+	createCallDtoFieldWorkflow           = big.NewInt(1 << 13)
+	createCallDtoFieldWorkflowOverrides  = big.NewInt(1 << 14)
+	createCallDtoFieldPhoneNumberId      = big.NewInt(1 << 15)
+	createCallDtoFieldPhoneNumber        = big.NewInt(1 << 16)
+	createCallDtoFieldCustomerId         = big.NewInt(1 << 17)
+	createCallDtoFieldCustomer           = big.NewInt(1 << 18)
 )
 
 type CreateCallDto struct {
+	// This is the assistant version to use for this call. Supported only with
+	// direct `assistantId`. Omit to follow the latest version.
+	AssistantVersion *string `json:"assistantVersion,omitempty" url:"-"`
+	// This is the squad version to use for this call. Supported only with
+	// direct `squadId`. Omit to follow the latest version.
+	SquadVersion *string `json:"squadVersion,omitempty" url:"-"`
+	// This is the transport of the call.
+	Transport *CreateCallDtoTransport `json:"transport,omitempty" url:"-"`
 	// This is used to issue batch calls to multiple customers.
 	//
 	// Only relevant for `outboundPhoneCall`. To call a single customer, use `customer` instead.
@@ -39,8 +231,6 @@ type CreateCallDto struct {
 	Name *string `json:"name,omitempty" url:"-"`
 	// This is the schedule plan of the call.
 	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"-"`
-	// This is the transport of the call.
-	Transport map[string]any `json:"transport,omitempty" url:"-"`
 	// This is the assistant ID that will be used for the call. To use a transient assistant, use `assistant` instead.
 	//
 	// To start a call with:
@@ -54,7 +244,7 @@ type CreateCallDto struct {
 	// - Assistant, use `assistant`
 	// - Squad, use `squad`
 	// - Workflow, use `workflow`
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"-"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"-"`
 	// These are the overrides for the `assistant` or `assistantId`'s settings and template variables.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"-"`
 	// This is the squad that will be used for the call. To use a transient squad, use `squad` instead.
@@ -118,6 +308,27 @@ func (c *CreateCallDto) require(field *big.Int) {
 	c.explicitFields.Or(c.explicitFields, field)
 }
 
+// SetAssistantVersion sets the AssistantVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCallDto) SetAssistantVersion(assistantVersion *string) {
+	c.AssistantVersion = assistantVersion
+	c.require(createCallDtoFieldAssistantVersion)
+}
+
+// SetSquadVersion sets the SquadVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCallDto) SetSquadVersion(squadVersion *string) {
+	c.SquadVersion = squadVersion
+	c.require(createCallDtoFieldSquadVersion)
+}
+
+// SetTransport sets the Transport field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCallDto) SetTransport(transport *CreateCallDtoTransport) {
+	c.Transport = transport
+	c.require(createCallDtoFieldTransport)
+}
+
 // SetCustomers sets the Customers field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateCallDto) SetCustomers(customers []*CreateCustomerDto) {
@@ -139,13 +350,6 @@ func (c *CreateCallDto) SetSchedulePlan(schedulePlan *SchedulePlan) {
 	c.require(createCallDtoFieldSchedulePlan)
 }
 
-// SetTransport sets the Transport field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCallDto) SetTransport(transport map[string]any) {
-	c.Transport = transport
-	c.require(createCallDtoFieldTransport)
-}
-
 // SetAssistantId sets the AssistantId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateCallDto) SetAssistantId(assistantId *string) {
@@ -155,7 +359,7 @@ func (c *CreateCallDto) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCallDto) SetAssistant(assistant *CreateAssistantDto) {
+func (c *CreateCallDto) SetAssistant(assistant *TransientAssistantDto) {
 	c.Assistant = assistant
 	c.require(createCallDtoFieldAssistant)
 }
@@ -322,6 +526,7 @@ var (
 )
 
 type GetCallsRequest struct {
+	// The unique identifier of the call.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -480,126 +685,7 @@ func (l *ListCallsRequest) SetUpdatedAtLe(updatedAtLe *time.Time) {
 	l.require(listCallsRequestFieldUpdatedAtLe)
 }
 
-var (
-	aiEdgeConditionFieldType   = big.NewInt(1 << 0)
-	aiEdgeConditionFieldPrompt = big.NewInt(1 << 1)
-)
-
-type AiEdgeCondition struct {
-	Type AiEdgeConditionType `json:"type" url:"type"`
-	// This is the prompt for the AI edge condition. It should evaluate to a boolean.
-	Prompt string `json:"prompt" url:"prompt"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (a *AiEdgeCondition) GetType() AiEdgeConditionType {
-	if a == nil {
-		return ""
-	}
-	return a.Type
-}
-
-func (a *AiEdgeCondition) GetPrompt() string {
-	if a == nil {
-		return ""
-	}
-	return a.Prompt
-}
-
-func (a *AiEdgeCondition) GetExtraProperties() map[string]interface{} {
-	if a == nil {
-		return nil
-	}
-	return a.extraProperties
-}
-
-func (a *AiEdgeCondition) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
-	}
-	a.explicitFields.Or(a.explicitFields, field)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AiEdgeCondition) SetType(type_ AiEdgeConditionType) {
-	a.Type = type_
-	a.require(aiEdgeConditionFieldType)
-}
-
-// SetPrompt sets the Prompt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AiEdgeCondition) SetPrompt(prompt string) {
-	a.Prompt = prompt
-	a.require(aiEdgeConditionFieldPrompt)
-}
-
-func (a *AiEdgeCondition) UnmarshalJSON(data []byte) error {
-	type unmarshaler AiEdgeCondition
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*a = AiEdgeCondition(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *a)
-	if err != nil {
-		return err
-	}
-	a.extraProperties = extraProperties
-	a.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (a *AiEdgeCondition) MarshalJSON() ([]byte, error) {
-	type embed AiEdgeCondition
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*a),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (a *AiEdgeCondition) String() string {
-	if a == nil {
-		return "<nil>"
-	}
-	if len(a.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(a); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", a)
-}
-
-type AiEdgeConditionType string
-
-const (
-	AiEdgeConditionTypeAi AiEdgeConditionType = "ai"
-)
-
-func NewAiEdgeConditionTypeFromString(s string) (AiEdgeConditionType, error) {
-	switch s {
-	case "ai":
-		return AiEdgeConditionTypeAi, nil
-	}
-	var t AiEdgeConditionType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (a AiEdgeConditionType) Ptr() *AiEdgeConditionType {
-	return &a
-}
-
+// Post-call analysis results, including summary, structured data, and success evaluation outputs.
 var (
 	analysisFieldSummary             = big.NewInt(1 << 0)
 	analysisFieldStructuredData      = big.NewInt(1 << 1)
@@ -736,6 +822,7 @@ func (a *Analysis) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
+// Analysis costs and token usage grouped by summary, structured data, success evaluation, and structured-output generation.
 var (
 	analysisCostBreakdownFieldSummary                             = big.NewInt(1 << 0)
 	analysisCostBreakdownFieldSummaryPromptTokens                 = big.NewInt(1 << 1)
@@ -1077,6 +1164,179 @@ func (a *AnalysisCostBreakdown) String() string {
 }
 
 var (
+	audioFormatFieldSampleRate = big.NewInt(1 << 0)
+	audioFormatFieldFormat     = big.NewInt(1 << 1)
+	audioFormatFieldContainer  = big.NewInt(1 << 2)
+)
+
+type AudioFormat struct {
+	// This is the sample rate of the call.
+	//
+	// @default 16000
+	SampleRate float64 `json:"sampleRate" url:"sampleRate"`
+	// This is the audio format of the call.
+	//
+	// @default 'pcm_s16le'
+	Format AudioFormatFormat `json:"format" url:"format"`
+	// This is the container format of the call.
+	//
+	// @default 'raw'
+	Container *AudioFormatContainer `json:"container,omitempty" url:"container,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AudioFormat) GetSampleRate() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.SampleRate
+}
+
+func (a *AudioFormat) GetFormat() AudioFormatFormat {
+	if a == nil {
+		return ""
+	}
+	return a.Format
+}
+
+func (a *AudioFormat) GetContainer() *AudioFormatContainer {
+	if a == nil {
+		return nil
+	}
+	return a.Container
+}
+
+func (a *AudioFormat) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AudioFormat) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetSampleRate sets the SampleRate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioFormat) SetSampleRate(sampleRate float64) {
+	a.SampleRate = sampleRate
+	a.require(audioFormatFieldSampleRate)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioFormat) SetFormat(format AudioFormatFormat) {
+	a.Format = format
+	a.require(audioFormatFieldFormat)
+}
+
+// SetContainer sets the Container field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AudioFormat) SetContainer(container *AudioFormatContainer) {
+	a.Container = container
+	a.require(audioFormatFieldContainer)
+}
+
+func (a *AudioFormat) UnmarshalJSON(data []byte) error {
+	type unmarshaler AudioFormat
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AudioFormat(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AudioFormat) MarshalJSON() ([]byte, error) {
+	type embed AudioFormat
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AudioFormat) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// This is the container format of the call.
+//
+// @default 'raw'
+type AudioFormatContainer string
+
+const (
+	AudioFormatContainerRaw AudioFormatContainer = "raw"
+)
+
+func NewAudioFormatContainerFromString(s string) (AudioFormatContainer, error) {
+	switch s {
+	case "raw":
+		return AudioFormatContainerRaw, nil
+	}
+	var t AudioFormatContainer
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioFormatContainer) Ptr() *AudioFormatContainer {
+	return &a
+}
+
+// This is the audio format of the call.
+//
+// @default 'pcm_s16le'
+type AudioFormatFormat string
+
+const (
+	AudioFormatFormatPcmS16Le AudioFormatFormat = "pcm_s16le"
+	AudioFormatFormatMulaw    AudioFormatFormat = "mulaw"
+)
+
+func NewAudioFormatFormatFromString(s string) (AudioFormatFormat, error) {
+	switch s {
+	case "pcm_s16le":
+		return AudioFormatFormatPcmS16Le, nil
+	case "mulaw":
+		return AudioFormatFormatMulaw, nil
+	}
+	var t AudioFormatFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AudioFormatFormat) Ptr() *AudioFormatFormat {
+	return &a
+}
+
+// A call record returned by Vapi. It contains the configuration and resources used for the call, its lifecycle status and timestamps, conversation messages, artifacts, analysis, and costs.
+var (
 	callFieldType                = big.NewInt(1 << 0)
 	callFieldCosts               = big.NewInt(1 << 1)
 	callFieldMessages            = big.NewInt(1 << 2)
@@ -1086,45 +1346,47 @@ var (
 	callFieldEndedReason         = big.NewInt(1 << 6)
 	callFieldEndedMessage        = big.NewInt(1 << 7)
 	callFieldDestination         = big.NewInt(1 << 8)
-	callFieldId                  = big.NewInt(1 << 9)
-	callFieldOrgId               = big.NewInt(1 << 10)
-	callFieldCreatedAt           = big.NewInt(1 << 11)
-	callFieldUpdatedAt           = big.NewInt(1 << 12)
-	callFieldStartedAt           = big.NewInt(1 << 13)
-	callFieldEndedAt             = big.NewInt(1 << 14)
-	callFieldCost                = big.NewInt(1 << 15)
-	callFieldCostBreakdown       = big.NewInt(1 << 16)
-	callFieldArtifactPlan        = big.NewInt(1 << 17)
-	callFieldAnalysis            = big.NewInt(1 << 18)
-	callFieldMonitor             = big.NewInt(1 << 19)
-	callFieldArtifact            = big.NewInt(1 << 20)
-	callFieldCompliance          = big.NewInt(1 << 21)
-	callFieldPhoneCallProviderId = big.NewInt(1 << 22)
-	callFieldCampaignId          = big.NewInt(1 << 23)
-	callFieldAssistantId         = big.NewInt(1 << 24)
-	callFieldAssistant           = big.NewInt(1 << 25)
-	callFieldAssistantOverrides  = big.NewInt(1 << 26)
-	callFieldSquadId             = big.NewInt(1 << 27)
-	callFieldSquad               = big.NewInt(1 << 28)
-	callFieldSquadOverrides      = big.NewInt(1 << 29)
-	callFieldWorkflowId          = big.NewInt(1 << 30)
-	callFieldWorkflow            = big.NewInt(1 << 31)
-	callFieldWorkflowOverrides   = big.NewInt(1 << 32)
-	callFieldPhoneNumberId       = big.NewInt(1 << 33)
-	callFieldPhoneNumber         = big.NewInt(1 << 34)
-	callFieldCustomerId          = big.NewInt(1 << 35)
-	callFieldCustomer            = big.NewInt(1 << 36)
-	callFieldName                = big.NewInt(1 << 37)
-	callFieldSchedulePlan        = big.NewInt(1 << 38)
-	callFieldTransport           = big.NewInt(1 << 39)
-	callFieldSubscriptionLimits  = big.NewInt(1 << 40)
+	callFieldAssistantVersion    = big.NewInt(1 << 9)
+	callFieldSquadVersion        = big.NewInt(1 << 10)
+	callFieldTransport           = big.NewInt(1 << 11)
+	callFieldPhoneNumber         = big.NewInt(1 << 12)
+	callFieldId                  = big.NewInt(1 << 13)
+	callFieldOrgId               = big.NewInt(1 << 14)
+	callFieldCreatedAt           = big.NewInt(1 << 15)
+	callFieldUpdatedAt           = big.NewInt(1 << 16)
+	callFieldStartedAt           = big.NewInt(1 << 17)
+	callFieldEndedAt             = big.NewInt(1 << 18)
+	callFieldCost                = big.NewInt(1 << 19)
+	callFieldCostBreakdown       = big.NewInt(1 << 20)
+	callFieldArtifactPlan        = big.NewInt(1 << 21)
+	callFieldAnalysis            = big.NewInt(1 << 22)
+	callFieldMonitor             = big.NewInt(1 << 23)
+	callFieldArtifact            = big.NewInt(1 << 24)
+	callFieldCompliance          = big.NewInt(1 << 25)
+	callFieldPhoneCallProviderId = big.NewInt(1 << 26)
+	callFieldCampaignId          = big.NewInt(1 << 27)
+	callFieldAssistantId         = big.NewInt(1 << 28)
+	callFieldAssistant           = big.NewInt(1 << 29)
+	callFieldAssistantOverrides  = big.NewInt(1 << 30)
+	callFieldSquadId             = big.NewInt(1 << 31)
+	callFieldSquad               = big.NewInt(1 << 32)
+	callFieldSquadOverrides      = big.NewInt(1 << 33)
+	callFieldWorkflowId          = big.NewInt(1 << 34)
+	callFieldWorkflow            = big.NewInt(1 << 35)
+	callFieldWorkflowOverrides   = big.NewInt(1 << 36)
+	callFieldPhoneNumberId       = big.NewInt(1 << 37)
+	callFieldCustomerId          = big.NewInt(1 << 38)
+	callFieldCustomer            = big.NewInt(1 << 39)
+	callFieldName                = big.NewInt(1 << 40)
+	callFieldSchedulePlan        = big.NewInt(1 << 41)
 )
 
 type Call struct {
 	// This is the type of call.
 	Type *CallType `json:"type,omitempty" url:"type,omitempty"`
 	// These are the costs of individual components of the call in USD.
-	Costs    []*CallCostsItem    `json:"costs,omitempty" url:"costs,omitempty"`
+	Costs []*CallCostsItem `json:"costs,omitempty" url:"costs,omitempty"`
+	// Messages exchanged during the call, including user, assistant, system, tool-call, and tool-result messages.
 	Messages []*CallMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the provider of the call.
 	//
@@ -1142,6 +1404,18 @@ type Call struct {
 	EndedMessage *string `json:"endedMessage,omitempty" url:"endedMessage,omitempty"`
 	// This is the destination where the call ended up being transferred to. If the call was not transferred, this will be empty.
 	Destination *CallDestination `json:"destination,omitempty" url:"destination,omitempty"`
+	// This is the assistant version to use for this call. Supported only with
+	// direct `assistantId`. Omit to follow the latest version.
+	AssistantVersion *string `json:"assistantVersion,omitempty" url:"assistantVersion,omitempty"`
+	// This is the squad version to use for this call. Supported only with
+	// direct `squadId`. Omit to follow the latest version.
+	SquadVersion *string `json:"squadVersion,omitempty" url:"squadVersion,omitempty"`
+	// This is the transport of the call.
+	Transport *CallTransport `json:"transport,omitempty" url:"transport,omitempty"`
+	// This is the phone number that will be used for the call. To use an existing number, use `phoneNumberId` instead.
+	//
+	// Only relevant for `outboundPhoneCall` and `inboundPhoneCall` type.
+	PhoneNumber *TransientTwilioPhoneNumber `json:"phoneNumber,omitempty" url:"phoneNumber,omitempty"`
 	// This is the unique identifier for the call.
 	Id string `json:"id" url:"id"`
 	// This is the unique identifier for the org that this call belongs to.
@@ -1187,7 +1461,7 @@ type Call struct {
 	// - Assistant, use `assistant`
 	// - Squad, use `squad`
 	// - Workflow, use `workflow`
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
 	// These are the overrides for the `assistant` or `assistantId`'s settings and template variables.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
 	// This is the squad that will be used for the call. To use a transient squad, use `squad` instead.
@@ -1227,10 +1501,6 @@ type Call struct {
 	//
 	// Only relevant for `outboundPhoneCall` and `inboundPhoneCall` type.
 	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"phoneNumberId,omitempty"`
-	// This is the phone number that will be used for the call. To use an existing number, use `phoneNumberId` instead.
-	//
-	// Only relevant for `outboundPhoneCall` and `inboundPhoneCall` type.
-	PhoneNumber *ImportTwilioPhoneNumberDto `json:"phoneNumber,omitempty" url:"phoneNumber,omitempty"`
 	// This is the customer that will be called. To call a transient customer , use `customer` instead.
 	//
 	// Only relevant for `outboundPhoneCall` and `inboundPhoneCall` type.
@@ -1243,10 +1513,6 @@ type Call struct {
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// This is the schedule plan of the call.
 	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"schedulePlan,omitempty"`
-	// This is the transport of the call.
-	Transport map[string]any `json:"transport,omitempty" url:"transport,omitempty"`
-	// These are the subscription limits for the org at the time of the call. Includes concurrency limit information.
-	SubscriptionLimits *SubscriptionLimits `json:"subscriptionLimits,omitempty" url:"subscriptionLimits,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1316,6 +1582,34 @@ func (c *Call) GetDestination() *CallDestination {
 		return nil
 	}
 	return c.Destination
+}
+
+func (c *Call) GetAssistantVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantVersion
+}
+
+func (c *Call) GetSquadVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.SquadVersion
+}
+
+func (c *Call) GetTransport() *CallTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Transport
+}
+
+func (c *Call) GetPhoneNumber() *TransientTwilioPhoneNumber {
+	if c == nil {
+		return nil
+	}
+	return c.PhoneNumber
 }
 
 func (c *Call) GetId() string {
@@ -1430,7 +1724,7 @@ func (c *Call) GetAssistantId() *string {
 	return c.AssistantId
 }
 
-func (c *Call) GetAssistant() *CreateAssistantDto {
+func (c *Call) GetAssistant() *TransientAssistantDto {
 	if c == nil {
 		return nil
 	}
@@ -1493,13 +1787,6 @@ func (c *Call) GetPhoneNumberId() *string {
 	return c.PhoneNumberId
 }
 
-func (c *Call) GetPhoneNumber() *ImportTwilioPhoneNumberDto {
-	if c == nil {
-		return nil
-	}
-	return c.PhoneNumber
-}
-
 func (c *Call) GetCustomerId() *string {
 	if c == nil {
 		return nil
@@ -1526,20 +1813,6 @@ func (c *Call) GetSchedulePlan() *SchedulePlan {
 		return nil
 	}
 	return c.SchedulePlan
-}
-
-func (c *Call) GetTransport() map[string]any {
-	if c == nil {
-		return nil
-	}
-	return c.Transport
-}
-
-func (c *Call) GetSubscriptionLimits() *SubscriptionLimits {
-	if c == nil {
-		return nil
-	}
-	return c.SubscriptionLimits
 }
 
 func (c *Call) GetExtraProperties() map[string]interface{} {
@@ -1617,6 +1890,34 @@ func (c *Call) SetEndedMessage(endedMessage *string) {
 func (c *Call) SetDestination(destination *CallDestination) {
 	c.Destination = destination
 	c.require(callFieldDestination)
+}
+
+// SetAssistantVersion sets the AssistantVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Call) SetAssistantVersion(assistantVersion *string) {
+	c.AssistantVersion = assistantVersion
+	c.require(callFieldAssistantVersion)
+}
+
+// SetSquadVersion sets the SquadVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Call) SetSquadVersion(squadVersion *string) {
+	c.SquadVersion = squadVersion
+	c.require(callFieldSquadVersion)
+}
+
+// SetTransport sets the Transport field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Call) SetTransport(transport *CallTransport) {
+	c.Transport = transport
+	c.require(callFieldTransport)
+}
+
+// SetPhoneNumber sets the PhoneNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Call) SetPhoneNumber(phoneNumber *TransientTwilioPhoneNumber) {
+	c.PhoneNumber = phoneNumber
+	c.require(callFieldPhoneNumber)
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -1733,7 +2034,7 @@ func (c *Call) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *Call) SetAssistant(assistant *CreateAssistantDto) {
+func (c *Call) SetAssistant(assistant *TransientAssistantDto) {
 	c.Assistant = assistant
 	c.require(callFieldAssistant)
 }
@@ -1794,13 +2095,6 @@ func (c *Call) SetPhoneNumberId(phoneNumberId *string) {
 	c.require(callFieldPhoneNumberId)
 }
 
-// SetPhoneNumber sets the PhoneNumber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *Call) SetPhoneNumber(phoneNumber *ImportTwilioPhoneNumberDto) {
-	c.PhoneNumber = phoneNumber
-	c.require(callFieldPhoneNumber)
-}
-
 // SetCustomerId sets the CustomerId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *Call) SetCustomerId(customerId *string) {
@@ -1827,20 +2121,6 @@ func (c *Call) SetName(name *string) {
 func (c *Call) SetSchedulePlan(schedulePlan *SchedulePlan) {
 	c.SchedulePlan = schedulePlan
 	c.require(callFieldSchedulePlan)
-}
-
-// SetTransport sets the Transport field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *Call) SetTransport(transport map[string]any) {
-	c.Transport = transport
-	c.require(callFieldTransport)
-}
-
-// SetSubscriptionLimits sets the SubscriptionLimits field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *Call) SetSubscriptionLimits(subscriptionLimits *SubscriptionLimits) {
-	c.SubscriptionLimits = subscriptionLimits
-	c.require(callFieldSubscriptionLimits)
 }
 
 func (c *Call) UnmarshalJSON(data []byte) error {
@@ -1905,14 +2185,17 @@ func (c *Call) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// Error returned for one customer entry in a batch call request.
 var (
 	callBatchErrorFieldCustomer = big.NewInt(1 << 0)
 	callBatchErrorFieldError    = big.NewInt(1 << 1)
 )
 
 type CallBatchError struct {
+	// Customer configuration associated with the failed call.
 	Customer *CreateCustomerDto `json:"customer" url:"customer"`
-	Error    string             `json:"error" url:"error"`
+	// Error message explaining why the call could not be created.
+	Error string `json:"error" url:"error"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2005,6 +2288,7 @@ func (c *CallBatchError) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// The result of a batch call creation request, containing successfully created calls, per-call failures, and subscription limits recorded at the end of the batch.
 var (
 	callBatchResponseFieldSubscriptionLimits = big.NewInt(1 << 0)
 	callBatchResponseFieldResults            = big.NewInt(1 << 1)
@@ -2507,6 +2791,11 @@ func (c *CallDestination) validate() error {
 type CallEndedReason string
 
 const (
+	CallEndedReasonCallInProgressErrorVapifaultGuardrailEvaluationFailed                                                     CallEndedReason = "call.in-progress.error-vapifault-guardrail-evaluation-failed"
+	CallEndedReasonCallInProgressErrorVapifaultGuardrailPlaybackTimeout                                                      CallEndedReason = "call.in-progress.error-vapifault-guardrail-playback-timeout"
+	CallEndedReasonCallInProgressGuardrailBlocked                                                                            CallEndedReason = "call.in-progress.guardrail-blocked"
+	CallEndedReasonCallInProgressErrorVapifaultCallStartFailed                                                               CallEndedReason = "call.in-progress.error-vapifault-call-start-failed"
+	CallEndedReasonCallInProgressErrorVapifaultAssistantHandoffStartFailed                                                   CallEndedReason = "call.in-progress.error-vapifault-assistant-handoff-start-failed"
 	CallEndedReasonCallStartErrorNeitherAssistantNorServerSet                                                                CallEndedReason = "call-start-error-neither-assistant-nor-server-set"
 	CallEndedReasonAssistantRequestFailed                                                                                    CallEndedReason = "assistant-request-failed"
 	CallEndedReasonAssistantRequestReturnedError                                                                             CallEndedReason = "assistant-request-returned-error"
@@ -2524,6 +2813,7 @@ const (
 	CallEndedReasonCallStartErrorVapiNumberInternational                                                                     CallEndedReason = "call.start.error-vapi-number-international"
 	CallEndedReasonCallStartErrorVapiNumberOutboundDailyLimit                                                                CallEndedReason = "call.start.error-vapi-number-outbound-daily-limit"
 	CallEndedReasonCallStartErrorGetTransport                                                                                CallEndedReason = "call.start.error-get-transport"
+	CallEndedReasonCallStartErrorTwilioCredentialRejected                                                                    CallEndedReason = "call.start.error-twilio-credential-rejected"
 	CallEndedReasonCallStartErrorSubscriptionWalletDoesNotExist                                                              CallEndedReason = "call.start.error-subscription-wallet-does-not-exist"
 	CallEndedReasonCallStartErrorFraudCheckFailed                                                                            CallEndedReason = "call.start.error-fraud-check-failed"
 	CallEndedReasonCallStartErrorSubscriptionFrozen                                                                          CallEndedReason = "call.start.error-subscription-frozen"
@@ -2531,9 +2821,13 @@ const (
 	CallEndedReasonCallStartErrorSubscriptionUpgradeFailed                                                                   CallEndedReason = "call.start.error-subscription-upgrade-failed"
 	CallEndedReasonCallStartErrorSubscriptionConcurrencyLimitReached                                                         CallEndedReason = "call.start.error-subscription-concurrency-limit-reached"
 	CallEndedReasonCallStartErrorEnterpriseFeatureNotAvailableRecordingConsent                                               CallEndedReason = "call.start.error-enterprise-feature-not-available-recording-consent"
+	CallEndedReasonCallStartAssistantVersionErrorValidation                                                                  CallEndedReason = "call.start.assistant-version-error-validation"
+	CallEndedReasonCallStartSquadVersionErrorValidation                                                                      CallEndedReason = "call.start.squad-version-error-validation"
 	CallEndedReasonAssistantNotValid                                                                                         CallEndedReason = "assistant-not-valid"
 	CallEndedReasonCallStartErrorVapifaultDatabaseError                                                                      CallEndedReason = "call.start.error-vapifault-database-error"
 	CallEndedReasonAssistantNotFound                                                                                         CallEndedReason = "assistant-not-found"
+	CallEndedReasonCallInProgressErrorVapifaultVapiTranscriberRetiredModel                                                   CallEndedReason = "call.in-progress.error-vapifault-vapi-transcriber-retired-model"
+	CallEndedReasonPipelineErrorAssemblyAiVoiceFailed                                                                        CallEndedReason = "pipeline-error-assembly-ai-voice-failed"
 	CallEndedReasonPipelineErrorOpenaiVoiceFailed                                                                            CallEndedReason = "pipeline-error-openai-voice-failed"
 	CallEndedReasonPipelineErrorCartesiaVoiceFailed                                                                          CallEndedReason = "pipeline-error-cartesia-voice-failed"
 	CallEndedReasonPipelineErrorDeepgramVoiceFailed                                                                          CallEndedReason = "pipeline-error-deepgram-voice-failed"
@@ -2550,7 +2844,11 @@ const (
 	CallEndedReasonPipelineErrorInworldVoiceFailed                                                                           CallEndedReason = "pipeline-error-inworld-voice-failed"
 	CallEndedReasonPipelineErrorMinimaxVoiceFailed                                                                           CallEndedReason = "pipeline-error-minimax-voice-failed"
 	CallEndedReasonPipelineErrorWellsaidVoiceFailed                                                                          CallEndedReason = "pipeline-error-wellsaid-voice-failed"
+	CallEndedReasonPipelineErrorXaiVoiceFailed                                                                               CallEndedReason = "pipeline-error-xai-voice-failed"
+	CallEndedReasonPipelineErrorMicrosoftVoiceFailed                                                                         CallEndedReason = "pipeline-error-microsoft-voice-failed"
+	CallEndedReasonPipelineErrorMicrosoftVoiceRequestCanceled                                                                CallEndedReason = "pipeline-error-microsoft-voice-request-canceled"
 	CallEndedReasonPipelineErrorTavusVideoFailed                                                                             CallEndedReason = "pipeline-error-tavus-video-failed"
+	CallEndedReasonCallInProgressErrorVapifaultAssemblyAiVoiceFailed                                                         CallEndedReason = "call.in-progress.error-vapifault-assembly-ai-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultOpenaiVoiceFailed                                                             CallEndedReason = "call.in-progress.error-vapifault-openai-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultCartesiaVoiceFailed                                                           CallEndedReason = "call.in-progress.error-vapifault-cartesia-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultDeepgramVoiceFailed                                                           CallEndedReason = "call.in-progress.error-vapifault-deepgram-voice-failed"
@@ -2567,6 +2865,8 @@ const (
 	CallEndedReasonCallInProgressErrorVapifaultInworldVoiceFailed                                                            CallEndedReason = "call.in-progress.error-vapifault-inworld-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultMinimaxVoiceFailed                                                            CallEndedReason = "call.in-progress.error-vapifault-minimax-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultWellsaidVoiceFailed                                                           CallEndedReason = "call.in-progress.error-vapifault-wellsaid-voice-failed"
+	CallEndedReasonCallInProgressErrorVapifaultXaiVoiceFailed                                                                CallEndedReason = "call.in-progress.error-vapifault-xai-voice-failed"
+	CallEndedReasonCallInProgressErrorVapifaultMicrosoftVoiceFailed                                                          CallEndedReason = "call.in-progress.error-vapifault-microsoft-voice-failed"
 	CallEndedReasonCallInProgressErrorVapifaultTavusVideoFailed                                                              CallEndedReason = "call.in-progress.error-vapifault-tavus-video-failed"
 	CallEndedReasonPipelineErrorVapiLlmFailed                                                                                CallEndedReason = "pipeline-error-vapi-llm-failed"
 	CallEndedReasonPipelineErrorVapi400BadRequestValidationFailed                                                            CallEndedReason = "pipeline-error-vapi-400-bad-request-validation-failed"
@@ -2576,12 +2876,17 @@ const (
 	CallEndedReasonPipelineErrorVapi500ServerError                                                                           CallEndedReason = "pipeline-error-vapi-500-server-error"
 	CallEndedReasonPipelineErrorVapi503ServerOverloadedError                                                                 CallEndedReason = "pipeline-error-vapi-503-server-overloaded-error"
 	CallEndedReasonCallInProgressErrorProviderfaultVapiLlmFailed                                                             CallEndedReason = "call.in-progress.error-providerfault-vapi-llm-failed"
+	CallEndedReasonCallInProgressErrorVapifaultVapiLlmFailed                                                                 CallEndedReason = "call.in-progress.error-vapifault-vapi-llm-failed"
 	CallEndedReasonCallInProgressErrorVapifaultVapi400BadRequestValidationFailed                                             CallEndedReason = "call.in-progress.error-vapifault-vapi-400-bad-request-validation-failed"
 	CallEndedReasonCallInProgressErrorVapifaultVapi401Unauthorized                                                           CallEndedReason = "call.in-progress.error-vapifault-vapi-401-unauthorized"
 	CallEndedReasonCallInProgressErrorVapifaultVapi403ModelAccessDenied                                                      CallEndedReason = "call.in-progress.error-vapifault-vapi-403-model-access-denied"
 	CallEndedReasonCallInProgressErrorVapifaultVapi429ExceededQuota                                                          CallEndedReason = "call.in-progress.error-vapifault-vapi-429-exceeded-quota"
 	CallEndedReasonCallInProgressErrorProviderfaultVapi500ServerError                                                        CallEndedReason = "call.in-progress.error-providerfault-vapi-500-server-error"
 	CallEndedReasonCallInProgressErrorProviderfaultVapi503ServerOverloadedError                                              CallEndedReason = "call.in-progress.error-providerfault-vapi-503-server-overloaded-error"
+	CallEndedReasonPipelineErrorVapiTranscriberFailed                                                                        CallEndedReason = "pipeline-error-vapi-transcriber-failed"
+	CallEndedReasonCallInProgressErrorVapifaultVapiTranscriberFailed                                                         CallEndedReason = "call.in-progress.error-vapifault-vapi-transcriber-failed"
+	CallEndedReasonCallInProgressErrorProviderfaultVapiTranscriberFailed                                                     CallEndedReason = "call.in-progress.error-providerfault-vapi-transcriber-failed"
+	CallEndedReasonCallInProgressErrorProviderfaultVapiVoiceFailed                                                           CallEndedReason = "call.in-progress.error-providerfault-vapi-voice-failed"
 	CallEndedReasonPipelineErrorDeepgramTranscriberFailed                                                                    CallEndedReason = "pipeline-error-deepgram-transcriber-failed"
 	CallEndedReasonPipelineErrorDeepgramTranscriberApiKeyMissing                                                             CallEndedReason = "pipeline-error-deepgram-transcriber-api-key-missing"
 	CallEndedReasonCallInProgressErrorVapifaultDeepgramTranscriberFailed                                                     CallEndedReason = "call.in-progress.error-vapifault-deepgram-transcriber-failed"
@@ -2621,6 +2926,28 @@ const (
 	CallEndedReasonCallInProgressErrorVapifaultSonioxTranscriberInvalidConfig                                                CallEndedReason = "call.in-progress.error-vapifault-soniox-transcriber-invalid-config"
 	CallEndedReasonCallInProgressErrorVapifaultSonioxTranscriberServerError                                                  CallEndedReason = "call.in-progress.error-vapifault-soniox-transcriber-server-error"
 	CallEndedReasonCallInProgressErrorVapifaultSonioxTranscriberFailed                                                       CallEndedReason = "call.in-progress.error-vapifault-soniox-transcriber-failed"
+	CallEndedReasonPipelineErrorXaiTranscriberAuthFailed                                                                     CallEndedReason = "pipeline-error-xai-transcriber-auth-failed"
+	CallEndedReasonPipelineErrorXaiTranscriberRateLimited                                                                    CallEndedReason = "pipeline-error-xai-transcriber-rate-limited"
+	CallEndedReasonPipelineErrorXaiTranscriberInvalidConfig                                                                  CallEndedReason = "pipeline-error-xai-transcriber-invalid-config"
+	CallEndedReasonPipelineErrorXaiTranscriberServerError                                                                    CallEndedReason = "pipeline-error-xai-transcriber-server-error"
+	CallEndedReasonPipelineErrorXaiTranscriberFailed                                                                         CallEndedReason = "pipeline-error-xai-transcriber-failed"
+	CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberAuthFailed                                                      CallEndedReason = "call.in-progress.error-vapifault-xai-transcriber-auth-failed"
+	CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberRateLimited                                                     CallEndedReason = "call.in-progress.error-vapifault-xai-transcriber-rate-limited"
+	CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberInvalidConfig                                                   CallEndedReason = "call.in-progress.error-vapifault-xai-transcriber-invalid-config"
+	CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberServerError                                                     CallEndedReason = "call.in-progress.error-vapifault-xai-transcriber-server-error"
+	CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberFailed                                                          CallEndedReason = "call.in-progress.error-vapifault-xai-transcriber-failed"
+	CallEndedReasonPipelineErrorReson8TranscriberAuthFailed                                                                  CallEndedReason = "pipeline-error-reson8-transcriber-auth-failed"
+	CallEndedReasonPipelineErrorReson8TranscriberRateLimited                                                                 CallEndedReason = "pipeline-error-reson8-transcriber-rate-limited"
+	CallEndedReasonPipelineErrorReson8TranscriberInvalidConfig                                                               CallEndedReason = "pipeline-error-reson8-transcriber-invalid-config"
+	CallEndedReasonPipelineErrorReson8TranscriberClosed                                                                      CallEndedReason = "pipeline-error-reson8-transcriber-closed"
+	CallEndedReasonPipelineErrorReson8TranscriberFailed                                                                      CallEndedReason = "pipeline-error-reson8-transcriber-failed"
+	CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberAuthFailed                                                   CallEndedReason = "call.in-progress.error-vapifault-reson8-transcriber-auth-failed"
+	CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberRateLimited                                                  CallEndedReason = "call.in-progress.error-vapifault-reson8-transcriber-rate-limited"
+	CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberInvalidConfig                                                CallEndedReason = "call.in-progress.error-vapifault-reson8-transcriber-invalid-config"
+	CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberClosed                                                       CallEndedReason = "call.in-progress.error-vapifault-reson8-transcriber-closed"
+	CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberFailed                                                       CallEndedReason = "call.in-progress.error-vapifault-reson8-transcriber-failed"
+	CallEndedReasonPipelineErrorCartesiaTranscriberFailed                                                                    CallEndedReason = "pipeline-error-cartesia-transcriber-failed"
+	CallEndedReasonCallInProgressErrorVapifaultCartesiaTranscriberFailed                                                     CallEndedReason = "call.in-progress.error-vapifault-cartesia-transcriber-failed"
 	CallEndedReasonCallInProgressErrorPipelineNoAvailableLlmModel                                                            CallEndedReason = "call.in-progress.error-pipeline-no-available-llm-model"
 	CallEndedReasonWorkerShutdown                                                                                            CallEndedReason = "worker-shutdown"
 	CallEndedReasonVonageDisconnected                                                                                        CallEndedReason = "vonage-disconnected"
@@ -2628,6 +2955,7 @@ const (
 	CallEndedReasonVonageCompleted                                                                                           CallEndedReason = "vonage-completed"
 	CallEndedReasonPhoneCallProviderBypassEnabledButNoCallReceived                                                           CallEndedReason = "phone-call-provider-bypass-enabled-but-no-call-received"
 	CallEndedReasonCallInProgressErrorProviderfaultTransportNeverConnected                                                   CallEndedReason = "call.in-progress.error-providerfault-transport-never-connected"
+	CallEndedReasonCallStartErrorVapifaultWorkerNotAvailable                                                                 CallEndedReason = "call.start.error-vapifault-worker-not-available"
 	CallEndedReasonCallInProgressErrorVapifaultWorkerNotAvailable                                                            CallEndedReason = "call.in-progress.error-vapifault-worker-not-available"
 	CallEndedReasonCallInProgressErrorVapifaultTransportNeverConnected                                                       CallEndedReason = "call.in-progress.error-vapifault-transport-never-connected"
 	CallEndedReasonCallInProgressErrorVapifaultTransportConnectedButCallNotActive                                            CallEndedReason = "call.in-progress.error-vapifault-transport-connected-but-call-not-active"
@@ -2644,6 +2972,7 @@ const (
 	CallEndedReasonCallInProgressErrorProviderfaultGroqLlmFailed                                                             CallEndedReason = "call.in-progress.error-providerfault-groq-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultGoogleLlmFailed                                                           CallEndedReason = "call.in-progress.error-providerfault-google-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultXaiLlmFailed                                                              CallEndedReason = "call.in-progress.error-providerfault-xai-llm-failed"
+	CallEndedReasonCallInProgressErrorProviderfaultRimeAiLlmFailed                                                           CallEndedReason = "call.in-progress.error-providerfault-rime-ai-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultMistralLlmFailed                                                          CallEndedReason = "call.in-progress.error-providerfault-mistral-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultMinimaxLlmFailed                                                          CallEndedReason = "call.in-progress.error-providerfault-minimax-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultInflectionAiLlmFailed                                                     CallEndedReason = "call.in-progress.error-providerfault-inflection-ai-llm-failed"
@@ -2651,6 +2980,8 @@ const (
 	CallEndedReasonCallInProgressErrorProviderfaultDeepSeekLlmFailed                                                         CallEndedReason = "call.in-progress.error-providerfault-deep-seek-llm-failed"
 	CallEndedReasonCallInProgressErrorProviderfaultBasetenLlmFailed                                                          CallEndedReason = "call.in-progress.error-providerfault-baseten-llm-failed"
 	CallEndedReasonCallInProgressErrorVapifaultChatPipelineFailedToStart                                                     CallEndedReason = "call.in-progress.error-vapifault-chat-pipeline-failed-to-start"
+	CallEndedReasonCallInProgressErrorConfigfaultModelUnsupportedInSquad                                                     CallEndedReason = "call.in-progress.error-configfault-model-unsupported-in-squad"
+	CallEndedReasonCallInProgressErrorConfigfaultTransportUnsupportedForModel                                                CallEndedReason = "call.in-progress.error-configfault-transport-unsupported-for-model"
 	CallEndedReasonPipelineErrorOpenai400BadRequestValidationFailed                                                          CallEndedReason = "pipeline-error-openai-400-bad-request-validation-failed"
 	CallEndedReasonPipelineErrorOpenai401Unauthorized                                                                        CallEndedReason = "pipeline-error-openai-401-unauthorized"
 	CallEndedReasonPipelineErrorOpenai401IncorrectApiKey                                                                     CallEndedReason = "pipeline-error-openai-401-incorrect-api-key"
@@ -2690,12 +3021,15 @@ const (
 	CallEndedReasonPipelineErrorGoogle500ServerError                                                                         CallEndedReason = "pipeline-error-google-500-server-error"
 	CallEndedReasonPipelineErrorGoogle503ServerOverloadedError                                                               CallEndedReason = "pipeline-error-google-503-server-overloaded-error"
 	CallEndedReasonPipelineErrorGoogleLlmFailed                                                                              CallEndedReason = "pipeline-error-google-llm-failed"
+	CallEndedReasonPipelineErrorRimeAiLlmFailed                                                                              CallEndedReason = "pipeline-error-rime-ai-llm-failed"
 	CallEndedReasonCallInProgressErrorVapifaultGoogle400BadRequestValidationFailed                                           CallEndedReason = "call.in-progress.error-vapifault-google-400-bad-request-validation-failed"
 	CallEndedReasonCallInProgressErrorVapifaultGoogle401Unauthorized                                                         CallEndedReason = "call.in-progress.error-vapifault-google-401-unauthorized"
 	CallEndedReasonCallInProgressErrorVapifaultGoogle403ModelAccessDenied                                                    CallEndedReason = "call.in-progress.error-vapifault-google-403-model-access-denied"
 	CallEndedReasonCallInProgressErrorVapifaultGoogle429ExceededQuota                                                        CallEndedReason = "call.in-progress.error-vapifault-google-429-exceeded-quota"
 	CallEndedReasonCallInProgressErrorProviderfaultGoogle500ServerError                                                      CallEndedReason = "call.in-progress.error-providerfault-google-500-server-error"
 	CallEndedReasonCallInProgressErrorProviderfaultGoogle503ServerOverloadedError                                            CallEndedReason = "call.in-progress.error-providerfault-google-503-server-overloaded-error"
+	CallEndedReasonCallInProgressErrorVapifaultPhonicNotAvailable                                                            CallEndedReason = "call.in-progress.error-vapifault-phonic-not-available"
+	CallEndedReasonCallInProgressErrorProviderfaultPhonicRealtimeFailed                                                      CallEndedReason = "call.in-progress.error-providerfault-phonic-realtime-failed"
 	CallEndedReasonPipelineErrorXai400BadRequestValidationFailed                                                             CallEndedReason = "pipeline-error-xai-400-bad-request-validation-failed"
 	CallEndedReasonPipelineErrorXai401Unauthorized                                                                           CallEndedReason = "pipeline-error-xai-401-unauthorized"
 	CallEndedReasonPipelineErrorXai403ModelAccessDenied                                                                      CallEndedReason = "pipeline-error-xai-403-model-access-denied"
@@ -2951,6 +3285,7 @@ const (
 	CallEndedReasonCallInProgressErrorVapifaultCartesiaSocketHangUp                                                          CallEndedReason = "call.in-progress.error-vapifault-cartesia-socket-hang-up"
 	CallEndedReasonCallInProgressErrorVapifaultCartesiaRequestedPayment                                                      CallEndedReason = "call.in-progress.error-vapifault-cartesia-requested-payment"
 	CallEndedReasonCallInProgressErrorProviderfaultCartesia500ServerError                                                    CallEndedReason = "call.in-progress.error-providerfault-cartesia-500-server-error"
+	CallEndedReasonCallInProgressErrorProviderfaultCartesia502ServerError                                                    CallEndedReason = "call.in-progress.error-providerfault-cartesia-502-server-error"
 	CallEndedReasonCallInProgressErrorProviderfaultCartesia503ServerError                                                    CallEndedReason = "call.in-progress.error-providerfault-cartesia-503-server-error"
 	CallEndedReasonCallInProgressErrorProviderfaultCartesia522ServerError                                                    CallEndedReason = "call.in-progress.error-providerfault-cartesia-522-server-error"
 	CallEndedReasonPipelineErrorElevenLabsVoiceNotFound                                                                      CallEndedReason = "pipeline-error-eleven-labs-voice-not-found"
@@ -2974,6 +3309,7 @@ const (
 	CallEndedReasonPipelineErrorElevenLabsVoiceNotAllowedForFreeUsers                                                        CallEndedReason = "pipeline-error-eleven-labs-voice-not-allowed-for-free-users"
 	CallEndedReasonPipelineErrorElevenLabsMaxCharacterLimitExceeded                                                          CallEndedReason = "pipeline-error-eleven-labs-max-character-limit-exceeded"
 	CallEndedReasonPipelineErrorElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification                CallEndedReason = "pipeline-error-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification"
+	CallEndedReasonPipelineErrorElevenLabsUnsupportedModel                                                                   CallEndedReason = "pipeline-error-eleven-labs-unsupported-model"
 	CallEndedReasonPipelineErrorElevenLabs500ServerError                                                                     CallEndedReason = "pipeline-error-eleven-labs-500-server-error"
 	CallEndedReasonPipelineErrorElevenLabs503ServerError                                                                     CallEndedReason = "pipeline-error-eleven-labs-503-server-error"
 	CallEndedReasonCallInProgressErrorVapifaultElevenLabsVoiceNotFound                                                       CallEndedReason = "call.in-progress.error-vapifault-eleven-labs-voice-not-found"
@@ -2996,7 +3332,11 @@ const (
 	CallEndedReasonCallInProgressErrorVapifaultElevenLabsVoiceNotAllowedForFreeUsers                                         CallEndedReason = "call.in-progress.error-vapifault-eleven-labs-voice-not-allowed-for-free-users"
 	CallEndedReasonCallInProgressErrorVapifaultElevenLabsMaxCharacterLimitExceeded                                           CallEndedReason = "call.in-progress.error-vapifault-eleven-labs-max-character-limit-exceeded"
 	CallEndedReasonCallInProgressErrorVapifaultElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification CallEndedReason = "call.in-progress.error-vapifault-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification"
+	CallEndedReasonCallInProgressErrorVapifaultElevenLabsUnsupportedModel                                                    CallEndedReason = "call.in-progress.error-vapifault-eleven-labs-unsupported-model"
 	CallEndedReasonCallInProgressErrorProviderfaultElevenLabsSystemBusyAndRequestedUpgrade                                   CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-system-busy-and-requested-upgrade"
+	CallEndedReasonCallInProgressErrorProviderfaultElevenLabsBlockedConcurrentRequestsAndRequestedUpgrade                    CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-blocked-concurrent-requests-and-requested-upgrade"
+	CallEndedReasonCallInProgressErrorProviderfaultElevenLabsVoiceDisabledByOwner                                            CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-voice-disabled-by-owner"
+	CallEndedReasonCallInProgressErrorProviderfaultElevenLabsVapiVoiceDisabledByOwner                                        CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-vapi-voice-disabled-by-owner"
 	CallEndedReasonCallInProgressErrorProviderfaultElevenLabs500ServerError                                                  CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-500-server-error"
 	CallEndedReasonCallInProgressErrorProviderfaultElevenLabs503ServerError                                                  CallEndedReason = "call.in-progress.error-providerfault-eleven-labs-503-server-error"
 	CallEndedReasonPipelineErrorPlayhtRequestTimedOut                                                                        CallEndedReason = "pipeline-error-playht-request-timed-out"
@@ -3063,11 +3403,14 @@ const (
 	CallEndedReasonManuallyCanceled                                                                                          CallEndedReason = "manually-canceled"
 	CallEndedReasonPhoneCallProviderClosedWebsocket                                                                          CallEndedReason = "phone-call-provider-closed-websocket"
 	CallEndedReasonCallForwardingOperatorBusy                                                                                CallEndedReason = "call.forwarding.operator-busy"
+	CallEndedReasonCallForwardingNoAnswer                                                                                    CallEndedReason = "call.forwarding.no-answer"
 	CallEndedReasonSilenceTimedOut                                                                                           CallEndedReason = "silence-timed-out"
 	CallEndedReasonCallInProgressErrorProviderfaultOutboundSip403Forbidden                                                   CallEndedReason = "call.in-progress.error-providerfault-outbound-sip-403-forbidden"
 	CallEndedReasonCallInProgressErrorProviderfaultOutboundSip407ProxyAuthenticationRequired                                 CallEndedReason = "call.in-progress.error-providerfault-outbound-sip-407-proxy-authentication-required"
 	CallEndedReasonCallInProgressErrorProviderfaultOutboundSip408RequestTimeout                                              CallEndedReason = "call.in-progress.error-providerfault-outbound-sip-408-request-timeout"
 	CallEndedReasonCallInProgressErrorProviderfaultOutboundSip480TemporarilyUnavailable                                      CallEndedReason = "call.in-progress.error-providerfault-outbound-sip-480-temporarily-unavailable"
+	CallEndedReasonSipOutboundUnallocatedNumber                                                                              CallEndedReason = "sip-outbound-unallocated-number"
+	CallEndedReasonSipOutboundCarrierReleasedCall                                                                            CallEndedReason = "sip-outbound-carrier-released-call"
 	CallEndedReasonCallRingingHookExecutedSay                                                                                CallEndedReason = "call.ringing.hook-executed-say"
 	CallEndedReasonCallRingingHookExecutedTransfer                                                                           CallEndedReason = "call.ringing.hook-executed-transfer"
 	CallEndedReasonCallEndingHookExecutedSay                                                                                 CallEndedReason = "call.ending.hook-executed-say"
@@ -3082,6 +3425,16 @@ const (
 
 func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 	switch s {
+	case "call.in-progress.error-vapifault-guardrail-evaluation-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultGuardrailEvaluationFailed, nil
+	case "call.in-progress.error-vapifault-guardrail-playback-timeout":
+		return CallEndedReasonCallInProgressErrorVapifaultGuardrailPlaybackTimeout, nil
+	case "call.in-progress.guardrail-blocked":
+		return CallEndedReasonCallInProgressGuardrailBlocked, nil
+	case "call.in-progress.error-vapifault-call-start-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultCallStartFailed, nil
+	case "call.in-progress.error-vapifault-assistant-handoff-start-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultAssistantHandoffStartFailed, nil
 	case "call-start-error-neither-assistant-nor-server-set":
 		return CallEndedReasonCallStartErrorNeitherAssistantNorServerSet, nil
 	case "assistant-request-failed":
@@ -3116,6 +3469,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallStartErrorVapiNumberOutboundDailyLimit, nil
 	case "call.start.error-get-transport":
 		return CallEndedReasonCallStartErrorGetTransport, nil
+	case "call.start.error-twilio-credential-rejected":
+		return CallEndedReasonCallStartErrorTwilioCredentialRejected, nil
 	case "call.start.error-subscription-wallet-does-not-exist":
 		return CallEndedReasonCallStartErrorSubscriptionWalletDoesNotExist, nil
 	case "call.start.error-fraud-check-failed":
@@ -3130,12 +3485,20 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallStartErrorSubscriptionConcurrencyLimitReached, nil
 	case "call.start.error-enterprise-feature-not-available-recording-consent":
 		return CallEndedReasonCallStartErrorEnterpriseFeatureNotAvailableRecordingConsent, nil
+	case "call.start.assistant-version-error-validation":
+		return CallEndedReasonCallStartAssistantVersionErrorValidation, nil
+	case "call.start.squad-version-error-validation":
+		return CallEndedReasonCallStartSquadVersionErrorValidation, nil
 	case "assistant-not-valid":
 		return CallEndedReasonAssistantNotValid, nil
 	case "call.start.error-vapifault-database-error":
 		return CallEndedReasonCallStartErrorVapifaultDatabaseError, nil
 	case "assistant-not-found":
 		return CallEndedReasonAssistantNotFound, nil
+	case "call.in-progress.error-vapifault-vapi-transcriber-retired-model":
+		return CallEndedReasonCallInProgressErrorVapifaultVapiTranscriberRetiredModel, nil
+	case "pipeline-error-assembly-ai-voice-failed":
+		return CallEndedReasonPipelineErrorAssemblyAiVoiceFailed, nil
 	case "pipeline-error-openai-voice-failed":
 		return CallEndedReasonPipelineErrorOpenaiVoiceFailed, nil
 	case "pipeline-error-cartesia-voice-failed":
@@ -3168,8 +3531,16 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPipelineErrorMinimaxVoiceFailed, nil
 	case "pipeline-error-wellsaid-voice-failed":
 		return CallEndedReasonPipelineErrorWellsaidVoiceFailed, nil
+	case "pipeline-error-xai-voice-failed":
+		return CallEndedReasonPipelineErrorXaiVoiceFailed, nil
+	case "pipeline-error-microsoft-voice-failed":
+		return CallEndedReasonPipelineErrorMicrosoftVoiceFailed, nil
+	case "pipeline-error-microsoft-voice-request-canceled":
+		return CallEndedReasonPipelineErrorMicrosoftVoiceRequestCanceled, nil
 	case "pipeline-error-tavus-video-failed":
 		return CallEndedReasonPipelineErrorTavusVideoFailed, nil
+	case "call.in-progress.error-vapifault-assembly-ai-voice-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultAssemblyAiVoiceFailed, nil
 	case "call.in-progress.error-vapifault-openai-voice-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultOpenaiVoiceFailed, nil
 	case "call.in-progress.error-vapifault-cartesia-voice-failed":
@@ -3202,6 +3573,10 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorVapifaultMinimaxVoiceFailed, nil
 	case "call.in-progress.error-vapifault-wellsaid-voice-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultWellsaidVoiceFailed, nil
+	case "call.in-progress.error-vapifault-xai-voice-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiVoiceFailed, nil
+	case "call.in-progress.error-vapifault-microsoft-voice-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultMicrosoftVoiceFailed, nil
 	case "call.in-progress.error-vapifault-tavus-video-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultTavusVideoFailed, nil
 	case "pipeline-error-vapi-llm-failed":
@@ -3220,6 +3595,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPipelineErrorVapi503ServerOverloadedError, nil
 	case "call.in-progress.error-providerfault-vapi-llm-failed":
 		return CallEndedReasonCallInProgressErrorProviderfaultVapiLlmFailed, nil
+	case "call.in-progress.error-vapifault-vapi-llm-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultVapiLlmFailed, nil
 	case "call.in-progress.error-vapifault-vapi-400-bad-request-validation-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultVapi400BadRequestValidationFailed, nil
 	case "call.in-progress.error-vapifault-vapi-401-unauthorized":
@@ -3232,6 +3609,14 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorProviderfaultVapi500ServerError, nil
 	case "call.in-progress.error-providerfault-vapi-503-server-overloaded-error":
 		return CallEndedReasonCallInProgressErrorProviderfaultVapi503ServerOverloadedError, nil
+	case "pipeline-error-vapi-transcriber-failed":
+		return CallEndedReasonPipelineErrorVapiTranscriberFailed, nil
+	case "call.in-progress.error-vapifault-vapi-transcriber-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultVapiTranscriberFailed, nil
+	case "call.in-progress.error-providerfault-vapi-transcriber-failed":
+		return CallEndedReasonCallInProgressErrorProviderfaultVapiTranscriberFailed, nil
+	case "call.in-progress.error-providerfault-vapi-voice-failed":
+		return CallEndedReasonCallInProgressErrorProviderfaultVapiVoiceFailed, nil
 	case "pipeline-error-deepgram-transcriber-failed":
 		return CallEndedReasonPipelineErrorDeepgramTranscriberFailed, nil
 	case "pipeline-error-deepgram-transcriber-api-key-missing":
@@ -3310,6 +3695,50 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorVapifaultSonioxTranscriberServerError, nil
 	case "call.in-progress.error-vapifault-soniox-transcriber-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultSonioxTranscriberFailed, nil
+	case "pipeline-error-xai-transcriber-auth-failed":
+		return CallEndedReasonPipelineErrorXaiTranscriberAuthFailed, nil
+	case "pipeline-error-xai-transcriber-rate-limited":
+		return CallEndedReasonPipelineErrorXaiTranscriberRateLimited, nil
+	case "pipeline-error-xai-transcriber-invalid-config":
+		return CallEndedReasonPipelineErrorXaiTranscriberInvalidConfig, nil
+	case "pipeline-error-xai-transcriber-server-error":
+		return CallEndedReasonPipelineErrorXaiTranscriberServerError, nil
+	case "pipeline-error-xai-transcriber-failed":
+		return CallEndedReasonPipelineErrorXaiTranscriberFailed, nil
+	case "call.in-progress.error-vapifault-xai-transcriber-auth-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberAuthFailed, nil
+	case "call.in-progress.error-vapifault-xai-transcriber-rate-limited":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberRateLimited, nil
+	case "call.in-progress.error-vapifault-xai-transcriber-invalid-config":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberInvalidConfig, nil
+	case "call.in-progress.error-vapifault-xai-transcriber-server-error":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberServerError, nil
+	case "call.in-progress.error-vapifault-xai-transcriber-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultXaiTranscriberFailed, nil
+	case "pipeline-error-reson8-transcriber-auth-failed":
+		return CallEndedReasonPipelineErrorReson8TranscriberAuthFailed, nil
+	case "pipeline-error-reson8-transcriber-rate-limited":
+		return CallEndedReasonPipelineErrorReson8TranscriberRateLimited, nil
+	case "pipeline-error-reson8-transcriber-invalid-config":
+		return CallEndedReasonPipelineErrorReson8TranscriberInvalidConfig, nil
+	case "pipeline-error-reson8-transcriber-closed":
+		return CallEndedReasonPipelineErrorReson8TranscriberClosed, nil
+	case "pipeline-error-reson8-transcriber-failed":
+		return CallEndedReasonPipelineErrorReson8TranscriberFailed, nil
+	case "call.in-progress.error-vapifault-reson8-transcriber-auth-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberAuthFailed, nil
+	case "call.in-progress.error-vapifault-reson8-transcriber-rate-limited":
+		return CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberRateLimited, nil
+	case "call.in-progress.error-vapifault-reson8-transcriber-invalid-config":
+		return CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberInvalidConfig, nil
+	case "call.in-progress.error-vapifault-reson8-transcriber-closed":
+		return CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberClosed, nil
+	case "call.in-progress.error-vapifault-reson8-transcriber-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultReson8TranscriberFailed, nil
+	case "pipeline-error-cartesia-transcriber-failed":
+		return CallEndedReasonPipelineErrorCartesiaTranscriberFailed, nil
+	case "call.in-progress.error-vapifault-cartesia-transcriber-failed":
+		return CallEndedReasonCallInProgressErrorVapifaultCartesiaTranscriberFailed, nil
 	case "call.in-progress.error-pipeline-no-available-llm-model":
 		return CallEndedReasonCallInProgressErrorPipelineNoAvailableLlmModel, nil
 	case "worker-shutdown":
@@ -3324,6 +3753,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPhoneCallProviderBypassEnabledButNoCallReceived, nil
 	case "call.in-progress.error-providerfault-transport-never-connected":
 		return CallEndedReasonCallInProgressErrorProviderfaultTransportNeverConnected, nil
+	case "call.start.error-vapifault-worker-not-available":
+		return CallEndedReasonCallStartErrorVapifaultWorkerNotAvailable, nil
 	case "call.in-progress.error-vapifault-worker-not-available":
 		return CallEndedReasonCallInProgressErrorVapifaultWorkerNotAvailable, nil
 	case "call.in-progress.error-vapifault-transport-never-connected":
@@ -3356,6 +3787,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorProviderfaultGoogleLlmFailed, nil
 	case "call.in-progress.error-providerfault-xai-llm-failed":
 		return CallEndedReasonCallInProgressErrorProviderfaultXaiLlmFailed, nil
+	case "call.in-progress.error-providerfault-rime-ai-llm-failed":
+		return CallEndedReasonCallInProgressErrorProviderfaultRimeAiLlmFailed, nil
 	case "call.in-progress.error-providerfault-mistral-llm-failed":
 		return CallEndedReasonCallInProgressErrorProviderfaultMistralLlmFailed, nil
 	case "call.in-progress.error-providerfault-minimax-llm-failed":
@@ -3370,6 +3803,10 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorProviderfaultBasetenLlmFailed, nil
 	case "call.in-progress.error-vapifault-chat-pipeline-failed-to-start":
 		return CallEndedReasonCallInProgressErrorVapifaultChatPipelineFailedToStart, nil
+	case "call.in-progress.error-configfault-model-unsupported-in-squad":
+		return CallEndedReasonCallInProgressErrorConfigfaultModelUnsupportedInSquad, nil
+	case "call.in-progress.error-configfault-transport-unsupported-for-model":
+		return CallEndedReasonCallInProgressErrorConfigfaultTransportUnsupportedForModel, nil
 	case "pipeline-error-openai-400-bad-request-validation-failed":
 		return CallEndedReasonPipelineErrorOpenai400BadRequestValidationFailed, nil
 	case "pipeline-error-openai-401-unauthorized":
@@ -3448,6 +3885,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPipelineErrorGoogle503ServerOverloadedError, nil
 	case "pipeline-error-google-llm-failed":
 		return CallEndedReasonPipelineErrorGoogleLlmFailed, nil
+	case "pipeline-error-rime-ai-llm-failed":
+		return CallEndedReasonPipelineErrorRimeAiLlmFailed, nil
 	case "call.in-progress.error-vapifault-google-400-bad-request-validation-failed":
 		return CallEndedReasonCallInProgressErrorVapifaultGoogle400BadRequestValidationFailed, nil
 	case "call.in-progress.error-vapifault-google-401-unauthorized":
@@ -3460,6 +3899,10 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorProviderfaultGoogle500ServerError, nil
 	case "call.in-progress.error-providerfault-google-503-server-overloaded-error":
 		return CallEndedReasonCallInProgressErrorProviderfaultGoogle503ServerOverloadedError, nil
+	case "call.in-progress.error-vapifault-phonic-not-available":
+		return CallEndedReasonCallInProgressErrorVapifaultPhonicNotAvailable, nil
+	case "call.in-progress.error-providerfault-phonic-realtime-failed":
+		return CallEndedReasonCallInProgressErrorProviderfaultPhonicRealtimeFailed, nil
 	case "pipeline-error-xai-400-bad-request-validation-failed":
 		return CallEndedReasonPipelineErrorXai400BadRequestValidationFailed, nil
 	case "pipeline-error-xai-401-unauthorized":
@@ -3970,6 +4413,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorVapifaultCartesiaRequestedPayment, nil
 	case "call.in-progress.error-providerfault-cartesia-500-server-error":
 		return CallEndedReasonCallInProgressErrorProviderfaultCartesia500ServerError, nil
+	case "call.in-progress.error-providerfault-cartesia-502-server-error":
+		return CallEndedReasonCallInProgressErrorProviderfaultCartesia502ServerError, nil
 	case "call.in-progress.error-providerfault-cartesia-503-server-error":
 		return CallEndedReasonCallInProgressErrorProviderfaultCartesia503ServerError, nil
 	case "call.in-progress.error-providerfault-cartesia-522-server-error":
@@ -4016,6 +4461,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPipelineErrorElevenLabsMaxCharacterLimitExceeded, nil
 	case "pipeline-error-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification":
 		return CallEndedReasonPipelineErrorElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification, nil
+	case "pipeline-error-eleven-labs-unsupported-model":
+		return CallEndedReasonPipelineErrorElevenLabsUnsupportedModel, nil
 	case "pipeline-error-eleven-labs-500-server-error":
 		return CallEndedReasonPipelineErrorElevenLabs500ServerError, nil
 	case "pipeline-error-eleven-labs-503-server-error":
@@ -4060,8 +4507,16 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorVapifaultElevenLabsMaxCharacterLimitExceeded, nil
 	case "call.in-progress.error-vapifault-eleven-labs-blocked-voice-potentially-against-terms-of-service-and-awaiting-verification":
 		return CallEndedReasonCallInProgressErrorVapifaultElevenLabsBlockedVoicePotentiallyAgainstTermsOfServiceAndAwaitingVerification, nil
+	case "call.in-progress.error-vapifault-eleven-labs-unsupported-model":
+		return CallEndedReasonCallInProgressErrorVapifaultElevenLabsUnsupportedModel, nil
 	case "call.in-progress.error-providerfault-eleven-labs-system-busy-and-requested-upgrade":
 		return CallEndedReasonCallInProgressErrorProviderfaultElevenLabsSystemBusyAndRequestedUpgrade, nil
+	case "call.in-progress.error-providerfault-eleven-labs-blocked-concurrent-requests-and-requested-upgrade":
+		return CallEndedReasonCallInProgressErrorProviderfaultElevenLabsBlockedConcurrentRequestsAndRequestedUpgrade, nil
+	case "call.in-progress.error-providerfault-eleven-labs-voice-disabled-by-owner":
+		return CallEndedReasonCallInProgressErrorProviderfaultElevenLabsVoiceDisabledByOwner, nil
+	case "call.in-progress.error-providerfault-eleven-labs-vapi-voice-disabled-by-owner":
+		return CallEndedReasonCallInProgressErrorProviderfaultElevenLabsVapiVoiceDisabledByOwner, nil
 	case "call.in-progress.error-providerfault-eleven-labs-500-server-error":
 		return CallEndedReasonCallInProgressErrorProviderfaultElevenLabs500ServerError, nil
 	case "call.in-progress.error-providerfault-eleven-labs-503-server-error":
@@ -4194,6 +4649,8 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonPhoneCallProviderClosedWebsocket, nil
 	case "call.forwarding.operator-busy":
 		return CallEndedReasonCallForwardingOperatorBusy, nil
+	case "call.forwarding.no-answer":
+		return CallEndedReasonCallForwardingNoAnswer, nil
 	case "silence-timed-out":
 		return CallEndedReasonSilenceTimedOut, nil
 	case "call.in-progress.error-providerfault-outbound-sip-403-forbidden":
@@ -4204,6 +4661,10 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 		return CallEndedReasonCallInProgressErrorProviderfaultOutboundSip408RequestTimeout, nil
 	case "call.in-progress.error-providerfault-outbound-sip-480-temporarily-unavailable":
 		return CallEndedReasonCallInProgressErrorProviderfaultOutboundSip480TemporarilyUnavailable, nil
+	case "sip-outbound-unallocated-number":
+		return CallEndedReasonSipOutboundUnallocatedNumber, nil
+	case "sip-outbound-carrier-released-call":
+		return CallEndedReasonSipOutboundCarrierReleasedCall, nil
 	case "call.ringing.hook-executed-say":
 		return CallEndedReasonCallRingingHookExecutedSay, nil
 	case "call.ringing.hook-executed-transfer":
@@ -4230,269 +4691,6 @@ func NewCallEndedReasonFromString(s string) (CallEndedReason, error) {
 }
 
 func (c CallEndedReason) Ptr() *CallEndedReason {
-	return &c
-}
-
-var (
-	callHookModelResponseTimeoutFieldOn = big.NewInt(1 << 0)
-	callHookModelResponseTimeoutFieldDo = big.NewInt(1 << 1)
-)
-
-type CallHookModelResponseTimeout struct {
-	// This is the event that triggers this hook
-	On CallHookModelResponseTimeoutOn `json:"on" url:"on"`
-	// This is the set of actions to perform when the hook triggers
-	Do []*CallHookModelResponseTimeoutDoItem `json:"do" url:"do"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *CallHookModelResponseTimeout) GetOn() CallHookModelResponseTimeoutOn {
-	if c == nil {
-		return ""
-	}
-	return c.On
-}
-
-func (c *CallHookModelResponseTimeout) GetDo() []*CallHookModelResponseTimeoutDoItem {
-	if c == nil {
-		return nil
-	}
-	return c.Do
-}
-
-func (c *CallHookModelResponseTimeout) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *CallHookModelResponseTimeout) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetOn sets the On field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CallHookModelResponseTimeout) SetOn(on CallHookModelResponseTimeoutOn) {
-	c.On = on
-	c.require(callHookModelResponseTimeoutFieldOn)
-}
-
-// SetDo sets the Do field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CallHookModelResponseTimeout) SetDo(do []*CallHookModelResponseTimeoutDoItem) {
-	c.Do = do
-	c.require(callHookModelResponseTimeoutFieldDo)
-}
-
-func (c *CallHookModelResponseTimeout) UnmarshalJSON(data []byte) error {
-	type unmarshaler CallHookModelResponseTimeout
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = CallHookModelResponseTimeout(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *CallHookModelResponseTimeout) MarshalJSON() ([]byte, error) {
-	type embed CallHookModelResponseTimeout
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *CallHookModelResponseTimeout) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-type CallHookModelResponseTimeoutDoItem struct {
-	Type       string
-	Say        *SayHookAction
-	Tool       *ToolCallHookAction
-	MessageAdd *MessageAddHookAction
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) GetType() string {
-	if c == nil {
-		return ""
-	}
-	return c.Type
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) GetSay() *SayHookAction {
-	if c == nil {
-		return nil
-	}
-	return c.Say
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) GetTool() *ToolCallHookAction {
-	if c == nil {
-		return nil
-	}
-	return c.Tool
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) GetMessageAdd() *MessageAddHookAction {
-	if c == nil {
-		return nil
-	}
-	return c.MessageAdd
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Type string `json:"type"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	c.Type = unmarshaler.Type
-	if unmarshaler.Type == "" {
-		return fmt.Errorf("%T did not include discriminant type", c)
-	}
-	switch unmarshaler.Type {
-	case "say":
-		value := new(SayHookAction)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Say = value
-	case "tool":
-		value := new(ToolCallHookAction)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Tool = value
-	case "message.add":
-		value := new(MessageAddHookAction)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.MessageAdd = value
-	}
-	return nil
-}
-
-func (c CallHookModelResponseTimeoutDoItem) MarshalJSON() ([]byte, error) {
-	if err := c.validate(); err != nil {
-		return nil, err
-	}
-	if c.Say != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Say, "type", "say")
-	}
-	if c.Tool != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Tool, "type", "tool")
-	}
-	if c.MessageAdd != nil {
-		return internal.MarshalJSONWithExtraProperty(c.MessageAdd, "type", "message.add")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-type CallHookModelResponseTimeoutDoItemVisitor interface {
-	VisitSay(*SayHookAction) error
-	VisitTool(*ToolCallHookAction) error
-	VisitMessageAdd(*MessageAddHookAction) error
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) Accept(visitor CallHookModelResponseTimeoutDoItemVisitor) error {
-	if c.Say != nil {
-		return visitor.VisitSay(c.Say)
-	}
-	if c.Tool != nil {
-		return visitor.VisitTool(c.Tool)
-	}
-	if c.MessageAdd != nil {
-		return visitor.VisitMessageAdd(c.MessageAdd)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-func (c *CallHookModelResponseTimeoutDoItem) validate() error {
-	if c == nil {
-		return fmt.Errorf("type %T is nil", c)
-	}
-	var fields []string
-	if c.Say != nil {
-		fields = append(fields, "say")
-	}
-	if c.Tool != nil {
-		fields = append(fields, "tool")
-	}
-	if c.MessageAdd != nil {
-		fields = append(fields, "message.add")
-	}
-	if len(fields) == 0 {
-		if c.Type != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
-		}
-		return fmt.Errorf("type %T is empty", c)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
-	}
-	if c.Type != "" {
-		field := fields[0]
-		if c.Type != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				c,
-				c.Type,
-				c,
-			)
-		}
-	}
-	return nil
-}
-
-// This is the event that triggers this hook
-type CallHookModelResponseTimeoutOn string
-
-const (
-	CallHookModelResponseTimeoutOnModelResponseTimeout CallHookModelResponseTimeoutOn = "model.response.timeout"
-)
-
-func NewCallHookModelResponseTimeoutOnFromString(s string) (CallHookModelResponseTimeoutOn, error) {
-	switch s {
-	case "model.response.timeout":
-		return CallHookModelResponseTimeoutOnModelResponseTimeout, nil
-	}
-	var t CallHookModelResponseTimeoutOn
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (c CallHookModelResponseTimeoutOn) Ptr() *CallHookModelResponseTimeoutOn {
 	return &c
 }
 
@@ -4718,6 +4916,220 @@ func (c CallStatus) Ptr() *CallStatus {
 	return &c
 }
 
+// This is the transport of the call.
+type CallTransport struct {
+	Provider      string
+	VapiWebsocket *VapiWebsocketTransport
+	Vonage        *VonageTransport
+	Twilio        *TwilioTransport
+	VapiSip       *VapiSipTransport
+	Telnyx        *TelnyxTransport
+	Daily         *VapiWebCallTransport
+}
+
+func (c *CallTransport) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CallTransport) GetVapiWebsocket() *VapiWebsocketTransport {
+	if c == nil {
+		return nil
+	}
+	return c.VapiWebsocket
+}
+
+func (c *CallTransport) GetVonage() *VonageTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Vonage
+}
+
+func (c *CallTransport) GetTwilio() *TwilioTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Twilio
+}
+
+func (c *CallTransport) GetVapiSip() *VapiSipTransport {
+	if c == nil {
+		return nil
+	}
+	return c.VapiSip
+}
+
+func (c *CallTransport) GetTelnyx() *TelnyxTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Telnyx
+}
+
+func (c *CallTransport) GetDaily() *VapiWebCallTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Daily
+}
+
+func (c *CallTransport) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "vapi.websocket":
+		value := new(VapiWebsocketTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.VapiWebsocket = value
+	case "vonage":
+		value := new(VonageTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vonage = value
+	case "twilio":
+		value := new(TwilioTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Twilio = value
+	case "vapi.sip":
+		value := new(VapiSipTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.VapiSip = value
+	case "telnyx":
+		value := new(TelnyxTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Telnyx = value
+	case "daily":
+		value := new(VapiWebCallTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Daily = value
+	}
+	return nil
+}
+
+func (c CallTransport) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.VapiWebsocket != nil {
+		return internal.MarshalJSONWithExtraProperty(c.VapiWebsocket, "provider", "vapi.websocket")
+	}
+	if c.Vonage != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vonage, "provider", "vonage")
+	}
+	if c.Twilio != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Twilio, "provider", "twilio")
+	}
+	if c.VapiSip != nil {
+		return internal.MarshalJSONWithExtraProperty(c.VapiSip, "provider", "vapi.sip")
+	}
+	if c.Telnyx != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Telnyx, "provider", "telnyx")
+	}
+	if c.Daily != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Daily, "provider", "daily")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CallTransportVisitor interface {
+	VisitVapiWebsocket(*VapiWebsocketTransport) error
+	VisitVonage(*VonageTransport) error
+	VisitTwilio(*TwilioTransport) error
+	VisitVapiSip(*VapiSipTransport) error
+	VisitTelnyx(*TelnyxTransport) error
+	VisitDaily(*VapiWebCallTransport) error
+}
+
+func (c *CallTransport) Accept(visitor CallTransportVisitor) error {
+	if c.VapiWebsocket != nil {
+		return visitor.VisitVapiWebsocket(c.VapiWebsocket)
+	}
+	if c.Vonage != nil {
+		return visitor.VisitVonage(c.Vonage)
+	}
+	if c.Twilio != nil {
+		return visitor.VisitTwilio(c.Twilio)
+	}
+	if c.VapiSip != nil {
+		return visitor.VisitVapiSip(c.VapiSip)
+	}
+	if c.Telnyx != nil {
+		return visitor.VisitTelnyx(c.Telnyx)
+	}
+	if c.Daily != nil {
+		return visitor.VisitDaily(c.Daily)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CallTransport) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.VapiWebsocket != nil {
+		fields = append(fields, "vapi.websocket")
+	}
+	if c.Vonage != nil {
+		fields = append(fields, "vonage")
+	}
+	if c.Twilio != nil {
+		fields = append(fields, "twilio")
+	}
+	if c.VapiSip != nil {
+		fields = append(fields, "vapi.sip")
+	}
+	if c.Telnyx != nil {
+		fields = append(fields, "telnyx")
+	}
+	if c.Daily != nil {
+		fields = append(fields, "daily")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
 // This is the type of call.
 type CallType string
 
@@ -4747,6 +5159,7 @@ func (c CallType) Ptr() *CallType {
 	return &c
 }
 
+// Compliance information captured for a call, including recording consent.
 var (
 	complianceFieldRecordingConsent = big.NewInt(1 << 0)
 )
@@ -4832,1996 +5245,7 @@ func (c *Compliance) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-var (
-	conversationNodeFieldModel                  = big.NewInt(1 << 0)
-	conversationNodeFieldTranscriber            = big.NewInt(1 << 1)
-	conversationNodeFieldVoice                  = big.NewInt(1 << 2)
-	conversationNodeFieldTools                  = big.NewInt(1 << 3)
-	conversationNodeFieldToolIds                = big.NewInt(1 << 4)
-	conversationNodeFieldPrompt                 = big.NewInt(1 << 5)
-	conversationNodeFieldGlobalNodePlan         = big.NewInt(1 << 6)
-	conversationNodeFieldVariableExtractionPlan = big.NewInt(1 << 7)
-	conversationNodeFieldName                   = big.NewInt(1 << 8)
-	conversationNodeFieldIsStart                = big.NewInt(1 << 9)
-	conversationNodeFieldMetadata               = big.NewInt(1 << 10)
-)
-
-type ConversationNode struct {
-	// This is the model for the node.
-	//
-	// This overrides `workflow.model`.
-	Model *ConversationNodeModel `json:"model,omitempty" url:"model,omitempty"`
-	// This is the transcriber for the node.
-	//
-	// This overrides `workflow.transcriber`.
-	Transcriber *ConversationNodeTranscriber `json:"transcriber,omitempty" url:"transcriber,omitempty"`
-	// This is the voice for the node.
-	//
-	// This overrides `workflow.voice`.
-	Voice *ConversationNodeVoice `json:"voice,omitempty" url:"voice,omitempty"`
-	// These are the tools that the conversation node can use during the call. To use existing tools, use `toolIds`.
-	//
-	// Both `tools` and `toolIds` can be used together.
-	Tools []*ConversationNodeToolsItem `json:"tools,omitempty" url:"tools,omitempty"`
-	// These are the tools that the conversation node can use during the call. To use transient tools, use `tools`.
-	//
-	// Both `tools` and `toolIds` can be used together.
-	ToolIds []string `json:"toolIds,omitempty" url:"toolIds,omitempty"`
-	Prompt  *string  `json:"prompt,omitempty" url:"prompt,omitempty"`
-	// This is the plan for the global node.
-	GlobalNodePlan *GlobalNodePlan `json:"globalNodePlan,omitempty" url:"globalNodePlan,omitempty"`
-	// This is the plan that controls the variable extraction from the user's responses.
-	//
-	// Usage:
-	// Use `schema` to specify what you want to extract from the user's responses.
-	// ```json
-	//
-	//	{
-	//	  "schema": {
-	//	    "type": "object",
-	//	    "properties": {
-	//	      "user": {
-	//	        "type": "object",
-	//	        "properties": {
-	//	          "name": {
-	//	            "type": "string"
-	//	          },
-	//	          "age": {
-	//	            "type": "number"
-	//	          }
-	//	        }
-	//	      }
-	//	    }
-	//	  }
-	//	}
-	//
-	// ```
-	//
-	// This will be extracted as `{{ user.name }}` and `{{ user.age }}` respectively.
-	//
-	// (Optional) Use `aliases` to create new variables.
-	//
-	// ```json
-	//
-	//	{
-	//	  "aliases": [
-	//	    {
-	//	      "key": "userAge",
-	//	      "value": "{{user.age}}"
-	//	    },
-	//	    {
-	//	      "key": "userName",
-	//	      "value": "{{user.name}}"
-	//	    }
-	//	  ]
-	//	}
-	//
-	// ```
-	//
-	// This will be extracted as `{{ userAge }}` and `{{ userName }}` respectively.
-	//
-	// Note: The `schema` field is required for Conversation nodes if you want to extract variables from the user's responses. `aliases` is just a convenience.
-	VariableExtractionPlan *VariableExtractionPlan `json:"variableExtractionPlan,omitempty" url:"variableExtractionPlan,omitempty"`
-	Name                   string                  `json:"name" url:"name"`
-	// This is whether or not the node is the start of the workflow.
-	IsStart *bool `json:"isStart,omitempty" url:"isStart,omitempty"`
-	// This is for metadata you want to store on the task.
-	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConversationNode) GetModel() *ConversationNodeModel {
-	if c == nil {
-		return nil
-	}
-	return c.Model
-}
-
-func (c *ConversationNode) GetTranscriber() *ConversationNodeTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Transcriber
-}
-
-func (c *ConversationNode) GetVoice() *ConversationNodeVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Voice
-}
-
-func (c *ConversationNode) GetTools() []*ConversationNodeToolsItem {
-	if c == nil {
-		return nil
-	}
-	return c.Tools
-}
-
-func (c *ConversationNode) GetToolIds() []string {
-	if c == nil {
-		return nil
-	}
-	return c.ToolIds
-}
-
-func (c *ConversationNode) GetPrompt() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Prompt
-}
-
-func (c *ConversationNode) GetGlobalNodePlan() *GlobalNodePlan {
-	if c == nil {
-		return nil
-	}
-	return c.GlobalNodePlan
-}
-
-func (c *ConversationNode) GetVariableExtractionPlan() *VariableExtractionPlan {
-	if c == nil {
-		return nil
-	}
-	return c.VariableExtractionPlan
-}
-
-func (c *ConversationNode) GetName() string {
-	if c == nil {
-		return ""
-	}
-	return c.Name
-}
-
-func (c *ConversationNode) GetIsStart() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.IsStart
-}
-
-func (c *ConversationNode) GetMetadata() map[string]any {
-	if c == nil {
-		return nil
-	}
-	return c.Metadata
-}
-
-func (c *ConversationNode) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConversationNode) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetModel sets the Model field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetModel(model *ConversationNodeModel) {
-	c.Model = model
-	c.require(conversationNodeFieldModel)
-}
-
-// SetTranscriber sets the Transcriber field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetTranscriber(transcriber *ConversationNodeTranscriber) {
-	c.Transcriber = transcriber
-	c.require(conversationNodeFieldTranscriber)
-}
-
-// SetVoice sets the Voice field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetVoice(voice *ConversationNodeVoice) {
-	c.Voice = voice
-	c.require(conversationNodeFieldVoice)
-}
-
-// SetTools sets the Tools field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetTools(tools []*ConversationNodeToolsItem) {
-	c.Tools = tools
-	c.require(conversationNodeFieldTools)
-}
-
-// SetToolIds sets the ToolIds field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetToolIds(toolIds []string) {
-	c.ToolIds = toolIds
-	c.require(conversationNodeFieldToolIds)
-}
-
-// SetPrompt sets the Prompt field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetPrompt(prompt *string) {
-	c.Prompt = prompt
-	c.require(conversationNodeFieldPrompt)
-}
-
-// SetGlobalNodePlan sets the GlobalNodePlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetGlobalNodePlan(globalNodePlan *GlobalNodePlan) {
-	c.GlobalNodePlan = globalNodePlan
-	c.require(conversationNodeFieldGlobalNodePlan)
-}
-
-// SetVariableExtractionPlan sets the VariableExtractionPlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetVariableExtractionPlan(variableExtractionPlan *VariableExtractionPlan) {
-	c.VariableExtractionPlan = variableExtractionPlan
-	c.require(conversationNodeFieldVariableExtractionPlan)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetName(name string) {
-	c.Name = name
-	c.require(conversationNodeFieldName)
-}
-
-// SetIsStart sets the IsStart field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetIsStart(isStart *bool) {
-	c.IsStart = isStart
-	c.require(conversationNodeFieldIsStart)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConversationNode) SetMetadata(metadata map[string]any) {
-	c.Metadata = metadata
-	c.require(conversationNodeFieldMetadata)
-}
-
-func (c *ConversationNode) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConversationNode
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConversationNode(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConversationNode) MarshalJSON() ([]byte, error) {
-	type embed ConversationNode
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConversationNode) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-// This is the model for the node.
-//
-// This overrides `workflow.model`.
-type ConversationNodeModel struct {
-	Provider         string
-	Openai           *WorkflowOpenAiModel
-	Anthropic        *WorkflowAnthropicModel
-	AnthropicBedrock *WorkflowAnthropicBedrockModel
-	Google           *WorkflowGoogleModel
-	CustomLlm        *WorkflowCustomModel
-}
-
-func (c *ConversationNodeModel) GetProvider() string {
-	if c == nil {
-		return ""
-	}
-	return c.Provider
-}
-
-func (c *ConversationNodeModel) GetOpenai() *WorkflowOpenAiModel {
-	if c == nil {
-		return nil
-	}
-	return c.Openai
-}
-
-func (c *ConversationNodeModel) GetAnthropic() *WorkflowAnthropicModel {
-	if c == nil {
-		return nil
-	}
-	return c.Anthropic
-}
-
-func (c *ConversationNodeModel) GetAnthropicBedrock() *WorkflowAnthropicBedrockModel {
-	if c == nil {
-		return nil
-	}
-	return c.AnthropicBedrock
-}
-
-func (c *ConversationNodeModel) GetGoogle() *WorkflowGoogleModel {
-	if c == nil {
-		return nil
-	}
-	return c.Google
-}
-
-func (c *ConversationNodeModel) GetCustomLlm() *WorkflowCustomModel {
-	if c == nil {
-		return nil
-	}
-	return c.CustomLlm
-}
-
-func (c *ConversationNodeModel) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Provider string `json:"provider"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	c.Provider = unmarshaler.Provider
-	if unmarshaler.Provider == "" {
-		return fmt.Errorf("%T did not include discriminant provider", c)
-	}
-	switch unmarshaler.Provider {
-	case "openai":
-		value := new(WorkflowOpenAiModel)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Openai = value
-	case "anthropic":
-		value := new(WorkflowAnthropicModel)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Anthropic = value
-	case "anthropic-bedrock":
-		value := new(WorkflowAnthropicBedrockModel)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.AnthropicBedrock = value
-	case "google":
-		value := new(WorkflowGoogleModel)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Google = value
-	case "custom-llm":
-		value := new(WorkflowCustomModel)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.CustomLlm = value
-	}
-	return nil
-}
-
-func (c ConversationNodeModel) MarshalJSON() ([]byte, error) {
-	if err := c.validate(); err != nil {
-		return nil, err
-	}
-	if c.Openai != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
-	}
-	if c.Anthropic != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Anthropic, "provider", "anthropic")
-	}
-	if c.AnthropicBedrock != nil {
-		return internal.MarshalJSONWithExtraProperty(c.AnthropicBedrock, "provider", "anthropic-bedrock")
-	}
-	if c.Google != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
-	}
-	if c.CustomLlm != nil {
-		return internal.MarshalJSONWithExtraProperty(c.CustomLlm, "provider", "custom-llm")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-type ConversationNodeModelVisitor interface {
-	VisitOpenai(*WorkflowOpenAiModel) error
-	VisitAnthropic(*WorkflowAnthropicModel) error
-	VisitAnthropicBedrock(*WorkflowAnthropicBedrockModel) error
-	VisitGoogle(*WorkflowGoogleModel) error
-	VisitCustomLlm(*WorkflowCustomModel) error
-}
-
-func (c *ConversationNodeModel) Accept(visitor ConversationNodeModelVisitor) error {
-	if c.Openai != nil {
-		return visitor.VisitOpenai(c.Openai)
-	}
-	if c.Anthropic != nil {
-		return visitor.VisitAnthropic(c.Anthropic)
-	}
-	if c.AnthropicBedrock != nil {
-		return visitor.VisitAnthropicBedrock(c.AnthropicBedrock)
-	}
-	if c.Google != nil {
-		return visitor.VisitGoogle(c.Google)
-	}
-	if c.CustomLlm != nil {
-		return visitor.VisitCustomLlm(c.CustomLlm)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-func (c *ConversationNodeModel) validate() error {
-	if c == nil {
-		return fmt.Errorf("type %T is nil", c)
-	}
-	var fields []string
-	if c.Openai != nil {
-		fields = append(fields, "openai")
-	}
-	if c.Anthropic != nil {
-		fields = append(fields, "anthropic")
-	}
-	if c.AnthropicBedrock != nil {
-		fields = append(fields, "anthropic-bedrock")
-	}
-	if c.Google != nil {
-		fields = append(fields, "google")
-	}
-	if c.CustomLlm != nil {
-		fields = append(fields, "custom-llm")
-	}
-	if len(fields) == 0 {
-		if c.Provider != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
-		}
-		return fmt.Errorf("type %T is empty", c)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
-	}
-	if c.Provider != "" {
-		field := fields[0]
-		if c.Provider != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				c,
-				c.Provider,
-				c,
-			)
-		}
-	}
-	return nil
-}
-
-type ConversationNodeToolsItem struct {
-	Type                                 string
-	ApiRequest                           *CreateApiRequestToolDto
-	Bash                                 *CreateBashToolDto
-	Code                                 *CreateCodeToolDto
-	Computer                             *CreateComputerToolDto
-	Dtmf                                 *CreateDtmfToolDto
-	EndCall                              *CreateEndCallToolDto
-	Function                             *CreateFunctionToolDto
-	GohighlevelCalendarAvailabilityCheck *CreateGoHighLevelCalendarAvailabilityToolDto
-	GohighlevelCalendarEventCreate       *CreateGoHighLevelCalendarEventCreateToolDto
-	GohighlevelContactCreate             *CreateGoHighLevelContactCreateToolDto
-	GohighlevelContactGet                *CreateGoHighLevelContactGetToolDto
-	GoogleCalendarAvailabilityCheck      *CreateGoogleCalendarCheckAvailabilityToolDto
-	GoogleCalendarEventCreate            *CreateGoogleCalendarCreateEventToolDto
-	GoogleSheetsRowAppend                *CreateGoogleSheetsRowAppendToolDto
-	Handoff                              *CreateHandoffToolDto
-	Mcp                                  *CreateMcpToolDto
-	Query                                *CreateQueryToolDto
-	SlackMessageSend                     *CreateSlackSendMessageToolDto
-	Sms                                  *CreateSmsToolDto
-	TextEditor                           *CreateTextEditorToolDto
-	TransferCall                         *CreateTransferCallToolDto
-	SipRequest                           *CreateSipRequestToolDto
-	Voicemail                            *CreateVoicemailToolDto
-}
-
-func (c *ConversationNodeToolsItem) GetType() string {
-	if c == nil {
-		return ""
-	}
-	return c.Type
-}
-
-func (c *ConversationNodeToolsItem) GetApiRequest() *CreateApiRequestToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.ApiRequest
-}
-
-func (c *ConversationNodeToolsItem) GetBash() *CreateBashToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Bash
-}
-
-func (c *ConversationNodeToolsItem) GetCode() *CreateCodeToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Code
-}
-
-func (c *ConversationNodeToolsItem) GetComputer() *CreateComputerToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Computer
-}
-
-func (c *ConversationNodeToolsItem) GetDtmf() *CreateDtmfToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Dtmf
-}
-
-func (c *ConversationNodeToolsItem) GetEndCall() *CreateEndCallToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.EndCall
-}
-
-func (c *ConversationNodeToolsItem) GetFunction() *CreateFunctionToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Function
-}
-
-func (c *ConversationNodeToolsItem) GetGohighlevelCalendarAvailabilityCheck() *CreateGoHighLevelCalendarAvailabilityToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GohighlevelCalendarAvailabilityCheck
-}
-
-func (c *ConversationNodeToolsItem) GetGohighlevelCalendarEventCreate() *CreateGoHighLevelCalendarEventCreateToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GohighlevelCalendarEventCreate
-}
-
-func (c *ConversationNodeToolsItem) GetGohighlevelContactCreate() *CreateGoHighLevelContactCreateToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GohighlevelContactCreate
-}
-
-func (c *ConversationNodeToolsItem) GetGohighlevelContactGet() *CreateGoHighLevelContactGetToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GohighlevelContactGet
-}
-
-func (c *ConversationNodeToolsItem) GetGoogleCalendarAvailabilityCheck() *CreateGoogleCalendarCheckAvailabilityToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GoogleCalendarAvailabilityCheck
-}
-
-func (c *ConversationNodeToolsItem) GetGoogleCalendarEventCreate() *CreateGoogleCalendarCreateEventToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GoogleCalendarEventCreate
-}
-
-func (c *ConversationNodeToolsItem) GetGoogleSheetsRowAppend() *CreateGoogleSheetsRowAppendToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.GoogleSheetsRowAppend
-}
-
-func (c *ConversationNodeToolsItem) GetHandoff() *CreateHandoffToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Handoff
-}
-
-func (c *ConversationNodeToolsItem) GetMcp() *CreateMcpToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Mcp
-}
-
-func (c *ConversationNodeToolsItem) GetQuery() *CreateQueryToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Query
-}
-
-func (c *ConversationNodeToolsItem) GetSlackMessageSend() *CreateSlackSendMessageToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.SlackMessageSend
-}
-
-func (c *ConversationNodeToolsItem) GetSms() *CreateSmsToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Sms
-}
-
-func (c *ConversationNodeToolsItem) GetTextEditor() *CreateTextEditorToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.TextEditor
-}
-
-func (c *ConversationNodeToolsItem) GetTransferCall() *CreateTransferCallToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.TransferCall
-}
-
-func (c *ConversationNodeToolsItem) GetSipRequest() *CreateSipRequestToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.SipRequest
-}
-
-func (c *ConversationNodeToolsItem) GetVoicemail() *CreateVoicemailToolDto {
-	if c == nil {
-		return nil
-	}
-	return c.Voicemail
-}
-
-func (c *ConversationNodeToolsItem) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Type string `json:"type"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	c.Type = unmarshaler.Type
-	if unmarshaler.Type == "" {
-		return fmt.Errorf("%T did not include discriminant type", c)
-	}
-	switch unmarshaler.Type {
-	case "apiRequest":
-		value := new(CreateApiRequestToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.ApiRequest = value
-	case "bash":
-		value := new(CreateBashToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Bash = value
-	case "code":
-		value := new(CreateCodeToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Code = value
-	case "computer":
-		value := new(CreateComputerToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Computer = value
-	case "dtmf":
-		value := new(CreateDtmfToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Dtmf = value
-	case "endCall":
-		value := new(CreateEndCallToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.EndCall = value
-	case "function":
-		value := new(CreateFunctionToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Function = value
-	case "gohighlevel.calendar.availability.check":
-		value := new(CreateGoHighLevelCalendarAvailabilityToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GohighlevelCalendarAvailabilityCheck = value
-	case "gohighlevel.calendar.event.create":
-		value := new(CreateGoHighLevelCalendarEventCreateToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GohighlevelCalendarEventCreate = value
-	case "gohighlevel.contact.create":
-		value := new(CreateGoHighLevelContactCreateToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GohighlevelContactCreate = value
-	case "gohighlevel.contact.get":
-		value := new(CreateGoHighLevelContactGetToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GohighlevelContactGet = value
-	case "google.calendar.availability.check":
-		value := new(CreateGoogleCalendarCheckAvailabilityToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GoogleCalendarAvailabilityCheck = value
-	case "google.calendar.event.create":
-		value := new(CreateGoogleCalendarCreateEventToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GoogleCalendarEventCreate = value
-	case "google.sheets.row.append":
-		value := new(CreateGoogleSheetsRowAppendToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.GoogleSheetsRowAppend = value
-	case "handoff":
-		value := new(CreateHandoffToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Handoff = value
-	case "mcp":
-		value := new(CreateMcpToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Mcp = value
-	case "query":
-		value := new(CreateQueryToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Query = value
-	case "slack.message.send":
-		value := new(CreateSlackSendMessageToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.SlackMessageSend = value
-	case "sms":
-		value := new(CreateSmsToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Sms = value
-	case "textEditor":
-		value := new(CreateTextEditorToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.TextEditor = value
-	case "transferCall":
-		value := new(CreateTransferCallToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.TransferCall = value
-	case "sipRequest":
-		value := new(CreateSipRequestToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.SipRequest = value
-	case "voicemail":
-		value := new(CreateVoicemailToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Voicemail = value
-	}
-	return nil
-}
-
-func (c ConversationNodeToolsItem) MarshalJSON() ([]byte, error) {
-	if err := c.validate(); err != nil {
-		return nil, err
-	}
-	if c.ApiRequest != nil {
-		return internal.MarshalJSONWithExtraProperty(c.ApiRequest, "type", "apiRequest")
-	}
-	if c.Bash != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Bash, "type", "bash")
-	}
-	if c.Code != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Code, "type", "code")
-	}
-	if c.Computer != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Computer, "type", "computer")
-	}
-	if c.Dtmf != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Dtmf, "type", "dtmf")
-	}
-	if c.EndCall != nil {
-		return internal.MarshalJSONWithExtraProperty(c.EndCall, "type", "endCall")
-	}
-	if c.Function != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Function, "type", "function")
-	}
-	if c.GohighlevelCalendarAvailabilityCheck != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GohighlevelCalendarAvailabilityCheck, "type", "gohighlevel.calendar.availability.check")
-	}
-	if c.GohighlevelCalendarEventCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GohighlevelCalendarEventCreate, "type", "gohighlevel.calendar.event.create")
-	}
-	if c.GohighlevelContactCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GohighlevelContactCreate, "type", "gohighlevel.contact.create")
-	}
-	if c.GohighlevelContactGet != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GohighlevelContactGet, "type", "gohighlevel.contact.get")
-	}
-	if c.GoogleCalendarAvailabilityCheck != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GoogleCalendarAvailabilityCheck, "type", "google.calendar.availability.check")
-	}
-	if c.GoogleCalendarEventCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GoogleCalendarEventCreate, "type", "google.calendar.event.create")
-	}
-	if c.GoogleSheetsRowAppend != nil {
-		return internal.MarshalJSONWithExtraProperty(c.GoogleSheetsRowAppend, "type", "google.sheets.row.append")
-	}
-	if c.Handoff != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Handoff, "type", "handoff")
-	}
-	if c.Mcp != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Mcp, "type", "mcp")
-	}
-	if c.Query != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Query, "type", "query")
-	}
-	if c.SlackMessageSend != nil {
-		return internal.MarshalJSONWithExtraProperty(c.SlackMessageSend, "type", "slack.message.send")
-	}
-	if c.Sms != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Sms, "type", "sms")
-	}
-	if c.TextEditor != nil {
-		return internal.MarshalJSONWithExtraProperty(c.TextEditor, "type", "textEditor")
-	}
-	if c.TransferCall != nil {
-		return internal.MarshalJSONWithExtraProperty(c.TransferCall, "type", "transferCall")
-	}
-	if c.SipRequest != nil {
-		return internal.MarshalJSONWithExtraProperty(c.SipRequest, "type", "sipRequest")
-	}
-	if c.Voicemail != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Voicemail, "type", "voicemail")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-type ConversationNodeToolsItemVisitor interface {
-	VisitApiRequest(*CreateApiRequestToolDto) error
-	VisitBash(*CreateBashToolDto) error
-	VisitCode(*CreateCodeToolDto) error
-	VisitComputer(*CreateComputerToolDto) error
-	VisitDtmf(*CreateDtmfToolDto) error
-	VisitEndCall(*CreateEndCallToolDto) error
-	VisitFunction(*CreateFunctionToolDto) error
-	VisitGohighlevelCalendarAvailabilityCheck(*CreateGoHighLevelCalendarAvailabilityToolDto) error
-	VisitGohighlevelCalendarEventCreate(*CreateGoHighLevelCalendarEventCreateToolDto) error
-	VisitGohighlevelContactCreate(*CreateGoHighLevelContactCreateToolDto) error
-	VisitGohighlevelContactGet(*CreateGoHighLevelContactGetToolDto) error
-	VisitGoogleCalendarAvailabilityCheck(*CreateGoogleCalendarCheckAvailabilityToolDto) error
-	VisitGoogleCalendarEventCreate(*CreateGoogleCalendarCreateEventToolDto) error
-	VisitGoogleSheetsRowAppend(*CreateGoogleSheetsRowAppendToolDto) error
-	VisitHandoff(*CreateHandoffToolDto) error
-	VisitMcp(*CreateMcpToolDto) error
-	VisitQuery(*CreateQueryToolDto) error
-	VisitSlackMessageSend(*CreateSlackSendMessageToolDto) error
-	VisitSms(*CreateSmsToolDto) error
-	VisitTextEditor(*CreateTextEditorToolDto) error
-	VisitTransferCall(*CreateTransferCallToolDto) error
-	VisitSipRequest(*CreateSipRequestToolDto) error
-	VisitVoicemail(*CreateVoicemailToolDto) error
-}
-
-func (c *ConversationNodeToolsItem) Accept(visitor ConversationNodeToolsItemVisitor) error {
-	if c.ApiRequest != nil {
-		return visitor.VisitApiRequest(c.ApiRequest)
-	}
-	if c.Bash != nil {
-		return visitor.VisitBash(c.Bash)
-	}
-	if c.Code != nil {
-		return visitor.VisitCode(c.Code)
-	}
-	if c.Computer != nil {
-		return visitor.VisitComputer(c.Computer)
-	}
-	if c.Dtmf != nil {
-		return visitor.VisitDtmf(c.Dtmf)
-	}
-	if c.EndCall != nil {
-		return visitor.VisitEndCall(c.EndCall)
-	}
-	if c.Function != nil {
-		return visitor.VisitFunction(c.Function)
-	}
-	if c.GohighlevelCalendarAvailabilityCheck != nil {
-		return visitor.VisitGohighlevelCalendarAvailabilityCheck(c.GohighlevelCalendarAvailabilityCheck)
-	}
-	if c.GohighlevelCalendarEventCreate != nil {
-		return visitor.VisitGohighlevelCalendarEventCreate(c.GohighlevelCalendarEventCreate)
-	}
-	if c.GohighlevelContactCreate != nil {
-		return visitor.VisitGohighlevelContactCreate(c.GohighlevelContactCreate)
-	}
-	if c.GohighlevelContactGet != nil {
-		return visitor.VisitGohighlevelContactGet(c.GohighlevelContactGet)
-	}
-	if c.GoogleCalendarAvailabilityCheck != nil {
-		return visitor.VisitGoogleCalendarAvailabilityCheck(c.GoogleCalendarAvailabilityCheck)
-	}
-	if c.GoogleCalendarEventCreate != nil {
-		return visitor.VisitGoogleCalendarEventCreate(c.GoogleCalendarEventCreate)
-	}
-	if c.GoogleSheetsRowAppend != nil {
-		return visitor.VisitGoogleSheetsRowAppend(c.GoogleSheetsRowAppend)
-	}
-	if c.Handoff != nil {
-		return visitor.VisitHandoff(c.Handoff)
-	}
-	if c.Mcp != nil {
-		return visitor.VisitMcp(c.Mcp)
-	}
-	if c.Query != nil {
-		return visitor.VisitQuery(c.Query)
-	}
-	if c.SlackMessageSend != nil {
-		return visitor.VisitSlackMessageSend(c.SlackMessageSend)
-	}
-	if c.Sms != nil {
-		return visitor.VisitSms(c.Sms)
-	}
-	if c.TextEditor != nil {
-		return visitor.VisitTextEditor(c.TextEditor)
-	}
-	if c.TransferCall != nil {
-		return visitor.VisitTransferCall(c.TransferCall)
-	}
-	if c.SipRequest != nil {
-		return visitor.VisitSipRequest(c.SipRequest)
-	}
-	if c.Voicemail != nil {
-		return visitor.VisitVoicemail(c.Voicemail)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-func (c *ConversationNodeToolsItem) validate() error {
-	if c == nil {
-		return fmt.Errorf("type %T is nil", c)
-	}
-	var fields []string
-	if c.ApiRequest != nil {
-		fields = append(fields, "apiRequest")
-	}
-	if c.Bash != nil {
-		fields = append(fields, "bash")
-	}
-	if c.Code != nil {
-		fields = append(fields, "code")
-	}
-	if c.Computer != nil {
-		fields = append(fields, "computer")
-	}
-	if c.Dtmf != nil {
-		fields = append(fields, "dtmf")
-	}
-	if c.EndCall != nil {
-		fields = append(fields, "endCall")
-	}
-	if c.Function != nil {
-		fields = append(fields, "function")
-	}
-	if c.GohighlevelCalendarAvailabilityCheck != nil {
-		fields = append(fields, "gohighlevel.calendar.availability.check")
-	}
-	if c.GohighlevelCalendarEventCreate != nil {
-		fields = append(fields, "gohighlevel.calendar.event.create")
-	}
-	if c.GohighlevelContactCreate != nil {
-		fields = append(fields, "gohighlevel.contact.create")
-	}
-	if c.GohighlevelContactGet != nil {
-		fields = append(fields, "gohighlevel.contact.get")
-	}
-	if c.GoogleCalendarAvailabilityCheck != nil {
-		fields = append(fields, "google.calendar.availability.check")
-	}
-	if c.GoogleCalendarEventCreate != nil {
-		fields = append(fields, "google.calendar.event.create")
-	}
-	if c.GoogleSheetsRowAppend != nil {
-		fields = append(fields, "google.sheets.row.append")
-	}
-	if c.Handoff != nil {
-		fields = append(fields, "handoff")
-	}
-	if c.Mcp != nil {
-		fields = append(fields, "mcp")
-	}
-	if c.Query != nil {
-		fields = append(fields, "query")
-	}
-	if c.SlackMessageSend != nil {
-		fields = append(fields, "slack.message.send")
-	}
-	if c.Sms != nil {
-		fields = append(fields, "sms")
-	}
-	if c.TextEditor != nil {
-		fields = append(fields, "textEditor")
-	}
-	if c.TransferCall != nil {
-		fields = append(fields, "transferCall")
-	}
-	if c.SipRequest != nil {
-		fields = append(fields, "sipRequest")
-	}
-	if c.Voicemail != nil {
-		fields = append(fields, "voicemail")
-	}
-	if len(fields) == 0 {
-		if c.Type != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
-		}
-		return fmt.Errorf("type %T is empty", c)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
-	}
-	if c.Type != "" {
-		field := fields[0]
-		if c.Type != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				c,
-				c.Type,
-				c,
-			)
-		}
-	}
-	return nil
-}
-
-// This is the transcriber for the node.
-//
-// This overrides `workflow.transcriber`.
-type ConversationNodeTranscriber struct {
-	Provider          string
-	AssemblyAi        *AssemblyAiTranscriber
-	Azure             *AzureSpeechTranscriber
-	CustomTranscriber *CustomTranscriber
-	Deepgram          *DeepgramTranscriber
-	Field11Labs       *ElevenLabsTranscriber
-	Gladia            *GladiaTranscriber
-	Google            *GoogleTranscriber
-	Speechmatics      *SpeechmaticsTranscriber
-	Talkscriber       *TalkscriberTranscriber
-	Openai            *OpenAiTranscriber
-	Cartesia          *CartesiaTranscriber
-	Soniox            *SonioxTranscriber
-}
-
-func (c *ConversationNodeTranscriber) GetProvider() string {
-	if c == nil {
-		return ""
-	}
-	return c.Provider
-}
-
-func (c *ConversationNodeTranscriber) GetAssemblyAi() *AssemblyAiTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.AssemblyAi
-}
-
-func (c *ConversationNodeTranscriber) GetAzure() *AzureSpeechTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Azure
-}
-
-func (c *ConversationNodeTranscriber) GetCustomTranscriber() *CustomTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.CustomTranscriber
-}
-
-func (c *ConversationNodeTranscriber) GetDeepgram() *DeepgramTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Deepgram
-}
-
-func (c *ConversationNodeTranscriber) GetField11Labs() *ElevenLabsTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Field11Labs
-}
-
-func (c *ConversationNodeTranscriber) GetGladia() *GladiaTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Gladia
-}
-
-func (c *ConversationNodeTranscriber) GetGoogle() *GoogleTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Google
-}
-
-func (c *ConversationNodeTranscriber) GetSpeechmatics() *SpeechmaticsTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Speechmatics
-}
-
-func (c *ConversationNodeTranscriber) GetTalkscriber() *TalkscriberTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Talkscriber
-}
-
-func (c *ConversationNodeTranscriber) GetOpenai() *OpenAiTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Openai
-}
-
-func (c *ConversationNodeTranscriber) GetCartesia() *CartesiaTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Cartesia
-}
-
-func (c *ConversationNodeTranscriber) GetSoniox() *SonioxTranscriber {
-	if c == nil {
-		return nil
-	}
-	return c.Soniox
-}
-
-func (c *ConversationNodeTranscriber) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Provider string `json:"provider"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	c.Provider = unmarshaler.Provider
-	if unmarshaler.Provider == "" {
-		return fmt.Errorf("%T did not include discriminant provider", c)
-	}
-	switch unmarshaler.Provider {
-	case "assembly-ai":
-		value := new(AssemblyAiTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.AssemblyAi = value
-	case "azure":
-		value := new(AzureSpeechTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Azure = value
-	case "custom-transcriber":
-		value := new(CustomTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.CustomTranscriber = value
-	case "deepgram":
-		value := new(DeepgramTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Deepgram = value
-	case "11labs":
-		value := new(ElevenLabsTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Field11Labs = value
-	case "gladia":
-		value := new(GladiaTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Gladia = value
-	case "google":
-		value := new(GoogleTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Google = value
-	case "speechmatics":
-		value := new(SpeechmaticsTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Speechmatics = value
-	case "talkscriber":
-		value := new(TalkscriberTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Talkscriber = value
-	case "openai":
-		value := new(OpenAiTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Openai = value
-	case "cartesia":
-		value := new(CartesiaTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Cartesia = value
-	case "soniox":
-		value := new(SonioxTranscriber)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Soniox = value
-	}
-	return nil
-}
-
-func (c ConversationNodeTranscriber) MarshalJSON() ([]byte, error) {
-	if err := c.validate(); err != nil {
-		return nil, err
-	}
-	if c.AssemblyAi != nil {
-		return internal.MarshalJSONWithExtraProperty(c.AssemblyAi, "provider", "assembly-ai")
-	}
-	if c.Azure != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
-	}
-	if c.CustomTranscriber != nil {
-		return internal.MarshalJSONWithExtraProperty(c.CustomTranscriber, "provider", "custom-transcriber")
-	}
-	if c.Deepgram != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Deepgram, "provider", "deepgram")
-	}
-	if c.Field11Labs != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Field11Labs, "provider", "11labs")
-	}
-	if c.Gladia != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Gladia, "provider", "gladia")
-	}
-	if c.Google != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
-	}
-	if c.Speechmatics != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Speechmatics, "provider", "speechmatics")
-	}
-	if c.Talkscriber != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Talkscriber, "provider", "talkscriber")
-	}
-	if c.Openai != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
-	}
-	if c.Cartesia != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Cartesia, "provider", "cartesia")
-	}
-	if c.Soniox != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Soniox, "provider", "soniox")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-type ConversationNodeTranscriberVisitor interface {
-	VisitAssemblyAi(*AssemblyAiTranscriber) error
-	VisitAzure(*AzureSpeechTranscriber) error
-	VisitCustomTranscriber(*CustomTranscriber) error
-	VisitDeepgram(*DeepgramTranscriber) error
-	VisitField11Labs(*ElevenLabsTranscriber) error
-	VisitGladia(*GladiaTranscriber) error
-	VisitGoogle(*GoogleTranscriber) error
-	VisitSpeechmatics(*SpeechmaticsTranscriber) error
-	VisitTalkscriber(*TalkscriberTranscriber) error
-	VisitOpenai(*OpenAiTranscriber) error
-	VisitCartesia(*CartesiaTranscriber) error
-	VisitSoniox(*SonioxTranscriber) error
-}
-
-func (c *ConversationNodeTranscriber) Accept(visitor ConversationNodeTranscriberVisitor) error {
-	if c.AssemblyAi != nil {
-		return visitor.VisitAssemblyAi(c.AssemblyAi)
-	}
-	if c.Azure != nil {
-		return visitor.VisitAzure(c.Azure)
-	}
-	if c.CustomTranscriber != nil {
-		return visitor.VisitCustomTranscriber(c.CustomTranscriber)
-	}
-	if c.Deepgram != nil {
-		return visitor.VisitDeepgram(c.Deepgram)
-	}
-	if c.Field11Labs != nil {
-		return visitor.VisitField11Labs(c.Field11Labs)
-	}
-	if c.Gladia != nil {
-		return visitor.VisitGladia(c.Gladia)
-	}
-	if c.Google != nil {
-		return visitor.VisitGoogle(c.Google)
-	}
-	if c.Speechmatics != nil {
-		return visitor.VisitSpeechmatics(c.Speechmatics)
-	}
-	if c.Talkscriber != nil {
-		return visitor.VisitTalkscriber(c.Talkscriber)
-	}
-	if c.Openai != nil {
-		return visitor.VisitOpenai(c.Openai)
-	}
-	if c.Cartesia != nil {
-		return visitor.VisitCartesia(c.Cartesia)
-	}
-	if c.Soniox != nil {
-		return visitor.VisitSoniox(c.Soniox)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-func (c *ConversationNodeTranscriber) validate() error {
-	if c == nil {
-		return fmt.Errorf("type %T is nil", c)
-	}
-	var fields []string
-	if c.AssemblyAi != nil {
-		fields = append(fields, "assembly-ai")
-	}
-	if c.Azure != nil {
-		fields = append(fields, "azure")
-	}
-	if c.CustomTranscriber != nil {
-		fields = append(fields, "custom-transcriber")
-	}
-	if c.Deepgram != nil {
-		fields = append(fields, "deepgram")
-	}
-	if c.Field11Labs != nil {
-		fields = append(fields, "11labs")
-	}
-	if c.Gladia != nil {
-		fields = append(fields, "gladia")
-	}
-	if c.Google != nil {
-		fields = append(fields, "google")
-	}
-	if c.Speechmatics != nil {
-		fields = append(fields, "speechmatics")
-	}
-	if c.Talkscriber != nil {
-		fields = append(fields, "talkscriber")
-	}
-	if c.Openai != nil {
-		fields = append(fields, "openai")
-	}
-	if c.Cartesia != nil {
-		fields = append(fields, "cartesia")
-	}
-	if c.Soniox != nil {
-		fields = append(fields, "soniox")
-	}
-	if len(fields) == 0 {
-		if c.Provider != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
-		}
-		return fmt.Errorf("type %T is empty", c)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
-	}
-	if c.Provider != "" {
-		field := fields[0]
-		if c.Provider != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				c,
-				c.Provider,
-				c,
-			)
-		}
-	}
-	return nil
-}
-
-// This is the voice for the node.
-//
-// This overrides `workflow.voice`.
-type ConversationNodeVoice struct {
-	Provider    string
-	Azure       *AzureVoice
-	Cartesia    *CartesiaVoice
-	CustomVoice *CustomVoice
-	Deepgram    *DeepgramVoice
-	Field11Labs *ElevenLabsVoice
-	Hume        *HumeVoice
-	Lmnt        *LmntVoice
-	Neuphonic   *NeuphonicVoice
-	Openai      *OpenAiVoice
-	Playht      *PlayHtVoice
-	Wellsaid    *WellSaidVoice
-	RimeAi      *RimeAiVoice
-	SmallestAi  *SmallestAiVoice
-	Tavus       *TavusVoice
-	Vapi        *VapiVoice
-	Sesame      *SesameVoice
-	Inworld     *InworldVoice
-	Minimax     *MinimaxVoice
-}
-
-func (c *ConversationNodeVoice) GetProvider() string {
-	if c == nil {
-		return ""
-	}
-	return c.Provider
-}
-
-func (c *ConversationNodeVoice) GetAzure() *AzureVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Azure
-}
-
-func (c *ConversationNodeVoice) GetCartesia() *CartesiaVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Cartesia
-}
-
-func (c *ConversationNodeVoice) GetCustomVoice() *CustomVoice {
-	if c == nil {
-		return nil
-	}
-	return c.CustomVoice
-}
-
-func (c *ConversationNodeVoice) GetDeepgram() *DeepgramVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Deepgram
-}
-
-func (c *ConversationNodeVoice) GetField11Labs() *ElevenLabsVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Field11Labs
-}
-
-func (c *ConversationNodeVoice) GetHume() *HumeVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Hume
-}
-
-func (c *ConversationNodeVoice) GetLmnt() *LmntVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Lmnt
-}
-
-func (c *ConversationNodeVoice) GetNeuphonic() *NeuphonicVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Neuphonic
-}
-
-func (c *ConversationNodeVoice) GetOpenai() *OpenAiVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Openai
-}
-
-func (c *ConversationNodeVoice) GetPlayht() *PlayHtVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Playht
-}
-
-func (c *ConversationNodeVoice) GetWellsaid() *WellSaidVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Wellsaid
-}
-
-func (c *ConversationNodeVoice) GetRimeAi() *RimeAiVoice {
-	if c == nil {
-		return nil
-	}
-	return c.RimeAi
-}
-
-func (c *ConversationNodeVoice) GetSmallestAi() *SmallestAiVoice {
-	if c == nil {
-		return nil
-	}
-	return c.SmallestAi
-}
-
-func (c *ConversationNodeVoice) GetTavus() *TavusVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Tavus
-}
-
-func (c *ConversationNodeVoice) GetVapi() *VapiVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Vapi
-}
-
-func (c *ConversationNodeVoice) GetSesame() *SesameVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Sesame
-}
-
-func (c *ConversationNodeVoice) GetInworld() *InworldVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Inworld
-}
-
-func (c *ConversationNodeVoice) GetMinimax() *MinimaxVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Minimax
-}
-
-func (c *ConversationNodeVoice) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Provider string `json:"provider"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	c.Provider = unmarshaler.Provider
-	if unmarshaler.Provider == "" {
-		return fmt.Errorf("%T did not include discriminant provider", c)
-	}
-	switch unmarshaler.Provider {
-	case "azure":
-		value := new(AzureVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Azure = value
-	case "cartesia":
-		value := new(CartesiaVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Cartesia = value
-	case "custom-voice":
-		value := new(CustomVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.CustomVoice = value
-	case "deepgram":
-		value := new(DeepgramVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Deepgram = value
-	case "11labs":
-		value := new(ElevenLabsVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Field11Labs = value
-	case "hume":
-		value := new(HumeVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Hume = value
-	case "lmnt":
-		value := new(LmntVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Lmnt = value
-	case "neuphonic":
-		value := new(NeuphonicVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Neuphonic = value
-	case "openai":
-		value := new(OpenAiVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Openai = value
-	case "playht":
-		value := new(PlayHtVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Playht = value
-	case "wellsaid":
-		value := new(WellSaidVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Wellsaid = value
-	case "rime-ai":
-		value := new(RimeAiVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.RimeAi = value
-	case "smallest-ai":
-		value := new(SmallestAiVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.SmallestAi = value
-	case "tavus":
-		value := new(TavusVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Tavus = value
-	case "vapi":
-		value := new(VapiVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Vapi = value
-	case "sesame":
-		value := new(SesameVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Sesame = value
-	case "inworld":
-		value := new(InworldVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Inworld = value
-	case "minimax":
-		value := new(MinimaxVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Minimax = value
-	}
-	return nil
-}
-
-func (c ConversationNodeVoice) MarshalJSON() ([]byte, error) {
-	if err := c.validate(); err != nil {
-		return nil, err
-	}
-	if c.Azure != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
-	}
-	if c.Cartesia != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Cartesia, "provider", "cartesia")
-	}
-	if c.CustomVoice != nil {
-		return internal.MarshalJSONWithExtraProperty(c.CustomVoice, "provider", "custom-voice")
-	}
-	if c.Deepgram != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Deepgram, "provider", "deepgram")
-	}
-	if c.Field11Labs != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Field11Labs, "provider", "11labs")
-	}
-	if c.Hume != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Hume, "provider", "hume")
-	}
-	if c.Lmnt != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Lmnt, "provider", "lmnt")
-	}
-	if c.Neuphonic != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Neuphonic, "provider", "neuphonic")
-	}
-	if c.Openai != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
-	}
-	if c.Playht != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Playht, "provider", "playht")
-	}
-	if c.Wellsaid != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Wellsaid, "provider", "wellsaid")
-	}
-	if c.RimeAi != nil {
-		return internal.MarshalJSONWithExtraProperty(c.RimeAi, "provider", "rime-ai")
-	}
-	if c.SmallestAi != nil {
-		return internal.MarshalJSONWithExtraProperty(c.SmallestAi, "provider", "smallest-ai")
-	}
-	if c.Tavus != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Tavus, "provider", "tavus")
-	}
-	if c.Vapi != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
-	}
-	if c.Sesame != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Sesame, "provider", "sesame")
-	}
-	if c.Inworld != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Inworld, "provider", "inworld")
-	}
-	if c.Minimax != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Minimax, "provider", "minimax")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-type ConversationNodeVoiceVisitor interface {
-	VisitAzure(*AzureVoice) error
-	VisitCartesia(*CartesiaVoice) error
-	VisitCustomVoice(*CustomVoice) error
-	VisitDeepgram(*DeepgramVoice) error
-	VisitField11Labs(*ElevenLabsVoice) error
-	VisitHume(*HumeVoice) error
-	VisitLmnt(*LmntVoice) error
-	VisitNeuphonic(*NeuphonicVoice) error
-	VisitOpenai(*OpenAiVoice) error
-	VisitPlayht(*PlayHtVoice) error
-	VisitWellsaid(*WellSaidVoice) error
-	VisitRimeAi(*RimeAiVoice) error
-	VisitSmallestAi(*SmallestAiVoice) error
-	VisitTavus(*TavusVoice) error
-	VisitVapi(*VapiVoice) error
-	VisitSesame(*SesameVoice) error
-	VisitInworld(*InworldVoice) error
-	VisitMinimax(*MinimaxVoice) error
-}
-
-func (c *ConversationNodeVoice) Accept(visitor ConversationNodeVoiceVisitor) error {
-	if c.Azure != nil {
-		return visitor.VisitAzure(c.Azure)
-	}
-	if c.Cartesia != nil {
-		return visitor.VisitCartesia(c.Cartesia)
-	}
-	if c.CustomVoice != nil {
-		return visitor.VisitCustomVoice(c.CustomVoice)
-	}
-	if c.Deepgram != nil {
-		return visitor.VisitDeepgram(c.Deepgram)
-	}
-	if c.Field11Labs != nil {
-		return visitor.VisitField11Labs(c.Field11Labs)
-	}
-	if c.Hume != nil {
-		return visitor.VisitHume(c.Hume)
-	}
-	if c.Lmnt != nil {
-		return visitor.VisitLmnt(c.Lmnt)
-	}
-	if c.Neuphonic != nil {
-		return visitor.VisitNeuphonic(c.Neuphonic)
-	}
-	if c.Openai != nil {
-		return visitor.VisitOpenai(c.Openai)
-	}
-	if c.Playht != nil {
-		return visitor.VisitPlayht(c.Playht)
-	}
-	if c.Wellsaid != nil {
-		return visitor.VisitWellsaid(c.Wellsaid)
-	}
-	if c.RimeAi != nil {
-		return visitor.VisitRimeAi(c.RimeAi)
-	}
-	if c.SmallestAi != nil {
-		return visitor.VisitSmallestAi(c.SmallestAi)
-	}
-	if c.Tavus != nil {
-		return visitor.VisitTavus(c.Tavus)
-	}
-	if c.Vapi != nil {
-		return visitor.VisitVapi(c.Vapi)
-	}
-	if c.Sesame != nil {
-		return visitor.VisitSesame(c.Sesame)
-	}
-	if c.Inworld != nil {
-		return visitor.VisitInworld(c.Inworld)
-	}
-	if c.Minimax != nil {
-		return visitor.VisitMinimax(c.Minimax)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", c)
-}
-
-func (c *ConversationNodeVoice) validate() error {
-	if c == nil {
-		return fmt.Errorf("type %T is nil", c)
-	}
-	var fields []string
-	if c.Azure != nil {
-		fields = append(fields, "azure")
-	}
-	if c.Cartesia != nil {
-		fields = append(fields, "cartesia")
-	}
-	if c.CustomVoice != nil {
-		fields = append(fields, "custom-voice")
-	}
-	if c.Deepgram != nil {
-		fields = append(fields, "deepgram")
-	}
-	if c.Field11Labs != nil {
-		fields = append(fields, "11labs")
-	}
-	if c.Hume != nil {
-		fields = append(fields, "hume")
-	}
-	if c.Lmnt != nil {
-		fields = append(fields, "lmnt")
-	}
-	if c.Neuphonic != nil {
-		fields = append(fields, "neuphonic")
-	}
-	if c.Openai != nil {
-		fields = append(fields, "openai")
-	}
-	if c.Playht != nil {
-		fields = append(fields, "playht")
-	}
-	if c.Wellsaid != nil {
-		fields = append(fields, "wellsaid")
-	}
-	if c.RimeAi != nil {
-		fields = append(fields, "rime-ai")
-	}
-	if c.SmallestAi != nil {
-		fields = append(fields, "smallest-ai")
-	}
-	if c.Tavus != nil {
-		fields = append(fields, "tavus")
-	}
-	if c.Vapi != nil {
-		fields = append(fields, "vapi")
-	}
-	if c.Sesame != nil {
-		fields = append(fields, "sesame")
-	}
-	if c.Inworld != nil {
-		fields = append(fields, "inworld")
-	}
-	if c.Minimax != nil {
-		fields = append(fields, "minimax")
-	}
-	if len(fields) == 0 {
-		if c.Provider != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
-		}
-		return fmt.Errorf("type %T is empty", c)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
-	}
-	if c.Provider != "" {
-		field := fields[0]
-		if c.Provider != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				c,
-				c.Provider,
-				c,
-			)
-		}
-	}
-	return nil
-}
-
+// Aggregated call costs and usage, including transport, transcription, model, voice, Vapi, analysis, token, and character totals.
 var (
 	costBreakdownFieldTransport             = big.NewInt(1 << 0)
 	costBreakdownFieldStt                   = big.NewInt(1 << 1)
@@ -7094,6 +5518,7 @@ func (c *CostBreakdown) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// Configuration for creating a graph-based workflow, including conversation and tool nodes, directed edges, global prompts, shared providers, hooks, credentials, and call behavior.
 var (
 	createWorkflowDtoFieldNodes                         = big.NewInt(1 << 0)
 	createWorkflowDtoFieldModel                         = big.NewInt(1 << 1)
@@ -7122,6 +5547,7 @@ var (
 )
 
 type CreateWorkflowDto struct {
+	// Nodes that make up the workflow graph. Conversation nodes interact with the customer, while tool nodes invoke configured tools.
 	Nodes []*CreateWorkflowDtoNodesItem `json:"nodes" url:"nodes"`
 	// This is the model for the workflow.
 	//
@@ -7140,6 +5566,7 @@ type CreateWorkflowDto struct {
 	// Currently, only Langfuse is supported.
 	ObservabilityPlan *LangfuseObservabilityPlan `json:"observabilityPlan,omitempty" url:"observabilityPlan,omitempty"`
 	// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+	// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 	// You can also provide a custom sound by providing a URL to an audio file.
 	BackgroundSound *CreateWorkflowDtoBackgroundSound `json:"backgroundSound,omitempty" url:"backgroundSound,omitempty"`
 	// This is a set of actions that will be performed on certain events.
@@ -7154,9 +5581,12 @@ type CreateWorkflowDto struct {
 	//
 	// Default is 1800 (30 minutes), max is 43200 (12 hours), and min is 10 seconds.
 	MaxDurationSeconds *float64 `json:"maxDurationSeconds,omitempty" url:"maxDurationSeconds,omitempty"`
-	Name               string   `json:"name" url:"name"`
-	Edges              []*Edge  `json:"edges" url:"edges"`
-	GlobalPrompt       *string  `json:"globalPrompt,omitempty" url:"globalPrompt,omitempty"`
+	// Name used to identify the workflow.
+	Name string `json:"name" url:"name"`
+	// Directed connections that determine transitions between nodes.
+	Edges []*Edge `json:"edges" url:"edges"`
+	// Prompt applied across the workflow's conversation nodes.
+	GlobalPrompt *string `json:"globalPrompt,omitempty" url:"globalPrompt,omitempty"`
 	// This is where Vapi will send webhooks. You can find all webhooks available along with their shape in ServerMessage schema.
 	//
 	// The order of precedence is:
@@ -7613,6 +6043,7 @@ func (c *CreateWorkflowDto) String() string {
 }
 
 // This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 // You can also provide a custom sound by providing a URL to an audio file.
 type CreateWorkflowDtoBackgroundSound struct {
 	CreateWorkflowDtoBackgroundSoundZero CreateWorkflowDtoBackgroundSoundZero
@@ -7679,8 +6110,12 @@ func (c *CreateWorkflowDtoBackgroundSound) Accept(visitor CreateWorkflowDtoBackg
 type CreateWorkflowDtoBackgroundSoundZero string
 
 const (
-	CreateWorkflowDtoBackgroundSoundZeroOff    CreateWorkflowDtoBackgroundSoundZero = "off"
-	CreateWorkflowDtoBackgroundSoundZeroOffice CreateWorkflowDtoBackgroundSoundZero = "office"
+	CreateWorkflowDtoBackgroundSoundZeroOff        CreateWorkflowDtoBackgroundSoundZero = "off"
+	CreateWorkflowDtoBackgroundSoundZeroOffice     CreateWorkflowDtoBackgroundSoundZero = "office"
+	CreateWorkflowDtoBackgroundSoundZeroWhiteNoise CreateWorkflowDtoBackgroundSoundZero = "white-noise"
+	CreateWorkflowDtoBackgroundSoundZeroCity       CreateWorkflowDtoBackgroundSoundZero = "city"
+	CreateWorkflowDtoBackgroundSoundZeroCrowd      CreateWorkflowDtoBackgroundSoundZero = "crowd"
+	CreateWorkflowDtoBackgroundSoundZeroFarm       CreateWorkflowDtoBackgroundSoundZero = "farm"
 )
 
 func NewCreateWorkflowDtoBackgroundSoundZeroFromString(s string) (CreateWorkflowDtoBackgroundSoundZero, error) {
@@ -7689,6 +6124,14 @@ func NewCreateWorkflowDtoBackgroundSoundZeroFromString(s string) (CreateWorkflow
 		return CreateWorkflowDtoBackgroundSoundZeroOff, nil
 	case "office":
 		return CreateWorkflowDtoBackgroundSoundZeroOffice, nil
+	case "white-noise":
+		return CreateWorkflowDtoBackgroundSoundZeroWhiteNoise, nil
+	case "city":
+		return CreateWorkflowDtoBackgroundSoundZeroCity, nil
+	case "crowd":
+		return CreateWorkflowDtoBackgroundSoundZeroCrowd, nil
+	case "farm":
+		return CreateWorkflowDtoBackgroundSoundZeroFarm, nil
 	}
 	var t CreateWorkflowDtoBackgroundSoundZero
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -7718,6 +6161,7 @@ type CreateWorkflowDtoCredentialsItem struct {
 	Gcp                               *CreateGcpCredentialDto
 	Gladia                            *CreateGladiaCredentialDto
 	Gohighlevel                       *CreateGoHighLevelCredentialDto
+	GoogleVertex                      *CreateGoogleVertexCredentialDto
 	Google                            *CreateGoogleCredentialDto
 	Groq                              *CreateGroqCredentialDto
 	InflectionAi                      *CreateInflectionAiCredentialDto
@@ -7731,6 +6175,7 @@ type CreateWorkflowDtoCredentialsItem struct {
 	RimeAi                            *CreateRimeAiCredentialDto
 	Runpod                            *CreateRunpodCredentialDto
 	S3                                *CreateS3CredentialDto
+	S3Compatible                      *CreateS3CompatibleCredentialDto
 	Supabase                          *CreateSupabaseCredentialDto
 	SmallestAi                        *CreateSmallestAiCredentialDto
 	Tavus                             *CreateTavusCredentialDto
@@ -7740,12 +6185,13 @@ type CreateWorkflowDtoCredentialsItem struct {
 	Webhook                           *CreateWebhookCredentialDto
 	CustomCredential                  *CreateCustomCredentialDto
 	Xai                               *CreateXAiCredentialDto
+	Microsoft                         *CreateMicrosoftCredentialDto
 	Neuphonic                         *CreateNeuphonicCredentialDto
 	Hume                              *CreateHumeCredentialDto
 	Mistral                           *CreateMistralCredentialDto
 	Speechmatics                      *CreateSpeechmaticsCredentialDto
 	Soniox                            *CreateSonioxCredentialDto
-	Trieve                            *CreateTrieveCredentialDto
+	Reson8                            *CreateReson8CredentialDto
 	GoogleCalendarOauth2Client        *CreateGoogleCalendarOAuth2ClientCredentialDto
 	GoogleCalendarOauth2Authorization *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
 	GoogleSheetsOauth2Authorization   *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -7891,6 +6337,13 @@ func (c *CreateWorkflowDtoCredentialsItem) GetGohighlevel() *CreateGoHighLevelCr
 	return c.Gohighlevel
 }
 
+func (c *CreateWorkflowDtoCredentialsItem) GetGoogleVertex() *CreateGoogleVertexCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleVertex
+}
+
 func (c *CreateWorkflowDtoCredentialsItem) GetGoogle() *CreateGoogleCredentialDto {
 	if c == nil {
 		return nil
@@ -7982,6 +6435,13 @@ func (c *CreateWorkflowDtoCredentialsItem) GetS3() *CreateS3CredentialDto {
 	return c.S3
 }
 
+func (c *CreateWorkflowDtoCredentialsItem) GetS3Compatible() *CreateS3CompatibleCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.S3Compatible
+}
+
 func (c *CreateWorkflowDtoCredentialsItem) GetSupabase() *CreateSupabaseCredentialDto {
 	if c == nil {
 		return nil
@@ -8045,6 +6505,13 @@ func (c *CreateWorkflowDtoCredentialsItem) GetXai() *CreateXAiCredentialDto {
 	return c.Xai
 }
 
+func (c *CreateWorkflowDtoCredentialsItem) GetMicrosoft() *CreateMicrosoftCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Microsoft
+}
+
 func (c *CreateWorkflowDtoCredentialsItem) GetNeuphonic() *CreateNeuphonicCredentialDto {
 	if c == nil {
 		return nil
@@ -8080,11 +6547,11 @@ func (c *CreateWorkflowDtoCredentialsItem) GetSoniox() *CreateSonioxCredentialDt
 	return c.Soniox
 }
 
-func (c *CreateWorkflowDtoCredentialsItem) GetTrieve() *CreateTrieveCredentialDto {
+func (c *CreateWorkflowDtoCredentialsItem) GetReson8() *CreateReson8CredentialDto {
 	if c == nil {
 		return nil
 	}
-	return c.Trieve
+	return c.Reson8
 }
 
 func (c *CreateWorkflowDtoCredentialsItem) GetGoogleCalendarOauth2Client() *CreateGoogleCalendarOAuth2ClientCredentialDto {
@@ -8277,6 +6744,12 @@ func (c *CreateWorkflowDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Gohighlevel = value
+	case "google-vertex":
+		value := new(CreateGoogleVertexCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GoogleVertex = value
 	case "google":
 		value := new(CreateGoogleCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -8355,6 +6828,12 @@ func (c *CreateWorkflowDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.S3 = value
+	case "s3-compatible":
+		value := new(CreateS3CompatibleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.S3Compatible = value
 	case "supabase":
 		value := new(CreateSupabaseCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -8409,6 +6888,12 @@ func (c *CreateWorkflowDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Xai = value
+	case "microsoft":
+		value := new(CreateMicrosoftCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Microsoft = value
 	case "neuphonic":
 		value := new(CreateNeuphonicCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -8439,12 +6924,12 @@ func (c *CreateWorkflowDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Soniox = value
-	case "trieve":
-		value := new(CreateTrieveCredentialDto)
+	case "reson8":
+		value := new(CreateReson8CredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
-		c.Trieve = value
+		c.Reson8 = value
 	case "google.calendar.oauth2-client":
 		value := new(CreateGoogleCalendarOAuth2ClientCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -8567,6 +7052,9 @@ func (c CreateWorkflowDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if c.Gohighlevel != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Gohighlevel, "provider", "gohighlevel")
 	}
+	if c.GoogleVertex != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GoogleVertex, "provider", "google-vertex")
+	}
 	if c.Google != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
 	}
@@ -8606,6 +7094,9 @@ func (c CreateWorkflowDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if c.S3 != nil {
 		return internal.MarshalJSONWithExtraProperty(c.S3, "provider", "s3")
 	}
+	if c.S3Compatible != nil {
+		return internal.MarshalJSONWithExtraProperty(c.S3Compatible, "provider", "s3-compatible")
+	}
 	if c.Supabase != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Supabase, "provider", "supabase")
 	}
@@ -8633,6 +7124,9 @@ func (c CreateWorkflowDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if c.Xai != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
 	}
+	if c.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Microsoft, "provider", "microsoft")
+	}
 	if c.Neuphonic != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Neuphonic, "provider", "neuphonic")
 	}
@@ -8648,8 +7142,8 @@ func (c CreateWorkflowDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if c.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Soniox, "provider", "soniox")
 	}
-	if c.Trieve != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Trieve, "provider", "trieve")
+	if c.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Reson8, "provider", "reson8")
 	}
 	if c.GoogleCalendarOauth2Client != nil {
 		return internal.MarshalJSONWithExtraProperty(c.GoogleCalendarOauth2Client, "provider", "google.calendar.oauth2-client")
@@ -8703,6 +7197,7 @@ type CreateWorkflowDtoCredentialsItemVisitor interface {
 	VisitGcp(*CreateGcpCredentialDto) error
 	VisitGladia(*CreateGladiaCredentialDto) error
 	VisitGohighlevel(*CreateGoHighLevelCredentialDto) error
+	VisitGoogleVertex(*CreateGoogleVertexCredentialDto) error
 	VisitGoogle(*CreateGoogleCredentialDto) error
 	VisitGroq(*CreateGroqCredentialDto) error
 	VisitInflectionAi(*CreateInflectionAiCredentialDto) error
@@ -8716,6 +7211,7 @@ type CreateWorkflowDtoCredentialsItemVisitor interface {
 	VisitRimeAi(*CreateRimeAiCredentialDto) error
 	VisitRunpod(*CreateRunpodCredentialDto) error
 	VisitS3(*CreateS3CredentialDto) error
+	VisitS3Compatible(*CreateS3CompatibleCredentialDto) error
 	VisitSupabase(*CreateSupabaseCredentialDto) error
 	VisitSmallestAi(*CreateSmallestAiCredentialDto) error
 	VisitTavus(*CreateTavusCredentialDto) error
@@ -8725,12 +7221,13 @@ type CreateWorkflowDtoCredentialsItemVisitor interface {
 	VisitWebhook(*CreateWebhookCredentialDto) error
 	VisitCustomCredential(*CreateCustomCredentialDto) error
 	VisitXai(*CreateXAiCredentialDto) error
+	VisitMicrosoft(*CreateMicrosoftCredentialDto) error
 	VisitNeuphonic(*CreateNeuphonicCredentialDto) error
 	VisitHume(*CreateHumeCredentialDto) error
 	VisitMistral(*CreateMistralCredentialDto) error
 	VisitSpeechmatics(*CreateSpeechmaticsCredentialDto) error
 	VisitSoniox(*CreateSonioxCredentialDto) error
-	VisitTrieve(*CreateTrieveCredentialDto) error
+	VisitReson8(*CreateReson8CredentialDto) error
 	VisitGoogleCalendarOauth2Client(*CreateGoogleCalendarOAuth2ClientCredentialDto) error
 	VisitGoogleCalendarOauth2Authorization(*CreateGoogleCalendarOAuth2AuthorizationCredentialDto) error
 	VisitGoogleSheetsOauth2Authorization(*CreateGoogleSheetsOAuth2AuthorizationCredentialDto) error
@@ -8798,6 +7295,9 @@ func (c *CreateWorkflowDtoCredentialsItem) Accept(visitor CreateWorkflowDtoCrede
 	if c.Gohighlevel != nil {
 		return visitor.VisitGohighlevel(c.Gohighlevel)
 	}
+	if c.GoogleVertex != nil {
+		return visitor.VisitGoogleVertex(c.GoogleVertex)
+	}
 	if c.Google != nil {
 		return visitor.VisitGoogle(c.Google)
 	}
@@ -8837,6 +7337,9 @@ func (c *CreateWorkflowDtoCredentialsItem) Accept(visitor CreateWorkflowDtoCrede
 	if c.S3 != nil {
 		return visitor.VisitS3(c.S3)
 	}
+	if c.S3Compatible != nil {
+		return visitor.VisitS3Compatible(c.S3Compatible)
+	}
 	if c.Supabase != nil {
 		return visitor.VisitSupabase(c.Supabase)
 	}
@@ -8864,6 +7367,9 @@ func (c *CreateWorkflowDtoCredentialsItem) Accept(visitor CreateWorkflowDtoCrede
 	if c.Xai != nil {
 		return visitor.VisitXai(c.Xai)
 	}
+	if c.Microsoft != nil {
+		return visitor.VisitMicrosoft(c.Microsoft)
+	}
 	if c.Neuphonic != nil {
 		return visitor.VisitNeuphonic(c.Neuphonic)
 	}
@@ -8879,8 +7385,8 @@ func (c *CreateWorkflowDtoCredentialsItem) Accept(visitor CreateWorkflowDtoCrede
 	if c.Soniox != nil {
 		return visitor.VisitSoniox(c.Soniox)
 	}
-	if c.Trieve != nil {
-		return visitor.VisitTrieve(c.Trieve)
+	if c.Reson8 != nil {
+		return visitor.VisitReson8(c.Reson8)
 	}
 	if c.GoogleCalendarOauth2Client != nil {
 		return visitor.VisitGoogleCalendarOauth2Client(c.GoogleCalendarOauth2Client)
@@ -8974,6 +7480,9 @@ func (c *CreateWorkflowDtoCredentialsItem) validate() error {
 	if c.Gohighlevel != nil {
 		fields = append(fields, "gohighlevel")
 	}
+	if c.GoogleVertex != nil {
+		fields = append(fields, "google-vertex")
+	}
 	if c.Google != nil {
 		fields = append(fields, "google")
 	}
@@ -9013,6 +7522,9 @@ func (c *CreateWorkflowDtoCredentialsItem) validate() error {
 	if c.S3 != nil {
 		fields = append(fields, "s3")
 	}
+	if c.S3Compatible != nil {
+		fields = append(fields, "s3-compatible")
+	}
 	if c.Supabase != nil {
 		fields = append(fields, "supabase")
 	}
@@ -9040,6 +7552,9 @@ func (c *CreateWorkflowDtoCredentialsItem) validate() error {
 	if c.Xai != nil {
 		fields = append(fields, "xai")
 	}
+	if c.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
 	if c.Neuphonic != nil {
 		fields = append(fields, "neuphonic")
 	}
@@ -9055,8 +7570,8 @@ func (c *CreateWorkflowDtoCredentialsItem) validate() error {
 	if c.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
-	if c.Trieve != nil {
-		fields = append(fields, "trieve")
+	if c.Reson8 != nil {
+		fields = append(fields, "reson8")
 	}
 	if c.GoogleCalendarOauth2Client != nil {
 		fields = append(fields, "google.calendar.oauth2-client")
@@ -9562,6 +8077,9 @@ type CreateWorkflowDtoTranscriber struct {
 	Openai            *OpenAiTranscriber
 	Cartesia          *CartesiaTranscriber
 	Soniox            *SonioxTranscriber
+	Xai               *XaiTranscriber
+	Reson8            *Reson8Transcriber
+	Vapi              *VapiTranscriber
 }
 
 func (c *CreateWorkflowDtoTranscriber) GetProvider() string {
@@ -9655,6 +8173,27 @@ func (c *CreateWorkflowDtoTranscriber) GetSoniox() *SonioxTranscriber {
 	return c.Soniox
 }
 
+func (c *CreateWorkflowDtoTranscriber) GetXai() *XaiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateWorkflowDtoTranscriber) GetReson8() *Reson8Transcriber {
+	if c == nil {
+		return nil
+	}
+	return c.Reson8
+}
+
+func (c *CreateWorkflowDtoTranscriber) GetVapi() *VapiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Vapi
+}
+
 func (c *CreateWorkflowDtoTranscriber) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -9739,6 +8278,24 @@ func (c *CreateWorkflowDtoTranscriber) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Soniox = value
+	case "xai":
+		value := new(XaiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "reson8":
+		value := new(Reson8Transcriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Reson8 = value
+	case "vapi":
+		value := new(VapiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vapi = value
 	}
 	return nil
 }
@@ -9783,6 +8340,15 @@ func (c CreateWorkflowDtoTranscriber) MarshalJSON() ([]byte, error) {
 	if c.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Soniox, "provider", "soniox")
 	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Reson8, "provider", "reson8")
+	}
+	if c.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
@@ -9799,6 +8365,9 @@ type CreateWorkflowDtoTranscriberVisitor interface {
 	VisitOpenai(*OpenAiTranscriber) error
 	VisitCartesia(*CartesiaTranscriber) error
 	VisitSoniox(*SonioxTranscriber) error
+	VisitXai(*XaiTranscriber) error
+	VisitReson8(*Reson8Transcriber) error
+	VisitVapi(*VapiTranscriber) error
 }
 
 func (c *CreateWorkflowDtoTranscriber) Accept(visitor CreateWorkflowDtoTranscriberVisitor) error {
@@ -9837,6 +8406,15 @@ func (c *CreateWorkflowDtoTranscriber) Accept(visitor CreateWorkflowDtoTranscrib
 	}
 	if c.Soniox != nil {
 		return visitor.VisitSoniox(c.Soniox)
+	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Reson8 != nil {
+		return visitor.VisitReson8(c.Reson8)
+	}
+	if c.Vapi != nil {
+		return visitor.VisitVapi(c.Vapi)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", c)
 }
@@ -9882,6 +8460,15 @@ func (c *CreateWorkflowDtoTranscriber) validate() error {
 	if c.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if c.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
 	if len(fields) == 0 {
 		if c.Provider != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
@@ -9910,6 +8497,7 @@ func (c *CreateWorkflowDtoTranscriber) validate() error {
 // This can be overridden at node level using `nodes[n].voice`.
 type CreateWorkflowDtoVoice struct {
 	Provider    string
+	AssemblyAi  *AssemblyAiVoice
 	Azure       *AzureVoice
 	Cartesia    *CartesiaVoice
 	CustomVoice *CustomVoice
@@ -9923,11 +8511,12 @@ type CreateWorkflowDtoVoice struct {
 	Wellsaid    *WellSaidVoice
 	RimeAi      *RimeAiVoice
 	SmallestAi  *SmallestAiVoice
-	Tavus       *TavusVoice
 	Vapi        *VapiVoice
 	Sesame      *SesameVoice
 	Inworld     *InworldVoice
 	Minimax     *MinimaxVoice
+	Xai         *XaiVoice
+	Microsoft   *MicrosoftVoice
 }
 
 func (c *CreateWorkflowDtoVoice) GetProvider() string {
@@ -9935,6 +8524,13 @@ func (c *CreateWorkflowDtoVoice) GetProvider() string {
 		return ""
 	}
 	return c.Provider
+}
+
+func (c *CreateWorkflowDtoVoice) GetAssemblyAi() *AssemblyAiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.AssemblyAi
 }
 
 func (c *CreateWorkflowDtoVoice) GetAzure() *AzureVoice {
@@ -10028,13 +8624,6 @@ func (c *CreateWorkflowDtoVoice) GetSmallestAi() *SmallestAiVoice {
 	return c.SmallestAi
 }
 
-func (c *CreateWorkflowDtoVoice) GetTavus() *TavusVoice {
-	if c == nil {
-		return nil
-	}
-	return c.Tavus
-}
-
 func (c *CreateWorkflowDtoVoice) GetVapi() *VapiVoice {
 	if c == nil {
 		return nil
@@ -10063,6 +8652,20 @@ func (c *CreateWorkflowDtoVoice) GetMinimax() *MinimaxVoice {
 	return c.Minimax
 }
 
+func (c *CreateWorkflowDtoVoice) GetXai() *XaiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateWorkflowDtoVoice) GetMicrosoft() *MicrosoftVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Microsoft
+}
+
 func (c *CreateWorkflowDtoVoice) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -10075,6 +8678,12 @@ func (c *CreateWorkflowDtoVoice) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("%T did not include discriminant provider", c)
 	}
 	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AssemblyAi = value
 	case "azure":
 		value := new(AzureVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -10153,12 +8762,6 @@ func (c *CreateWorkflowDtoVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.SmallestAi = value
-	case "tavus":
-		value := new(TavusVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		c.Tavus = value
 	case "vapi":
 		value := new(VapiVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -10183,6 +8786,18 @@ func (c *CreateWorkflowDtoVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Minimax = value
+	case "xai":
+		value := new(XaiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "microsoft":
+		value := new(MicrosoftVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Microsoft = value
 	}
 	return nil
 }
@@ -10190,6 +8805,9 @@ func (c *CreateWorkflowDtoVoice) UnmarshalJSON(data []byte) error {
 func (c CreateWorkflowDtoVoice) MarshalJSON() ([]byte, error) {
 	if err := c.validate(); err != nil {
 		return nil, err
+	}
+	if c.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AssemblyAi, "provider", "assembly-ai")
 	}
 	if c.Azure != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
@@ -10230,9 +8848,6 @@ func (c CreateWorkflowDtoVoice) MarshalJSON() ([]byte, error) {
 	if c.SmallestAi != nil {
 		return internal.MarshalJSONWithExtraProperty(c.SmallestAi, "provider", "smallest-ai")
 	}
-	if c.Tavus != nil {
-		return internal.MarshalJSONWithExtraProperty(c.Tavus, "provider", "tavus")
-	}
 	if c.Vapi != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
 	}
@@ -10245,10 +8860,17 @@ func (c CreateWorkflowDtoVoice) MarshalJSON() ([]byte, error) {
 	if c.Minimax != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Minimax, "provider", "minimax")
 	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Microsoft, "provider", "microsoft")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
 type CreateWorkflowDtoVoiceVisitor interface {
+	VisitAssemblyAi(*AssemblyAiVoice) error
 	VisitAzure(*AzureVoice) error
 	VisitCartesia(*CartesiaVoice) error
 	VisitCustomVoice(*CustomVoice) error
@@ -10262,14 +8884,18 @@ type CreateWorkflowDtoVoiceVisitor interface {
 	VisitWellsaid(*WellSaidVoice) error
 	VisitRimeAi(*RimeAiVoice) error
 	VisitSmallestAi(*SmallestAiVoice) error
-	VisitTavus(*TavusVoice) error
 	VisitVapi(*VapiVoice) error
 	VisitSesame(*SesameVoice) error
 	VisitInworld(*InworldVoice) error
 	VisitMinimax(*MinimaxVoice) error
+	VisitXai(*XaiVoice) error
+	VisitMicrosoft(*MicrosoftVoice) error
 }
 
 func (c *CreateWorkflowDtoVoice) Accept(visitor CreateWorkflowDtoVoiceVisitor) error {
+	if c.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(c.AssemblyAi)
+	}
 	if c.Azure != nil {
 		return visitor.VisitAzure(c.Azure)
 	}
@@ -10309,9 +8935,6 @@ func (c *CreateWorkflowDtoVoice) Accept(visitor CreateWorkflowDtoVoiceVisitor) e
 	if c.SmallestAi != nil {
 		return visitor.VisitSmallestAi(c.SmallestAi)
 	}
-	if c.Tavus != nil {
-		return visitor.VisitTavus(c.Tavus)
-	}
 	if c.Vapi != nil {
 		return visitor.VisitVapi(c.Vapi)
 	}
@@ -10324,6 +8947,12 @@ func (c *CreateWorkflowDtoVoice) Accept(visitor CreateWorkflowDtoVoiceVisitor) e
 	if c.Minimax != nil {
 		return visitor.VisitMinimax(c.Minimax)
 	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Microsoft != nil {
+		return visitor.VisitMicrosoft(c.Microsoft)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
@@ -10332,6 +8961,9 @@ func (c *CreateWorkflowDtoVoice) validate() error {
 		return fmt.Errorf("type %T is nil", c)
 	}
 	var fields []string
+	if c.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
 	if c.Azure != nil {
 		fields = append(fields, "azure")
 	}
@@ -10371,9 +9003,6 @@ func (c *CreateWorkflowDtoVoice) validate() error {
 	if c.SmallestAi != nil {
 		fields = append(fields, "smallest-ai")
 	}
-	if c.Tavus != nil {
-		fields = append(fields, "tavus")
-	}
 	if c.Vapi != nil {
 		fields = append(fields, "vapi")
 	}
@@ -10385,6 +9014,12 @@ func (c *CreateWorkflowDtoVoice) validate() error {
 	}
 	if c.Minimax != nil {
 		fields = append(fields, "minimax")
+	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Microsoft != nil {
+		fields = append(fields, "microsoft")
 	}
 	if len(fields) == 0 {
 		if c.Provider != "" {
@@ -10554,245 +9189,7 @@ func (c CreateWorkflowDtoVoicemailDetectionZero) Ptr() *CreateWorkflowDtoVoicema
 	return &c
 }
 
-var (
-	edgeFieldCondition = big.NewInt(1 << 0)
-	edgeFieldFrom      = big.NewInt(1 << 1)
-	edgeFieldTo        = big.NewInt(1 << 2)
-	edgeFieldMetadata  = big.NewInt(1 << 3)
-)
-
-type Edge struct {
-	Condition *AiEdgeCondition `json:"condition,omitempty" url:"condition,omitempty"`
-	From      string           `json:"from" url:"from"`
-	To        string           `json:"to" url:"to"`
-	// This is for metadata you want to store on the edge.
-	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (e *Edge) GetCondition() *AiEdgeCondition {
-	if e == nil {
-		return nil
-	}
-	return e.Condition
-}
-
-func (e *Edge) GetFrom() string {
-	if e == nil {
-		return ""
-	}
-	return e.From
-}
-
-func (e *Edge) GetTo() string {
-	if e == nil {
-		return ""
-	}
-	return e.To
-}
-
-func (e *Edge) GetMetadata() map[string]any {
-	if e == nil {
-		return nil
-	}
-	return e.Metadata
-}
-
-func (e *Edge) GetExtraProperties() map[string]interface{} {
-	if e == nil {
-		return nil
-	}
-	return e.extraProperties
-}
-
-func (e *Edge) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
-	}
-	e.explicitFields.Or(e.explicitFields, field)
-}
-
-// SetCondition sets the Condition field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *Edge) SetCondition(condition *AiEdgeCondition) {
-	e.Condition = condition
-	e.require(edgeFieldCondition)
-}
-
-// SetFrom sets the From field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *Edge) SetFrom(from string) {
-	e.From = from
-	e.require(edgeFieldFrom)
-}
-
-// SetTo sets the To field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *Edge) SetTo(to string) {
-	e.To = to
-	e.require(edgeFieldTo)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *Edge) SetMetadata(metadata map[string]any) {
-	e.Metadata = metadata
-	e.require(edgeFieldMetadata)
-}
-
-func (e *Edge) UnmarshalJSON(data []byte) error {
-	type unmarshaler Edge
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*e = Edge(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *e)
-	if err != nil {
-		return err
-	}
-	e.extraProperties = extraProperties
-	e.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (e *Edge) MarshalJSON() ([]byte, error) {
-	type embed Edge
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*e),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (e *Edge) String() string {
-	if e == nil {
-		return "<nil>"
-	}
-	if len(e.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(e); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", e)
-}
-
-var (
-	globalNodePlanFieldEnabled        = big.NewInt(1 << 0)
-	globalNodePlanFieldEnterCondition = big.NewInt(1 << 1)
-)
-
-type GlobalNodePlan struct {
-	// This is the flag to determine if this node is a global node
-	//
-	// @default false
-	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
-	// This is the condition that will be checked to determine if the global node should be executed.
-	//
-	// @default ”
-	EnterCondition *string `json:"enterCondition,omitempty" url:"enterCondition,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (g *GlobalNodePlan) GetEnabled() *bool {
-	if g == nil {
-		return nil
-	}
-	return g.Enabled
-}
-
-func (g *GlobalNodePlan) GetEnterCondition() *string {
-	if g == nil {
-		return nil
-	}
-	return g.EnterCondition
-}
-
-func (g *GlobalNodePlan) GetExtraProperties() map[string]interface{} {
-	if g == nil {
-		return nil
-	}
-	return g.extraProperties
-}
-
-func (g *GlobalNodePlan) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
-	}
-	g.explicitFields.Or(g.explicitFields, field)
-}
-
-// SetEnabled sets the Enabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GlobalNodePlan) SetEnabled(enabled *bool) {
-	g.Enabled = enabled
-	g.require(globalNodePlanFieldEnabled)
-}
-
-// SetEnterCondition sets the EnterCondition field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GlobalNodePlan) SetEnterCondition(enterCondition *string) {
-	g.EnterCondition = enterCondition
-	g.require(globalNodePlanFieldEnterCondition)
-}
-
-func (g *GlobalNodePlan) UnmarshalJSON(data []byte) error {
-	type unmarshaler GlobalNodePlan
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*g = GlobalNodePlan(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *g)
-	if err != nil {
-		return err
-	}
-	g.extraProperties = extraProperties
-	g.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (g *GlobalNodePlan) MarshalJSON() ([]byte, error) {
-	type embed GlobalNodePlan
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*g),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (g *GlobalNodePlan) String() string {
-	if g == nil {
-		return "<nil>"
-	}
-	if len(g.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(g); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", g)
-}
-
+// Knowledge-base model cost, including model, token usage, and amount.
 var (
 	knowledgeBaseCostFieldModel            = big.NewInt(1 << 0)
 	knowledgeBaseCostFieldPromptTokens     = big.NewInt(1 << 1)
@@ -10929,6 +9326,7 @@ func (k *KnowledgeBaseCost) String() string {
 	return fmt.Sprintf("%#v", k)
 }
 
+// Live monitoring data for a call, including attached monitor results and listening and control URLs.
 var (
 	monitorFieldMonitors   = big.NewInt(1 << 0)
 	monitorFieldListenUrl  = big.NewInt(1 << 1)
@@ -10936,6 +9334,7 @@ var (
 )
 
 type Monitor struct {
+	// Results produced by monitors attached to the call.
 	Monitors []*MonitorResult `json:"monitors,omitempty" url:"monitors,omitempty"`
 	// This is the URL where the assistant's calls can be listened to in real-time. To enable, set `assistant.monitorPlan.listenEnabled` to `true`.
 	ListenUrl *string `json:"listenUrl,omitempty" url:"listenUrl,omitempty"`
@@ -11047,14 +9446,17 @@ func (m *Monitor) String() string {
 	return fmt.Sprintf("%#v", m)
 }
 
+// Result of evaluating an attached monitor's filter for a call.
 var (
 	monitorResultFieldMonitorId    = big.NewInt(1 << 0)
 	monitorResultFieldFilterPassed = big.NewInt(1 << 1)
 )
 
 type MonitorResult struct {
-	MonitorId    string `json:"monitorId" url:"monitorId"`
-	FilterPassed bool   `json:"filterPassed" url:"filterPassed"`
+	// Unique identifier of the monitor that produced this result.
+	MonitorId string `json:"monitorId" url:"monitorId"`
+	// Whether the monitor's filter matched the call.
+	FilterPassed bool `json:"filterPassed" url:"filterPassed"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -11147,6 +9549,7 @@ func (m *MonitorResult) String() string {
 	return fmt.Sprintf("%#v", m)
 }
 
+// Result of the recording-consent flow, including consent type and the time consent was granted.
 var (
 	recordingConsentFieldType      = big.NewInt(1 << 0)
 	recordingConsentFieldGrantedAt = big.NewInt(1 << 1)
@@ -11154,7 +9557,7 @@ var (
 
 type RecordingConsent struct {
 	// This is the type of recording consent.
-	Type map[string]any `json:"type" url:"type"`
+	Type RecordingConsentType `json:"type" url:"type"`
 	// This is the date and time the recording consent was granted.
 	// If not specified, it means the recording consent was not granted.
 	GrantedAt *time.Time `json:"grantedAt,omitempty" url:"grantedAt,omitempty"`
@@ -11166,9 +9569,9 @@ type RecordingConsent struct {
 	rawJSON         json.RawMessage
 }
 
-func (r *RecordingConsent) GetType() map[string]any {
+func (r *RecordingConsent) GetType() RecordingConsentType {
 	if r == nil {
-		return nil
+		return ""
 	}
 	return r.Type
 }
@@ -11196,7 +9599,7 @@ func (r *RecordingConsent) require(field *big.Int) {
 
 // SetType sets the Type field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RecordingConsent) SetType(type_ map[string]any) {
+func (r *RecordingConsent) SetType(type_ RecordingConsentType) {
 	r.Type = type_
 	r.require(recordingConsentFieldType)
 }
@@ -11258,6 +9661,30 @@ func (r *RecordingConsent) String() string {
 	return fmt.Sprintf("%#v", r)
 }
 
+// This is the type of recording consent.
+type RecordingConsentType string
+
+const (
+	RecordingConsentTypeStayOnLine RecordingConsentType = "stay-on-line"
+	RecordingConsentTypeVerbal     RecordingConsentType = "verbal"
+)
+
+func NewRecordingConsentTypeFromString(s string) (RecordingConsentType, error) {
+	switch s {
+	case "stay-on-line":
+		return RecordingConsentTypeStayOnLine, nil
+	case "verbal":
+		return RecordingConsentTypeVerbal, nil
+	}
+	var t RecordingConsentType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RecordingConsentType) Ptr() *RecordingConsentType {
+	return &r
+}
+
+// Subscription concurrency limits and remaining concurrent call capacity.
 var (
 	subscriptionLimitsFieldConcurrencyBlocked       = big.NewInt(1 << 0)
 	subscriptionLimitsFieldConcurrencyLimit         = big.NewInt(1 << 1)
@@ -11267,7 +9694,7 @@ var (
 type SubscriptionLimits struct {
 	// True if this call was blocked by the Call Concurrency limit
 	ConcurrencyBlocked *bool `json:"concurrencyBlocked,omitempty" url:"concurrencyBlocked,omitempty"`
-	// Account Call Concurrency limit
+	// The total concurrent call limit for the subscription.
 	ConcurrencyLimit *float64 `json:"concurrencyLimit,omitempty" url:"concurrencyLimit,omitempty"`
 	// Incremental number of concurrent calls that will be allowed, including this call
 	RemainingConcurrentCalls *float64 `json:"remainingConcurrentCalls,omitempty" url:"remainingConcurrentCalls,omitempty"`
@@ -11378,23 +9805,21 @@ func (s *SubscriptionLimits) String() string {
 }
 
 var (
-	toolNodeFieldTool     = big.NewInt(1 << 0)
-	toolNodeFieldToolId   = big.NewInt(1 << 1)
-	toolNodeFieldName     = big.NewInt(1 << 2)
-	toolNodeFieldIsStart  = big.NewInt(1 << 3)
-	toolNodeFieldMetadata = big.NewInt(1 << 4)
+	telnyxTransportFieldConversationType = big.NewInt(1 << 0)
+	telnyxTransportFieldCallControlId    = big.NewInt(1 << 1)
+	telnyxTransportFieldCallLegId        = big.NewInt(1 << 2)
+	telnyxTransportFieldCallSessionId    = big.NewInt(1 << 3)
 )
 
-type ToolNode struct {
-	// This is the tool to call. To use an existing tool, send `toolId` instead.
-	Tool *ToolNodeTool `json:"tool,omitempty" url:"tool,omitempty"`
-	// This is the tool to call. To use a transient tool, send `tool` instead.
-	ToolId *string `json:"toolId,omitempty" url:"toolId,omitempty"`
-	Name   string  `json:"name" url:"name"`
-	// This is whether or not the node is the start of the workflow.
-	IsStart *bool `json:"isStart,omitempty" url:"isStart,omitempty"`
-	// This is for metadata you want to store on the task.
-	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
+type TelnyxTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *TelnyxTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This is the call control ID of the Telnyx call.
+	CallControlId *string `json:"callControlId,omitempty" url:"callControlId,omitempty"`
+	// This is the call leg ID of the Telnyx call.
+	CallLegId *string `json:"callLegId,omitempty" url:"callLegId,omitempty"`
+	// This is the call session ID of the Telnyx call.
+	CallSessionId *string `json:"callSessionId,omitempty" url:"callSessionId,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -11403,97 +9828,83 @@ type ToolNode struct {
 	rawJSON         json.RawMessage
 }
 
-func (t *ToolNode) GetTool() *ToolNodeTool {
+func (t *TelnyxTransport) GetConversationType() *TelnyxTransportConversationType {
 	if t == nil {
 		return nil
 	}
-	return t.Tool
+	return t.ConversationType
 }
 
-func (t *ToolNode) GetToolId() *string {
+func (t *TelnyxTransport) GetCallControlId() *string {
 	if t == nil {
 		return nil
 	}
-	return t.ToolId
+	return t.CallControlId
 }
 
-func (t *ToolNode) GetName() string {
-	if t == nil {
-		return ""
-	}
-	return t.Name
-}
-
-func (t *ToolNode) GetIsStart() *bool {
+func (t *TelnyxTransport) GetCallLegId() *string {
 	if t == nil {
 		return nil
 	}
-	return t.IsStart
+	return t.CallLegId
 }
 
-func (t *ToolNode) GetMetadata() map[string]any {
+func (t *TelnyxTransport) GetCallSessionId() *string {
 	if t == nil {
 		return nil
 	}
-	return t.Metadata
+	return t.CallSessionId
 }
 
-func (t *ToolNode) GetExtraProperties() map[string]interface{} {
+func (t *TelnyxTransport) GetExtraProperties() map[string]interface{} {
 	if t == nil {
 		return nil
 	}
 	return t.extraProperties
 }
 
-func (t *ToolNode) require(field *big.Int) {
+func (t *TelnyxTransport) require(field *big.Int) {
 	if t.explicitFields == nil {
 		t.explicitFields = big.NewInt(0)
 	}
 	t.explicitFields.Or(t.explicitFields, field)
 }
 
-// SetTool sets the Tool field and marks it as non-optional;
+// SetConversationType sets the ConversationType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *ToolNode) SetTool(tool *ToolNodeTool) {
-	t.Tool = tool
-	t.require(toolNodeFieldTool)
+func (t *TelnyxTransport) SetConversationType(conversationType *TelnyxTransportConversationType) {
+	t.ConversationType = conversationType
+	t.require(telnyxTransportFieldConversationType)
 }
 
-// SetToolId sets the ToolId field and marks it as non-optional;
+// SetCallControlId sets the CallControlId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *ToolNode) SetToolId(toolId *string) {
-	t.ToolId = toolId
-	t.require(toolNodeFieldToolId)
+func (t *TelnyxTransport) SetCallControlId(callControlId *string) {
+	t.CallControlId = callControlId
+	t.require(telnyxTransportFieldCallControlId)
 }
 
-// SetName sets the Name field and marks it as non-optional;
+// SetCallLegId sets the CallLegId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *ToolNode) SetName(name string) {
-	t.Name = name
-	t.require(toolNodeFieldName)
+func (t *TelnyxTransport) SetCallLegId(callLegId *string) {
+	t.CallLegId = callLegId
+	t.require(telnyxTransportFieldCallLegId)
 }
 
-// SetIsStart sets the IsStart field and marks it as non-optional;
+// SetCallSessionId sets the CallSessionId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (t *ToolNode) SetIsStart(isStart *bool) {
-	t.IsStart = isStart
-	t.require(toolNodeFieldIsStart)
+func (t *TelnyxTransport) SetCallSessionId(callSessionId *string) {
+	t.CallSessionId = callSessionId
+	t.require(telnyxTransportFieldCallSessionId)
 }
 
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (t *ToolNode) SetMetadata(metadata map[string]any) {
-	t.Metadata = metadata
-	t.require(toolNodeFieldMetadata)
-}
-
-func (t *ToolNode) UnmarshalJSON(data []byte) error {
-	type unmarshaler ToolNode
+func (t *TelnyxTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler TelnyxTransport
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*t = ToolNode(value)
+	*t = TelnyxTransport(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *t)
 	if err != nil {
 		return err
@@ -11503,8 +9914,8 @@ func (t *ToolNode) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (t *ToolNode) MarshalJSON() ([]byte, error) {
-	type embed ToolNode
+func (t *TelnyxTransport) MarshalJSON() ([]byte, error) {
+	type embed TelnyxTransport
 	var marshaler = struct {
 		embed
 	}{
@@ -11514,7 +9925,7 @@ func (t *ToolNode) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (t *ToolNode) String() string {
+func (t *TelnyxTransport) String() string {
 	if t == nil {
 		return "<nil>"
 	}
@@ -11529,628 +9940,27 @@ func (t *ToolNode) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
-// This is the tool to call. To use an existing tool, send `toolId` instead.
-type ToolNodeTool struct {
-	Type                                 string
-	ApiRequest                           *CreateApiRequestToolDto
-	Bash                                 *CreateBashToolDto
-	Code                                 *CreateCodeToolDto
-	Computer                             *CreateComputerToolDto
-	Dtmf                                 *CreateDtmfToolDto
-	EndCall                              *CreateEndCallToolDto
-	Function                             *CreateFunctionToolDto
-	GohighlevelCalendarAvailabilityCheck *CreateGoHighLevelCalendarAvailabilityToolDto
-	GohighlevelCalendarEventCreate       *CreateGoHighLevelCalendarEventCreateToolDto
-	GohighlevelContactCreate             *CreateGoHighLevelContactCreateToolDto
-	GohighlevelContactGet                *CreateGoHighLevelContactGetToolDto
-	GoogleCalendarAvailabilityCheck      *CreateGoogleCalendarCheckAvailabilityToolDto
-	GoogleCalendarEventCreate            *CreateGoogleCalendarCreateEventToolDto
-	GoogleSheetsRowAppend                *CreateGoogleSheetsRowAppendToolDto
-	Handoff                              *CreateHandoffToolDto
-	Mcp                                  *CreateMcpToolDto
-	Query                                *CreateQueryToolDto
-	SlackMessageSend                     *CreateSlackSendMessageToolDto
-	Sms                                  *CreateSmsToolDto
-	TextEditor                           *CreateTextEditorToolDto
-	TransferCall                         *CreateTransferCallToolDto
-	SipRequest                           *CreateSipRequestToolDto
-	Voicemail                            *CreateVoicemailToolDto
+// This is the conversation type of the call (ie, voice or chat).
+type TelnyxTransportConversationType string
+
+const (
+	TelnyxTransportConversationTypeVoice TelnyxTransportConversationType = "voice"
+)
+
+func NewTelnyxTransportConversationTypeFromString(s string) (TelnyxTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return TelnyxTransportConversationTypeVoice, nil
+	}
+	var t TelnyxTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (t *ToolNodeTool) GetType() string {
-	if t == nil {
-		return ""
-	}
-	return t.Type
+func (t TelnyxTransportConversationType) Ptr() *TelnyxTransportConversationType {
+	return &t
 }
 
-func (t *ToolNodeTool) GetApiRequest() *CreateApiRequestToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.ApiRequest
-}
-
-func (t *ToolNodeTool) GetBash() *CreateBashToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Bash
-}
-
-func (t *ToolNodeTool) GetCode() *CreateCodeToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Code
-}
-
-func (t *ToolNodeTool) GetComputer() *CreateComputerToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Computer
-}
-
-func (t *ToolNodeTool) GetDtmf() *CreateDtmfToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Dtmf
-}
-
-func (t *ToolNodeTool) GetEndCall() *CreateEndCallToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.EndCall
-}
-
-func (t *ToolNodeTool) GetFunction() *CreateFunctionToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Function
-}
-
-func (t *ToolNodeTool) GetGohighlevelCalendarAvailabilityCheck() *CreateGoHighLevelCalendarAvailabilityToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GohighlevelCalendarAvailabilityCheck
-}
-
-func (t *ToolNodeTool) GetGohighlevelCalendarEventCreate() *CreateGoHighLevelCalendarEventCreateToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GohighlevelCalendarEventCreate
-}
-
-func (t *ToolNodeTool) GetGohighlevelContactCreate() *CreateGoHighLevelContactCreateToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GohighlevelContactCreate
-}
-
-func (t *ToolNodeTool) GetGohighlevelContactGet() *CreateGoHighLevelContactGetToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GohighlevelContactGet
-}
-
-func (t *ToolNodeTool) GetGoogleCalendarAvailabilityCheck() *CreateGoogleCalendarCheckAvailabilityToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GoogleCalendarAvailabilityCheck
-}
-
-func (t *ToolNodeTool) GetGoogleCalendarEventCreate() *CreateGoogleCalendarCreateEventToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GoogleCalendarEventCreate
-}
-
-func (t *ToolNodeTool) GetGoogleSheetsRowAppend() *CreateGoogleSheetsRowAppendToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.GoogleSheetsRowAppend
-}
-
-func (t *ToolNodeTool) GetHandoff() *CreateHandoffToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Handoff
-}
-
-func (t *ToolNodeTool) GetMcp() *CreateMcpToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Mcp
-}
-
-func (t *ToolNodeTool) GetQuery() *CreateQueryToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Query
-}
-
-func (t *ToolNodeTool) GetSlackMessageSend() *CreateSlackSendMessageToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.SlackMessageSend
-}
-
-func (t *ToolNodeTool) GetSms() *CreateSmsToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Sms
-}
-
-func (t *ToolNodeTool) GetTextEditor() *CreateTextEditorToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.TextEditor
-}
-
-func (t *ToolNodeTool) GetTransferCall() *CreateTransferCallToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.TransferCall
-}
-
-func (t *ToolNodeTool) GetSipRequest() *CreateSipRequestToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.SipRequest
-}
-
-func (t *ToolNodeTool) GetVoicemail() *CreateVoicemailToolDto {
-	if t == nil {
-		return nil
-	}
-	return t.Voicemail
-}
-
-func (t *ToolNodeTool) UnmarshalJSON(data []byte) error {
-	var unmarshaler struct {
-		Type string `json:"type"`
-	}
-	if err := json.Unmarshal(data, &unmarshaler); err != nil {
-		return err
-	}
-	t.Type = unmarshaler.Type
-	if unmarshaler.Type == "" {
-		return fmt.Errorf("%T did not include discriminant type", t)
-	}
-	switch unmarshaler.Type {
-	case "apiRequest":
-		value := new(CreateApiRequestToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.ApiRequest = value
-	case "bash":
-		value := new(CreateBashToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Bash = value
-	case "code":
-		value := new(CreateCodeToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Code = value
-	case "computer":
-		value := new(CreateComputerToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Computer = value
-	case "dtmf":
-		value := new(CreateDtmfToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Dtmf = value
-	case "endCall":
-		value := new(CreateEndCallToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.EndCall = value
-	case "function":
-		value := new(CreateFunctionToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Function = value
-	case "gohighlevel.calendar.availability.check":
-		value := new(CreateGoHighLevelCalendarAvailabilityToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GohighlevelCalendarAvailabilityCheck = value
-	case "gohighlevel.calendar.event.create":
-		value := new(CreateGoHighLevelCalendarEventCreateToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GohighlevelCalendarEventCreate = value
-	case "gohighlevel.contact.create":
-		value := new(CreateGoHighLevelContactCreateToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GohighlevelContactCreate = value
-	case "gohighlevel.contact.get":
-		value := new(CreateGoHighLevelContactGetToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GohighlevelContactGet = value
-	case "google.calendar.availability.check":
-		value := new(CreateGoogleCalendarCheckAvailabilityToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GoogleCalendarAvailabilityCheck = value
-	case "google.calendar.event.create":
-		value := new(CreateGoogleCalendarCreateEventToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GoogleCalendarEventCreate = value
-	case "google.sheets.row.append":
-		value := new(CreateGoogleSheetsRowAppendToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.GoogleSheetsRowAppend = value
-	case "handoff":
-		value := new(CreateHandoffToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Handoff = value
-	case "mcp":
-		value := new(CreateMcpToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Mcp = value
-	case "query":
-		value := new(CreateQueryToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Query = value
-	case "slack.message.send":
-		value := new(CreateSlackSendMessageToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.SlackMessageSend = value
-	case "sms":
-		value := new(CreateSmsToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Sms = value
-	case "textEditor":
-		value := new(CreateTextEditorToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.TextEditor = value
-	case "transferCall":
-		value := new(CreateTransferCallToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.TransferCall = value
-	case "sipRequest":
-		value := new(CreateSipRequestToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.SipRequest = value
-	case "voicemail":
-		value := new(CreateVoicemailToolDto)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		t.Voicemail = value
-	}
-	return nil
-}
-
-func (t ToolNodeTool) MarshalJSON() ([]byte, error) {
-	if err := t.validate(); err != nil {
-		return nil, err
-	}
-	if t.ApiRequest != nil {
-		return internal.MarshalJSONWithExtraProperty(t.ApiRequest, "type", "apiRequest")
-	}
-	if t.Bash != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Bash, "type", "bash")
-	}
-	if t.Code != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Code, "type", "code")
-	}
-	if t.Computer != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Computer, "type", "computer")
-	}
-	if t.Dtmf != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Dtmf, "type", "dtmf")
-	}
-	if t.EndCall != nil {
-		return internal.MarshalJSONWithExtraProperty(t.EndCall, "type", "endCall")
-	}
-	if t.Function != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Function, "type", "function")
-	}
-	if t.GohighlevelCalendarAvailabilityCheck != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GohighlevelCalendarAvailabilityCheck, "type", "gohighlevel.calendar.availability.check")
-	}
-	if t.GohighlevelCalendarEventCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GohighlevelCalendarEventCreate, "type", "gohighlevel.calendar.event.create")
-	}
-	if t.GohighlevelContactCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GohighlevelContactCreate, "type", "gohighlevel.contact.create")
-	}
-	if t.GohighlevelContactGet != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GohighlevelContactGet, "type", "gohighlevel.contact.get")
-	}
-	if t.GoogleCalendarAvailabilityCheck != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GoogleCalendarAvailabilityCheck, "type", "google.calendar.availability.check")
-	}
-	if t.GoogleCalendarEventCreate != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GoogleCalendarEventCreate, "type", "google.calendar.event.create")
-	}
-	if t.GoogleSheetsRowAppend != nil {
-		return internal.MarshalJSONWithExtraProperty(t.GoogleSheetsRowAppend, "type", "google.sheets.row.append")
-	}
-	if t.Handoff != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Handoff, "type", "handoff")
-	}
-	if t.Mcp != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Mcp, "type", "mcp")
-	}
-	if t.Query != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Query, "type", "query")
-	}
-	if t.SlackMessageSend != nil {
-		return internal.MarshalJSONWithExtraProperty(t.SlackMessageSend, "type", "slack.message.send")
-	}
-	if t.Sms != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Sms, "type", "sms")
-	}
-	if t.TextEditor != nil {
-		return internal.MarshalJSONWithExtraProperty(t.TextEditor, "type", "textEditor")
-	}
-	if t.TransferCall != nil {
-		return internal.MarshalJSONWithExtraProperty(t.TransferCall, "type", "transferCall")
-	}
-	if t.SipRequest != nil {
-		return internal.MarshalJSONWithExtraProperty(t.SipRequest, "type", "sipRequest")
-	}
-	if t.Voicemail != nil {
-		return internal.MarshalJSONWithExtraProperty(t.Voicemail, "type", "voicemail")
-	}
-	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
-}
-
-type ToolNodeToolVisitor interface {
-	VisitApiRequest(*CreateApiRequestToolDto) error
-	VisitBash(*CreateBashToolDto) error
-	VisitCode(*CreateCodeToolDto) error
-	VisitComputer(*CreateComputerToolDto) error
-	VisitDtmf(*CreateDtmfToolDto) error
-	VisitEndCall(*CreateEndCallToolDto) error
-	VisitFunction(*CreateFunctionToolDto) error
-	VisitGohighlevelCalendarAvailabilityCheck(*CreateGoHighLevelCalendarAvailabilityToolDto) error
-	VisitGohighlevelCalendarEventCreate(*CreateGoHighLevelCalendarEventCreateToolDto) error
-	VisitGohighlevelContactCreate(*CreateGoHighLevelContactCreateToolDto) error
-	VisitGohighlevelContactGet(*CreateGoHighLevelContactGetToolDto) error
-	VisitGoogleCalendarAvailabilityCheck(*CreateGoogleCalendarCheckAvailabilityToolDto) error
-	VisitGoogleCalendarEventCreate(*CreateGoogleCalendarCreateEventToolDto) error
-	VisitGoogleSheetsRowAppend(*CreateGoogleSheetsRowAppendToolDto) error
-	VisitHandoff(*CreateHandoffToolDto) error
-	VisitMcp(*CreateMcpToolDto) error
-	VisitQuery(*CreateQueryToolDto) error
-	VisitSlackMessageSend(*CreateSlackSendMessageToolDto) error
-	VisitSms(*CreateSmsToolDto) error
-	VisitTextEditor(*CreateTextEditorToolDto) error
-	VisitTransferCall(*CreateTransferCallToolDto) error
-	VisitSipRequest(*CreateSipRequestToolDto) error
-	VisitVoicemail(*CreateVoicemailToolDto) error
-}
-
-func (t *ToolNodeTool) Accept(visitor ToolNodeToolVisitor) error {
-	if t.ApiRequest != nil {
-		return visitor.VisitApiRequest(t.ApiRequest)
-	}
-	if t.Bash != nil {
-		return visitor.VisitBash(t.Bash)
-	}
-	if t.Code != nil {
-		return visitor.VisitCode(t.Code)
-	}
-	if t.Computer != nil {
-		return visitor.VisitComputer(t.Computer)
-	}
-	if t.Dtmf != nil {
-		return visitor.VisitDtmf(t.Dtmf)
-	}
-	if t.EndCall != nil {
-		return visitor.VisitEndCall(t.EndCall)
-	}
-	if t.Function != nil {
-		return visitor.VisitFunction(t.Function)
-	}
-	if t.GohighlevelCalendarAvailabilityCheck != nil {
-		return visitor.VisitGohighlevelCalendarAvailabilityCheck(t.GohighlevelCalendarAvailabilityCheck)
-	}
-	if t.GohighlevelCalendarEventCreate != nil {
-		return visitor.VisitGohighlevelCalendarEventCreate(t.GohighlevelCalendarEventCreate)
-	}
-	if t.GohighlevelContactCreate != nil {
-		return visitor.VisitGohighlevelContactCreate(t.GohighlevelContactCreate)
-	}
-	if t.GohighlevelContactGet != nil {
-		return visitor.VisitGohighlevelContactGet(t.GohighlevelContactGet)
-	}
-	if t.GoogleCalendarAvailabilityCheck != nil {
-		return visitor.VisitGoogleCalendarAvailabilityCheck(t.GoogleCalendarAvailabilityCheck)
-	}
-	if t.GoogleCalendarEventCreate != nil {
-		return visitor.VisitGoogleCalendarEventCreate(t.GoogleCalendarEventCreate)
-	}
-	if t.GoogleSheetsRowAppend != nil {
-		return visitor.VisitGoogleSheetsRowAppend(t.GoogleSheetsRowAppend)
-	}
-	if t.Handoff != nil {
-		return visitor.VisitHandoff(t.Handoff)
-	}
-	if t.Mcp != nil {
-		return visitor.VisitMcp(t.Mcp)
-	}
-	if t.Query != nil {
-		return visitor.VisitQuery(t.Query)
-	}
-	if t.SlackMessageSend != nil {
-		return visitor.VisitSlackMessageSend(t.SlackMessageSend)
-	}
-	if t.Sms != nil {
-		return visitor.VisitSms(t.Sms)
-	}
-	if t.TextEditor != nil {
-		return visitor.VisitTextEditor(t.TextEditor)
-	}
-	if t.TransferCall != nil {
-		return visitor.VisitTransferCall(t.TransferCall)
-	}
-	if t.SipRequest != nil {
-		return visitor.VisitSipRequest(t.SipRequest)
-	}
-	if t.Voicemail != nil {
-		return visitor.VisitVoicemail(t.Voicemail)
-	}
-	return fmt.Errorf("type %T does not define a non-empty union type", t)
-}
-
-func (t *ToolNodeTool) validate() error {
-	if t == nil {
-		return fmt.Errorf("type %T is nil", t)
-	}
-	var fields []string
-	if t.ApiRequest != nil {
-		fields = append(fields, "apiRequest")
-	}
-	if t.Bash != nil {
-		fields = append(fields, "bash")
-	}
-	if t.Code != nil {
-		fields = append(fields, "code")
-	}
-	if t.Computer != nil {
-		fields = append(fields, "computer")
-	}
-	if t.Dtmf != nil {
-		fields = append(fields, "dtmf")
-	}
-	if t.EndCall != nil {
-		fields = append(fields, "endCall")
-	}
-	if t.Function != nil {
-		fields = append(fields, "function")
-	}
-	if t.GohighlevelCalendarAvailabilityCheck != nil {
-		fields = append(fields, "gohighlevel.calendar.availability.check")
-	}
-	if t.GohighlevelCalendarEventCreate != nil {
-		fields = append(fields, "gohighlevel.calendar.event.create")
-	}
-	if t.GohighlevelContactCreate != nil {
-		fields = append(fields, "gohighlevel.contact.create")
-	}
-	if t.GohighlevelContactGet != nil {
-		fields = append(fields, "gohighlevel.contact.get")
-	}
-	if t.GoogleCalendarAvailabilityCheck != nil {
-		fields = append(fields, "google.calendar.availability.check")
-	}
-	if t.GoogleCalendarEventCreate != nil {
-		fields = append(fields, "google.calendar.event.create")
-	}
-	if t.GoogleSheetsRowAppend != nil {
-		fields = append(fields, "google.sheets.row.append")
-	}
-	if t.Handoff != nil {
-		fields = append(fields, "handoff")
-	}
-	if t.Mcp != nil {
-		fields = append(fields, "mcp")
-	}
-	if t.Query != nil {
-		fields = append(fields, "query")
-	}
-	if t.SlackMessageSend != nil {
-		fields = append(fields, "slack.message.send")
-	}
-	if t.Sms != nil {
-		fields = append(fields, "sms")
-	}
-	if t.TextEditor != nil {
-		fields = append(fields, "textEditor")
-	}
-	if t.TransferCall != nil {
-		fields = append(fields, "transferCall")
-	}
-	if t.SipRequest != nil {
-		fields = append(fields, "sipRequest")
-	}
-	if t.Voicemail != nil {
-		fields = append(fields, "voicemail")
-	}
-	if len(fields) == 0 {
-		if t.Type != "" {
-			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", t, t.Type)
-		}
-		return fmt.Errorf("type %T is empty", t)
-	}
-	if len(fields) > 1 {
-		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", t, fields)
-	}
-	if t.Type != "" {
-		field := fields[0]
-		if t.Type != field {
-			return fmt.Errorf(
-				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
-				t,
-				t.Type,
-				t,
-			)
-		}
-	}
-	return nil
-}
-
+// Speech-to-text cost for a call, including transcriber, billable minutes, and amount.
 var (
 	transcriberCostFieldTranscriber = big.NewInt(1 << 0)
 	transcriberCostFieldMinutes     = big.NewInt(1 << 1)
@@ -12279,12 +10089,514 @@ func (t *TranscriberCost) String() string {
 }
 
 var (
+	transientTwilioPhoneNumberFieldFallbackDestination = big.NewInt(1 << 0)
+	transientTwilioPhoneNumberFieldHooks               = big.NewInt(1 << 1)
+	transientTwilioPhoneNumberFieldSmsEnabled          = big.NewInt(1 << 2)
+	transientTwilioPhoneNumberFieldName                = big.NewInt(1 << 3)
+	transientTwilioPhoneNumberFieldAssistantId         = big.NewInt(1 << 4)
+	transientTwilioPhoneNumberFieldWorkflowId          = big.NewInt(1 << 5)
+	transientTwilioPhoneNumberFieldSquadId             = big.NewInt(1 << 6)
+	transientTwilioPhoneNumberFieldServer              = big.NewInt(1 << 7)
+	transientTwilioPhoneNumberFieldTwilioPhoneNumber   = big.NewInt(1 << 8)
+	transientTwilioPhoneNumberFieldTwilioAccountSid    = big.NewInt(1 << 9)
+)
+
+type TransientTwilioPhoneNumber struct {
+	// This is the fallback destination an inbound call will be transferred to if:
+	// 1. `assistantId` is not set
+	// 2. `squadId` is not set
+	// 3. and, `assistant-request` message to the `serverUrl` fails
+	//
+	// If this is not set and above conditions are met, the inbound call is hung up with an error message.
+	FallbackDestination *TransientTwilioPhoneNumberFallbackDestination `json:"fallbackDestination,omitempty" url:"fallbackDestination,omitempty"`
+	// This is the hooks that will be used for incoming calls to this phone number.
+	Hooks []*TransientTwilioPhoneNumberHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
+	// Controls whether Vapi sets the messaging webhook URL on the Twilio number during import.
+	//
+	// If set to `false`, Vapi will not update the Twilio messaging URL, leaving it as is.
+	// If `true` or omitted (default), Vapi will configure both the voice and messaging URLs.
+	//
+	// @default true
+	SmsEnabled *bool `json:"smsEnabled,omitempty" url:"smsEnabled,omitempty"`
+	// This is the name of the phone number. This is just for your own reference.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// This is the assistant that will be used for incoming calls to this phone number.
+	//
+	// If neither `assistantId`, `squadId` nor `workflowId` is set, `assistant-request` will be sent to your Server URL. Check `ServerMessage` and `ServerMessageResponse` for the shape of the message and response that is expected.
+	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
+	// This is the workflow that will be used for incoming calls to this phone number.
+	//
+	// If neither `assistantId`, `squadId`, nor `workflowId` is set, `assistant-request` will be sent to your Server URL. Check `ServerMessage` and `ServerMessageResponse` for the shape of the message and response that is expected.
+	WorkflowId *string `json:"workflowId,omitempty" url:"workflowId,omitempty"`
+	// This is the squad that will be used for incoming calls to this phone number.
+	//
+	// If neither `assistantId`, `squadId`, nor `workflowId` is set, `assistant-request` will be sent to your Server URL. Check `ServerMessage` and `ServerMessageResponse` for the shape of the message and response that is expected.
+	SquadId *string `json:"squadId,omitempty" url:"squadId,omitempty"`
+	// This is where Vapi will send webhooks. You can find all webhooks available along with their shape in ServerMessage schema.
+	//
+	// The order of precedence is:
+	//
+	// 1. assistant.server
+	// 2. phoneNumber.server
+	// 3. org.server
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// These are the digits of the phone number you own on your Twilio.
+	TwilioPhoneNumber string `json:"twilioPhoneNumber" url:"twilioPhoneNumber"`
+	// This is your Twilio Account SID that will be used to handle this phone number.
+	TwilioAccountSid string `json:"twilioAccountSid" url:"twilioAccountSid"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (t *TransientTwilioPhoneNumber) GetFallbackDestination() *TransientTwilioPhoneNumberFallbackDestination {
+	if t == nil {
+		return nil
+	}
+	return t.FallbackDestination
+}
+
+func (t *TransientTwilioPhoneNumber) GetHooks() []*TransientTwilioPhoneNumberHooksItem {
+	if t == nil {
+		return nil
+	}
+	return t.Hooks
+}
+
+func (t *TransientTwilioPhoneNumber) GetSmsEnabled() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.SmsEnabled
+}
+
+func (t *TransientTwilioPhoneNumber) GetName() *string {
+	if t == nil {
+		return nil
+	}
+	return t.Name
+}
+
+func (t *TransientTwilioPhoneNumber) GetAssistantId() *string {
+	if t == nil {
+		return nil
+	}
+	return t.AssistantId
+}
+
+func (t *TransientTwilioPhoneNumber) GetWorkflowId() *string {
+	if t == nil {
+		return nil
+	}
+	return t.WorkflowId
+}
+
+func (t *TransientTwilioPhoneNumber) GetSquadId() *string {
+	if t == nil {
+		return nil
+	}
+	return t.SquadId
+}
+
+func (t *TransientTwilioPhoneNumber) GetServer() *Server {
+	if t == nil {
+		return nil
+	}
+	return t.Server
+}
+
+func (t *TransientTwilioPhoneNumber) GetTwilioPhoneNumber() string {
+	if t == nil {
+		return ""
+	}
+	return t.TwilioPhoneNumber
+}
+
+func (t *TransientTwilioPhoneNumber) GetTwilioAccountSid() string {
+	if t == nil {
+		return ""
+	}
+	return t.TwilioAccountSid
+}
+
+func (t *TransientTwilioPhoneNumber) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
+	return t.extraProperties
+}
+
+func (t *TransientTwilioPhoneNumber) require(field *big.Int) {
+	if t.explicitFields == nil {
+		t.explicitFields = big.NewInt(0)
+	}
+	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetFallbackDestination sets the FallbackDestination field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetFallbackDestination(fallbackDestination *TransientTwilioPhoneNumberFallbackDestination) {
+	t.FallbackDestination = fallbackDestination
+	t.require(transientTwilioPhoneNumberFieldFallbackDestination)
+}
+
+// SetHooks sets the Hooks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetHooks(hooks []*TransientTwilioPhoneNumberHooksItem) {
+	t.Hooks = hooks
+	t.require(transientTwilioPhoneNumberFieldHooks)
+}
+
+// SetSmsEnabled sets the SmsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetSmsEnabled(smsEnabled *bool) {
+	t.SmsEnabled = smsEnabled
+	t.require(transientTwilioPhoneNumberFieldSmsEnabled)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetName(name *string) {
+	t.Name = name
+	t.require(transientTwilioPhoneNumberFieldName)
+}
+
+// SetAssistantId sets the AssistantId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetAssistantId(assistantId *string) {
+	t.AssistantId = assistantId
+	t.require(transientTwilioPhoneNumberFieldAssistantId)
+}
+
+// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetWorkflowId(workflowId *string) {
+	t.WorkflowId = workflowId
+	t.require(transientTwilioPhoneNumberFieldWorkflowId)
+}
+
+// SetSquadId sets the SquadId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetSquadId(squadId *string) {
+	t.SquadId = squadId
+	t.require(transientTwilioPhoneNumberFieldSquadId)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetServer(server *Server) {
+	t.Server = server
+	t.require(transientTwilioPhoneNumberFieldServer)
+}
+
+// SetTwilioPhoneNumber sets the TwilioPhoneNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetTwilioPhoneNumber(twilioPhoneNumber string) {
+	t.TwilioPhoneNumber = twilioPhoneNumber
+	t.require(transientTwilioPhoneNumberFieldTwilioPhoneNumber)
+}
+
+// SetTwilioAccountSid sets the TwilioAccountSid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransientTwilioPhoneNumber) SetTwilioAccountSid(twilioAccountSid string) {
+	t.TwilioAccountSid = twilioAccountSid
+	t.require(transientTwilioPhoneNumberFieldTwilioAccountSid)
+}
+
+func (t *TransientTwilioPhoneNumber) UnmarshalJSON(data []byte) error {
+	type unmarshaler TransientTwilioPhoneNumber
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*t = TransientTwilioPhoneNumber(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *t)
+	if err != nil {
+		return err
+	}
+	t.extraProperties = extraProperties
+	t.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (t *TransientTwilioPhoneNumber) MarshalJSON() ([]byte, error) {
+	type embed TransientTwilioPhoneNumber
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*t),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (t *TransientTwilioPhoneNumber) String() string {
+	if t == nil {
+		return "<nil>"
+	}
+	if len(t.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(t); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", t)
+}
+
+// This is the fallback destination an inbound call will be transferred to if:
+// 1. `assistantId` is not set
+// 2. `squadId` is not set
+// 3. and, `assistant-request` message to the `serverUrl` fails
+//
+// If this is not set and above conditions are met, the inbound call is hung up with an error message.
+type TransientTwilioPhoneNumberFallbackDestination struct {
+	Type   string
+	Number *TransferDestinationNumber
+	Sip    *TransferDestinationSip
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) GetType() string {
+	if t == nil {
+		return ""
+	}
+	return t.Type
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) GetNumber() *TransferDestinationNumber {
+	if t == nil {
+		return nil
+	}
+	return t.Number
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) GetSip() *TransferDestinationSip {
+	if t == nil {
+		return nil
+	}
+	return t.Sip
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	t.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", t)
+	}
+	switch unmarshaler.Type {
+	case "number":
+		value := new(TransferDestinationNumber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Number = value
+	case "sip":
+		value := new(TransferDestinationSip)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.Sip = value
+	}
+	return nil
+}
+
+func (t TransientTwilioPhoneNumberFallbackDestination) MarshalJSON() ([]byte, error) {
+	if err := t.validate(); err != nil {
+		return nil, err
+	}
+	if t.Number != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Number, "type", "number")
+	}
+	if t.Sip != nil {
+		return internal.MarshalJSONWithExtraProperty(t.Sip, "type", "sip")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+type TransientTwilioPhoneNumberFallbackDestinationVisitor interface {
+	VisitNumber(*TransferDestinationNumber) error
+	VisitSip(*TransferDestinationSip) error
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) Accept(visitor TransientTwilioPhoneNumberFallbackDestinationVisitor) error {
+	if t.Number != nil {
+		return visitor.VisitNumber(t.Number)
+	}
+	if t.Sip != nil {
+		return visitor.VisitSip(t.Sip)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+func (t *TransientTwilioPhoneNumberFallbackDestination) validate() error {
+	if t == nil {
+		return fmt.Errorf("type %T is nil", t)
+	}
+	var fields []string
+	if t.Number != nil {
+		fields = append(fields, "number")
+	}
+	if t.Sip != nil {
+		fields = append(fields, "sip")
+	}
+	if len(fields) == 0 {
+		if t.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", t, t.Type)
+		}
+		return fmt.Errorf("type %T is empty", t)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", t, fields)
+	}
+	if t.Type != "" {
+		field := fields[0]
+		if t.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				t,
+				t.Type,
+				t,
+			)
+		}
+	}
+	return nil
+}
+
+type TransientTwilioPhoneNumberHooksItem struct {
+	On          string
+	CallRinging *PhoneNumberHookCallRinging
+	CallEnding  *PhoneNumberHookCallEnding
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) GetOn() string {
+	if t == nil {
+		return ""
+	}
+	return t.On
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) GetCallRinging() *PhoneNumberHookCallRinging {
+	if t == nil {
+		return nil
+	}
+	return t.CallRinging
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) GetCallEnding() *PhoneNumberHookCallEnding {
+	if t == nil {
+		return nil
+	}
+	return t.CallEnding
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		On string `json:"on"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	t.On = unmarshaler.On
+	if unmarshaler.On == "" {
+		return fmt.Errorf("%T did not include discriminant on", t)
+	}
+	switch unmarshaler.On {
+	case "call.ringing":
+		value := new(PhoneNumberHookCallRinging)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.CallRinging = value
+	case "call.ending":
+		value := new(PhoneNumberHookCallEnding)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		t.CallEnding = value
+	}
+	return nil
+}
+
+func (t TransientTwilioPhoneNumberHooksItem) MarshalJSON() ([]byte, error) {
+	if err := t.validate(); err != nil {
+		return nil, err
+	}
+	if t.CallRinging != nil {
+		return internal.MarshalJSONWithExtraProperty(t.CallRinging, "on", "call.ringing")
+	}
+	if t.CallEnding != nil {
+		return internal.MarshalJSONWithExtraProperty(t.CallEnding, "on", "call.ending")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+type TransientTwilioPhoneNumberHooksItemVisitor interface {
+	VisitCallRinging(*PhoneNumberHookCallRinging) error
+	VisitCallEnding(*PhoneNumberHookCallEnding) error
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) Accept(visitor TransientTwilioPhoneNumberHooksItemVisitor) error {
+	if t.CallRinging != nil {
+		return visitor.VisitCallRinging(t.CallRinging)
+	}
+	if t.CallEnding != nil {
+		return visitor.VisitCallEnding(t.CallEnding)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", t)
+}
+
+func (t *TransientTwilioPhoneNumberHooksItem) validate() error {
+	if t == nil {
+		return fmt.Errorf("type %T is nil", t)
+	}
+	var fields []string
+	if t.CallRinging != nil {
+		fields = append(fields, "call.ringing")
+	}
+	if t.CallEnding != nil {
+		fields = append(fields, "call.ending")
+	}
+	if len(fields) == 0 {
+		if t.On != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", t, t.On)
+		}
+		return fmt.Errorf("type %T is empty", t)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", t, fields)
+	}
+	if t.On != "" {
+		field := fields[0]
+		if t.On != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				t,
+				t.On,
+				t,
+			)
+		}
+	}
+	return nil
+}
+
+// Telephony transport cost for a call, including provider, billable minutes, and amount.
+var (
 	transportCostFieldProvider = big.NewInt(1 << 0)
 	transportCostFieldMinutes  = big.NewInt(1 << 1)
 	transportCostFieldCost     = big.NewInt(1 << 2)
 )
 
 type TransportCost struct {
+	// Telephony or transport provider that generated the cost.
 	Provider *TransportCostProvider `json:"provider,omitempty" url:"provider,omitempty"`
 	// This is the minutes of `transport` usage. This should match `call.endedAt` - `call.startedAt`.
 	Minutes float64 `json:"minutes" url:"minutes"`
@@ -12396,6 +10708,7 @@ func (t *TransportCost) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
+// Telephony or transport provider that generated the cost.
 type TransportCostProvider string
 
 const (
@@ -12430,6 +10743,181 @@ func (t TransportCostProvider) Ptr() *TransportCostProvider {
 	return &t
 }
 
+var (
+	twilioTransportFieldConversationType = big.NewInt(1 << 0)
+	twilioTransportFieldAccountSid       = big.NewInt(1 << 1)
+	twilioTransportFieldCallSid          = big.NewInt(1 << 2)
+	twilioTransportFieldCallToken        = big.NewInt(1 << 3)
+	twilioTransportFieldForwardedFrom    = big.NewInt(1 << 4)
+)
+
+type TwilioTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *TwilioTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This is the account SID of the Twilio account.
+	AccountSid *string `json:"accountSid,omitempty" url:"accountSid,omitempty"`
+	// This is the call SID of the Twilio call.
+	CallSid *string `json:"callSid,omitempty" url:"callSid,omitempty"`
+	// This is the call token of the Twilio call.
+	CallToken *string `json:"callToken,omitempty" url:"callToken,omitempty"`
+	// This is the phone number from which the call was forwarded.
+	// Undefined if the call was not forwarded.
+	ForwardedFrom *string `json:"forwardedFrom,omitempty" url:"forwardedFrom,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (t *TwilioTransport) GetConversationType() *TwilioTransportConversationType {
+	if t == nil {
+		return nil
+	}
+	return t.ConversationType
+}
+
+func (t *TwilioTransport) GetAccountSid() *string {
+	if t == nil {
+		return nil
+	}
+	return t.AccountSid
+}
+
+func (t *TwilioTransport) GetCallSid() *string {
+	if t == nil {
+		return nil
+	}
+	return t.CallSid
+}
+
+func (t *TwilioTransport) GetCallToken() *string {
+	if t == nil {
+		return nil
+	}
+	return t.CallToken
+}
+
+func (t *TwilioTransport) GetForwardedFrom() *string {
+	if t == nil {
+		return nil
+	}
+	return t.ForwardedFrom
+}
+
+func (t *TwilioTransport) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
+	return t.extraProperties
+}
+
+func (t *TwilioTransport) require(field *big.Int) {
+	if t.explicitFields == nil {
+		t.explicitFields = big.NewInt(0)
+	}
+	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetConversationType sets the ConversationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TwilioTransport) SetConversationType(conversationType *TwilioTransportConversationType) {
+	t.ConversationType = conversationType
+	t.require(twilioTransportFieldConversationType)
+}
+
+// SetAccountSid sets the AccountSid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TwilioTransport) SetAccountSid(accountSid *string) {
+	t.AccountSid = accountSid
+	t.require(twilioTransportFieldAccountSid)
+}
+
+// SetCallSid sets the CallSid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TwilioTransport) SetCallSid(callSid *string) {
+	t.CallSid = callSid
+	t.require(twilioTransportFieldCallSid)
+}
+
+// SetCallToken sets the CallToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TwilioTransport) SetCallToken(callToken *string) {
+	t.CallToken = callToken
+	t.require(twilioTransportFieldCallToken)
+}
+
+// SetForwardedFrom sets the ForwardedFrom field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TwilioTransport) SetForwardedFrom(forwardedFrom *string) {
+	t.ForwardedFrom = forwardedFrom
+	t.require(twilioTransportFieldForwardedFrom)
+}
+
+func (t *TwilioTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler TwilioTransport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*t = TwilioTransport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *t)
+	if err != nil {
+		return err
+	}
+	t.extraProperties = extraProperties
+	t.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (t *TwilioTransport) MarshalJSON() ([]byte, error) {
+	type embed TwilioTransport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*t),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, t.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (t *TwilioTransport) String() string {
+	if t == nil {
+		return "<nil>"
+	}
+	if len(t.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(t); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", t)
+}
+
+// This is the conversation type of the call (ie, voice or chat).
+type TwilioTransportConversationType string
+
+const (
+	TwilioTransportConversationTypeVoice TwilioTransportConversationType = "voice"
+)
+
+func NewTwilioTransportConversationTypeFromString(s string) (TwilioTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return TwilioTransportConversationTypeVoice, nil
+	}
+	var t TwilioTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (t TwilioTransportConversationType) Ptr() *TwilioTransportConversationType {
+	return &t
+}
+
+// Vapi platform cost for a call, including cost subtype, billable minutes, and amount.
 var (
 	vapiCostFieldSubType = big.NewInt(1 << 0)
 	vapiCostFieldMinutes = big.NewInt(1 << 1)
@@ -12573,6 +11061,476 @@ func (v VapiCostSubType) Ptr() *VapiCostSubType {
 }
 
 var (
+	vapiSipTransportFieldConversationType = big.NewInt(1 << 0)
+	vapiSipTransportFieldDialTimeout      = big.NewInt(1 << 1)
+	vapiSipTransportFieldSbcCallSid       = big.NewInt(1 << 2)
+	vapiSipTransportFieldCallSid          = big.NewInt(1 << 3)
+)
+
+type VapiSipTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *VapiSipTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This sets the timeout for outbound dial operations in seconds. This is the duration the call will ring before timing out.
+	//
+	// @default 60
+	DialTimeout *float64 `json:"dialTimeout,omitempty" url:"dialTimeout,omitempty"`
+	// This is the call SID of the Vapi SIP call.
+	SbcCallSid *string `json:"sbcCallSid,omitempty" url:"sbcCallSid,omitempty"`
+	// This is the call ID of the Vapi SIP call.
+	CallSid *string `json:"callSid,omitempty" url:"callSid,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VapiSipTransport) GetConversationType() *VapiSipTransportConversationType {
+	if v == nil {
+		return nil
+	}
+	return v.ConversationType
+}
+
+func (v *VapiSipTransport) GetDialTimeout() *float64 {
+	if v == nil {
+		return nil
+	}
+	return v.DialTimeout
+}
+
+func (v *VapiSipTransport) GetSbcCallSid() *string {
+	if v == nil {
+		return nil
+	}
+	return v.SbcCallSid
+}
+
+func (v *VapiSipTransport) GetCallSid() *string {
+	if v == nil {
+		return nil
+	}
+	return v.CallSid
+}
+
+func (v *VapiSipTransport) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VapiSipTransport) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetConversationType sets the ConversationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiSipTransport) SetConversationType(conversationType *VapiSipTransportConversationType) {
+	v.ConversationType = conversationType
+	v.require(vapiSipTransportFieldConversationType)
+}
+
+// SetDialTimeout sets the DialTimeout field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiSipTransport) SetDialTimeout(dialTimeout *float64) {
+	v.DialTimeout = dialTimeout
+	v.require(vapiSipTransportFieldDialTimeout)
+}
+
+// SetSbcCallSid sets the SbcCallSid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiSipTransport) SetSbcCallSid(sbcCallSid *string) {
+	v.SbcCallSid = sbcCallSid
+	v.require(vapiSipTransportFieldSbcCallSid)
+}
+
+// SetCallSid sets the CallSid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiSipTransport) SetCallSid(callSid *string) {
+	v.CallSid = callSid
+	v.require(vapiSipTransportFieldCallSid)
+}
+
+func (v *VapiSipTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler VapiSipTransport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VapiSipTransport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VapiSipTransport) MarshalJSON() ([]byte, error) {
+	type embed VapiSipTransport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VapiSipTransport) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+// This is the conversation type of the call (ie, voice or chat).
+type VapiSipTransportConversationType string
+
+const (
+	VapiSipTransportConversationTypeVoice VapiSipTransportConversationType = "voice"
+)
+
+func NewVapiSipTransportConversationTypeFromString(s string) (VapiSipTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return VapiSipTransportConversationTypeVoice, nil
+	}
+	var t VapiSipTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (v VapiSipTransportConversationType) Ptr() *VapiSipTransportConversationType {
+	return &v
+}
+
+var (
+	vapiWebCallTransportFieldConversationType             = big.NewInt(1 << 0)
+	vapiWebCallTransportFieldRoomDeleteOnUserLeaveEnabled = big.NewInt(1 << 1)
+	vapiWebCallTransportFieldCallToken                    = big.NewInt(1 << 2)
+	vapiWebCallTransportFieldCallUrl                      = big.NewInt(1 << 3)
+	vapiWebCallTransportFieldCallSipUri                   = big.NewInt(1 << 4)
+)
+
+type VapiWebCallTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *VapiWebCallTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This determines whether the daily room will be deleted and all participants will be kicked once the user leaves the room.
+	// If set to `false`, the room will be kept alive even after the user leaves, allowing clients to reconnect to the same room.
+	// If set to `true`, the room will be deleted and reconnection will not be allowed.
+	//
+	// Defaults to `true`.
+	RoomDeleteOnUserLeaveEnabled *bool `json:"roomDeleteOnUserLeaveEnabled,omitempty" url:"roomDeleteOnUserLeaveEnabled,omitempty"`
+	// This is the meeting token the web client should join the call with.
+	// When video recording is enabled, joining with this token starts the cloud
+	// recording automatically server-side, which is more reliable than the
+	// client starting it after joining. Set by the server; only present when
+	// video recording is enabled.
+	//
+	// With `videoRecordingStartMode: 'server'`, joining with the token doesn't
+	// start the recording: Vapi starts it once the user joins, and the client
+	// must not start it either.
+	CallToken *string `json:"callToken,omitempty" url:"callToken,omitempty"`
+	// This is the URL of the web call.
+	CallUrl *string `json:"callUrl,omitempty" url:"callUrl,omitempty"`
+	// This is the SIP URI of the web call.
+	CallSipUri *string `json:"callSipUri,omitempty" url:"callSipUri,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VapiWebCallTransport) GetConversationType() *VapiWebCallTransportConversationType {
+	if v == nil {
+		return nil
+	}
+	return v.ConversationType
+}
+
+func (v *VapiWebCallTransport) GetRoomDeleteOnUserLeaveEnabled() *bool {
+	if v == nil {
+		return nil
+	}
+	return v.RoomDeleteOnUserLeaveEnabled
+}
+
+func (v *VapiWebCallTransport) GetCallToken() *string {
+	if v == nil {
+		return nil
+	}
+	return v.CallToken
+}
+
+func (v *VapiWebCallTransport) GetCallUrl() *string {
+	if v == nil {
+		return nil
+	}
+	return v.CallUrl
+}
+
+func (v *VapiWebCallTransport) GetCallSipUri() *string {
+	if v == nil {
+		return nil
+	}
+	return v.CallSipUri
+}
+
+func (v *VapiWebCallTransport) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VapiWebCallTransport) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetConversationType sets the ConversationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebCallTransport) SetConversationType(conversationType *VapiWebCallTransportConversationType) {
+	v.ConversationType = conversationType
+	v.require(vapiWebCallTransportFieldConversationType)
+}
+
+// SetRoomDeleteOnUserLeaveEnabled sets the RoomDeleteOnUserLeaveEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebCallTransport) SetRoomDeleteOnUserLeaveEnabled(roomDeleteOnUserLeaveEnabled *bool) {
+	v.RoomDeleteOnUserLeaveEnabled = roomDeleteOnUserLeaveEnabled
+	v.require(vapiWebCallTransportFieldRoomDeleteOnUserLeaveEnabled)
+}
+
+// SetCallToken sets the CallToken field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebCallTransport) SetCallToken(callToken *string) {
+	v.CallToken = callToken
+	v.require(vapiWebCallTransportFieldCallToken)
+}
+
+// SetCallUrl sets the CallUrl field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebCallTransport) SetCallUrl(callUrl *string) {
+	v.CallUrl = callUrl
+	v.require(vapiWebCallTransportFieldCallUrl)
+}
+
+// SetCallSipUri sets the CallSipUri field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebCallTransport) SetCallSipUri(callSipUri *string) {
+	v.CallSipUri = callSipUri
+	v.require(vapiWebCallTransportFieldCallSipUri)
+}
+
+func (v *VapiWebCallTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler VapiWebCallTransport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VapiWebCallTransport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VapiWebCallTransport) MarshalJSON() ([]byte, error) {
+	type embed VapiWebCallTransport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VapiWebCallTransport) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+// This is the conversation type of the call (ie, voice or chat).
+type VapiWebCallTransportConversationType string
+
+const (
+	VapiWebCallTransportConversationTypeVoice VapiWebCallTransportConversationType = "voice"
+)
+
+func NewVapiWebCallTransportConversationTypeFromString(s string) (VapiWebCallTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return VapiWebCallTransportConversationTypeVoice, nil
+	}
+	var t VapiWebCallTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (v VapiWebCallTransportConversationType) Ptr() *VapiWebCallTransportConversationType {
+	return &v
+}
+
+var (
+	vapiWebsocketTransportFieldConversationType = big.NewInt(1 << 0)
+	vapiWebsocketTransportFieldAudioFormat      = big.NewInt(1 << 1)
+)
+
+type VapiWebsocketTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *VapiWebsocketTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This is the audio format of the call. Defaults to 16KHz raw pcm_s16le.
+	//
+	// For GPT-Live calls using Vapi's custom WebSocket transport, explicitly set
+	// `{ format: pcm_s16le, sampleRate: 24000 }`. This requirement is specific
+	// to Vapi's WebSocket transport and does not apply to phone or web calls.
+	AudioFormat *AudioFormat `json:"audioFormat,omitempty" url:"audioFormat,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VapiWebsocketTransport) GetConversationType() *VapiWebsocketTransportConversationType {
+	if v == nil {
+		return nil
+	}
+	return v.ConversationType
+}
+
+func (v *VapiWebsocketTransport) GetAudioFormat() *AudioFormat {
+	if v == nil {
+		return nil
+	}
+	return v.AudioFormat
+}
+
+func (v *VapiWebsocketTransport) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VapiWebsocketTransport) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetConversationType sets the ConversationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebsocketTransport) SetConversationType(conversationType *VapiWebsocketTransportConversationType) {
+	v.ConversationType = conversationType
+	v.require(vapiWebsocketTransportFieldConversationType)
+}
+
+// SetAudioFormat sets the AudioFormat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiWebsocketTransport) SetAudioFormat(audioFormat *AudioFormat) {
+	v.AudioFormat = audioFormat
+	v.require(vapiWebsocketTransportFieldAudioFormat)
+}
+
+func (v *VapiWebsocketTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler VapiWebsocketTransport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VapiWebsocketTransport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VapiWebsocketTransport) MarshalJSON() ([]byte, error) {
+	type embed VapiWebsocketTransport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VapiWebsocketTransport) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+// This is the conversation type of the call (ie, voice or chat).
+type VapiWebsocketTransportConversationType string
+
+const (
+	VapiWebsocketTransportConversationTypeVoice VapiWebsocketTransportConversationType = "voice"
+)
+
+func NewVapiWebsocketTransportConversationTypeFromString(s string) (VapiWebsocketTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return VapiWebsocketTransportConversationTypeVoice, nil
+	}
+	var t VapiWebsocketTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (v VapiWebsocketTransportConversationType) Ptr() *VapiWebsocketTransportConversationType {
+	return &v
+}
+
+// Voice-synthesis cost for a call, including voice, character usage, and amount.
+var (
 	voiceCostFieldVoice      = big.NewInt(1 << 0)
 	voiceCostFieldCharacters = big.NewInt(1 << 1)
 	voiceCostFieldCost       = big.NewInt(1 << 2)
@@ -12699,6 +11657,7 @@ func (v *VoiceCost) String() string {
 	return fmt.Sprintf("%#v", v)
 }
 
+// Voicemail-detection model cost, including provider, model, multimodal token usage, and amount.
 var (
 	voicemailDetectionCostFieldModel                 = big.NewInt(1 << 0)
 	voicemailDetectionCostFieldProvider              = big.NewInt(1 << 1)
@@ -12916,6 +11875,146 @@ func (v VoicemailDetectionCostProvider) Ptr() *VoicemailDetectionCostProvider {
 }
 
 var (
+	vonageTransportFieldConversationType = big.NewInt(1 << 0)
+	vonageTransportFieldConversationUuid = big.NewInt(1 << 1)
+	vonageTransportFieldCallUuid         = big.NewInt(1 << 2)
+)
+
+type VonageTransport struct {
+	// This is the conversation type of the call (ie, voice or chat).
+	ConversationType *VonageTransportConversationType `json:"conversationType,omitempty" url:"conversationType,omitempty"`
+	// This is the conversation UUID of the Vonage call.
+	ConversationUuid *string `json:"conversationUUID,omitempty" url:"conversationUUID,omitempty"`
+	// This is the call ID of the Vonage call.
+	CallUuid *string `json:"callUUID,omitempty" url:"callUUID,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VonageTransport) GetConversationType() *VonageTransportConversationType {
+	if v == nil {
+		return nil
+	}
+	return v.ConversationType
+}
+
+func (v *VonageTransport) GetConversationUuid() *string {
+	if v == nil {
+		return nil
+	}
+	return v.ConversationUuid
+}
+
+func (v *VonageTransport) GetCallUuid() *string {
+	if v == nil {
+		return nil
+	}
+	return v.CallUuid
+}
+
+func (v *VonageTransport) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VonageTransport) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetConversationType sets the ConversationType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VonageTransport) SetConversationType(conversationType *VonageTransportConversationType) {
+	v.ConversationType = conversationType
+	v.require(vonageTransportFieldConversationType)
+}
+
+// SetConversationUuid sets the ConversationUuid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VonageTransport) SetConversationUuid(conversationUuid *string) {
+	v.ConversationUuid = conversationUuid
+	v.require(vonageTransportFieldConversationUuid)
+}
+
+// SetCallUuid sets the CallUuid field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VonageTransport) SetCallUuid(callUuid *string) {
+	v.CallUuid = callUuid
+	v.require(vonageTransportFieldCallUuid)
+}
+
+func (v *VonageTransport) UnmarshalJSON(data []byte) error {
+	type unmarshaler VonageTransport
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VonageTransport(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VonageTransport) MarshalJSON() ([]byte, error) {
+	type embed VonageTransport
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VonageTransport) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+// This is the conversation type of the call (ie, voice or chat).
+type VonageTransportConversationType string
+
+const (
+	VonageTransportConversationTypeVoice VonageTransportConversationType = "voice"
+)
+
+func NewVonageTransportConversationTypeFromString(s string) (VonageTransportConversationType, error) {
+	switch s {
+	case "voice":
+		return VonageTransportConversationTypeVoice, nil
+	}
+	var t VonageTransportConversationType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (v VonageTransportConversationType) Ptr() *VonageTransportConversationType {
+	return &v
+}
+
+// Per-call overrides for values used in workflow template variables.
+var (
 	workflowOverridesFieldVariableValues = big.NewInt(1 << 0)
 )
 
@@ -13007,6 +12106,220 @@ func (w *WorkflowOverrides) String() string {
 	return fmt.Sprintf("%#v", w)
 }
 
+// This is the transport of the call.
+type CreateCallDtoTransport struct {
+	Provider      string
+	VapiWebsocket *VapiWebsocketTransport
+	Vonage        *VonageTransport
+	Twilio        *TwilioTransport
+	VapiSip       *VapiSipTransport
+	Telnyx        *TelnyxTransport
+	Daily         *VapiWebCallTransport
+}
+
+func (c *CreateCallDtoTransport) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CreateCallDtoTransport) GetVapiWebsocket() *VapiWebsocketTransport {
+	if c == nil {
+		return nil
+	}
+	return c.VapiWebsocket
+}
+
+func (c *CreateCallDtoTransport) GetVonage() *VonageTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Vonage
+}
+
+func (c *CreateCallDtoTransport) GetTwilio() *TwilioTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Twilio
+}
+
+func (c *CreateCallDtoTransport) GetVapiSip() *VapiSipTransport {
+	if c == nil {
+		return nil
+	}
+	return c.VapiSip
+}
+
+func (c *CreateCallDtoTransport) GetTelnyx() *TelnyxTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Telnyx
+}
+
+func (c *CreateCallDtoTransport) GetDaily() *VapiWebCallTransport {
+	if c == nil {
+		return nil
+	}
+	return c.Daily
+}
+
+func (c *CreateCallDtoTransport) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "vapi.websocket":
+		value := new(VapiWebsocketTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.VapiWebsocket = value
+	case "vonage":
+		value := new(VonageTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vonage = value
+	case "twilio":
+		value := new(TwilioTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Twilio = value
+	case "vapi.sip":
+		value := new(VapiSipTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.VapiSip = value
+	case "telnyx":
+		value := new(TelnyxTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Telnyx = value
+	case "daily":
+		value := new(VapiWebCallTransport)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Daily = value
+	}
+	return nil
+}
+
+func (c CreateCallDtoTransport) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.VapiWebsocket != nil {
+		return internal.MarshalJSONWithExtraProperty(c.VapiWebsocket, "provider", "vapi.websocket")
+	}
+	if c.Vonage != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vonage, "provider", "vonage")
+	}
+	if c.Twilio != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Twilio, "provider", "twilio")
+	}
+	if c.VapiSip != nil {
+		return internal.MarshalJSONWithExtraProperty(c.VapiSip, "provider", "vapi.sip")
+	}
+	if c.Telnyx != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Telnyx, "provider", "telnyx")
+	}
+	if c.Daily != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Daily, "provider", "daily")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateCallDtoTransportVisitor interface {
+	VisitVapiWebsocket(*VapiWebsocketTransport) error
+	VisitVonage(*VonageTransport) error
+	VisitTwilio(*TwilioTransport) error
+	VisitVapiSip(*VapiSipTransport) error
+	VisitTelnyx(*TelnyxTransport) error
+	VisitDaily(*VapiWebCallTransport) error
+}
+
+func (c *CreateCallDtoTransport) Accept(visitor CreateCallDtoTransportVisitor) error {
+	if c.VapiWebsocket != nil {
+		return visitor.VisitVapiWebsocket(c.VapiWebsocket)
+	}
+	if c.Vonage != nil {
+		return visitor.VisitVonage(c.Vonage)
+	}
+	if c.Twilio != nil {
+		return visitor.VisitTwilio(c.Twilio)
+	}
+	if c.VapiSip != nil {
+		return visitor.VisitVapiSip(c.VapiSip)
+	}
+	if c.Telnyx != nil {
+		return visitor.VisitTelnyx(c.Telnyx)
+	}
+	if c.Daily != nil {
+		return visitor.VisitDaily(c.Daily)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateCallDtoTransport) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.VapiWebsocket != nil {
+		fields = append(fields, "vapi.websocket")
+	}
+	if c.Vonage != nil {
+		fields = append(fields, "vonage")
+	}
+	if c.Twilio != nil {
+		fields = append(fields, "twilio")
+	}
+	if c.VapiSip != nil {
+		fields = append(fields, "vapi.sip")
+	}
+	if c.Telnyx != nil {
+		fields = append(fields, "telnyx")
+	}
+	if c.Daily != nil {
+		fields = append(fields, "daily")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
 type CreateCallsResponse struct {
 	Call              *Call
 	CallBatchResponse *CallBatchResponse
@@ -13075,6 +12388,7 @@ var (
 )
 
 type UpdateCallDto struct {
+	// The unique identifier of the call.
 	Id string `json:"-" url:"-"`
 	// This is the name of the call. This is just for your own reference.
 	Name *string `json:"name,omitempty" url:"-"`
