@@ -80,6 +80,14 @@ func TestSettersEvalControllerGetPaginatedRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &EvalControllerGetPaginatedRequest{}
+		var fernTestValueSortBy *EvalControllerGetPaginatedRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &EvalControllerGetPaginatedRequest{}
 		var fernTestValueLimit *float64
@@ -225,6 +233,37 @@ func TestSettersMarkExplicitEvalControllerGetPaginatedRequest(t *testing.T) {
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalControllerGetPaginatedRequest{}
+		var fernTestValueSortBy *EvalControllerGetPaginatedRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -575,27 +614,27 @@ func TestSettersMarkExplicitEvalControllerGetRunRequest(t *testing.T) {
 }
 
 func TestSettersEvalControllerGetRunsPaginatedRequest(t *testing.T) {
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSortBy *EvalControllerGetRunsPaginatedRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSearch", func(t *testing.T) {
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSearch *string
+		obj.SetSearch(fernTestValueSearch)
+		assert.Equal(t, fernTestValueSearch, obj.Search)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetId", func(t *testing.T) {
 		obj := &EvalControllerGetRunsPaginatedRequest{}
 		var fernTestValueId *string
 		obj.SetId(fernTestValueId)
 		assert.Equal(t, fernTestValueId, obj.Id)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetPage", func(t *testing.T) {
-		obj := &EvalControllerGetRunsPaginatedRequest{}
-		var fernTestValuePage *float64
-		obj.SetPage(fernTestValuePage)
-		assert.Equal(t, fernTestValuePage, obj.Page)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSortOrder", func(t *testing.T) {
-		obj := &EvalControllerGetRunsPaginatedRequest{}
-		var fernTestValueSortOrder *EvalControllerGetRunsPaginatedRequestSortOrder
-		obj.SetSortOrder(fernTestValueSortOrder)
-		assert.Equal(t, fernTestValueSortOrder, obj.SortOrder)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -671,9 +710,87 @@ func TestSettersEvalControllerGetRunsPaginatedRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPage", func(t *testing.T) {
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValuePage *float64
+		obj.SetPage(fernTestValuePage)
+		assert.Equal(t, fernTestValuePage, obj.Page)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSortOrder", func(t *testing.T) {
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSortOrder *EvalControllerGetRunsPaginatedRequestSortOrder
+		obj.SetSortOrder(fernTestValueSortOrder)
+		assert.Equal(t, fernTestValueSortOrder, obj.SortOrder)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitEvalControllerGetRunsPaginatedRequest(t *testing.T) {
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSortBy *EvalControllerGetRunsPaginatedRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSearch_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSearch *string
+
+		// Act
+		obj.SetSearch(fernTestValueSearch)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetId_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -682,68 +799,6 @@ func TestSettersMarkExplicitEvalControllerGetRunsPaginatedRequest(t *testing.T) 
 
 		// Act
 		obj.SetId(fernTestValueId)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetPage_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &EvalControllerGetRunsPaginatedRequest{}
-		var fernTestValuePage *float64
-
-		// Act
-		obj.SetPage(fernTestValuePage)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSortOrder_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &EvalControllerGetRunsPaginatedRequest{}
-		var fernTestValueSortOrder *EvalControllerGetRunsPaginatedRequestSortOrder
-
-		// Act
-		obj.SetSortOrder(fernTestValueSortOrder)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1023,6 +1078,68 @@ func TestSettersMarkExplicitEvalControllerGetRunsPaginatedRequest(t *testing.T) 
 
 		// Act
 		obj.SetUpdatedAtLe(fernTestValueUpdatedAtLe)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValuePage *float64
+
+		// Act
+		obj.SetPage(fernTestValuePage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalControllerGetRunsPaginatedRequest{}
+		var fernTestValueSortOrder *EvalControllerGetRunsPaginatedRequestSortOrder
+
+		// Act
+		obj.SetSortOrder(fernTestValueSortOrder)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4657,6 +4774,14 @@ func TestSettersEvalAnthropicModel(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetReasoningEffort", func(t *testing.T) {
+		obj := &EvalAnthropicModel{}
+		var fernTestValueReasoningEffort *EvalAnthropicModelReasoningEffort
+		obj.SetReasoningEffort(fernTestValueReasoningEffort)
+		assert.Equal(t, fernTestValueReasoningEffort, obj.ReasoningEffort)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetThinking", func(t *testing.T) {
 		obj := &EvalAnthropicModel{}
 		var fernTestValueThinking *AnthropicThinkingConfig
@@ -4713,6 +4838,39 @@ func TestGettersEvalAnthropicModel(t *testing.T) {
 			}
 		}()
 		_ = obj.GetModel() // Should return zero value
+	})
+
+	t.Run("GetReasoningEffort", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalAnthropicModel{}
+		var expected *EvalAnthropicModelReasoningEffort
+		obj.ReasoningEffort = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReasoningEffort(), "getter should return the property value")
+	})
+
+	t.Run("GetReasoningEffort_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalAnthropicModel{}
+		obj.ReasoningEffort = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReasoningEffort(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReasoningEffort_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EvalAnthropicModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReasoningEffort() // Should return zero value
 	})
 
 	t.Run("GetThinking", func(t *testing.T) {
@@ -4858,6 +5016,37 @@ func TestSettersMarkExplicitEvalAnthropicModel(t *testing.T) {
 
 		// Act
 		obj.SetModel(fernTestValueModel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetReasoningEffort_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EvalAnthropicModel{}
+		var fernTestValueReasoningEffort *EvalAnthropicModelReasoningEffort
+
+		// Act
+		obj.SetReasoningEffort(fernTestValueReasoningEffort)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -8100,7 +8289,7 @@ func TestGettersEvalRunTarget(t *testing.T) {
 func TestSettersEvalRunTargetAssistant(t *testing.T) {
 	t.Run("SetAssistant", func(t *testing.T) {
 		obj := &EvalRunTargetAssistant{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 		obj.SetAssistant(fernTestValueAssistant)
 		assert.Equal(t, fernTestValueAssistant, obj.Assistant)
 		assert.NotNil(t, obj.explicitFields)
@@ -8129,7 +8318,7 @@ func TestGettersEvalRunTargetAssistant(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EvalRunTargetAssistant{}
-		var expected *CreateAssistantDto
+		var expected *TransientAssistantDto
 		obj.Assistant = expected
 
 		// Act & Assert
@@ -8231,7 +8420,7 @@ func TestSettersMarkExplicitEvalRunTargetAssistant(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EvalRunTargetAssistant{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 
 		// Act
 		obj.SetAssistant(fernTestValueAssistant)
@@ -10257,11 +10446,32 @@ func TestEnumEvalAnthropicModelModel(t *testing.T) {
 		assert.Equal(t, EvalAnthropicModelModel("claude-sonnet-4-6"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_claude_sonnet_5", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelModelFromString("claude-sonnet-5")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelModel("claude-sonnet-5"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_claude_sonnet_5_5", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelModelFromString("claude-sonnet-5-5")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelModel("claude-sonnet-5-5"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_claude_haiku_4_5_20251001", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEvalAnthropicModelModelFromString("claude-haiku-4-5-20251001")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, EvalAnthropicModelModel("claude-haiku-4-5-20251001"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_claude_haiku_5_5", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelModelFromString("claude-haiku-5-5")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelModel("claude-haiku-5-5"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -10271,6 +10481,99 @@ func TestEnumEvalAnthropicModelModel(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewEvalAnthropicModelModelFromString("claude-3-opus-20240229")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEvalAnthropicModelReasoningEffort(t *testing.T) {
+	t.Run("NewFromString_none", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("none")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("none"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_low", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("low")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("low"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_medium", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("medium")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("medium"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_high", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("high")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("high"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_xhigh", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("xhigh")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("xhigh"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_max", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("max")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalAnthropicModelReasoningEffort("max"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEvalAnthropicModelReasoningEffortFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEvalAnthropicModelReasoningEffortFromString("none")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEvalControllerGetPaginatedRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalControllerGetPaginatedRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalControllerGetPaginatedRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalControllerGetPaginatedRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalControllerGetPaginatedRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalControllerGetPaginatedRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalControllerGetPaginatedRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEvalControllerGetPaginatedRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEvalControllerGetPaginatedRequestSortByFromString("createdAt")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -10300,6 +10603,28 @@ func TestEnumEvalControllerGetPaginatedRequestSortOrder(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewEvalControllerGetPaginatedRequestSortOrderFromString("ASC")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEvalControllerGetRunsPaginatedRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalControllerGetRunsPaginatedRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalControllerGetRunsPaginatedRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEvalControllerGetRunsPaginatedRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEvalControllerGetRunsPaginatedRequestSortByFromString("createdAt")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -10337,6 +10662,27 @@ func TestEnumEvalControllerGetRunsPaginatedRequestSortOrder(t *testing.T) {
 }
 
 func TestEnumEvalGoogleModelModel(t *testing.T) {
+	t.Run("NewFromString_gemini_3_8_flash", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalGoogleModelModelFromString("gemini-3.8-flash")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalGoogleModelModel("gemini-3.8-flash"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gemini_3_5_flash", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalGoogleModelModelFromString("gemini-3.5-flash")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalGoogleModelModel("gemini-3.5-flash"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gemini_3_1_flash_lite", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalGoogleModelModelFromString("gemini-3.1-flash-lite")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalGoogleModelModel("gemini-3.1-flash-lite"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_gemini_3_flash_preview", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEvalGoogleModelModelFromString("gemini-3-flash-preview")
@@ -10448,7 +10794,7 @@ func TestEnumEvalGoogleModelModel(t *testing.T) {
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewEvalGoogleModelModelFromString("gemini-3-flash-preview")
+		val, err := NewEvalGoogleModelModelFromString("gemini-3.8-flash")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -10457,6 +10803,55 @@ func TestEnumEvalGoogleModelModel(t *testing.T) {
 }
 
 func TestEnumEvalOpenAiModelModel(t *testing.T) {
+	t.Run("NewFromString_gpt_6_1_terra", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-6.1-terra")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-6.1-terra"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_6_luna", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-6-luna")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-6-luna"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_sol", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-sol")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-sol"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_terra", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-terra")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-terra"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_luna", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-luna")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-luna"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_5", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.5")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.5"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_chat_latest", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("chat-latest")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("chat-latest"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_gpt_5_4", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4")
@@ -10742,6 +11137,209 @@ func TestEnumEvalOpenAiModelModel(t *testing.T) {
 		val, err := NewEvalOpenAiModelModelFromString("gpt-3.5-turbo-0613")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, EvalOpenAiModelModel("gpt-3.5-turbo-0613"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_luna_westus3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-luna:westus3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-luna:westus3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_terra_westus3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-terra:westus3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-terra:westus3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_sol_westus3", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-sol:westus3")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-sol:westus3"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_mini_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4-mini:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4-mini:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_mini_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4-mini:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4-mini:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_nano_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4-nano:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4-nano:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_nano_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4-nano:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4-nano:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_2_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.2:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.2:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_2_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.2:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.2:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_1_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.1:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.1:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_1_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.1:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.1:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_canadaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:canadaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:canadaeast"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_eastus", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:eastus")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:eastus"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_westeurope", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:westeurope")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:westeurope"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_germanywestcentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:germanywestcentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:germanywestcentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_polandcentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:polandcentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:polandcentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_spaincentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5:spaincentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5:spaincentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:swedencentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_westeurope", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:westeurope")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:westeurope"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_germanywestcentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:germanywestcentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:germanywestcentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_polandcentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:polandcentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:polandcentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_mini_spaincentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-mini:spaincentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-mini:spaincentral"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_nano_eastus2", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-nano:eastus2")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-nano:eastus2"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_nano_swedencentral", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5-nano:swedencentral")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5-nano:swedencentral"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_gpt_4_1_2025_04_14_westus", func(t *testing.T) {
@@ -11248,13 +11846,48 @@ func TestEnumEvalOpenAiModelModel(t *testing.T) {
 		assert.Equal(t, EvalOpenAiModelModel("gpt-3.5-turbo-1106:westus"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_gpt_4_1_australiaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-4.1:australiaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-4.1:australiaeast"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_4o_australiaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-4o:australiaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-4o:australiaeast"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_4_mini_australiaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4-mini:australiaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.4-mini:australiaeast"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_5_6_luna_australiaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-5.6-luna:australiaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-5.6-luna:australiaeast"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_gpt_6_luna_australiaeast", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEvalOpenAiModelModelFromString("gpt-6-luna:australiaeast")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EvalOpenAiModelModel("gpt-6-luna:australiaeast"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewEvalOpenAiModelModelFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewEvalOpenAiModelModelFromString("gpt-5.4")
+		val, err := NewEvalOpenAiModelModelFromString("gpt-6.1-terra")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

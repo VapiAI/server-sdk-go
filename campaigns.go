@@ -11,145 +11,33 @@ import (
 )
 
 var (
-	createCampaignDtoFieldName          = big.NewInt(1 << 0)
-	createCampaignDtoFieldAssistantId   = big.NewInt(1 << 1)
-	createCampaignDtoFieldWorkflowId    = big.NewInt(1 << 2)
-	createCampaignDtoFieldSquadId       = big.NewInt(1 << 3)
-	createCampaignDtoFieldPhoneNumberId = big.NewInt(1 << 4)
-	createCampaignDtoFieldDialPlan      = big.NewInt(1 << 5)
-	createCampaignDtoFieldSchedulePlan  = big.NewInt(1 << 6)
-	createCampaignDtoFieldCustomers     = big.NewInt(1 << 7)
-)
-
-type CreateCampaignDto struct {
-	// This is the name of the campaign. This is just for your own reference.
-	Name string `json:"name" url:"-"`
-	// This is the assistant ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
-	AssistantId *string `json:"assistantId,omitempty" url:"-"`
-	// This is the workflow ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
-	WorkflowId *string `json:"workflowId,omitempty" url:"-"`
-	// This is the squad ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
-	SquadId *string `json:"squadId,omitempty" url:"-"`
-	// This is the phone number ID that will be used for the campaign calls. Required if dialPlan is not provided. Note: phoneNumberId and dialPlan are mutually exclusive.
-	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"-"`
-	// This is a list of dial entries, each specifying a phone number and the customers to call using that number. Use this when you want different phone numbers to call different sets of customers. Note: phoneNumberId and dialPlan are mutually exclusive.
-	DialPlan []*DialPlanEntry `json:"dialPlan,omitempty" url:"-"`
-	// This is the schedule plan for the campaign. Calls will start at startedAt and continue until your organization’s concurrency limit is reached. Any remaining calls will be retried for up to one hour as capacity becomes available. After that hour or after latestAt, whichever comes first, any calls that couldn’t be placed won’t be retried.
-	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"-"`
-	// These are the customers that will be called in the campaign. Required if dialPlan is not provided.
-	Customers []*CreateCustomerDto `json:"customers,omitempty" url:"-"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-}
-
-func (c *CreateCampaignDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetName(name string) {
-	c.Name = name
-	c.require(createCampaignDtoFieldName)
-}
-
-// SetAssistantId sets the AssistantId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetAssistantId(assistantId *string) {
-	c.AssistantId = assistantId
-	c.require(createCampaignDtoFieldAssistantId)
-}
-
-// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetWorkflowId(workflowId *string) {
-	c.WorkflowId = workflowId
-	c.require(createCampaignDtoFieldWorkflowId)
-}
-
-// SetSquadId sets the SquadId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetSquadId(squadId *string) {
-	c.SquadId = squadId
-	c.require(createCampaignDtoFieldSquadId)
-}
-
-// SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetPhoneNumberId(phoneNumberId *string) {
-	c.PhoneNumberId = phoneNumberId
-	c.require(createCampaignDtoFieldPhoneNumberId)
-}
-
-// SetDialPlan sets the DialPlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetDialPlan(dialPlan []*DialPlanEntry) {
-	c.DialPlan = dialPlan
-	c.require(createCampaignDtoFieldDialPlan)
-}
-
-// SetSchedulePlan sets the SchedulePlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetSchedulePlan(schedulePlan *SchedulePlan) {
-	c.SchedulePlan = schedulePlan
-	c.require(createCampaignDtoFieldSchedulePlan)
-}
-
-// SetCustomers sets the Customers field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateCampaignDto) SetCustomers(customers []*CreateCustomerDto) {
-	c.Customers = customers
-	c.require(createCampaignDtoFieldCustomers)
-}
-
-func (c *CreateCampaignDto) UnmarshalJSON(data []byte) error {
-	type unmarshaler CreateCampaignDto
-	var body unmarshaler
-	if err := json.Unmarshal(data, &body); err != nil {
-		return err
-	}
-	*c = CreateCampaignDto(body)
-	return nil
-}
-
-func (c *CreateCampaignDto) MarshalJSON() ([]byte, error) {
-	type embed CreateCampaignDto
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-var (
 	campaignControllerFindAllRequestFieldId          = big.NewInt(1 << 0)
 	campaignControllerFindAllRequestFieldStatus      = big.NewInt(1 << 1)
 	campaignControllerFindAllRequestFieldPage        = big.NewInt(1 << 2)
 	campaignControllerFindAllRequestFieldSortOrder   = big.NewInt(1 << 3)
-	campaignControllerFindAllRequestFieldLimit       = big.NewInt(1 << 4)
-	campaignControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 5)
-	campaignControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 6)
-	campaignControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 7)
-	campaignControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 8)
-	campaignControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
-	campaignControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
-	campaignControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
-	campaignControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
+	campaignControllerFindAllRequestFieldSortBy      = big.NewInt(1 << 4)
+	campaignControllerFindAllRequestFieldLimit       = big.NewInt(1 << 5)
+	campaignControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 6)
+	campaignControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 7)
+	campaignControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 8)
+	campaignControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 9)
+	campaignControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 10)
+	campaignControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 11)
+	campaignControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 12)
+	campaignControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 13)
 )
 
 type CampaignControllerFindAllRequest struct {
-	Id     *string                                 `json:"-" url:"id,omitempty"`
+	// Filters campaigns by ID.
+	Id *string `json:"-" url:"id,omitempty"`
+	// Filters campaigns by status.
 	Status *CampaignControllerFindAllRequestStatus `json:"-" url:"status,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *CampaignControllerFindAllRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *CampaignControllerFindAllRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -206,6 +94,13 @@ func (c *CampaignControllerFindAllRequest) SetPage(page *float64) {
 func (c *CampaignControllerFindAllRequest) SetSortOrder(sortOrder *CampaignControllerFindAllRequestSortOrder) {
 	c.SortOrder = sortOrder
 	c.require(campaignControllerFindAllRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllRequest) SetSortBy(sortBy *CampaignControllerFindAllRequestSortBy) {
+	c.SortBy = sortBy
+	c.require(campaignControllerFindAllRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -272,10 +167,179 @@ func (c *CampaignControllerFindAllRequest) SetUpdatedAtLe(updatedAtLe *time.Time
 }
 
 var (
+	campaignControllerFindAllV2RequestFieldId              = big.NewInt(1 << 0)
+	campaignControllerFindAllV2RequestFieldStatus          = big.NewInt(1 << 1)
+	campaignControllerFindAllV2RequestFieldIncludeCounters = big.NewInt(1 << 2)
+	campaignControllerFindAllV2RequestFieldPage            = big.NewInt(1 << 3)
+	campaignControllerFindAllV2RequestFieldSortOrder       = big.NewInt(1 << 4)
+	campaignControllerFindAllV2RequestFieldSortBy          = big.NewInt(1 << 5)
+	campaignControllerFindAllV2RequestFieldLimit           = big.NewInt(1 << 6)
+	campaignControllerFindAllV2RequestFieldCreatedAtGt     = big.NewInt(1 << 7)
+	campaignControllerFindAllV2RequestFieldCreatedAtLt     = big.NewInt(1 << 8)
+	campaignControllerFindAllV2RequestFieldCreatedAtGe     = big.NewInt(1 << 9)
+	campaignControllerFindAllV2RequestFieldCreatedAtLe     = big.NewInt(1 << 10)
+	campaignControllerFindAllV2RequestFieldUpdatedAtGt     = big.NewInt(1 << 11)
+	campaignControllerFindAllV2RequestFieldUpdatedAtLt     = big.NewInt(1 << 12)
+	campaignControllerFindAllV2RequestFieldUpdatedAtGe     = big.NewInt(1 << 13)
+	campaignControllerFindAllV2RequestFieldUpdatedAtLe     = big.NewInt(1 << 14)
+)
+
+type CampaignControllerFindAllV2Request struct {
+	Id     *string                                   `json:"-" url:"id,omitempty"`
+	Status *CampaignControllerFindAllV2RequestStatus `json:"-" url:"status,omitempty"`
+	// When true, every campaign in the response includes `contactCounters` and
+	// `callMetrics`. These are aggregate queries over contacts and events —
+	// batched across the page, so the cost is three queries per request rather
+	// than three per campaign, but still opt-in rather than paid for on every
+	// read. Defaults to false.
+	IncludeCounters *bool `json:"-" url:"includeCounters,omitempty"`
+	// This is the page number to return. Defaults to 1.
+	Page *float64 `json:"-" url:"page,omitempty"`
+	// This is the sort order for pagination. Defaults to 'DESC'.
+	SortOrder *CampaignControllerFindAllV2RequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *CampaignControllerFindAllV2RequestSortBy `json:"-" url:"sortBy,omitempty"`
+	// This is the maximum number of items to return. Defaults to 100.
+	Limit *float64 `json:"-" url:"limit,omitempty"`
+	// This will return items where the createdAt is greater than the specified value.
+	CreatedAtGt *time.Time `json:"-" url:"createdAtGt,omitempty"`
+	// This will return items where the createdAt is less than the specified value.
+	CreatedAtLt *time.Time `json:"-" url:"createdAtLt,omitempty"`
+	// This will return items where the createdAt is greater than or equal to the specified value.
+	CreatedAtGe *time.Time `json:"-" url:"createdAtGe,omitempty"`
+	// This will return items where the createdAt is less than or equal to the specified value.
+	CreatedAtLe *time.Time `json:"-" url:"createdAtLe,omitempty"`
+	// This will return items where the updatedAt is greater than the specified value.
+	UpdatedAtGt *time.Time `json:"-" url:"updatedAtGt,omitempty"`
+	// This will return items where the updatedAt is less than the specified value.
+	UpdatedAtLt *time.Time `json:"-" url:"updatedAtLt,omitempty"`
+	// This will return items where the updatedAt is greater than or equal to the specified value.
+	UpdatedAtGe *time.Time `json:"-" url:"updatedAtGe,omitempty"`
+	// This will return items where the updatedAt is less than or equal to the specified value.
+	UpdatedAtLe *time.Time `json:"-" url:"updatedAtLe,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CampaignControllerFindAllV2Request) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetId(id *string) {
+	c.Id = id
+	c.require(campaignControllerFindAllV2RequestFieldId)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetStatus(status *CampaignControllerFindAllV2RequestStatus) {
+	c.Status = status
+	c.require(campaignControllerFindAllV2RequestFieldStatus)
+}
+
+// SetIncludeCounters sets the IncludeCounters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetIncludeCounters(includeCounters *bool) {
+	c.IncludeCounters = includeCounters
+	c.require(campaignControllerFindAllV2RequestFieldIncludeCounters)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetPage(page *float64) {
+	c.Page = page
+	c.require(campaignControllerFindAllV2RequestFieldPage)
+}
+
+// SetSortOrder sets the SortOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetSortOrder(sortOrder *CampaignControllerFindAllV2RequestSortOrder) {
+	c.SortOrder = sortOrder
+	c.require(campaignControllerFindAllV2RequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetSortBy(sortBy *CampaignControllerFindAllV2RequestSortBy) {
+	c.SortBy = sortBy
+	c.require(campaignControllerFindAllV2RequestFieldSortBy)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetLimit(limit *float64) {
+	c.Limit = limit
+	c.require(campaignControllerFindAllV2RequestFieldLimit)
+}
+
+// SetCreatedAtGt sets the CreatedAtGt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetCreatedAtGt(createdAtGt *time.Time) {
+	c.CreatedAtGt = createdAtGt
+	c.require(campaignControllerFindAllV2RequestFieldCreatedAtGt)
+}
+
+// SetCreatedAtLt sets the CreatedAtLt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetCreatedAtLt(createdAtLt *time.Time) {
+	c.CreatedAtLt = createdAtLt
+	c.require(campaignControllerFindAllV2RequestFieldCreatedAtLt)
+}
+
+// SetCreatedAtGe sets the CreatedAtGe field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetCreatedAtGe(createdAtGe *time.Time) {
+	c.CreatedAtGe = createdAtGe
+	c.require(campaignControllerFindAllV2RequestFieldCreatedAtGe)
+}
+
+// SetCreatedAtLe sets the CreatedAtLe field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetCreatedAtLe(createdAtLe *time.Time) {
+	c.CreatedAtLe = createdAtLe
+	c.require(campaignControllerFindAllV2RequestFieldCreatedAtLe)
+}
+
+// SetUpdatedAtGt sets the UpdatedAtGt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetUpdatedAtGt(updatedAtGt *time.Time) {
+	c.UpdatedAtGt = updatedAtGt
+	c.require(campaignControllerFindAllV2RequestFieldUpdatedAtGt)
+}
+
+// SetUpdatedAtLt sets the UpdatedAtLt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetUpdatedAtLt(updatedAtLt *time.Time) {
+	c.UpdatedAtLt = updatedAtLt
+	c.require(campaignControllerFindAllV2RequestFieldUpdatedAtLt)
+}
+
+// SetUpdatedAtGe sets the UpdatedAtGe field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetUpdatedAtGe(updatedAtGe *time.Time) {
+	c.UpdatedAtGe = updatedAtGe
+	c.require(campaignControllerFindAllV2RequestFieldUpdatedAtGe)
+}
+
+// SetUpdatedAtLe sets the UpdatedAtLe field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindAllV2Request) SetUpdatedAtLe(updatedAtLe *time.Time) {
+	c.UpdatedAtLe = updatedAtLe
+	c.require(campaignControllerFindAllV2RequestFieldUpdatedAtLe)
+}
+
+var (
 	campaignControllerFindOneRequestFieldId = big.NewInt(1 << 0)
 )
 
 type CampaignControllerFindOneRequest struct {
+	// The unique identifier of the campaign.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -297,10 +361,125 @@ func (c *CampaignControllerFindOneRequest) SetId(id string) {
 }
 
 var (
+	campaignControllerFindOneV2RequestFieldId              = big.NewInt(1 << 0)
+	campaignControllerFindOneV2RequestFieldIncludeCounters = big.NewInt(1 << 1)
+)
+
+type CampaignControllerFindOneV2Request struct {
+	// The unique identifier for the resource.
+	Id string `json:"-" url:"-"`
+	// When true, the response includes `contactCounters` and `callMetrics`.
+	// These are aggregate queries over the campaign's contacts and events, so
+	// they are opt-in rather than paid for on every read. Defaults to false.
+	IncludeCounters *bool `json:"-" url:"includeCounters,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CampaignControllerFindOneV2Request) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindOneV2Request) SetId(id string) {
+	c.Id = id
+	c.require(campaignControllerFindOneV2RequestFieldId)
+}
+
+// SetIncludeCounters sets the IncludeCounters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerFindOneV2Request) SetIncludeCounters(includeCounters *bool) {
+	c.IncludeCounters = includeCounters
+	c.require(campaignControllerFindOneV2RequestFieldIncludeCounters)
+}
+
+var (
+	campaignControllerGetCampaignV2ContactsRequestFieldId     = big.NewInt(1 << 0)
+	campaignControllerGetCampaignV2ContactsRequestFieldStatus = big.NewInt(1 << 1)
+	campaignControllerGetCampaignV2ContactsRequestFieldLimit  = big.NewInt(1 << 2)
+	campaignControllerGetCampaignV2ContactsRequestFieldSortBy = big.NewInt(1 << 3)
+	campaignControllerGetCampaignV2ContactsRequestFieldPage   = big.NewInt(1 << 4)
+)
+
+type CampaignControllerGetCampaignV2ContactsRequest struct {
+	// The unique identifier for the resource.
+	Id string `json:"-" url:"-"`
+	// This is the status to filter contacts by. Pass once or multiple times to
+	// filter on any of the provided statuses.
+	Status []*CampaignControllerGetCampaignV2ContactsRequestStatusItem `json:"-" url:"status,omitempty"`
+	// This is the maximum number of contacts to return. Defaults to 50.
+	Limit *float64 `json:"-" url:"limit,omitempty"`
+	// This is the column to sort by. Defaults to `position` — the order contacts
+	// were uploaded, which is also dial order.
+	//
+	// `status` sorts by the enum's declaration order rather than alphabetically,
+	// which means it reads as a lifecycle: pending, dispatched, completed,
+	// failed, skipped, predial-failed.
+	//
+	// Only columns on `campaign_contact` are sortable. Call-level values such as
+	// cost or duration live on the call and are attached after this query, so
+	// sorting by them here would only reorder the current page.
+	SortBy *CampaignControllerGetCampaignV2ContactsRequestSortBy `json:"-" url:"sortBy,omitempty"`
+	// This is the page number to return. Defaults to 1.
+	Page *float64 `json:"-" url:"page,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CampaignControllerGetCampaignV2ContactsRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerGetCampaignV2ContactsRequest) SetId(id string) {
+	c.Id = id
+	c.require(campaignControllerGetCampaignV2ContactsRequestFieldId)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerGetCampaignV2ContactsRequest) SetStatus(status []*CampaignControllerGetCampaignV2ContactsRequestStatusItem) {
+	c.Status = status
+	c.require(campaignControllerGetCampaignV2ContactsRequestFieldStatus)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerGetCampaignV2ContactsRequest) SetLimit(limit *float64) {
+	c.Limit = limit
+	c.require(campaignControllerGetCampaignV2ContactsRequestFieldLimit)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerGetCampaignV2ContactsRequest) SetSortBy(sortBy *CampaignControllerGetCampaignV2ContactsRequestSortBy) {
+	c.SortBy = sortBy
+	c.require(campaignControllerGetCampaignV2ContactsRequestFieldSortBy)
+}
+
+// SetPage sets the Page field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerGetCampaignV2ContactsRequest) SetPage(page *float64) {
+	c.Page = page
+	c.require(campaignControllerGetCampaignV2ContactsRequestFieldPage)
+}
+
+var (
 	campaignControllerRemoveRequestFieldId = big.NewInt(1 << 0)
 )
 
 type CampaignControllerRemoveRequest struct {
+	// The unique identifier of the campaign.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -322,139 +501,112 @@ func (c *CampaignControllerRemoveRequest) SetId(id string) {
 }
 
 var (
-	updateCampaignDtoFieldId            = big.NewInt(1 << 0)
-	updateCampaignDtoFieldName          = big.NewInt(1 << 1)
-	updateCampaignDtoFieldAssistantId   = big.NewInt(1 << 2)
-	updateCampaignDtoFieldWorkflowId    = big.NewInt(1 << 3)
-	updateCampaignDtoFieldSquadId       = big.NewInt(1 << 4)
-	updateCampaignDtoFieldPhoneNumberId = big.NewInt(1 << 5)
-	updateCampaignDtoFieldDialPlan      = big.NewInt(1 << 6)
-	updateCampaignDtoFieldSchedulePlan  = big.NewInt(1 << 7)
-	updateCampaignDtoFieldStatus        = big.NewInt(1 << 8)
+	campaignControllerRemoveV2RequestFieldId = big.NewInt(1 << 0)
 )
 
-type UpdateCampaignDto struct {
+type CampaignControllerRemoveV2Request struct {
+	// The unique identifier for the resource.
 	Id string `json:"-" url:"-"`
-	// This is the name of the campaign. This is just for your own reference.
-	Name *string `json:"name,omitempty" url:"-"`
-	// This is the assistant ID that will be used for the campaign calls.
-	// Can only be updated if campaign is not in progress or has ended.
-	AssistantId *string `json:"assistantId,omitempty" url:"-"`
-	// This is the workflow ID that will be used for the campaign calls.
-	// Can only be updated if campaign is not in progress or has ended.
-	WorkflowId *string `json:"workflowId,omitempty" url:"-"`
-	// This is the squad ID that will be used for the campaign calls.
-	// Can only be updated if campaign is not in progress or has ended.
-	SquadId *string `json:"squadId,omitempty" url:"-"`
-	// This is the phone number ID that will be used for the campaign calls.
-	// Can only be updated if campaign is not in progress or has ended.
-	// Note: `phoneNumberId` and `dialPlan` are mutually exclusive.
-	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"-"`
-	// This is a list of dial entries, each specifying a phone number and the customers to call using that number. Can only be updated if campaign is not in progress or has ended. Note: phoneNumberId and dialPlan are mutually exclusive.
-	DialPlan []*DialPlanEntry `json:"dialPlan,omitempty" url:"-"`
-	// This is the schedule plan for the campaign.
-	// Can only be updated if campaign is not in progress or has ended.
-	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"-"`
-	// This is the status of the campaign.
-	// Can only be updated to 'ended' if you want to end the campaign.
-	// When set to 'ended', it will delete all scheduled calls. Calls in progress will be allowed to complete.
-	Status *UpdateCampaignDtoStatus `json:"status,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 }
 
-func (u *UpdateCampaignDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+func (c *CampaignControllerRemoveV2Request) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	c.explicitFields.Or(c.explicitFields, field)
 }
 
 // SetId sets the Id field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetId(id string) {
-	u.Id = id
-	u.require(updateCampaignDtoFieldId)
+func (c *CampaignControllerRemoveV2Request) SetId(id string) {
+	c.Id = id
+	c.require(campaignControllerRemoveV2RequestFieldId)
 }
 
-// SetName sets the Name field and marks it as non-optional;
+var (
+	campaignControllerUpdateRequestFieldId = big.NewInt(1 << 0)
+)
+
+type CampaignControllerUpdateRequest struct {
+	// The unique identifier of the campaign.
+	Id   string             `json:"-" url:"-"`
+	Body *UpdateCampaignDto `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CampaignControllerUpdateRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetName(name *string) {
-	u.Name = name
-	u.require(updateCampaignDtoFieldName)
+func (c *CampaignControllerUpdateRequest) SetId(id string) {
+	c.Id = id
+	c.require(campaignControllerUpdateRequestFieldId)
 }
 
-// SetAssistantId sets the AssistantId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetAssistantId(assistantId *string) {
-	u.AssistantId = assistantId
-	u.require(updateCampaignDtoFieldAssistantId)
-}
-
-// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetWorkflowId(workflowId *string) {
-	u.WorkflowId = workflowId
-	u.require(updateCampaignDtoFieldWorkflowId)
-}
-
-// SetSquadId sets the SquadId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetSquadId(squadId *string) {
-	u.SquadId = squadId
-	u.require(updateCampaignDtoFieldSquadId)
-}
-
-// SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetPhoneNumberId(phoneNumberId *string) {
-	u.PhoneNumberId = phoneNumberId
-	u.require(updateCampaignDtoFieldPhoneNumberId)
-}
-
-// SetDialPlan sets the DialPlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetDialPlan(dialPlan []*DialPlanEntry) {
-	u.DialPlan = dialPlan
-	u.require(updateCampaignDtoFieldDialPlan)
-}
-
-// SetSchedulePlan sets the SchedulePlan field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetSchedulePlan(schedulePlan *SchedulePlan) {
-	u.SchedulePlan = schedulePlan
-	u.require(updateCampaignDtoFieldSchedulePlan)
-}
-
-// SetStatus sets the Status field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateCampaignDto) SetStatus(status *UpdateCampaignDtoStatus) {
-	u.Status = status
-	u.require(updateCampaignDtoFieldStatus)
-}
-
-func (u *UpdateCampaignDto) UnmarshalJSON(data []byte) error {
-	type unmarshaler UpdateCampaignDto
-	var body unmarshaler
+func (c *CampaignControllerUpdateRequest) UnmarshalJSON(data []byte) error {
+	body := new(UpdateCampaignDto)
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
-	*u = UpdateCampaignDto(body)
+	c.Body = body
 	return nil
 }
 
-func (u *UpdateCampaignDto) MarshalJSON() ([]byte, error) {
-	type embed UpdateCampaignDto
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*u),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
-	return json.Marshal(explicitMarshaler)
+func (c *CampaignControllerUpdateRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(c.Body)
 }
 
+var (
+	campaignControllerUpdateV2RequestFieldId = big.NewInt(1 << 0)
+)
+
+type CampaignControllerUpdateV2Request struct {
+	// The unique identifier for the resource.
+	Id   string             `json:"-" url:"-"`
+	Body *UpdateCampaignDto `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CampaignControllerUpdateV2Request) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignControllerUpdateV2Request) SetId(id string) {
+	c.Id = id
+	c.require(campaignControllerUpdateV2RequestFieldId)
+}
+
+func (c *CampaignControllerUpdateV2Request) UnmarshalJSON(data []byte) error {
+	body := new(UpdateCampaignDto)
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	c.Body = body
+	return nil
+}
+
+func (c *CampaignControllerUpdateV2Request) MarshalJSON() ([]byte, error) {
+	return json.Marshal(c.Body)
+}
+
+// A saved outbound calling campaign, including its calling configuration, schedule, status, customers, calls, and call-progress counters.
 var (
 	campaignFieldStatus                     = big.NewInt(1 << 0)
 	campaignFieldEndedReason                = big.NewInt(1 << 1)
@@ -466,16 +618,22 @@ var (
 	campaignFieldDialPlan                   = big.NewInt(1 << 7)
 	campaignFieldSchedulePlan               = big.NewInt(1 << 8)
 	campaignFieldCustomers                  = big.NewInt(1 << 9)
-	campaignFieldId                         = big.NewInt(1 << 10)
-	campaignFieldOrgId                      = big.NewInt(1 << 11)
-	campaignFieldCreatedAt                  = big.NewInt(1 << 12)
-	campaignFieldUpdatedAt                  = big.NewInt(1 << 13)
-	campaignFieldCalls                      = big.NewInt(1 << 14)
-	campaignFieldCallsCounterScheduled      = big.NewInt(1 << 15)
-	campaignFieldCallsCounterQueued         = big.NewInt(1 << 16)
-	campaignFieldCallsCounterInProgress     = big.NewInt(1 << 17)
-	campaignFieldCallsCounterEndedVoicemail = big.NewInt(1 << 18)
-	campaignFieldCallsCounterEnded          = big.NewInt(1 << 19)
+	campaignFieldMaxConcurrency             = big.NewInt(1 << 10)
+	campaignFieldAssistantOverrides         = big.NewInt(1 << 11)
+	campaignFieldSquadOverrides             = big.NewInt(1 << 12)
+	campaignFieldServer                     = big.NewInt(1 << 13)
+	campaignFieldServerMessages             = big.NewInt(1 << 14)
+	campaignFieldPredialPlan                = big.NewInt(1 << 15)
+	campaignFieldId                         = big.NewInt(1 << 16)
+	campaignFieldOrgId                      = big.NewInt(1 << 17)
+	campaignFieldCreatedAt                  = big.NewInt(1 << 18)
+	campaignFieldUpdatedAt                  = big.NewInt(1 << 19)
+	campaignFieldCalls                      = big.NewInt(1 << 20)
+	campaignFieldCallsCounterScheduled      = big.NewInt(1 << 21)
+	campaignFieldCallsCounterQueued         = big.NewInt(1 << 22)
+	campaignFieldCallsCounterInProgress     = big.NewInt(1 << 23)
+	campaignFieldCallsCounterEndedVoicemail = big.NewInt(1 << 24)
+	campaignFieldCallsCounterEnded          = big.NewInt(1 << 25)
 )
 
 type Campaign struct {
@@ -495,10 +653,22 @@ type Campaign struct {
 	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"phoneNumberId,omitempty"`
 	// This is a list of dial entries, each specifying a phone number and the customers to call using that number. Use this when you want different phone numbers to call different sets of customers. Note: phoneNumberId and dialPlan are mutually exclusive.
 	DialPlan []*DialPlanEntry `json:"dialPlan,omitempty" url:"dialPlan,omitempty"`
-	// This is the schedule plan for the campaign. Calls will start at startedAt and continue until your organization’s concurrency limit is reached. Any remaining calls will be retried for up to one hour as capacity becomes available. After that hour or after latestAt, whichever comes first, any calls that couldn’t be placed won’t be retried.
+	// This is the schedule plan for the campaign. Calls will start at startedAt and continue until your subscription's concurrency limit is reached. Any remaining calls will be retried for up to one hour as capacity becomes available. After that hour or after latestAt, whichever comes first, any calls that couldn't be placed won't be retried.
 	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"schedulePlan,omitempty"`
-	// These are the customers that will be called in the campaign. Required if dialPlan is not provided.
+	// These are the customers that will be called in the campaign. Required if dialPlan is not provided. Maximum of 10000 customers per campaign.
 	Customers []*CreateCustomerDto `json:"customers,omitempty" url:"customers,omitempty"`
+	// This is the maximum number of concurrent calls that will be made for the campaign. Defaults to 10. Maximum of 500, and may not exceed your subscription's concurrency limit.
+	MaxConcurrency *float64 `json:"maxConcurrency,omitempty" url:"maxConcurrency,omitempty"`
+	// These are the overrides for the assistant's settings and template variables for the campaign. Use this when the campaign targets an `assistantId`.
+	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
+	// These are the overrides for the squad and template variables for the campaign. Use this when the campaign targets a `squadId`. Per-contact `squadOverrides` are deep-merged on top of this at dispatch time.
+	SquadOverrides *AssistantOverrides `json:"squadOverrides,omitempty" url:"squadOverrides,omitempty"`
+	// This is the server (URL, auth headers, timeout, etc.) for the campaign webhooks.
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// These are the messages that will be sent to your Server URL.
+	ServerMessages []CampaignServerMessagesItem `json:"serverMessages,omitempty" url:"serverMessages,omitempty"`
+	// This opts the campaign into the blocking `campaign.predial` eligibility webhook. When set, every contact triggers a `campaign.predial` POST to the Server URL before dialing, and the response `{ eligible: boolean }` decides whether the call is placed. Requires `server`. When unset, no pre-dial webhook is sent.
+	PredialPlan *CampaignPredialPlan `json:"predialPlan,omitempty" url:"predialPlan,omitempty"`
 	// This is the unique identifier for the campaign.
 	Id string `json:"id" url:"id"`
 	// This is the unique identifier for the org that this campaign belongs to.
@@ -595,6 +765,48 @@ func (c *Campaign) GetCustomers() []*CreateCustomerDto {
 		return nil
 	}
 	return c.Customers
+}
+
+func (c *Campaign) GetMaxConcurrency() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MaxConcurrency
+}
+
+func (c *Campaign) GetAssistantOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantOverrides
+}
+
+func (c *Campaign) GetSquadOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.SquadOverrides
+}
+
+func (c *Campaign) GetServer() *Server {
+	if c == nil {
+		return nil
+	}
+	return c.Server
+}
+
+func (c *Campaign) GetServerMessages() []CampaignServerMessagesItem {
+	if c == nil {
+		return nil
+	}
+	return c.ServerMessages
+}
+
+func (c *Campaign) GetPredialPlan() *CampaignPredialPlan {
+	if c == nil {
+		return nil
+	}
+	return c.PredialPlan
 }
 
 func (c *Campaign) GetId() string {
@@ -751,6 +963,48 @@ func (c *Campaign) SetCustomers(customers []*CreateCustomerDto) {
 	c.require(campaignFieldCustomers)
 }
 
+// SetMaxConcurrency sets the MaxConcurrency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetMaxConcurrency(maxConcurrency *float64) {
+	c.MaxConcurrency = maxConcurrency
+	c.require(campaignFieldMaxConcurrency)
+}
+
+// SetAssistantOverrides sets the AssistantOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetAssistantOverrides(assistantOverrides *AssistantOverrides) {
+	c.AssistantOverrides = assistantOverrides
+	c.require(campaignFieldAssistantOverrides)
+}
+
+// SetSquadOverrides sets the SquadOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetSquadOverrides(squadOverrides *AssistantOverrides) {
+	c.SquadOverrides = squadOverrides
+	c.require(campaignFieldSquadOverrides)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetServer(server *Server) {
+	c.Server = server
+	c.require(campaignFieldServer)
+}
+
+// SetServerMessages sets the ServerMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetServerMessages(serverMessages []CampaignServerMessagesItem) {
+	c.ServerMessages = serverMessages
+	c.require(campaignFieldServerMessages)
+}
+
+// SetPredialPlan sets the PredialPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *Campaign) SetPredialPlan(predialPlan *CampaignPredialPlan) {
+	c.PredialPlan = predialPlan
+	c.require(campaignFieldPredialPlan)
+}
+
 // SetId sets the Id field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *Campaign) SetId(id string) {
@@ -875,6 +1129,597 @@ func (c *Campaign) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+var (
+	campaignCallMetricsFieldDialed    = big.NewInt(1 << 0)
+	campaignCallMetricsFieldConnected = big.NewInt(1 << 1)
+)
+
+type CampaignCallMetrics struct {
+	// This is the number of contacts a call was actually placed for. Contacts
+	// that were skipped, rejected before dialing, or failed to dispatch are not
+	// counted — no call existed, so there was nothing to answer.
+	Dialed float64 `json:"dialed" url:"dialed"`
+	// This is the number of those calls a human picked up. Voicemail does not
+	// count. Divide by `dialed` for the pick-up rate.
+	Connected float64 `json:"connected" url:"connected"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignCallMetrics) GetDialed() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Dialed
+}
+
+func (c *CampaignCallMetrics) GetConnected() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Connected
+}
+
+func (c *CampaignCallMetrics) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignCallMetrics) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetDialed sets the Dialed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignCallMetrics) SetDialed(dialed float64) {
+	c.Dialed = dialed
+	c.require(campaignCallMetricsFieldDialed)
+}
+
+// SetConnected sets the Connected field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignCallMetrics) SetConnected(connected float64) {
+	c.Connected = connected
+	c.require(campaignCallMetricsFieldConnected)
+}
+
+func (c *CampaignCallMetrics) UnmarshalJSON(data []byte) error {
+	type unmarshaler CampaignCallMetrics
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CampaignCallMetrics(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignCallMetrics) MarshalJSON() ([]byte, error) {
+	type embed CampaignCallMetrics
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignCallMetrics) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	campaignContactCountersFieldPending       = big.NewInt(1 << 0)
+	campaignContactCountersFieldDispatched    = big.NewInt(1 << 1)
+	campaignContactCountersFieldCompleted     = big.NewInt(1 << 2)
+	campaignContactCountersFieldFailed        = big.NewInt(1 << 3)
+	campaignContactCountersFieldSkipped       = big.NewInt(1 << 4)
+	campaignContactCountersFieldPredialFailed = big.NewInt(1 << 5)
+)
+
+type CampaignContactCounters struct {
+	Pending       float64 `json:"pending" url:"pending"`
+	Dispatched    float64 `json:"dispatched" url:"dispatched"`
+	Completed     float64 `json:"completed" url:"completed"`
+	Failed        float64 `json:"failed" url:"failed"`
+	Skipped       float64 `json:"skipped" url:"skipped"`
+	PredialFailed float64 `json:"predialFailed" url:"predialFailed"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignContactCounters) GetPending() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Pending
+}
+
+func (c *CampaignContactCounters) GetDispatched() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Dispatched
+}
+
+func (c *CampaignContactCounters) GetCompleted() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Completed
+}
+
+func (c *CampaignContactCounters) GetFailed() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Failed
+}
+
+func (c *CampaignContactCounters) GetSkipped() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Skipped
+}
+
+func (c *CampaignContactCounters) GetPredialFailed() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.PredialFailed
+}
+
+func (c *CampaignContactCounters) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignContactCounters) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetPending sets the Pending field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetPending(pending float64) {
+	c.Pending = pending
+	c.require(campaignContactCountersFieldPending)
+}
+
+// SetDispatched sets the Dispatched field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetDispatched(dispatched float64) {
+	c.Dispatched = dispatched
+	c.require(campaignContactCountersFieldDispatched)
+}
+
+// SetCompleted sets the Completed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetCompleted(completed float64) {
+	c.Completed = completed
+	c.require(campaignContactCountersFieldCompleted)
+}
+
+// SetFailed sets the Failed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetFailed(failed float64) {
+	c.Failed = failed
+	c.require(campaignContactCountersFieldFailed)
+}
+
+// SetSkipped sets the Skipped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetSkipped(skipped float64) {
+	c.Skipped = skipped
+	c.require(campaignContactCountersFieldSkipped)
+}
+
+// SetPredialFailed sets the PredialFailed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactCounters) SetPredialFailed(predialFailed float64) {
+	c.PredialFailed = predialFailed
+	c.require(campaignContactCountersFieldPredialFailed)
+}
+
+func (c *CampaignContactCounters) UnmarshalJSON(data []byte) error {
+	type unmarshaler CampaignContactCounters
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CampaignContactCounters(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignContactCounters) MarshalJSON() ([]byte, error) {
+	type embed CampaignContactCounters
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignContactCounters) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	campaignContactPaginatedResponseFieldResults  = big.NewInt(1 << 0)
+	campaignContactPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
+)
+
+type CampaignContactPaginatedResponse struct {
+	Results  []*CampaignContactWithOutcome `json:"results" url:"results"`
+	Metadata *PaginationMeta               `json:"metadata" url:"metadata"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignContactPaginatedResponse) GetResults() []*CampaignContactWithOutcome {
+	if c == nil {
+		return nil
+	}
+	return c.Results
+}
+
+func (c *CampaignContactPaginatedResponse) GetMetadata() *PaginationMeta {
+	if c == nil {
+		return nil
+	}
+	return c.Metadata
+}
+
+func (c *CampaignContactPaginatedResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignContactPaginatedResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetResults sets the Results field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactPaginatedResponse) SetResults(results []*CampaignContactWithOutcome) {
+	c.Results = results
+	c.require(campaignContactPaginatedResponseFieldResults)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactPaginatedResponse) SetMetadata(metadata *PaginationMeta) {
+	c.Metadata = metadata
+	c.require(campaignContactPaginatedResponseFieldMetadata)
+}
+
+func (c *CampaignContactPaginatedResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CampaignContactPaginatedResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CampaignContactPaginatedResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignContactPaginatedResponse) MarshalJSON() ([]byte, error) {
+	type embed CampaignContactPaginatedResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignContactPaginatedResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	campaignContactWithOutcomeFieldId           = big.NewInt(1 << 0)
+	campaignContactWithOutcomeFieldNumber       = big.NewInt(1 << 1)
+	campaignContactWithOutcomeFieldName         = big.NewInt(1 << 2)
+	campaignContactWithOutcomeFieldStatus       = big.NewInt(1 << 3)
+	campaignContactWithOutcomeFieldCallId       = big.NewInt(1 << 4)
+	campaignContactWithOutcomeFieldDispatchedAt = big.NewInt(1 << 5)
+	campaignContactWithOutcomeFieldEndedReason  = big.NewInt(1 << 6)
+)
+
+type CampaignContactWithOutcome struct {
+	Id           string                           `json:"id" url:"id"`
+	Number       string                           `json:"number" url:"number"`
+	Name         *string                          `json:"name,omitempty" url:"name,omitempty"`
+	Status       CampaignContactWithOutcomeStatus `json:"status" url:"status"`
+	CallId       *string                          `json:"callId,omitempty" url:"callId,omitempty"`
+	DispatchedAt *time.Time                       `json:"dispatchedAt,omitempty" url:"dispatchedAt,omitempty"`
+	EndedReason  *string                          `json:"endedReason,omitempty" url:"endedReason,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignContactWithOutcome) GetId() string {
+	if c == nil {
+		return ""
+	}
+	return c.Id
+}
+
+func (c *CampaignContactWithOutcome) GetNumber() string {
+	if c == nil {
+		return ""
+	}
+	return c.Number
+}
+
+func (c *CampaignContactWithOutcome) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
+func (c *CampaignContactWithOutcome) GetStatus() CampaignContactWithOutcomeStatus {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
+func (c *CampaignContactWithOutcome) GetCallId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.CallId
+}
+
+func (c *CampaignContactWithOutcome) GetDispatchedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.DispatchedAt
+}
+
+func (c *CampaignContactWithOutcome) GetEndedReason() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EndedReason
+}
+
+func (c *CampaignContactWithOutcome) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignContactWithOutcome) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetId(id string) {
+	c.Id = id
+	c.require(campaignContactWithOutcomeFieldId)
+}
+
+// SetNumber sets the Number field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetNumber(number string) {
+	c.Number = number
+	c.require(campaignContactWithOutcomeFieldNumber)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetName(name *string) {
+	c.Name = name
+	c.require(campaignContactWithOutcomeFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetStatus(status CampaignContactWithOutcomeStatus) {
+	c.Status = status
+	c.require(campaignContactWithOutcomeFieldStatus)
+}
+
+// SetCallId sets the CallId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetCallId(callId *string) {
+	c.CallId = callId
+	c.require(campaignContactWithOutcomeFieldCallId)
+}
+
+// SetDispatchedAt sets the DispatchedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetDispatchedAt(dispatchedAt *time.Time) {
+	c.DispatchedAt = dispatchedAt
+	c.require(campaignContactWithOutcomeFieldDispatchedAt)
+}
+
+// SetEndedReason sets the EndedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignContactWithOutcome) SetEndedReason(endedReason *string) {
+	c.EndedReason = endedReason
+	c.require(campaignContactWithOutcomeFieldEndedReason)
+}
+
+func (c *CampaignContactWithOutcome) UnmarshalJSON(data []byte) error {
+	type embed CampaignContactWithOutcome
+	var unmarshaler = struct {
+		embed
+		DispatchedAt *internal.DateTime `json:"dispatchedAt,omitempty"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*c = CampaignContactWithOutcome(unmarshaler.embed)
+	c.DispatchedAt = unmarshaler.DispatchedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignContactWithOutcome) MarshalJSON() ([]byte, error) {
+	type embed CampaignContactWithOutcome
+	var marshaler = struct {
+		embed
+		DispatchedAt *internal.DateTime `json:"dispatchedAt,omitempty"`
+	}{
+		embed:        embed(*c),
+		DispatchedAt: internal.NewOptionalDateTime(c.DispatchedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignContactWithOutcome) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CampaignContactWithOutcomeStatus string
+
+const (
+	CampaignContactWithOutcomeStatusContactPending       CampaignContactWithOutcomeStatus = "contact.pending"
+	CampaignContactWithOutcomeStatusContactDispatched    CampaignContactWithOutcomeStatus = "contact.dispatched"
+	CampaignContactWithOutcomeStatusContactCompleted     CampaignContactWithOutcomeStatus = "contact.completed"
+	CampaignContactWithOutcomeStatusContactFailed        CampaignContactWithOutcomeStatus = "contact.failed"
+	CampaignContactWithOutcomeStatusContactSkipped       CampaignContactWithOutcomeStatus = "contact.skipped"
+	CampaignContactWithOutcomeStatusContactPredialFailed CampaignContactWithOutcomeStatus = "contact.predial-failed"
+)
+
+func NewCampaignContactWithOutcomeStatusFromString(s string) (CampaignContactWithOutcomeStatus, error) {
+	switch s {
+	case "contact.pending":
+		return CampaignContactWithOutcomeStatusContactPending, nil
+	case "contact.dispatched":
+		return CampaignContactWithOutcomeStatusContactDispatched, nil
+	case "contact.completed":
+		return CampaignContactWithOutcomeStatusContactCompleted, nil
+	case "contact.failed":
+		return CampaignContactWithOutcomeStatusContactFailed, nil
+	case "contact.skipped":
+		return CampaignContactWithOutcomeStatusContactSkipped, nil
+	case "contact.predial-failed":
+		return CampaignContactWithOutcomeStatusContactPredialFailed, nil
+	}
+	var t CampaignContactWithOutcomeStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignContactWithOutcomeStatus) Ptr() *CampaignContactWithOutcomeStatus {
+	return &c
+}
+
 // This is the explanation for how the campaign ended.
 type CampaignEndedReason string
 
@@ -901,13 +1746,16 @@ func (c CampaignEndedReason) Ptr() *CampaignEndedReason {
 	return &c
 }
 
+// A paginated collection of outbound calling campaigns and metadata describing the result set.
 var (
 	campaignPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	campaignPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type CampaignPaginatedResponse struct {
-	Results  []*Campaign     `json:"results" url:"results"`
+	// The campaigns returned for the current page.
+	Results []*Campaign `json:"results" url:"results"`
+	// Pagination metadata for the campaign result set.
 	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1001,6 +1849,140 @@ func (c *CampaignPaginatedResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+var (
+	campaignPredialPlanFieldEnabled = big.NewInt(1 << 0)
+)
+
+type CampaignPredialPlan struct {
+	// Whether the pre-dial eligibility webhook is active. Defaults to true when `predialPlan` is set. Set to false to keep the plan without running the webhook (useful when duplicating a campaign).
+	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignPredialPlan) GetEnabled() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Enabled
+}
+
+func (c *CampaignPredialPlan) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignPredialPlan) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignPredialPlan) SetEnabled(enabled *bool) {
+	c.Enabled = enabled
+	c.require(campaignPredialPlanFieldEnabled)
+}
+
+func (c *CampaignPredialPlan) UnmarshalJSON(data []byte) error {
+	type unmarshaler CampaignPredialPlan
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CampaignPredialPlan(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignPredialPlan) MarshalJSON() ([]byte, error) {
+	type embed CampaignPredialPlan
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignPredialPlan) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CampaignServerMessagesItem string
+
+const (
+	CampaignServerMessagesItemCampaignStarted      CampaignServerMessagesItem = "campaign.started"
+	CampaignServerMessagesItemCampaignCancelled    CampaignServerMessagesItem = "campaign.cancelled"
+	CampaignServerMessagesItemCampaignEnded        CampaignServerMessagesItem = "campaign.ended"
+	CampaignServerMessagesItemCampaignArchived     CampaignServerMessagesItem = "campaign.archived"
+	CampaignServerMessagesItemCampaignUnarchived   CampaignServerMessagesItem = "campaign.unarchived"
+	CampaignServerMessagesItemContactDispatched    CampaignServerMessagesItem = "contact.dispatched"
+	CampaignServerMessagesItemContactCompleted     CampaignServerMessagesItem = "contact.completed"
+	CampaignServerMessagesItemContactFailed        CampaignServerMessagesItem = "contact.failed"
+	CampaignServerMessagesItemContactSkipped       CampaignServerMessagesItem = "contact.skipped"
+	CampaignServerMessagesItemContactPredialFailed CampaignServerMessagesItem = "contact.predial-failed"
+	CampaignServerMessagesItemCampaignJobContinued CampaignServerMessagesItem = "campaign.job.continued"
+)
+
+func NewCampaignServerMessagesItemFromString(s string) (CampaignServerMessagesItem, error) {
+	switch s {
+	case "campaign.started":
+		return CampaignServerMessagesItemCampaignStarted, nil
+	case "campaign.cancelled":
+		return CampaignServerMessagesItemCampaignCancelled, nil
+	case "campaign.ended":
+		return CampaignServerMessagesItemCampaignEnded, nil
+	case "campaign.archived":
+		return CampaignServerMessagesItemCampaignArchived, nil
+	case "campaign.unarchived":
+		return CampaignServerMessagesItemCampaignUnarchived, nil
+	case "contact.dispatched":
+		return CampaignServerMessagesItemContactDispatched, nil
+	case "contact.completed":
+		return CampaignServerMessagesItemContactCompleted, nil
+	case "contact.failed":
+		return CampaignServerMessagesItemContactFailed, nil
+	case "contact.skipped":
+		return CampaignServerMessagesItemContactSkipped, nil
+	case "contact.predial-failed":
+		return CampaignServerMessagesItemContactPredialFailed, nil
+	case "campaign.job.continued":
+		return CampaignServerMessagesItemCampaignJobContinued, nil
+	}
+	var t CampaignServerMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignServerMessagesItem) Ptr() *CampaignServerMessagesItem {
+	return &c
+}
+
 // This is the status of the campaign.
 type CampaignStatus string
 
@@ -1008,6 +1990,8 @@ const (
 	CampaignStatusScheduled  CampaignStatus = "scheduled"
 	CampaignStatusInProgress CampaignStatus = "in-progress"
 	CampaignStatusEnded      CampaignStatus = "ended"
+	CampaignStatusCancelled  CampaignStatus = "cancelled"
+	CampaignStatusArchived   CampaignStatus = "archived"
 )
 
 func NewCampaignStatusFromString(s string) (CampaignStatus, error) {
@@ -1018,6 +2002,10 @@ func NewCampaignStatusFromString(s string) (CampaignStatus, error) {
 		return CampaignStatusInProgress, nil
 	case "ended":
 		return CampaignStatusEnded, nil
+	case "cancelled":
+		return CampaignStatusCancelled, nil
+	case "archived":
+		return CampaignStatusArchived, nil
 	}
 	var t CampaignStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1027,6 +2015,993 @@ func (c CampaignStatus) Ptr() *CampaignStatus {
 	return &c
 }
 
+var (
+	campaignSummaryFieldStatus             = big.NewInt(1 << 0)
+	campaignSummaryFieldEndedReason        = big.NewInt(1 << 1)
+	campaignSummaryFieldName               = big.NewInt(1 << 2)
+	campaignSummaryFieldAssistantId        = big.NewInt(1 << 3)
+	campaignSummaryFieldSquadId            = big.NewInt(1 << 4)
+	campaignSummaryFieldPhoneNumberId      = big.NewInt(1 << 5)
+	campaignSummaryFieldSchedulePlan       = big.NewInt(1 << 6)
+	campaignSummaryFieldMaxConcurrency     = big.NewInt(1 << 7)
+	campaignSummaryFieldAssistantOverrides = big.NewInt(1 << 8)
+	campaignSummaryFieldSquadOverrides     = big.NewInt(1 << 9)
+	campaignSummaryFieldServer             = big.NewInt(1 << 10)
+	campaignSummaryFieldServerMessages     = big.NewInt(1 << 11)
+	campaignSummaryFieldPredialPlan        = big.NewInt(1 << 12)
+	campaignSummaryFieldContactCounters    = big.NewInt(1 << 13)
+	campaignSummaryFieldCallMetrics        = big.NewInt(1 << 14)
+	campaignSummaryFieldId                 = big.NewInt(1 << 15)
+	campaignSummaryFieldOrgId              = big.NewInt(1 << 16)
+	campaignSummaryFieldCreatedAt          = big.NewInt(1 << 17)
+	campaignSummaryFieldUpdatedAt          = big.NewInt(1 << 18)
+)
+
+type CampaignSummary struct {
+	// This is the status of the campaign.
+	Status CampaignSummaryStatus `json:"status" url:"status"`
+	// This is the explanation for how the campaign ended.
+	EndedReason *CampaignSummaryEndedReason `json:"endedReason,omitempty" url:"endedReason,omitempty"`
+	// This is the name of the campaign. This is just for your own reference.
+	Name string `json:"name" url:"name"`
+	// This is the assistant ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
+	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
+	// This is the squad ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
+	SquadId *string `json:"squadId,omitempty" url:"squadId,omitempty"`
+	// This is the phone number ID that will be used for the campaign calls. Required if dialPlan is not provided. Note: phoneNumberId and dialPlan are mutually exclusive.
+	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"phoneNumberId,omitempty"`
+	// This is the schedule plan for the campaign. Calls will start at startedAt and continue until your subscription's concurrency limit is reached. Any remaining calls will be retried for up to one hour as capacity becomes available. After that hour or after latestAt, whichever comes first, any calls that couldn't be placed won't be retried.
+	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"schedulePlan,omitempty"`
+	// This is the maximum number of concurrent calls that will be made for the campaign. Defaults to 10. Maximum of 500, and may not exceed your subscription's concurrency limit.
+	MaxConcurrency *float64 `json:"maxConcurrency,omitempty" url:"maxConcurrency,omitempty"`
+	// These are the overrides for the assistant's settings and template variables for the campaign. Use this when the campaign targets an `assistantId`.
+	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
+	// These are the overrides for the squad and template variables for the campaign. Use this when the campaign targets a `squadId`. Per-contact `squadOverrides` are deep-merged on top of this at dispatch time.
+	SquadOverrides *AssistantOverrides `json:"squadOverrides,omitempty" url:"squadOverrides,omitempty"`
+	// This is the server (URL, auth headers, timeout, etc.) for the campaign webhooks.
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// These are the messages that will be sent to your Server URL.
+	ServerMessages []CampaignSummaryServerMessagesItem `json:"serverMessages,omitempty" url:"serverMessages,omitempty"`
+	// This opts the campaign into the blocking `campaign.predial` eligibility webhook. When set, every contact triggers a `campaign.predial` POST to the Server URL before dialing, and the response `{ eligible: boolean }` decides whether the call is placed. Requires `server`. When unset, no pre-dial webhook is sent.
+	PredialPlan *CampaignPredialPlan `json:"predialPlan,omitempty" url:"predialPlan,omitempty"`
+	// These are the per-status contact counts for this campaign. Sum them for the
+	// campaign's total audience; `pending` plus `dispatched` is what is left to
+	// complete.
+	ContactCounters *CampaignContactCounters `json:"contactCounters,omitempty" url:"contactCounters,omitempty"`
+	// These are the call-level outcomes for this campaign — how many contacts
+	// were actually dialed, and how many of those a human picked up.
+	CallMetrics *CampaignCallMetrics `json:"callMetrics,omitempty" url:"callMetrics,omitempty"`
+	// This is the unique identifier for the campaign.
+	Id string `json:"id" url:"id"`
+	// This is the unique identifier for the org that this campaign belongs to.
+	OrgId string `json:"orgId" url:"orgId"`
+	// This is the ISO 8601 date-time string of when the campaign was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// This is the ISO 8601 date-time string of when the campaign was last updated.
+	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignSummary) GetStatus() CampaignSummaryStatus {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
+func (c *CampaignSummary) GetEndedReason() *CampaignSummaryEndedReason {
+	if c == nil {
+		return nil
+	}
+	return c.EndedReason
+}
+
+func (c *CampaignSummary) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CampaignSummary) GetAssistantId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantId
+}
+
+func (c *CampaignSummary) GetSquadId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.SquadId
+}
+
+func (c *CampaignSummary) GetPhoneNumberId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.PhoneNumberId
+}
+
+func (c *CampaignSummary) GetSchedulePlan() *SchedulePlan {
+	if c == nil {
+		return nil
+	}
+	return c.SchedulePlan
+}
+
+func (c *CampaignSummary) GetMaxConcurrency() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MaxConcurrency
+}
+
+func (c *CampaignSummary) GetAssistantOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantOverrides
+}
+
+func (c *CampaignSummary) GetSquadOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.SquadOverrides
+}
+
+func (c *CampaignSummary) GetServer() *Server {
+	if c == nil {
+		return nil
+	}
+	return c.Server
+}
+
+func (c *CampaignSummary) GetServerMessages() []CampaignSummaryServerMessagesItem {
+	if c == nil {
+		return nil
+	}
+	return c.ServerMessages
+}
+
+func (c *CampaignSummary) GetPredialPlan() *CampaignPredialPlan {
+	if c == nil {
+		return nil
+	}
+	return c.PredialPlan
+}
+
+func (c *CampaignSummary) GetContactCounters() *CampaignContactCounters {
+	if c == nil {
+		return nil
+	}
+	return c.ContactCounters
+}
+
+func (c *CampaignSummary) GetCallMetrics() *CampaignCallMetrics {
+	if c == nil {
+		return nil
+	}
+	return c.CallMetrics
+}
+
+func (c *CampaignSummary) GetId() string {
+	if c == nil {
+		return ""
+	}
+	return c.Id
+}
+
+func (c *CampaignSummary) GetOrgId() string {
+	if c == nil {
+		return ""
+	}
+	return c.OrgId
+}
+
+func (c *CampaignSummary) GetCreatedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.CreatedAt
+}
+
+func (c *CampaignSummary) GetUpdatedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.UpdatedAt
+}
+
+func (c *CampaignSummary) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignSummary) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetStatus(status CampaignSummaryStatus) {
+	c.Status = status
+	c.require(campaignSummaryFieldStatus)
+}
+
+// SetEndedReason sets the EndedReason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetEndedReason(endedReason *CampaignSummaryEndedReason) {
+	c.EndedReason = endedReason
+	c.require(campaignSummaryFieldEndedReason)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetName(name string) {
+	c.Name = name
+	c.require(campaignSummaryFieldName)
+}
+
+// SetAssistantId sets the AssistantId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetAssistantId(assistantId *string) {
+	c.AssistantId = assistantId
+	c.require(campaignSummaryFieldAssistantId)
+}
+
+// SetSquadId sets the SquadId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetSquadId(squadId *string) {
+	c.SquadId = squadId
+	c.require(campaignSummaryFieldSquadId)
+}
+
+// SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetPhoneNumberId(phoneNumberId *string) {
+	c.PhoneNumberId = phoneNumberId
+	c.require(campaignSummaryFieldPhoneNumberId)
+}
+
+// SetSchedulePlan sets the SchedulePlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetSchedulePlan(schedulePlan *SchedulePlan) {
+	c.SchedulePlan = schedulePlan
+	c.require(campaignSummaryFieldSchedulePlan)
+}
+
+// SetMaxConcurrency sets the MaxConcurrency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetMaxConcurrency(maxConcurrency *float64) {
+	c.MaxConcurrency = maxConcurrency
+	c.require(campaignSummaryFieldMaxConcurrency)
+}
+
+// SetAssistantOverrides sets the AssistantOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetAssistantOverrides(assistantOverrides *AssistantOverrides) {
+	c.AssistantOverrides = assistantOverrides
+	c.require(campaignSummaryFieldAssistantOverrides)
+}
+
+// SetSquadOverrides sets the SquadOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetSquadOverrides(squadOverrides *AssistantOverrides) {
+	c.SquadOverrides = squadOverrides
+	c.require(campaignSummaryFieldSquadOverrides)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetServer(server *Server) {
+	c.Server = server
+	c.require(campaignSummaryFieldServer)
+}
+
+// SetServerMessages sets the ServerMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetServerMessages(serverMessages []CampaignSummaryServerMessagesItem) {
+	c.ServerMessages = serverMessages
+	c.require(campaignSummaryFieldServerMessages)
+}
+
+// SetPredialPlan sets the PredialPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetPredialPlan(predialPlan *CampaignPredialPlan) {
+	c.PredialPlan = predialPlan
+	c.require(campaignSummaryFieldPredialPlan)
+}
+
+// SetContactCounters sets the ContactCounters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetContactCounters(contactCounters *CampaignContactCounters) {
+	c.ContactCounters = contactCounters
+	c.require(campaignSummaryFieldContactCounters)
+}
+
+// SetCallMetrics sets the CallMetrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetCallMetrics(callMetrics *CampaignCallMetrics) {
+	c.CallMetrics = callMetrics
+	c.require(campaignSummaryFieldCallMetrics)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetId(id string) {
+	c.Id = id
+	c.require(campaignSummaryFieldId)
+}
+
+// SetOrgId sets the OrgId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetOrgId(orgId string) {
+	c.OrgId = orgId
+	c.require(campaignSummaryFieldOrgId)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetCreatedAt(createdAt time.Time) {
+	c.CreatedAt = createdAt
+	c.require(campaignSummaryFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetUpdatedAt(updatedAt time.Time) {
+	c.UpdatedAt = updatedAt
+	c.require(campaignSummaryFieldUpdatedAt)
+}
+
+func (c *CampaignSummary) UnmarshalJSON(data []byte) error {
+	type embed CampaignSummary
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*c = CampaignSummary(unmarshaler.embed)
+	c.CreatedAt = unmarshaler.CreatedAt.Time()
+	c.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignSummary) MarshalJSON() ([]byte, error) {
+	type embed CampaignSummary
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:     embed(*c),
+		CreatedAt: internal.NewDateTime(c.CreatedAt),
+		UpdatedAt: internal.NewDateTime(c.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignSummary) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// This is the explanation for how the campaign ended.
+type CampaignSummaryEndedReason string
+
+const (
+	CampaignSummaryEndedReasonCampaignScheduledEndedByUser  CampaignSummaryEndedReason = "campaign.scheduled.ended-by-user"
+	CampaignSummaryEndedReasonCampaignInProgressEndedByUser CampaignSummaryEndedReason = "campaign.in-progress.ended-by-user"
+	CampaignSummaryEndedReasonCampaignEndedSuccess          CampaignSummaryEndedReason = "campaign.ended.success"
+)
+
+func NewCampaignSummaryEndedReasonFromString(s string) (CampaignSummaryEndedReason, error) {
+	switch s {
+	case "campaign.scheduled.ended-by-user":
+		return CampaignSummaryEndedReasonCampaignScheduledEndedByUser, nil
+	case "campaign.in-progress.ended-by-user":
+		return CampaignSummaryEndedReasonCampaignInProgressEndedByUser, nil
+	case "campaign.ended.success":
+		return CampaignSummaryEndedReasonCampaignEndedSuccess, nil
+	}
+	var t CampaignSummaryEndedReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignSummaryEndedReason) Ptr() *CampaignSummaryEndedReason {
+	return &c
+}
+
+var (
+	campaignSummaryPaginatedResponseFieldResults  = big.NewInt(1 << 0)
+	campaignSummaryPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
+)
+
+type CampaignSummaryPaginatedResponse struct {
+	Results  []*CampaignSummary `json:"results" url:"results"`
+	Metadata *PaginationMeta    `json:"metadata" url:"metadata"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CampaignSummaryPaginatedResponse) GetResults() []*CampaignSummary {
+	if c == nil {
+		return nil
+	}
+	return c.Results
+}
+
+func (c *CampaignSummaryPaginatedResponse) GetMetadata() *PaginationMeta {
+	if c == nil {
+		return nil
+	}
+	return c.Metadata
+}
+
+func (c *CampaignSummaryPaginatedResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CampaignSummaryPaginatedResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetResults sets the Results field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummaryPaginatedResponse) SetResults(results []*CampaignSummary) {
+	c.Results = results
+	c.require(campaignSummaryPaginatedResponseFieldResults)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummaryPaginatedResponse) SetMetadata(metadata *PaginationMeta) {
+	c.Metadata = metadata
+	c.require(campaignSummaryPaginatedResponseFieldMetadata)
+}
+
+func (c *CampaignSummaryPaginatedResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CampaignSummaryPaginatedResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CampaignSummaryPaginatedResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CampaignSummaryPaginatedResponse) MarshalJSON() ([]byte, error) {
+	type embed CampaignSummaryPaginatedResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CampaignSummaryPaginatedResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CampaignSummaryServerMessagesItem string
+
+const (
+	CampaignSummaryServerMessagesItemCampaignStarted      CampaignSummaryServerMessagesItem = "campaign.started"
+	CampaignSummaryServerMessagesItemCampaignCancelled    CampaignSummaryServerMessagesItem = "campaign.cancelled"
+	CampaignSummaryServerMessagesItemCampaignEnded        CampaignSummaryServerMessagesItem = "campaign.ended"
+	CampaignSummaryServerMessagesItemCampaignArchived     CampaignSummaryServerMessagesItem = "campaign.archived"
+	CampaignSummaryServerMessagesItemCampaignUnarchived   CampaignSummaryServerMessagesItem = "campaign.unarchived"
+	CampaignSummaryServerMessagesItemContactDispatched    CampaignSummaryServerMessagesItem = "contact.dispatched"
+	CampaignSummaryServerMessagesItemContactCompleted     CampaignSummaryServerMessagesItem = "contact.completed"
+	CampaignSummaryServerMessagesItemContactFailed        CampaignSummaryServerMessagesItem = "contact.failed"
+	CampaignSummaryServerMessagesItemContactSkipped       CampaignSummaryServerMessagesItem = "contact.skipped"
+	CampaignSummaryServerMessagesItemContactPredialFailed CampaignSummaryServerMessagesItem = "contact.predial-failed"
+	CampaignSummaryServerMessagesItemCampaignJobContinued CampaignSummaryServerMessagesItem = "campaign.job.continued"
+)
+
+func NewCampaignSummaryServerMessagesItemFromString(s string) (CampaignSummaryServerMessagesItem, error) {
+	switch s {
+	case "campaign.started":
+		return CampaignSummaryServerMessagesItemCampaignStarted, nil
+	case "campaign.cancelled":
+		return CampaignSummaryServerMessagesItemCampaignCancelled, nil
+	case "campaign.ended":
+		return CampaignSummaryServerMessagesItemCampaignEnded, nil
+	case "campaign.archived":
+		return CampaignSummaryServerMessagesItemCampaignArchived, nil
+	case "campaign.unarchived":
+		return CampaignSummaryServerMessagesItemCampaignUnarchived, nil
+	case "contact.dispatched":
+		return CampaignSummaryServerMessagesItemContactDispatched, nil
+	case "contact.completed":
+		return CampaignSummaryServerMessagesItemContactCompleted, nil
+	case "contact.failed":
+		return CampaignSummaryServerMessagesItemContactFailed, nil
+	case "contact.skipped":
+		return CampaignSummaryServerMessagesItemContactSkipped, nil
+	case "contact.predial-failed":
+		return CampaignSummaryServerMessagesItemContactPredialFailed, nil
+	case "campaign.job.continued":
+		return CampaignSummaryServerMessagesItemCampaignJobContinued, nil
+	}
+	var t CampaignSummaryServerMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignSummaryServerMessagesItem) Ptr() *CampaignSummaryServerMessagesItem {
+	return &c
+}
+
+// This is the status of the campaign.
+type CampaignSummaryStatus string
+
+const (
+	CampaignSummaryStatusScheduled  CampaignSummaryStatus = "scheduled"
+	CampaignSummaryStatusInProgress CampaignSummaryStatus = "in-progress"
+	CampaignSummaryStatusEnded      CampaignSummaryStatus = "ended"
+	CampaignSummaryStatusCancelled  CampaignSummaryStatus = "cancelled"
+	CampaignSummaryStatusArchived   CampaignSummaryStatus = "archived"
+)
+
+func NewCampaignSummaryStatusFromString(s string) (CampaignSummaryStatus, error) {
+	switch s {
+	case "scheduled":
+		return CampaignSummaryStatusScheduled, nil
+	case "in-progress":
+		return CampaignSummaryStatusInProgress, nil
+	case "ended":
+		return CampaignSummaryStatusEnded, nil
+	case "cancelled":
+		return CampaignSummaryStatusCancelled, nil
+	case "archived":
+		return CampaignSummaryStatusArchived, nil
+	}
+	var t CampaignSummaryStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignSummaryStatus) Ptr() *CampaignSummaryStatus {
+	return &c
+}
+
+// Configuration used to create an outbound calling campaign. Choose an assistant, squad, or workflow, then provide customers, phone-number or dial-plan settings, and an optional schedule.
+var (
+	createCampaignDtoFieldName                    = big.NewInt(1 << 0)
+	createCampaignDtoFieldAssistantId             = big.NewInt(1 << 1)
+	createCampaignDtoFieldWorkflowId              = big.NewInt(1 << 2)
+	createCampaignDtoFieldSquadId                 = big.NewInt(1 << 3)
+	createCampaignDtoFieldPhoneNumberId           = big.NewInt(1 << 4)
+	createCampaignDtoFieldDialPlan                = big.NewInt(1 << 5)
+	createCampaignDtoFieldSchedulePlan            = big.NewInt(1 << 6)
+	createCampaignDtoFieldCustomers               = big.NewInt(1 << 7)
+	createCampaignDtoFieldMaxConcurrency          = big.NewInt(1 << 8)
+	createCampaignDtoFieldAssistantOverrides      = big.NewInt(1 << 9)
+	createCampaignDtoFieldSquadOverrides          = big.NewInt(1 << 10)
+	createCampaignDtoFieldServer                  = big.NewInt(1 << 11)
+	createCampaignDtoFieldServerMessages          = big.NewInt(1 << 12)
+	createCampaignDtoFieldPredialPlan             = big.NewInt(1 << 13)
+	createCampaignDtoFieldDuplicateFromCampaignId = big.NewInt(1 << 14)
+)
+
+type CreateCampaignDto struct {
+	// This is the name of the campaign. This is just for your own reference.
+	Name string `json:"name" url:"name"`
+	// This is the assistant ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
+	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
+	// This is the workflow ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
+	WorkflowId *string `json:"workflowId,omitempty" url:"workflowId,omitempty"`
+	// This is the squad ID that will be used for the campaign calls. Note: Only one of assistantId, workflowId, or squadId can be used.
+	SquadId *string `json:"squadId,omitempty" url:"squadId,omitempty"`
+	// This is the phone number ID that will be used for the campaign calls. Required if dialPlan is not provided. Note: phoneNumberId and dialPlan are mutually exclusive.
+	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"phoneNumberId,omitempty"`
+	// This is a list of dial entries, each specifying a phone number and the customers to call using that number. Use this when you want different phone numbers to call different sets of customers. Note: phoneNumberId and dialPlan are mutually exclusive.
+	DialPlan []*DialPlanEntry `json:"dialPlan,omitempty" url:"dialPlan,omitempty"`
+	// This is the schedule plan for the campaign. Calls will start at startedAt and continue until your subscription's concurrency limit is reached. Any remaining calls will be retried for up to one hour as capacity becomes available. After that hour or after latestAt, whichever comes first, any calls that couldn't be placed won't be retried.
+	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"schedulePlan,omitempty"`
+	// These are the customers that will be called in the campaign. Required if dialPlan is not provided. Maximum of 10000 customers per campaign.
+	Customers []*CreateCustomerDto `json:"customers,omitempty" url:"customers,omitempty"`
+	// This is the maximum number of concurrent calls that will be made for the campaign. Defaults to 10. Maximum of 500, and may not exceed your subscription's concurrency limit.
+	MaxConcurrency *float64 `json:"maxConcurrency,omitempty" url:"maxConcurrency,omitempty"`
+	// These are the overrides for the assistant's settings and template variables for the campaign. Use this when the campaign targets an `assistantId`.
+	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
+	// These are the overrides for the squad and template variables for the campaign. Use this when the campaign targets a `squadId`. Per-contact `squadOverrides` are deep-merged on top of this at dispatch time.
+	SquadOverrides *AssistantOverrides `json:"squadOverrides,omitempty" url:"squadOverrides,omitempty"`
+	// This is the server (URL, auth headers, timeout, etc.) for the campaign webhooks.
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// These are the messages that will be sent to your Server URL.
+	ServerMessages []CreateCampaignDtoServerMessagesItem `json:"serverMessages,omitempty" url:"serverMessages,omitempty"`
+	// This opts the campaign into the blocking `campaign.predial` eligibility webhook. When set, every contact triggers a `campaign.predial` POST to the Server URL before dialing, and the response `{ eligible: boolean }` decides whether the call is placed. Requires `server`. When unset, no pre-dial webhook is sent.
+	PredialPlan *CampaignPredialPlan `json:"predialPlan,omitempty" url:"predialPlan,omitempty"`
+	// Optional campaign ID to duplicate config from. Provided fields in the request override the source. If `customers` is omitted, contacts are copied from the source.
+	DuplicateFromCampaignId *string `json:"duplicateFromCampaignId,omitempty" url:"duplicateFromCampaignId,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateCampaignDto) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateCampaignDto) GetAssistantId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantId
+}
+
+func (c *CreateCampaignDto) GetWorkflowId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.WorkflowId
+}
+
+func (c *CreateCampaignDto) GetSquadId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.SquadId
+}
+
+func (c *CreateCampaignDto) GetPhoneNumberId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.PhoneNumberId
+}
+
+func (c *CreateCampaignDto) GetDialPlan() []*DialPlanEntry {
+	if c == nil {
+		return nil
+	}
+	return c.DialPlan
+}
+
+func (c *CreateCampaignDto) GetSchedulePlan() *SchedulePlan {
+	if c == nil {
+		return nil
+	}
+	return c.SchedulePlan
+}
+
+func (c *CreateCampaignDto) GetCustomers() []*CreateCustomerDto {
+	if c == nil {
+		return nil
+	}
+	return c.Customers
+}
+
+func (c *CreateCampaignDto) GetMaxConcurrency() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MaxConcurrency
+}
+
+func (c *CreateCampaignDto) GetAssistantOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.AssistantOverrides
+}
+
+func (c *CreateCampaignDto) GetSquadOverrides() *AssistantOverrides {
+	if c == nil {
+		return nil
+	}
+	return c.SquadOverrides
+}
+
+func (c *CreateCampaignDto) GetServer() *Server {
+	if c == nil {
+		return nil
+	}
+	return c.Server
+}
+
+func (c *CreateCampaignDto) GetServerMessages() []CreateCampaignDtoServerMessagesItem {
+	if c == nil {
+		return nil
+	}
+	return c.ServerMessages
+}
+
+func (c *CreateCampaignDto) GetPredialPlan() *CampaignPredialPlan {
+	if c == nil {
+		return nil
+	}
+	return c.PredialPlan
+}
+
+func (c *CreateCampaignDto) GetDuplicateFromCampaignId() *string {
+	if c == nil {
+		return nil
+	}
+	return c.DuplicateFromCampaignId
+}
+
+func (c *CreateCampaignDto) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateCampaignDto) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetName(name string) {
+	c.Name = name
+	c.require(createCampaignDtoFieldName)
+}
+
+// SetAssistantId sets the AssistantId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetAssistantId(assistantId *string) {
+	c.AssistantId = assistantId
+	c.require(createCampaignDtoFieldAssistantId)
+}
+
+// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetWorkflowId(workflowId *string) {
+	c.WorkflowId = workflowId
+	c.require(createCampaignDtoFieldWorkflowId)
+}
+
+// SetSquadId sets the SquadId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetSquadId(squadId *string) {
+	c.SquadId = squadId
+	c.require(createCampaignDtoFieldSquadId)
+}
+
+// SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetPhoneNumberId(phoneNumberId *string) {
+	c.PhoneNumberId = phoneNumberId
+	c.require(createCampaignDtoFieldPhoneNumberId)
+}
+
+// SetDialPlan sets the DialPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetDialPlan(dialPlan []*DialPlanEntry) {
+	c.DialPlan = dialPlan
+	c.require(createCampaignDtoFieldDialPlan)
+}
+
+// SetSchedulePlan sets the SchedulePlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetSchedulePlan(schedulePlan *SchedulePlan) {
+	c.SchedulePlan = schedulePlan
+	c.require(createCampaignDtoFieldSchedulePlan)
+}
+
+// SetCustomers sets the Customers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetCustomers(customers []*CreateCustomerDto) {
+	c.Customers = customers
+	c.require(createCampaignDtoFieldCustomers)
+}
+
+// SetMaxConcurrency sets the MaxConcurrency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetMaxConcurrency(maxConcurrency *float64) {
+	c.MaxConcurrency = maxConcurrency
+	c.require(createCampaignDtoFieldMaxConcurrency)
+}
+
+// SetAssistantOverrides sets the AssistantOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetAssistantOverrides(assistantOverrides *AssistantOverrides) {
+	c.AssistantOverrides = assistantOverrides
+	c.require(createCampaignDtoFieldAssistantOverrides)
+}
+
+// SetSquadOverrides sets the SquadOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetSquadOverrides(squadOverrides *AssistantOverrides) {
+	c.SquadOverrides = squadOverrides
+	c.require(createCampaignDtoFieldSquadOverrides)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetServer(server *Server) {
+	c.Server = server
+	c.require(createCampaignDtoFieldServer)
+}
+
+// SetServerMessages sets the ServerMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetServerMessages(serverMessages []CreateCampaignDtoServerMessagesItem) {
+	c.ServerMessages = serverMessages
+	c.require(createCampaignDtoFieldServerMessages)
+}
+
+// SetPredialPlan sets the PredialPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetPredialPlan(predialPlan *CampaignPredialPlan) {
+	c.PredialPlan = predialPlan
+	c.require(createCampaignDtoFieldPredialPlan)
+}
+
+// SetDuplicateFromCampaignId sets the DuplicateFromCampaignId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCampaignDto) SetDuplicateFromCampaignId(duplicateFromCampaignId *string) {
+	c.DuplicateFromCampaignId = duplicateFromCampaignId
+	c.require(createCampaignDtoFieldDuplicateFromCampaignId)
+}
+
+func (c *CreateCampaignDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateCampaignDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateCampaignDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateCampaignDto) MarshalJSON() ([]byte, error) {
+	type embed CreateCampaignDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateCampaignDto) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateCampaignDtoServerMessagesItem string
+
+const (
+	CreateCampaignDtoServerMessagesItemCampaignStarted      CreateCampaignDtoServerMessagesItem = "campaign.started"
+	CreateCampaignDtoServerMessagesItemCampaignCancelled    CreateCampaignDtoServerMessagesItem = "campaign.cancelled"
+	CreateCampaignDtoServerMessagesItemCampaignEnded        CreateCampaignDtoServerMessagesItem = "campaign.ended"
+	CreateCampaignDtoServerMessagesItemCampaignArchived     CreateCampaignDtoServerMessagesItem = "campaign.archived"
+	CreateCampaignDtoServerMessagesItemCampaignUnarchived   CreateCampaignDtoServerMessagesItem = "campaign.unarchived"
+	CreateCampaignDtoServerMessagesItemContactDispatched    CreateCampaignDtoServerMessagesItem = "contact.dispatched"
+	CreateCampaignDtoServerMessagesItemContactCompleted     CreateCampaignDtoServerMessagesItem = "contact.completed"
+	CreateCampaignDtoServerMessagesItemContactFailed        CreateCampaignDtoServerMessagesItem = "contact.failed"
+	CreateCampaignDtoServerMessagesItemContactSkipped       CreateCampaignDtoServerMessagesItem = "contact.skipped"
+	CreateCampaignDtoServerMessagesItemContactPredialFailed CreateCampaignDtoServerMessagesItem = "contact.predial-failed"
+	CreateCampaignDtoServerMessagesItemCampaignJobContinued CreateCampaignDtoServerMessagesItem = "campaign.job.continued"
+)
+
+func NewCreateCampaignDtoServerMessagesItemFromString(s string) (CreateCampaignDtoServerMessagesItem, error) {
+	switch s {
+	case "campaign.started":
+		return CreateCampaignDtoServerMessagesItemCampaignStarted, nil
+	case "campaign.cancelled":
+		return CreateCampaignDtoServerMessagesItemCampaignCancelled, nil
+	case "campaign.ended":
+		return CreateCampaignDtoServerMessagesItemCampaignEnded, nil
+	case "campaign.archived":
+		return CreateCampaignDtoServerMessagesItemCampaignArchived, nil
+	case "campaign.unarchived":
+		return CreateCampaignDtoServerMessagesItemCampaignUnarchived, nil
+	case "contact.dispatched":
+		return CreateCampaignDtoServerMessagesItemContactDispatched, nil
+	case "contact.completed":
+		return CreateCampaignDtoServerMessagesItemContactCompleted, nil
+	case "contact.failed":
+		return CreateCampaignDtoServerMessagesItemContactFailed, nil
+	case "contact.skipped":
+		return CreateCampaignDtoServerMessagesItemContactSkipped, nil
+	case "contact.predial-failed":
+		return CreateCampaignDtoServerMessagesItemContactPredialFailed, nil
+	case "campaign.job.continued":
+		return CreateCampaignDtoServerMessagesItemCampaignJobContinued, nil
+	}
+	var t CreateCampaignDtoServerMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateCampaignDtoServerMessagesItem) Ptr() *CreateCampaignDtoServerMessagesItem {
+	return &c
+}
+
+// Associates a phone number with the customers to dial through that number in a batch call plan.
 var (
 	dialPlanEntryFieldPhoneNumberId = big.NewInt(1 << 0)
 	dialPlanEntryFieldCustomers     = big.NewInt(1 << 1)
@@ -1129,6 +3104,267 @@ func (d *DialPlanEntry) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
+// Fields used to update an outbound calling campaign, including its name, status, calling resource, phone-number or dial-plan settings, and schedule.
+var (
+	updateCampaignDtoFieldName          = big.NewInt(1 << 0)
+	updateCampaignDtoFieldAssistantId   = big.NewInt(1 << 1)
+	updateCampaignDtoFieldWorkflowId    = big.NewInt(1 << 2)
+	updateCampaignDtoFieldSquadId       = big.NewInt(1 << 3)
+	updateCampaignDtoFieldPhoneNumberId = big.NewInt(1 << 4)
+	updateCampaignDtoFieldDialPlan      = big.NewInt(1 << 5)
+	updateCampaignDtoFieldSchedulePlan  = big.NewInt(1 << 6)
+	updateCampaignDtoFieldStatus        = big.NewInt(1 << 7)
+)
+
+type UpdateCampaignDto struct {
+	// This is the name of the campaign. This is just for your own reference.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// This is the assistant ID that will be used for the campaign calls.
+	// Can only be updated if campaign is not in progress or has ended.
+	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
+	// This is the workflow ID that will be used for the campaign calls.
+	// Can only be updated if campaign is not in progress or has ended.
+	WorkflowId *string `json:"workflowId,omitempty" url:"workflowId,omitempty"`
+	// This is the squad ID that will be used for the campaign calls.
+	// Can only be updated if campaign is not in progress or has ended.
+	SquadId *string `json:"squadId,omitempty" url:"squadId,omitempty"`
+	// This is the phone number ID that will be used for the campaign calls.
+	// Can only be updated if campaign is not in progress or has ended.
+	// Note: `phoneNumberId` and `dialPlan` are mutually exclusive.
+	PhoneNumberId *string `json:"phoneNumberId,omitempty" url:"phoneNumberId,omitempty"`
+	// This is a list of dial entries, each specifying a phone number and the customers to call using that number. Can only be updated if campaign is not in progress or has ended. Note: phoneNumberId and dialPlan are mutually exclusive.
+	DialPlan []*DialPlanEntry `json:"dialPlan,omitempty" url:"dialPlan,omitempty"`
+	// This is the schedule plan for the campaign.
+	// Can only be updated if campaign is not in progress or has ended.
+	SchedulePlan *SchedulePlan `json:"schedulePlan,omitempty" url:"schedulePlan,omitempty"`
+	// Set to 'cancelled' to stop the campaign ('ended' is a V1 alias). Scheduled
+	// calls are deleted; in-progress calls are allowed to finish.
+	Status *UpdateCampaignDtoStatus `json:"status,omitempty" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateCampaignDto) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
+func (u *UpdateCampaignDto) GetAssistantId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.AssistantId
+}
+
+func (u *UpdateCampaignDto) GetWorkflowId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.WorkflowId
+}
+
+func (u *UpdateCampaignDto) GetSquadId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.SquadId
+}
+
+func (u *UpdateCampaignDto) GetPhoneNumberId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.PhoneNumberId
+}
+
+func (u *UpdateCampaignDto) GetDialPlan() []*DialPlanEntry {
+	if u == nil {
+		return nil
+	}
+	return u.DialPlan
+}
+
+func (u *UpdateCampaignDto) GetSchedulePlan() *SchedulePlan {
+	if u == nil {
+		return nil
+	}
+	return u.SchedulePlan
+}
+
+func (u *UpdateCampaignDto) GetStatus() *UpdateCampaignDtoStatus {
+	if u == nil {
+		return nil
+	}
+	return u.Status
+}
+
+func (u *UpdateCampaignDto) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateCampaignDto) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetName(name *string) {
+	u.Name = name
+	u.require(updateCampaignDtoFieldName)
+}
+
+// SetAssistantId sets the AssistantId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetAssistantId(assistantId *string) {
+	u.AssistantId = assistantId
+	u.require(updateCampaignDtoFieldAssistantId)
+}
+
+// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetWorkflowId(workflowId *string) {
+	u.WorkflowId = workflowId
+	u.require(updateCampaignDtoFieldWorkflowId)
+}
+
+// SetSquadId sets the SquadId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetSquadId(squadId *string) {
+	u.SquadId = squadId
+	u.require(updateCampaignDtoFieldSquadId)
+}
+
+// SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetPhoneNumberId(phoneNumberId *string) {
+	u.PhoneNumberId = phoneNumberId
+	u.require(updateCampaignDtoFieldPhoneNumberId)
+}
+
+// SetDialPlan sets the DialPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetDialPlan(dialPlan []*DialPlanEntry) {
+	u.DialPlan = dialPlan
+	u.require(updateCampaignDtoFieldDialPlan)
+}
+
+// SetSchedulePlan sets the SchedulePlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetSchedulePlan(schedulePlan *SchedulePlan) {
+	u.SchedulePlan = schedulePlan
+	u.require(updateCampaignDtoFieldSchedulePlan)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCampaignDto) SetStatus(status *UpdateCampaignDtoStatus) {
+	u.Status = status
+	u.require(updateCampaignDtoFieldStatus)
+}
+
+func (u *UpdateCampaignDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateCampaignDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateCampaignDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateCampaignDto) MarshalJSON() ([]byte, error) {
+	type embed UpdateCampaignDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateCampaignDto) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Set to 'cancelled' to stop the campaign ('ended' is a V1 alias). Scheduled
+// calls are deleted; in-progress calls are allowed to finish.
+type UpdateCampaignDtoStatus string
+
+const (
+	UpdateCampaignDtoStatusEnded     UpdateCampaignDtoStatus = "ended"
+	UpdateCampaignDtoStatusCancelled UpdateCampaignDtoStatus = "cancelled"
+)
+
+func NewUpdateCampaignDtoStatusFromString(s string) (UpdateCampaignDtoStatus, error) {
+	switch s {
+	case "ended":
+		return UpdateCampaignDtoStatusEnded, nil
+	case "cancelled":
+		return UpdateCampaignDtoStatusCancelled, nil
+	}
+	var t UpdateCampaignDtoStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateCampaignDtoStatus) Ptr() *UpdateCampaignDtoStatus {
+	return &u
+}
+
+type CampaignControllerFindAllRequestSortBy string
+
+const (
+	CampaignControllerFindAllRequestSortByCreatedAt CampaignControllerFindAllRequestSortBy = "createdAt"
+	CampaignControllerFindAllRequestSortByDuration  CampaignControllerFindAllRequestSortBy = "duration"
+	CampaignControllerFindAllRequestSortByCost      CampaignControllerFindAllRequestSortBy = "cost"
+)
+
+func NewCampaignControllerFindAllRequestSortByFromString(s string) (CampaignControllerFindAllRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return CampaignControllerFindAllRequestSortByCreatedAt, nil
+	case "duration":
+		return CampaignControllerFindAllRequestSortByDuration, nil
+	case "cost":
+		return CampaignControllerFindAllRequestSortByCost, nil
+	}
+	var t CampaignControllerFindAllRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignControllerFindAllRequestSortBy) Ptr() *CampaignControllerFindAllRequestSortBy {
+	return &c
+}
+
 type CampaignControllerFindAllRequestSortOrder string
 
 const (
@@ -1157,6 +3393,8 @@ const (
 	CampaignControllerFindAllRequestStatusScheduled  CampaignControllerFindAllRequestStatus = "scheduled"
 	CampaignControllerFindAllRequestStatusInProgress CampaignControllerFindAllRequestStatus = "in-progress"
 	CampaignControllerFindAllRequestStatusEnded      CampaignControllerFindAllRequestStatus = "ended"
+	CampaignControllerFindAllRequestStatusCancelled  CampaignControllerFindAllRequestStatus = "cancelled"
+	CampaignControllerFindAllRequestStatusArchived   CampaignControllerFindAllRequestStatus = "archived"
 )
 
 func NewCampaignControllerFindAllRequestStatusFromString(s string) (CampaignControllerFindAllRequestStatus, error) {
@@ -1167,6 +3405,10 @@ func NewCampaignControllerFindAllRequestStatusFromString(s string) (CampaignCont
 		return CampaignControllerFindAllRequestStatusInProgress, nil
 	case "ended":
 		return CampaignControllerFindAllRequestStatusEnded, nil
+	case "cancelled":
+		return CampaignControllerFindAllRequestStatusCancelled, nil
+	case "archived":
+		return CampaignControllerFindAllRequestStatusArchived, nil
 	}
 	var t CampaignControllerFindAllRequestStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1176,24 +3418,136 @@ func (c CampaignControllerFindAllRequestStatus) Ptr() *CampaignControllerFindAll
 	return &c
 }
 
-// This is the status of the campaign.
-// Can only be updated to 'ended' if you want to end the campaign.
-// When set to 'ended', it will delete all scheduled calls. Calls in progress will be allowed to complete.
-type UpdateCampaignDtoStatus string
+type CampaignControllerFindAllV2RequestSortBy string
 
 const (
-	UpdateCampaignDtoStatusEnded UpdateCampaignDtoStatus = "ended"
+	CampaignControllerFindAllV2RequestSortByCreatedAt CampaignControllerFindAllV2RequestSortBy = "createdAt"
+	CampaignControllerFindAllV2RequestSortByDuration  CampaignControllerFindAllV2RequestSortBy = "duration"
+	CampaignControllerFindAllV2RequestSortByCost      CampaignControllerFindAllV2RequestSortBy = "cost"
 )
 
-func NewUpdateCampaignDtoStatusFromString(s string) (UpdateCampaignDtoStatus, error) {
+func NewCampaignControllerFindAllV2RequestSortByFromString(s string) (CampaignControllerFindAllV2RequestSortBy, error) {
 	switch s {
-	case "ended":
-		return UpdateCampaignDtoStatusEnded, nil
+	case "createdAt":
+		return CampaignControllerFindAllV2RequestSortByCreatedAt, nil
+	case "duration":
+		return CampaignControllerFindAllV2RequestSortByDuration, nil
+	case "cost":
+		return CampaignControllerFindAllV2RequestSortByCost, nil
 	}
-	var t UpdateCampaignDtoStatus
+	var t CampaignControllerFindAllV2RequestSortBy
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (u UpdateCampaignDtoStatus) Ptr() *UpdateCampaignDtoStatus {
-	return &u
+func (c CampaignControllerFindAllV2RequestSortBy) Ptr() *CampaignControllerFindAllV2RequestSortBy {
+	return &c
+}
+
+type CampaignControllerFindAllV2RequestSortOrder string
+
+const (
+	CampaignControllerFindAllV2RequestSortOrderAsc  CampaignControllerFindAllV2RequestSortOrder = "ASC"
+	CampaignControllerFindAllV2RequestSortOrderDesc CampaignControllerFindAllV2RequestSortOrder = "DESC"
+)
+
+func NewCampaignControllerFindAllV2RequestSortOrderFromString(s string) (CampaignControllerFindAllV2RequestSortOrder, error) {
+	switch s {
+	case "ASC":
+		return CampaignControllerFindAllV2RequestSortOrderAsc, nil
+	case "DESC":
+		return CampaignControllerFindAllV2RequestSortOrderDesc, nil
+	}
+	var t CampaignControllerFindAllV2RequestSortOrder
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignControllerFindAllV2RequestSortOrder) Ptr() *CampaignControllerFindAllV2RequestSortOrder {
+	return &c
+}
+
+type CampaignControllerFindAllV2RequestStatus string
+
+const (
+	CampaignControllerFindAllV2RequestStatusScheduled  CampaignControllerFindAllV2RequestStatus = "scheduled"
+	CampaignControllerFindAllV2RequestStatusInProgress CampaignControllerFindAllV2RequestStatus = "in-progress"
+	CampaignControllerFindAllV2RequestStatusEnded      CampaignControllerFindAllV2RequestStatus = "ended"
+	CampaignControllerFindAllV2RequestStatusCancelled  CampaignControllerFindAllV2RequestStatus = "cancelled"
+	CampaignControllerFindAllV2RequestStatusArchived   CampaignControllerFindAllV2RequestStatus = "archived"
+)
+
+func NewCampaignControllerFindAllV2RequestStatusFromString(s string) (CampaignControllerFindAllV2RequestStatus, error) {
+	switch s {
+	case "scheduled":
+		return CampaignControllerFindAllV2RequestStatusScheduled, nil
+	case "in-progress":
+		return CampaignControllerFindAllV2RequestStatusInProgress, nil
+	case "ended":
+		return CampaignControllerFindAllV2RequestStatusEnded, nil
+	case "cancelled":
+		return CampaignControllerFindAllV2RequestStatusCancelled, nil
+	case "archived":
+		return CampaignControllerFindAllV2RequestStatusArchived, nil
+	}
+	var t CampaignControllerFindAllV2RequestStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignControllerFindAllV2RequestStatus) Ptr() *CampaignControllerFindAllV2RequestStatus {
+	return &c
+}
+
+type CampaignControllerGetCampaignV2ContactsRequestSortBy string
+
+const (
+	CampaignControllerGetCampaignV2ContactsRequestSortByPosition CampaignControllerGetCampaignV2ContactsRequestSortBy = "position"
+	CampaignControllerGetCampaignV2ContactsRequestSortByStatus   CampaignControllerGetCampaignV2ContactsRequestSortBy = "status"
+)
+
+func NewCampaignControllerGetCampaignV2ContactsRequestSortByFromString(s string) (CampaignControllerGetCampaignV2ContactsRequestSortBy, error) {
+	switch s {
+	case "position":
+		return CampaignControllerGetCampaignV2ContactsRequestSortByPosition, nil
+	case "status":
+		return CampaignControllerGetCampaignV2ContactsRequestSortByStatus, nil
+	}
+	var t CampaignControllerGetCampaignV2ContactsRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignControllerGetCampaignV2ContactsRequestSortBy) Ptr() *CampaignControllerGetCampaignV2ContactsRequestSortBy {
+	return &c
+}
+
+type CampaignControllerGetCampaignV2ContactsRequestStatusItem string
+
+const (
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactPending       CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.pending"
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactDispatched    CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.dispatched"
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactCompleted     CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.completed"
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactFailed        CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.failed"
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactSkipped       CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.skipped"
+	CampaignControllerGetCampaignV2ContactsRequestStatusItemContactPredialFailed CampaignControllerGetCampaignV2ContactsRequestStatusItem = "contact.predial-failed"
+)
+
+func NewCampaignControllerGetCampaignV2ContactsRequestStatusItemFromString(s string) (CampaignControllerGetCampaignV2ContactsRequestStatusItem, error) {
+	switch s {
+	case "contact.pending":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactPending, nil
+	case "contact.dispatched":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactDispatched, nil
+	case "contact.completed":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactCompleted, nil
+	case "contact.failed":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactFailed, nil
+	case "contact.skipped":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactSkipped, nil
+	case "contact.predial-failed":
+		return CampaignControllerGetCampaignV2ContactsRequestStatusItemContactPredialFailed, nil
+	}
+	var t CampaignControllerGetCampaignV2ContactsRequestStatusItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignControllerGetCampaignV2ContactsRequestStatusItem) Ptr() *CampaignControllerGetCampaignV2ContactsRequestStatusItem {
+	return &c
 }

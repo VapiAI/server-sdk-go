@@ -14,15 +14,16 @@ var (
 	phoneNumberControllerFindAllPaginatedRequestFieldSearch      = big.NewInt(1 << 0)
 	phoneNumberControllerFindAllPaginatedRequestFieldPage        = big.NewInt(1 << 1)
 	phoneNumberControllerFindAllPaginatedRequestFieldSortOrder   = big.NewInt(1 << 2)
-	phoneNumberControllerFindAllPaginatedRequestFieldLimit       = big.NewInt(1 << 3)
-	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 4)
-	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 5)
-	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 6)
-	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 7)
-	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 8)
-	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 9)
-	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 10)
-	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 11)
+	phoneNumberControllerFindAllPaginatedRequestFieldSortBy      = big.NewInt(1 << 3)
+	phoneNumberControllerFindAllPaginatedRequestFieldLimit       = big.NewInt(1 << 4)
+	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 5)
+	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 6)
+	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 7)
+	phoneNumberControllerFindAllPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 8)
+	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
+	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
+	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
+	phoneNumberControllerFindAllPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
 )
 
 type PhoneNumberControllerFindAllPaginatedRequest struct {
@@ -32,6 +33,8 @@ type PhoneNumberControllerFindAllPaginatedRequest struct {
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *PhoneNumberControllerFindAllPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *PhoneNumberControllerFindAllPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -81,6 +84,13 @@ func (p *PhoneNumberControllerFindAllPaginatedRequest) SetPage(page *float64) {
 func (p *PhoneNumberControllerFindAllPaginatedRequest) SetSortOrder(sortOrder *PhoneNumberControllerFindAllPaginatedRequestSortOrder) {
 	p.SortOrder = sortOrder
 	p.require(phoneNumberControllerFindAllPaginatedRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PhoneNumberControllerFindAllPaginatedRequest) SetSortBy(sortBy *PhoneNumberControllerFindAllPaginatedRequestSortBy) {
+	p.SortBy = sortBy
+	p.require(phoneNumberControllerFindAllPaginatedRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -151,6 +161,7 @@ var (
 )
 
 type DeletePhoneNumbersRequest struct {
+	// The unique identifier of the phone number.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -176,6 +187,7 @@ var (
 )
 
 type GetPhoneNumbersRequest struct {
+	// The unique identifier of the phone number.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -302,6 +314,7 @@ func (l *ListPhoneNumbersRequest) SetUpdatedAtLe(updatedAtLe *time.Time) {
 	l.require(listPhoneNumbersRequestFieldUpdatedAtLe)
 }
 
+// A phone number connected to Vapi through a bring-your-own telephony provider, including its credential, routing, hooks, server settings, and lifecycle metadata.
 var (
 	byoPhoneNumberFieldFallbackDestination    = big.NewInt(1 << 0)
 	byoPhoneNumberFieldHooks                  = big.NewInt(1 << 1)
@@ -930,6 +943,7 @@ func (b ByoPhoneNumberStatus) Ptr() *ByoPhoneNumberStatus {
 	return &b
 }
 
+// Configuration used to connect a bring-your-own phone number to Vapi with a stored telephony credential and routing settings.
 var (
 	createByoPhoneNumberDtoFieldFallbackDestination    = big.NewInt(1 << 0)
 	createByoPhoneNumberDtoFieldHooks                  = big.NewInt(1 << 1)
@@ -1435,6 +1449,7 @@ func (c *CreateByoPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Configuration used to import a Telnyx phone number into Vapi with a stored credential and routing settings.
 var (
 	createTelnyxPhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	createTelnyxPhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -1913,6 +1928,7 @@ func (c *CreateTelnyxPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Configuration used to import a Twilio phone number into Vapi with its account credentials and routing settings.
 var (
 	createTwilioPhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	createTwilioPhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -2464,6 +2480,7 @@ func (c *CreateTwilioPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Configuration used to provision a Vapi-managed phone number or connect a SIP URI, with optional routing and authentication settings.
 var (
 	createVapiPhoneNumberDtoFieldFallbackDestination   = big.NewInt(1 << 0)
 	createVapiPhoneNumberDtoFieldHooks                 = big.NewInt(1 << 1)
@@ -2487,7 +2504,7 @@ type CreateVapiPhoneNumberDto struct {
 	FallbackDestination *CreateVapiPhoneNumberDtoFallbackDestination `json:"fallbackDestination,omitempty" url:"fallbackDestination,omitempty"`
 	// This is the hooks that will be used for incoming calls to this phone number.
 	Hooks []*CreateVapiPhoneNumberDtoHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
-	// This is the area code of the phone number to purchase.
+	// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
 	NumberDesiredAreaCode *string `json:"numberDesiredAreaCode,omitempty" url:"numberDesiredAreaCode,omitempty"`
 	// This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.
 	//
@@ -2963,6 +2980,7 @@ func (c *CreateVapiPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Configuration used to import a Vonage phone number into Vapi with a stored credential and routing settings.
 var (
 	createVonagePhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	createVonagePhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -3441,6 +3459,7 @@ func (c *CreateVonagePhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// A paginated collection of phone numbers and metadata describing the result set.
 var (
 	phoneNumberPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	phoneNumberPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
@@ -3732,6 +3751,7 @@ func (p *PhoneNumberPaginatedResponseResultsItem) validate() error {
 	return nil
 }
 
+// Realm, username, and password used to authenticate SIP requests.
 var (
 	sipAuthenticationFieldRealm    = big.NewInt(1 << 0)
 	sipAuthenticationFieldUsername = big.NewInt(1 << 1)
@@ -3739,7 +3759,7 @@ var (
 )
 
 type SipAuthentication struct {
-	// This will be expected in the `realm` field of the `authorization` header of the SIP INVITE. Defaults to sip.vapi.ai.
+	// This will be expected in the `realm` field of the `authorization` header of the SIP INVITE. Defaults to the SIP realm of the Vapi region serving the request (e.g. `sip.vapi.ai` for US, `sip.eu.vapi.ai` for EU).
 	Realm *string `json:"realm,omitempty" url:"realm,omitempty"`
 	// This will be expected in the `username` field of the `authorization` header of the SIP INVITE.
 	Username string `json:"username" url:"username"`
@@ -3851,6 +3871,7 @@ func (s *SipAuthentication) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
+// A Telnyx phone number connected to Vapi, including its credential, routing, hooks, server settings, and lifecycle metadata.
 var (
 	telnyxPhoneNumberFieldFallbackDestination = big.NewInt(1 << 0)
 	telnyxPhoneNumberFieldHooks               = big.NewInt(1 << 1)
@@ -4452,6 +4473,7 @@ func (t TelnyxPhoneNumberStatus) Ptr() *TelnyxPhoneNumberStatus {
 	return &t
 }
 
+// A Twilio phone number connected to Vapi, including its Twilio account details, SMS configuration, routing, hooks, server settings, and lifecycle metadata.
 var (
 	twilioPhoneNumberFieldFallbackDestination = big.NewInt(1 << 0)
 	twilioPhoneNumberFieldHooks               = big.NewInt(1 << 1)
@@ -5126,6 +5148,7 @@ func (t TwilioPhoneNumberStatus) Ptr() *TwilioPhoneNumberStatus {
 	return &t
 }
 
+// Fields used to update a bring-your-own phone number, including its credential, number, routing, hooks, and server settings.
 var (
 	updateByoPhoneNumberDtoFieldFallbackDestination    = big.NewInt(1 << 0)
 	updateByoPhoneNumberDtoFieldHooks                  = big.NewInt(1 << 1)
@@ -5631,6 +5654,7 @@ func (u *UpdateByoPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Telnyx phone number, including its credential, number, routing, hooks, and server settings.
 var (
 	updateTelnyxPhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	updateTelnyxPhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -6109,6 +6133,7 @@ func (u *UpdateTelnyxPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Twilio phone number, including its account credentials, SMS configuration, routing, hooks, and server settings.
 var (
 	updateTwilioPhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	updateTwilioPhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -6660,6 +6685,7 @@ func (u *UpdateTwilioPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Vapi-managed phone number or SIP URI, including its authentication, routing, hooks, and server settings.
 var (
 	updateVapiPhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	updateVapiPhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -7142,6 +7168,7 @@ func (u *UpdateVapiPhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Vonage phone number, including its credential, number, routing, hooks, and server settings.
 var (
 	updateVonagePhoneNumberDtoFieldFallbackDestination = big.NewInt(1 << 0)
 	updateVonagePhoneNumberDtoFieldHooks               = big.NewInt(1 << 1)
@@ -7620,21 +7647,22 @@ func (u *UpdateVonagePhoneNumberDtoHooksItem) validate() error {
 	return nil
 }
 
+// A Vapi-managed phone number or SIP URI, including its authentication, routing, hooks, server settings, and lifecycle metadata.
 var (
 	vapiPhoneNumberFieldFallbackDestination   = big.NewInt(1 << 0)
 	vapiPhoneNumberFieldHooks                 = big.NewInt(1 << 1)
-	vapiPhoneNumberFieldId                    = big.NewInt(1 << 2)
-	vapiPhoneNumberFieldOrgId                 = big.NewInt(1 << 3)
-	vapiPhoneNumberFieldCreatedAt             = big.NewInt(1 << 4)
-	vapiPhoneNumberFieldUpdatedAt             = big.NewInt(1 << 5)
-	vapiPhoneNumberFieldStatus                = big.NewInt(1 << 6)
-	vapiPhoneNumberFieldNumber                = big.NewInt(1 << 7)
-	vapiPhoneNumberFieldName                  = big.NewInt(1 << 8)
-	vapiPhoneNumberFieldAssistantId           = big.NewInt(1 << 9)
-	vapiPhoneNumberFieldWorkflowId            = big.NewInt(1 << 10)
-	vapiPhoneNumberFieldSquadId               = big.NewInt(1 << 11)
-	vapiPhoneNumberFieldServer                = big.NewInt(1 << 12)
-	vapiPhoneNumberFieldNumberDesiredAreaCode = big.NewInt(1 << 13)
+	vapiPhoneNumberFieldNumberDesiredAreaCode = big.NewInt(1 << 2)
+	vapiPhoneNumberFieldId                    = big.NewInt(1 << 3)
+	vapiPhoneNumberFieldOrgId                 = big.NewInt(1 << 4)
+	vapiPhoneNumberFieldCreatedAt             = big.NewInt(1 << 5)
+	vapiPhoneNumberFieldUpdatedAt             = big.NewInt(1 << 6)
+	vapiPhoneNumberFieldStatus                = big.NewInt(1 << 7)
+	vapiPhoneNumberFieldNumber                = big.NewInt(1 << 8)
+	vapiPhoneNumberFieldName                  = big.NewInt(1 << 9)
+	vapiPhoneNumberFieldAssistantId           = big.NewInt(1 << 10)
+	vapiPhoneNumberFieldWorkflowId            = big.NewInt(1 << 11)
+	vapiPhoneNumberFieldSquadId               = big.NewInt(1 << 12)
+	vapiPhoneNumberFieldServer                = big.NewInt(1 << 13)
 	vapiPhoneNumberFieldSipUri                = big.NewInt(1 << 14)
 	vapiPhoneNumberFieldAuthentication        = big.NewInt(1 << 15)
 )
@@ -7649,6 +7677,8 @@ type VapiPhoneNumber struct {
 	FallbackDestination *VapiPhoneNumberFallbackDestination `json:"fallbackDestination,omitempty" url:"fallbackDestination,omitempty"`
 	// This is the hooks that will be used for incoming calls to this phone number.
 	Hooks []*VapiPhoneNumberHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
+	// A three-digit US area code, or "any" to provision an available local number in the 50 states or D.C. if any-area provisioning is enabled for your organization.
+	NumberDesiredAreaCode *string `json:"numberDesiredAreaCode,omitempty" url:"numberDesiredAreaCode,omitempty"`
 	// This is the unique identifier for the phone number.
 	Id string `json:"id" url:"id"`
 	// This is the unique identifier for the org that this phone number belongs to.
@@ -7683,8 +7713,6 @@ type VapiPhoneNumber struct {
 	// 2. phoneNumber.server
 	// 3. org.server
 	Server *Server `json:"server,omitempty" url:"server,omitempty"`
-	// This is the area code of the phone number to purchase.
-	NumberDesiredAreaCode *string `json:"numberDesiredAreaCode,omitempty" url:"numberDesiredAreaCode,omitempty"`
 	// This is the SIP URI of the phone number. You can SIP INVITE this. The assistant attached to this number will answer.
 	//
 	// This is case-insensitive.
@@ -7713,6 +7741,13 @@ func (v *VapiPhoneNumber) GetHooks() []*VapiPhoneNumberHooksItem {
 		return nil
 	}
 	return v.Hooks
+}
+
+func (v *VapiPhoneNumber) GetNumberDesiredAreaCode() *string {
+	if v == nil {
+		return nil
+	}
+	return v.NumberDesiredAreaCode
 }
 
 func (v *VapiPhoneNumber) GetId() string {
@@ -7792,13 +7827,6 @@ func (v *VapiPhoneNumber) GetServer() *Server {
 	return v.Server
 }
 
-func (v *VapiPhoneNumber) GetNumberDesiredAreaCode() *string {
-	if v == nil {
-		return nil
-	}
-	return v.NumberDesiredAreaCode
-}
-
 func (v *VapiPhoneNumber) GetSipUri() *string {
 	if v == nil {
 		return nil
@@ -7839,6 +7867,13 @@ func (v *VapiPhoneNumber) SetFallbackDestination(fallbackDestination *VapiPhoneN
 func (v *VapiPhoneNumber) SetHooks(hooks []*VapiPhoneNumberHooksItem) {
 	v.Hooks = hooks
 	v.require(vapiPhoneNumberFieldHooks)
+}
+
+// SetNumberDesiredAreaCode sets the NumberDesiredAreaCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VapiPhoneNumber) SetNumberDesiredAreaCode(numberDesiredAreaCode *string) {
+	v.NumberDesiredAreaCode = numberDesiredAreaCode
+	v.require(vapiPhoneNumberFieldNumberDesiredAreaCode)
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -7916,13 +7951,6 @@ func (v *VapiPhoneNumber) SetSquadId(squadId *string) {
 func (v *VapiPhoneNumber) SetServer(server *Server) {
 	v.Server = server
 	v.require(vapiPhoneNumberFieldServer)
-}
-
-// SetNumberDesiredAreaCode sets the NumberDesiredAreaCode field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (v *VapiPhoneNumber) SetNumberDesiredAreaCode(numberDesiredAreaCode *string) {
-	v.NumberDesiredAreaCode = numberDesiredAreaCode
-	v.require(vapiPhoneNumberFieldNumberDesiredAreaCode)
 }
 
 // SetSipUri sets the SipUri field and marks it as non-optional;
@@ -8259,6 +8287,7 @@ func (v VapiPhoneNumberStatus) Ptr() *VapiPhoneNumberStatus {
 	return &v
 }
 
+// A Vonage phone number connected to Vapi, including its credential, routing, hooks, server settings, and lifecycle metadata.
 var (
 	vonagePhoneNumberFieldFallbackDestination = big.NewInt(1 << 0)
 	vonagePhoneNumberFieldHooks               = big.NewInt(1 << 1)
@@ -9805,6 +9834,31 @@ func (l *ListPhoneNumbersResponseItem) validate() error {
 	return nil
 }
 
+type PhoneNumberControllerFindAllPaginatedRequestSortBy string
+
+const (
+	PhoneNumberControllerFindAllPaginatedRequestSortByCreatedAt PhoneNumberControllerFindAllPaginatedRequestSortBy = "createdAt"
+	PhoneNumberControllerFindAllPaginatedRequestSortByDuration  PhoneNumberControllerFindAllPaginatedRequestSortBy = "duration"
+	PhoneNumberControllerFindAllPaginatedRequestSortByCost      PhoneNumberControllerFindAllPaginatedRequestSortBy = "cost"
+)
+
+func NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString(s string) (PhoneNumberControllerFindAllPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return PhoneNumberControllerFindAllPaginatedRequestSortByCreatedAt, nil
+	case "duration":
+		return PhoneNumberControllerFindAllPaginatedRequestSortByDuration, nil
+	case "cost":
+		return PhoneNumberControllerFindAllPaginatedRequestSortByCost, nil
+	}
+	var t PhoneNumberControllerFindAllPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PhoneNumberControllerFindAllPaginatedRequestSortBy) Ptr() *PhoneNumberControllerFindAllPaginatedRequestSortBy {
+	return &p
+}
+
 type PhoneNumberControllerFindAllPaginatedRequestSortOrder string
 
 const (
@@ -10210,6 +10264,7 @@ var (
 )
 
 type UpdatePhoneNumbersRequest struct {
+	// The unique identifier of the phone number.
 	Id   string                         `json:"-" url:"-"`
 	Body *UpdatePhoneNumbersRequestBody `json:"-" url:"-"`
 
