@@ -33,6 +33,7 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Returns outbound calling campaigns for the authenticated organization. Filter results by campaign ID, status, or creation and update timestamps.
 func (c *Client) CampaignControllerFindAll(
 	ctx context.Context,
 	request *serversdkgo.CampaignControllerFindAllRequest,
@@ -49,6 +50,7 @@ func (c *Client) CampaignControllerFindAll(
 	return response.Body, nil
 }
 
+// Creates an outbound calling campaign that calls a set of customers.
 func (c *Client) CampaignControllerCreate(
 	ctx context.Context,
 	request *serversdkgo.CreateCampaignDto,
@@ -65,6 +67,87 @@ func (c *Client) CampaignControllerCreate(
 	return response.Body, nil
 }
 
+func (c *Client) CampaignControllerFindAllV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerFindAllV2Request,
+	opts ...option.RequestOption,
+) (*serversdkgo.CampaignSummaryPaginatedResponse, error) {
+	response, err := c.WithRawResponse.CampaignControllerFindAllV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+func (c *Client) CampaignControllerCreateV2(
+	ctx context.Context,
+	request *serversdkgo.CreateCampaignDto,
+	opts ...option.RequestOption,
+) (*serversdkgo.Campaign, error) {
+	response, err := c.WithRawResponse.CampaignControllerCreateV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+func (c *Client) CampaignControllerFindOneV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerFindOneV2Request,
+	opts ...option.RequestOption,
+) (*serversdkgo.CampaignSummary, error) {
+	response, err := c.WithRawResponse.CampaignControllerFindOneV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+func (c *Client) CampaignControllerRemoveV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerRemoveV2Request,
+	opts ...option.RequestOption,
+) (*serversdkgo.Campaign, error) {
+	response, err := c.WithRawResponse.CampaignControllerRemoveV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+func (c *Client) CampaignControllerUpdateV2(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerUpdateV2Request,
+	opts ...option.RequestOption,
+) (*serversdkgo.Campaign, error) {
+	response, err := c.WithRawResponse.CampaignControllerUpdateV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Returns the outbound calling campaign identified by its ID.
 func (c *Client) CampaignControllerFindOne(
 	ctx context.Context,
 	request *serversdkgo.CampaignControllerFindOneRequest,
@@ -81,6 +164,7 @@ func (c *Client) CampaignControllerFindOne(
 	return response.Body, nil
 }
 
+// Deletes the outbound calling campaign identified by its ID.
 func (c *Client) CampaignControllerRemove(
 	ctx context.Context,
 	request *serversdkgo.CampaignControllerRemoveRequest,
@@ -97,12 +181,29 @@ func (c *Client) CampaignControllerRemove(
 	return response.Body, nil
 }
 
+// Updates the outbound calling campaign identified by its ID. Campaigns can be ended by updating their status to `ended`.
 func (c *Client) CampaignControllerUpdate(
 	ctx context.Context,
-	request *serversdkgo.UpdateCampaignDto,
+	request *serversdkgo.CampaignControllerUpdateRequest,
 	opts ...option.RequestOption,
 ) (*serversdkgo.Campaign, error) {
 	response, err := c.WithRawResponse.CampaignControllerUpdate(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+func (c *Client) CampaignControllerGetCampaignV2Contacts(
+	ctx context.Context,
+	request *serversdkgo.CampaignControllerGetCampaignV2ContactsRequest,
+	opts ...option.RequestOption,
+) (*serversdkgo.CampaignContactPaginatedResponse, error) {
+	response, err := c.WithRawResponse.CampaignControllerGetCampaignV2Contacts(
 		ctx,
 		request,
 		opts...,

@@ -66,6 +66,7 @@ func (r *RawClient) EvalControllerGetPaginated(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -107,6 +108,7 @@ func (r *RawClient) EvalControllerCreate(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -150,6 +152,7 @@ func (r *RawClient) EvalControllerGet(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -193,6 +196,7 @@ func (r *RawClient) EvalControllerRemove(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -238,6 +242,7 @@ func (r *RawClient) EvalControllerUpdate(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -281,6 +286,7 @@ func (r *RawClient) EvalControllerGetRun(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -324,6 +330,7 @@ func (r *RawClient) EvalControllerRemoveRun(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -371,6 +378,7 @@ func (r *RawClient) EvalControllerGetRunsPaginated(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -413,6 +421,7 @@ func (r *RawClient) EvalControllerRun(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {

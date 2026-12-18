@@ -193,6 +193,7 @@ func (r *RawClient) Delete(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {
@@ -238,6 +239,7 @@ func (r *RawClient) Update(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},
 	)
 	if err != nil {

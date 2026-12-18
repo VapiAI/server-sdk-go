@@ -33,6 +33,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 
 func (r *RawClient) List(
 	ctx context.Context,
+	request *serversdkgo.ListFilesRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[[]*serversdkgo.File], error) {
 	options := core.NewRequestOptions(opts...)
@@ -42,6 +43,13 @@ func (r *RawClient) List(
 		"https://api.vapi.ai",
 	)
 	endpointURL := baseURL + "/file"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
@@ -89,6 +97,16 @@ func (r *RawClient) Create(
 	writer := internal.NewMultipartWriter()
 	if err := writer.WriteFile("file", request.File); err != nil {
 		return nil, err
+	}
+	if request.Purpose != nil {
+		if err := writer.WriteJSON("purpose", string(*request.Purpose)); err != nil {
+			return nil, err
+		}
+	}
+	if request.Metadata != nil {
+		if err := writer.WriteField("metadata", *request.Metadata); err != nil {
+			return nil, err
+		}
 	}
 	if err := writer.Close(); err != nil {
 		return nil, err

@@ -43,6 +43,14 @@ func TestSettersStructuredOutputControllerFindAllRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &StructuredOutputControllerFindAllRequest{}
+		var fernTestValueSortBy *StructuredOutputControllerFindAllRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &StructuredOutputControllerFindAllRequest{}
 		var fernTestValueLimit *float64
@@ -219,6 +227,37 @@ func TestSettersMarkExplicitStructuredOutputControllerFindAllRequest(t *testing.
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerFindAllRequest{}
+		var fernTestValueSortBy *StructuredOutputControllerFindAllRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -808,19 +847,27 @@ func TestSettersUpdateStructuredOutputDto(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetModel", func(t *testing.T) {
-		obj := &UpdateStructuredOutputDto{}
-		var fernTestValueModel *UpdateStructuredOutputDtoModel
-		obj.SetModel(fernTestValueModel)
-		assert.Equal(t, fernTestValueModel, obj.Model)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetCompliancePlan", func(t *testing.T) {
 		obj := &UpdateStructuredOutputDto{}
 		var fernTestValueCompliancePlan *ComplianceOverride
 		obj.SetCompliancePlan(fernTestValueCompliancePlan)
 		assert.Equal(t, fernTestValueCompliancePlan, obj.CompliancePlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetConditions", func(t *testing.T) {
+		obj := &UpdateStructuredOutputDto{}
+		var fernTestValueConditions []*UpdateStructuredOutputDtoConditionsItem
+		obj.SetConditions(fernTestValueConditions)
+		assert.Equal(t, fernTestValueConditions, obj.Conditions)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModel", func(t *testing.T) {
+		obj := &UpdateStructuredOutputDto{}
+		var fernTestValueModel *UpdateStructuredOutputDtoModel
+		obj.SetModel(fernTestValueModel)
+		assert.Equal(t, fernTestValueModel, obj.Model)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -991,14 +1038,14 @@ func TestSettersMarkExplicitUpdateStructuredOutputDto(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetModel_MarksExplicit", func(t *testing.T) {
+	t.Run("SetCompliancePlan_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateStructuredOutputDto{}
-		var fernTestValueModel *UpdateStructuredOutputDtoModel
+		var fernTestValueCompliancePlan *ComplianceOverride
 
 		// Act
-		obj.SetModel(fernTestValueModel)
+		obj.SetCompliancePlan(fernTestValueCompliancePlan)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1022,14 +1069,45 @@ func TestSettersMarkExplicitUpdateStructuredOutputDto(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetCompliancePlan_MarksExplicit", func(t *testing.T) {
+	t.Run("SetConditions_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateStructuredOutputDto{}
-		var fernTestValueCompliancePlan *ComplianceOverride
+		var fernTestValueConditions []*UpdateStructuredOutputDtoConditionsItem
 
 		// Act
-		obj.SetCompliancePlan(fernTestValueCompliancePlan)
+		obj.SetConditions(fernTestValueConditions)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDto{}
+		var fernTestValueModel *UpdateStructuredOutputDtoModel
+
+		// Act
+		obj.SetModel(fernTestValueModel)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1243,6 +1321,14 @@ func TestSettersStructuredOutput(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetConditions", func(t *testing.T) {
+		obj := &StructuredOutput{}
+		var fernTestValueConditions []*StructuredOutputConditionsItem
+		obj.SetConditions(fernTestValueConditions)
+		assert.Equal(t, fernTestValueConditions, obj.Conditions)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetId", func(t *testing.T) {
 		obj := &StructuredOutput{}
 		var fernTestValueId string
@@ -1448,6 +1534,39 @@ func TestGettersStructuredOutput(t *testing.T) {
 			}
 		}()
 		_ = obj.GetCompliancePlan() // Should return zero value
+	})
+
+	t.Run("GetConditions", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutput{}
+		var expected []*StructuredOutputConditionsItem
+		obj.Conditions = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetConditions(), "getter should return the property value")
+	})
+
+	t.Run("GetConditions_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutput{}
+		obj.Conditions = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetConditions(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetConditions_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutput
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetConditions() // Should return zero value
 	})
 
 	t.Run("GetId", func(t *testing.T) {
@@ -1824,6 +1943,37 @@ func TestSettersMarkExplicitStructuredOutput(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetConditions_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutput{}
+		var fernTestValueConditions []*StructuredOutputConditionsItem
+
+		// Act
+		obj.SetConditions(fernTestValueConditions)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetId_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2101,6 +2251,131 @@ func TestSettersMarkExplicitStructuredOutput(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersStructuredOutputConditionsItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetMinMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		var expected *MinMessagesCondition
+		obj.MinMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetMinMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		obj.MinMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinMessages() // Should return zero value
+	})
+
+	t.Run("GetMinCallDuration", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		var expected *MinCallDurationCondition
+		obj.MinCallDuration = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinCallDuration(), "getter should return the property value")
+	})
+
+	t.Run("GetMinCallDuration_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		obj.MinCallDuration = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinCallDuration(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinCallDuration_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinCallDuration() // Should return zero value
+	})
+
+	t.Run("GetEndedReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		var expected *EndedReasonCondition
+		obj.EndedReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndedReason(), "getter should return the property value")
+	})
+
+	t.Run("GetEndedReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputConditionsItem{}
+		obj.EndedReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndedReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndedReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndedReason() // Should return zero value
 	})
 
 }
@@ -2449,6 +2724,424 @@ func TestSettersMarkExplicitStructuredOutputPaginatedResponse(t *testing.T) {
 
 }
 
+func TestSettersStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("SetWorkflowId", func(t *testing.T) {
+		obj := &StructuredOutputRerunResponse{}
+		var fernTestValueWorkflowId *string
+		obj.SetWorkflowId(fernTestValueWorkflowId)
+		assert.Equal(t, fernTestValueWorkflowId, obj.WorkflowId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMessage", func(t *testing.T) {
+		obj := &StructuredOutputRerunResponse{}
+		var fernTestValueMessage string
+		obj.SetMessage(fernTestValueMessage)
+		assert.Equal(t, fernTestValueMessage, obj.Message)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("GetWorkflowId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+		var expected *string
+		obj.WorkflowId = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWorkflowId(), "getter should return the property value")
+	})
+
+	t.Run("GetWorkflowId_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+		obj.WorkflowId = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWorkflowId(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWorkflowId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputRerunResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWorkflowId() // Should return zero value
+	})
+
+	t.Run("GetMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+		var expected string
+		obj.Message = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputRerunResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMessage() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("SetWorkflowId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+		var fernTestValueWorkflowId *string
+
+		// Act
+		obj.SetWorkflowId(fernTestValueWorkflowId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+		var fernTestValueMessage string
+
+		// Act
+		obj.SetMessage(fernTestValueMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersStructuredOutputControllerRunResponse(t *testing.T) {
+	t.Run("GetStructuredOutputRerunResponse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponse{}
+		var expected *StructuredOutputRerunResponse
+		obj.StructuredOutputRerunResponse = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStructuredOutputRerunResponse(), "getter should return the property value")
+	})
+
+	t.Run("GetStructuredOutputRerunResponse_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponse{}
+		obj.StructuredOutputRerunResponse = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStructuredOutputRerunResponse(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStructuredOutputRerunResponse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputControllerRunResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStructuredOutputRerunResponse() // Should return zero value
+	})
+
+	t.Run("GetStructuredOutputControllerRunResponseOne", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponse{}
+		var expected *StructuredOutputControllerRunResponseOne
+		obj.StructuredOutputControllerRunResponseOne = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStructuredOutputControllerRunResponseOne(), "getter should return the property value")
+	})
+
+	t.Run("GetStructuredOutputControllerRunResponseOne_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponse{}
+		obj.StructuredOutputControllerRunResponseOne = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStructuredOutputControllerRunResponseOne(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStructuredOutputControllerRunResponseOne_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputControllerRunResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStructuredOutputControllerRunResponseOne() // Should return zero value
+	})
+
+}
+
+func TestSettersStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("SetSkipped", func(t *testing.T) {
+		obj := &StructuredOutputControllerRunResponseOne{}
+		var fernTestValueSkipped map[string]*SkippedStructuredOutput
+		obj.SetSkipped(fernTestValueSkipped)
+		assert.Equal(t, fernTestValueSkipped, obj.Skipped)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("GetSkipped", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponseOne{}
+		var expected map[string]*SkippedStructuredOutput
+		obj.Skipped = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSkipped(), "getter should return the property value")
+	})
+
+	t.Run("GetSkipped_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponseOne{}
+		obj.Skipped = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSkipped(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSkipped_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputControllerRunResponseOne
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSkipped() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("SetSkipped_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponseOne{}
+		var fernTestValueSkipped map[string]*SkippedStructuredOutput
+
+		// Act
+		obj.SetSkipped(fernTestValueSkipped)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersUpdateStructuredOutputDtoConditionsItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateStructuredOutputDtoConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetMinMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		var expected *MinMessagesCondition
+		obj.MinMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetMinMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		obj.MinMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateStructuredOutputDtoConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinMessages() // Should return zero value
+	})
+
+	t.Run("GetMinCallDuration", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		var expected *MinCallDurationCondition
+		obj.MinCallDuration = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinCallDuration(), "getter should return the property value")
+	})
+
+	t.Run("GetMinCallDuration_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		obj.MinCallDuration = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinCallDuration(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinCallDuration_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateStructuredOutputDtoConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinCallDuration() // Should return zero value
+	})
+
+	t.Run("GetEndedReason", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		var expected *EndedReasonCondition
+		obj.EndedReason = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndedReason(), "getter should return the property value")
+	})
+
+	t.Run("GetEndedReason_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateStructuredOutputDtoConditionsItem{}
+		obj.EndedReason = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndedReason(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndedReason_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateStructuredOutputDtoConditionsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndedReason() // Should return zero value
+	})
+
+}
+
 func TestGettersUpdateStructuredOutputDtoModel(t *testing.T) {
 	t.Run("GetProvider", func(t *testing.T) {
 		t.Parallel()
@@ -2673,6 +3366,39 @@ func TestJSONMarshalingStructuredOutput(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputControllerRunResponseOne{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled StructuredOutputControllerRunResponseOne
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj StructuredOutputControllerRunResponseOne
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj StructuredOutputControllerRunResponseOne
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingStructuredOutputPaginatedResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -2706,6 +3432,39 @@ func TestJSONMarshalingStructuredOutputPaginatedResponse(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &StructuredOutputRerunResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled StructuredOutputRerunResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj StructuredOutputRerunResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj StructuredOutputRerunResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestStringStructuredOutput(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -2717,6 +3476,22 @@ func TestStringStructuredOutput(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *StructuredOutput
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &StructuredOutputControllerRunResponseOne{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputControllerRunResponseOne
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -2735,6 +3510,58 @@ func TestStringStructuredOutputPaginatedResponse(t *testing.T) {
 		var obj *StructuredOutputPaginatedResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &StructuredOutputRerunResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputRerunResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumStructuredOutputControllerFindAllRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewStructuredOutputControllerFindAllRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, StructuredOutputControllerFindAllRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewStructuredOutputControllerFindAllRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, StructuredOutputControllerFindAllRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewStructuredOutputControllerFindAllRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, StructuredOutputControllerFindAllRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewStructuredOutputControllerFindAllRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewStructuredOutputControllerFindAllRequestSortByFromString("createdAt")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -2848,6 +3675,29 @@ func TestExtraPropertiesStructuredOutput(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesStructuredOutputControllerRunResponseOne(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &StructuredOutputControllerRunResponseOne{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputControllerRunResponseOne
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesStructuredOutputPaginatedResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -2866,6 +3716,29 @@ func TestExtraPropertiesStructuredOutputPaginatedResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *StructuredOutputPaginatedResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesStructuredOutputRerunResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &StructuredOutputRerunResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *StructuredOutputRerunResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

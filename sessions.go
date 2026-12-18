@@ -37,7 +37,7 @@ type CreateSessionDto struct {
 	AssistantId *string `json:"assistantId,omitempty" url:"-"`
 	// This is the assistant configuration for this session. Use this when creating a new assistant configuration.
 	// If assistantId is provided, this will be ignored.
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"-"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"-"`
 	// These are the overrides for the assistant configuration.
 	// Use this to provide variable values and other overrides when using assistantId.
 	// Variable substitution will be applied to the assistant's messages and other text-based fields.
@@ -99,7 +99,7 @@ func (c *CreateSessionDto) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateSessionDto) SetAssistant(assistant *CreateAssistantDto) {
+func (c *CreateSessionDto) SetAssistant(assistant *TransientAssistantDto) {
 	c.Assistant = assistant
 	c.require(createSessionDtoFieldAssistant)
 }
@@ -186,6 +186,7 @@ var (
 )
 
 type DeleteSessionsRequest struct {
+	// The unique identifier for the resource.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -211,6 +212,7 @@ var (
 )
 
 type GetSessionsRequest struct {
+	// The unique identifier for the resource.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -241,24 +243,27 @@ var (
 	listSessionsRequestFieldNumberE164CheckEnabled = big.NewInt(1 << 6)
 	listSessionsRequestFieldExtension              = big.NewInt(1 << 7)
 	listSessionsRequestFieldAssistantOverrides     = big.NewInt(1 << 8)
-	listSessionsRequestFieldNumber                 = big.NewInt(1 << 9)
-	listSessionsRequestFieldSipUri                 = big.NewInt(1 << 10)
-	listSessionsRequestFieldEmail                  = big.NewInt(1 << 11)
-	listSessionsRequestFieldExternalId             = big.NewInt(1 << 12)
-	listSessionsRequestFieldCustomerNumberAny      = big.NewInt(1 << 13)
-	listSessionsRequestFieldPhoneNumberId          = big.NewInt(1 << 14)
-	listSessionsRequestFieldPhoneNumberIdAny       = big.NewInt(1 << 15)
-	listSessionsRequestFieldPage                   = big.NewInt(1 << 16)
-	listSessionsRequestFieldSortOrder              = big.NewInt(1 << 17)
-	listSessionsRequestFieldLimit                  = big.NewInt(1 << 18)
-	listSessionsRequestFieldCreatedAtGt            = big.NewInt(1 << 19)
-	listSessionsRequestFieldCreatedAtLt            = big.NewInt(1 << 20)
-	listSessionsRequestFieldCreatedAtGe            = big.NewInt(1 << 21)
-	listSessionsRequestFieldCreatedAtLe            = big.NewInt(1 << 22)
-	listSessionsRequestFieldUpdatedAtGt            = big.NewInt(1 << 23)
-	listSessionsRequestFieldUpdatedAtLt            = big.NewInt(1 << 24)
-	listSessionsRequestFieldUpdatedAtGe            = big.NewInt(1 << 25)
-	listSessionsRequestFieldUpdatedAtLe            = big.NewInt(1 << 26)
+	listSessionsRequestFieldSquadOverrides         = big.NewInt(1 << 9)
+	listSessionsRequestFieldNumber                 = big.NewInt(1 << 10)
+	listSessionsRequestFieldSipUri                 = big.NewInt(1 << 11)
+	listSessionsRequestFieldEmail                  = big.NewInt(1 << 12)
+	listSessionsRequestFieldExternalId             = big.NewInt(1 << 13)
+	listSessionsRequestFieldCustomerNumberAny      = big.NewInt(1 << 14)
+	listSessionsRequestFieldIdAny                  = big.NewInt(1 << 15)
+	listSessionsRequestFieldPhoneNumberId          = big.NewInt(1 << 16)
+	listSessionsRequestFieldPhoneNumberIdAny       = big.NewInt(1 << 17)
+	listSessionsRequestFieldPage                   = big.NewInt(1 << 18)
+	listSessionsRequestFieldSortOrder              = big.NewInt(1 << 19)
+	listSessionsRequestFieldSortBy                 = big.NewInt(1 << 20)
+	listSessionsRequestFieldLimit                  = big.NewInt(1 << 21)
+	listSessionsRequestFieldCreatedAtGt            = big.NewInt(1 << 22)
+	listSessionsRequestFieldCreatedAtLt            = big.NewInt(1 << 23)
+	listSessionsRequestFieldCreatedAtGe            = big.NewInt(1 << 24)
+	listSessionsRequestFieldCreatedAtLe            = big.NewInt(1 << 25)
+	listSessionsRequestFieldUpdatedAtGt            = big.NewInt(1 << 26)
+	listSessionsRequestFieldUpdatedAtLt            = big.NewInt(1 << 27)
+	listSessionsRequestFieldUpdatedAtGe            = big.NewInt(1 << 28)
+	listSessionsRequestFieldUpdatedAtLe            = big.NewInt(1 << 29)
 )
 
 type ListSessionsRequest struct {
@@ -291,6 +296,10 @@ type ListSessionsRequest struct {
 	// These are the overrides for the assistant's settings and template variables specific to this customer.
 	// This allows customization of the assistant's behavior for individual customers in batch calls.
 	AssistantOverrides *string `json:"-" url:"assistantOverrides,omitempty"`
+	// These are the overrides applied when the call targets a `squadId`. Mirrors
+	// the call-level `squadOverrides` — use this instead of `assistantOverrides`
+	// when the campaign or call is squad-based.
+	SquadOverrides *string `json:"-" url:"squadOverrides,omitempty"`
 	// This is the number of the customer.
 	Number *string `json:"-" url:"number,omitempty"`
 	// This is the SIP URI of the customer.
@@ -301,6 +310,8 @@ type ListSessionsRequest struct {
 	ExternalId *string `json:"-" url:"externalId,omitempty"`
 	// Filter by any of the specified customer phone numbers (comma-separated).
 	CustomerNumberAny *string `json:"-" url:"customerNumberAny,omitempty"`
+	// Filter by multiple session IDs. Provide as comma-separated values.
+	IdAny *string `json:"-" url:"idAny,omitempty"`
 	// This will return sessions with the specified phoneNumberId.
 	PhoneNumberId *string `json:"-" url:"phoneNumberId,omitempty"`
 	// This will return sessions with any of the specified phoneNumberIds.
@@ -309,6 +320,8 @@ type ListSessionsRequest struct {
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *ListSessionsRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *ListSessionsRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -402,6 +415,13 @@ func (l *ListSessionsRequest) SetAssistantOverrides(assistantOverrides *string) 
 	l.require(listSessionsRequestFieldAssistantOverrides)
 }
 
+// SetSquadOverrides sets the SquadOverrides field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSessionsRequest) SetSquadOverrides(squadOverrides *string) {
+	l.SquadOverrides = squadOverrides
+	l.require(listSessionsRequestFieldSquadOverrides)
+}
+
 // SetNumber sets the Number field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListSessionsRequest) SetNumber(number *string) {
@@ -437,6 +457,13 @@ func (l *ListSessionsRequest) SetCustomerNumberAny(customerNumberAny *string) {
 	l.require(listSessionsRequestFieldCustomerNumberAny)
 }
 
+// SetIdAny sets the IdAny field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSessionsRequest) SetIdAny(idAny *string) {
+	l.IdAny = idAny
+	l.require(listSessionsRequestFieldIdAny)
+}
+
 // SetPhoneNumberId sets the PhoneNumberId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListSessionsRequest) SetPhoneNumberId(phoneNumberId *string) {
@@ -463,6 +490,13 @@ func (l *ListSessionsRequest) SetPage(page *float64) {
 func (l *ListSessionsRequest) SetSortOrder(sortOrder *ListSessionsRequestSortOrder) {
 	l.SortOrder = sortOrder
 	l.require(listSessionsRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSessionsRequest) SetSortBy(sortBy *ListSessionsRequestSortBy) {
+	l.SortBy = sortBy
+	l.require(listSessionsRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -574,7 +608,7 @@ type Session struct {
 	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
 	// This is the assistant configuration for this session. Use this when creating a new assistant configuration.
 	// If assistantId is provided, this will be ignored.
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
 	// These are the overrides for the assistant configuration.
 	// Use this to provide variable values and other overrides when using assistantId.
 	// Variable substitution will be applied to the assistant's messages and other text-based fields.
@@ -678,7 +712,7 @@ func (s *Session) GetAssistantId() *string {
 	return s.AssistantId
 }
 
-func (s *Session) GetAssistant() *CreateAssistantDto {
+func (s *Session) GetAssistant() *TransientAssistantDto {
 	if s == nil {
 		return nil
 	}
@@ -834,7 +868,7 @@ func (s *Session) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *Session) SetAssistant(assistant *CreateAssistantDto) {
+func (s *Session) SetAssistant(assistant *TransientAssistantDto) {
 	s.Assistant = assistant
 	s.require(sessionFieldAssistant)
 }
@@ -1578,6 +1612,31 @@ func (c CreateSessionDtoStatus) Ptr() *CreateSessionDtoStatus {
 	return &c
 }
 
+type ListSessionsRequestSortBy string
+
+const (
+	ListSessionsRequestSortByCreatedAt ListSessionsRequestSortBy = "createdAt"
+	ListSessionsRequestSortByDuration  ListSessionsRequestSortBy = "duration"
+	ListSessionsRequestSortByCost      ListSessionsRequestSortBy = "cost"
+)
+
+func NewListSessionsRequestSortByFromString(s string) (ListSessionsRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return ListSessionsRequestSortByCreatedAt, nil
+	case "duration":
+		return ListSessionsRequestSortByDuration, nil
+	case "cost":
+		return ListSessionsRequestSortByCost, nil
+	}
+	var t ListSessionsRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListSessionsRequestSortBy) Ptr() *ListSessionsRequestSortBy {
+	return &l
+}
+
 type ListSessionsRequestSortOrder string
 
 const (
@@ -1757,6 +1816,7 @@ var (
 )
 
 type UpdateSessionDto struct {
+	// The unique identifier for the resource.
 	Id string `json:"-" url:"-"`
 	// This is the new name for the session. Maximum length is 40 characters.
 	Name *string `json:"name,omitempty" url:"-"`

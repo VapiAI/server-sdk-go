@@ -15,6 +15,7 @@ var (
 )
 
 type DeleteSquadsRequest struct {
+	// The unique identifier of the squad.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -40,6 +41,7 @@ var (
 )
 
 type GetSquadsRequest struct {
+	// The unique identifier of the squad.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -61,18 +63,21 @@ func (g *GetSquadsRequest) SetId(id string) {
 }
 
 var (
-	listSquadsRequestFieldLimit       = big.NewInt(1 << 0)
-	listSquadsRequestFieldCreatedAtGt = big.NewInt(1 << 1)
-	listSquadsRequestFieldCreatedAtLt = big.NewInt(1 << 2)
-	listSquadsRequestFieldCreatedAtGe = big.NewInt(1 << 3)
-	listSquadsRequestFieldCreatedAtLe = big.NewInt(1 << 4)
-	listSquadsRequestFieldUpdatedAtGt = big.NewInt(1 << 5)
-	listSquadsRequestFieldUpdatedAtLt = big.NewInt(1 << 6)
-	listSquadsRequestFieldUpdatedAtGe = big.NewInt(1 << 7)
-	listSquadsRequestFieldUpdatedAtLe = big.NewInt(1 << 8)
+	listSquadsRequestFieldIdAny       = big.NewInt(1 << 0)
+	listSquadsRequestFieldLimit       = big.NewInt(1 << 1)
+	listSquadsRequestFieldCreatedAtGt = big.NewInt(1 << 2)
+	listSquadsRequestFieldCreatedAtLt = big.NewInt(1 << 3)
+	listSquadsRequestFieldCreatedAtGe = big.NewInt(1 << 4)
+	listSquadsRequestFieldCreatedAtLe = big.NewInt(1 << 5)
+	listSquadsRequestFieldUpdatedAtGt = big.NewInt(1 << 6)
+	listSquadsRequestFieldUpdatedAtLt = big.NewInt(1 << 7)
+	listSquadsRequestFieldUpdatedAtGe = big.NewInt(1 << 8)
+	listSquadsRequestFieldUpdatedAtLe = big.NewInt(1 << 9)
 )
 
 type ListSquadsRequest struct {
+	// Return only squads matching the provided ids
+	IdAny []*string `json:"-" url:"idAny,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -101,6 +106,13 @@ func (l *ListSquadsRequest) require(field *big.Int) {
 		l.explicitFields = big.NewInt(0)
 	}
 	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetIdAny sets the IdAny field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSquadsRequest) SetIdAny(idAny []*string) {
+	l.IdAny = idAny
+	l.require(listSquadsRequestFieldIdAny)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -166,17 +178,26 @@ func (l *ListSquadsRequest) SetUpdatedAtLe(updatedAtLe *time.Time) {
 	l.require(listSquadsRequestFieldUpdatedAtLe)
 }
 
+// A saved squad configuration that coordinates a group of assistants during a conversation. The first member starts the call, and member destinations control transfers between assistants.
 var (
-	squadFieldName             = big.NewInt(1 << 0)
-	squadFieldMembers          = big.NewInt(1 << 1)
-	squadFieldMembersOverrides = big.NewInt(1 << 2)
-	squadFieldId               = big.NewInt(1 << 3)
-	squadFieldOrgId            = big.NewInt(1 << 4)
-	squadFieldCreatedAt        = big.NewInt(1 << 5)
-	squadFieldUpdatedAt        = big.NewInt(1 << 6)
+	squadFieldLatestVersion     = big.NewInt(1 << 0)
+	squadFieldModelDeprecations = big.NewInt(1 << 1)
+	squadFieldName              = big.NewInt(1 << 2)
+	squadFieldMembers           = big.NewInt(1 << 3)
+	squadFieldMembersOverrides  = big.NewInt(1 << 4)
+	squadFieldId                = big.NewInt(1 << 5)
+	squadFieldOrgId             = big.NewInt(1 << 6)
+	squadFieldCreatedAt         = big.NewInt(1 << 7)
+	squadFieldUpdatedAt         = big.NewInt(1 << 8)
 )
 
 type Squad struct {
+	// This is the latest version label (e.g. `v3`) of the squad in the version
+	// history. `null` while the org is not yet onboarded to versioning, or for
+	// squads that have not yet been published under it.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example `model` or `model.fallbackModels[1]`), provider, stored model, and deprecation and retirement dates as `YYYY-MM-DD` in UTC. `replacementStatus` is `available` with a `replacementModel` when a replacement can be recommended, or `manual-action-required` with no replacement model when eligibility is unknown or no eligible replacement exists. `manual-action-required` can be transient when compliance context is unavailable; re-fetch before acting. HIPAA-required configurations, sparse drafts, and squads with unresolved assistant references currently require manual action. HIPAA requirements include the organization and assistant settings, including HIPAA with data retention. Recommendations reflect the response-time decision; they do not confirm a swap or authorize future execution. Examples: an available recommendation includes `{"replacementStatus":"available","replacementModel":"gpt-5"}`; a blocked recommendation includes `{"replacementStatus":"manual-action-required"}`. Ignored if sent back in a create or update request.
+	ModelDeprecations []*ModelDeprecationNotice `json:"modelDeprecations,omitempty" url:"modelDeprecations,omitempty"`
 	// This is the name of the squad.
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// This is the list of assistants that make up the squad.
@@ -201,6 +222,20 @@ type Squad struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (s *Squad) GetLatestVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LatestVersion
+}
+
+func (s *Squad) GetModelDeprecations() []*ModelDeprecationNotice {
+	if s == nil {
+		return nil
+	}
+	return s.ModelDeprecations
 }
 
 func (s *Squad) GetName() *string {
@@ -264,6 +299,20 @@ func (s *Squad) require(field *big.Int) {
 		s.explicitFields = big.NewInt(0)
 	}
 	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Squad) SetLatestVersion(latestVersion *string) {
+	s.LatestVersion = latestVersion
+	s.require(squadFieldLatestVersion)
+}
+
+// SetModelDeprecations sets the ModelDeprecations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Squad) SetModelDeprecations(modelDeprecations []*ModelDeprecationNotice) {
+	s.ModelDeprecations = modelDeprecations
+	s.require(squadFieldModelDeprecations)
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -377,6 +426,7 @@ var (
 )
 
 type UpdateSquadDto struct {
+	// The unique identifier of the squad.
 	Id string `json:"-" url:"-"`
 	// This is the name of the squad.
 	Name *string `json:"name,omitempty" url:"-"`

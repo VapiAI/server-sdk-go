@@ -586,6 +586,22 @@ func TestSettersAssistant(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLatestVersion", func(t *testing.T) {
+		obj := &Assistant{}
+		var fernTestValueLatestVersion *string
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+		assert.Equal(t, fernTestValueLatestVersion, obj.LatestVersion)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModelDeprecations", func(t *testing.T) {
+		obj := &Assistant{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
+		assert.Equal(t, fernTestValueModelDeprecations, obj.ModelDeprecations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetName", func(t *testing.T) {
 		obj := &Assistant{}
 		var fernTestValueName *string
@@ -1267,6 +1283,72 @@ func TestGettersAssistant(t *testing.T) {
 			}
 		}()
 		_ = obj.GetHooks() // Should return zero value
+	})
+
+	t.Run("GetLatestVersion", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		var expected *string
+		obj.LatestVersion = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLatestVersion(), "getter should return the property value")
+	})
+
+	t.Run("GetLatestVersion_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		obj.LatestVersion = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLatestVersion(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLatestVersion_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Assistant
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLatestVersion() // Should return zero value
+	})
+
+	t.Run("GetModelDeprecations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		var expected []*ModelDeprecationNotice
+		obj.ModelDeprecations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModelDeprecations(), "getter should return the property value")
+	})
+
+	t.Run("GetModelDeprecations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		obj.ModelDeprecations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModelDeprecations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModelDeprecations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Assistant
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModelDeprecations() // Should return zero value
 	})
 
 	t.Run("GetName", func(t *testing.T) {
@@ -2332,6 +2414,68 @@ func TestSettersMarkExplicitAssistant(t *testing.T) {
 
 		// Act
 		obj.SetHooks(fernTestValueHooks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLatestVersion_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		var fernTestValueLatestVersion *string
+
+		// Act
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModelDeprecations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Assistant{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+
+		// Act
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3613,6 +3757,39 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 		_ = obj.GetGohighlevel() // Should return zero value
 	})
 
+	t.Run("GetGoogleVertex", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		var expected *CreateGoogleVertexCredentialDto
+		obj.GoogleVertex = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVertex(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVertex_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		obj.GoogleVertex = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVertex(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVertex_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVertex() // Should return zero value
+	})
+
 	t.Run("GetGoogle", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4042,6 +4219,39 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 		_ = obj.GetS3() // Should return zero value
 	})
 
+	t.Run("GetS3Compatible", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		var expected *CreateS3CompatibleCredentialDto
+		obj.S3Compatible = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3Compatible(), "getter should return the property value")
+	})
+
+	t.Run("GetS3Compatible_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		obj.S3Compatible = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3Compatible(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3Compatible_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3Compatible() // Should return zero value
+	})
+
 	t.Run("GetSupabase", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4339,6 +4549,39 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 		_ = obj.GetXai() // Should return zero value
 	})
 
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		var expected *CreateMicrosoftCredentialDto
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantCredentialsItem{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
 	t.Run("GetNeuphonic", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -4504,28 +4747,28 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 		_ = obj.GetSoniox() // Should return zero value
 	})
 
-	t.Run("GetTrieve", func(t *testing.T) {
+	t.Run("GetReson8", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AssistantCredentialsItem{}
-		var expected *CreateTrieveCredentialDto
-		obj.Trieve = expected
+		var expected *CreateReson8CredentialDto
+		obj.Reson8 = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetTrieve(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
 	})
 
-	t.Run("GetTrieve_NilValue", func(t *testing.T) {
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &AssistantCredentialsItem{}
-		obj.Trieve = nil
+		obj.Reson8 = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetTrieve(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetTrieve_NilReceiver", func(t *testing.T) {
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AssistantCredentialsItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -4534,7 +4777,7 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetTrieve() // Should return zero value
+		_ = obj.GetReson8() // Should return zero value
 	})
 
 	t.Run("GetGoogleCalendarOauth2Client", func(t *testing.T) {
@@ -4865,6 +5108,201 @@ func TestGettersAssistantCredentialsItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSlackWebhook() // Should return zero value
+	})
+
+}
+
+func TestSettersAssistantFallbackWarning(t *testing.T) {
+	t.Run("SetCode", func(t *testing.T) {
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueCode AssistantFallbackWarningCode
+		obj.SetCode(fernTestValueCode)
+		assert.Equal(t, fernTestValueCode, obj.Code)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSlot", func(t *testing.T) {
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueSlot string
+		obj.SetSlot(fernTestValueSlot)
+		assert.Equal(t, fernTestValueSlot, obj.Slot)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMessage", func(t *testing.T) {
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueMessage string
+		obj.SetMessage(fernTestValueMessage)
+		assert.Equal(t, fernTestValueMessage, obj.Message)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAssistantFallbackWarning(t *testing.T) {
+	t.Run("GetCode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var expected AssistantFallbackWarningCode
+		obj.Code = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCode(), "getter should return the property value")
+	})
+
+	t.Run("GetCode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantFallbackWarning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCode() // Should return zero value
+	})
+
+	t.Run("GetSlot", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var expected string
+		obj.Slot = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSlot(), "getter should return the property value")
+	})
+
+	t.Run("GetSlot_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantFallbackWarning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSlot() // Should return zero value
+	})
+
+	t.Run("GetMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var expected string
+		obj.Message = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantFallbackWarning
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMessage() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAssistantFallbackWarning(t *testing.T) {
+	t.Run("SetCode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueCode AssistantFallbackWarningCode
+
+		// Act
+		obj.SetCode(fernTestValueCode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSlot_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueSlot string
+
+		// Act
+		obj.SetSlot(fernTestValueSlot)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+		var fernTestValueMessage string
+
+		// Act
+		obj.SetMessage(fernTestValueMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
 }
@@ -5523,6 +5961,72 @@ func TestGettersAssistantModel(t *testing.T) {
 		_ = obj.GetPerplexityAi() // Should return zero value
 	})
 
+	t.Run("GetPhonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		var expected *PhonicModel
+		obj.Phonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhonic(), "getter should return the property value")
+	})
+
+	t.Run("GetPhonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		obj.Phonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhonic() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		var expected *RimeAiModel
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
 	t.Run("GetTogetherAi", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5587,6 +6091,6952 @@ func TestGettersAssistantModel(t *testing.T) {
 			}
 		}()
 		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		var expected *VapiModel
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantModel{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+}
+
+func TestSettersAssistantSaveResponse(t *testing.T) {
+	t.Run("SetTranscriber", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueTranscriber *AssistantSaveResponseTranscriber
+		obj.SetTranscriber(fernTestValueTranscriber)
+		assert.Equal(t, fernTestValueTranscriber, obj.Transcriber)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModel", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModel *AssistantSaveResponseModel
+		obj.SetModel(fernTestValueModel)
+		assert.Equal(t, fernTestValueModel, obj.Model)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoice", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoice *AssistantSaveResponseVoice
+		obj.SetVoice(fernTestValueVoice)
+		assert.Equal(t, fernTestValueVoice, obj.Voice)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessage", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessage *string
+		obj.SetFirstMessage(fernTestValueFirstMessage)
+		assert.Equal(t, fernTestValueFirstMessage, obj.FirstMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessageInterruptionsEnabled", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessageInterruptionsEnabled *bool
+		obj.SetFirstMessageInterruptionsEnabled(fernTestValueFirstMessageInterruptionsEnabled)
+		assert.Equal(t, fernTestValueFirstMessageInterruptionsEnabled, obj.FirstMessageInterruptionsEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessageMode", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessageMode *AssistantSaveResponseFirstMessageMode
+		obj.SetFirstMessageMode(fernTestValueFirstMessageMode)
+		assert.Equal(t, fernTestValueFirstMessageMode, obj.FirstMessageMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoicemailDetection", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoicemailDetection *AssistantSaveResponseVoicemailDetection
+		obj.SetVoicemailDetection(fernTestValueVoicemailDetection)
+		assert.Equal(t, fernTestValueVoicemailDetection, obj.VoicemailDetection)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClientMessages", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueClientMessages []AssistantSaveResponseClientMessagesItem
+		obj.SetClientMessages(fernTestValueClientMessages)
+		assert.Equal(t, fernTestValueClientMessages, obj.ClientMessages)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetServerMessages", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueServerMessages []AssistantSaveResponseServerMessagesItem
+		obj.SetServerMessages(fernTestValueServerMessages)
+		assert.Equal(t, fernTestValueServerMessages, obj.ServerMessages)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMaxDurationSeconds", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMaxDurationSeconds *float64
+		obj.SetMaxDurationSeconds(fernTestValueMaxDurationSeconds)
+		assert.Equal(t, fernTestValueMaxDurationSeconds, obj.MaxDurationSeconds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBackgroundSound", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueBackgroundSound *AssistantSaveResponseBackgroundSound
+		obj.SetBackgroundSound(fernTestValueBackgroundSound)
+		assert.Equal(t, fernTestValueBackgroundSound, obj.BackgroundSound)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModelOutputInMessagesEnabled", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModelOutputInMessagesEnabled *bool
+		obj.SetModelOutputInMessagesEnabled(fernTestValueModelOutputInMessagesEnabled)
+		assert.Equal(t, fernTestValueModelOutputInMessagesEnabled, obj.ModelOutputInMessagesEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTransportConfigurations", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueTransportConfigurations []*TransportConfigurationTwilio
+		obj.SetTransportConfigurations(fernTestValueTransportConfigurations)
+		assert.Equal(t, fernTestValueTransportConfigurations, obj.TransportConfigurations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetObservabilityPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueObservabilityPlan *LangfuseObservabilityPlan
+		obj.SetObservabilityPlan(fernTestValueObservabilityPlan)
+		assert.Equal(t, fernTestValueObservabilityPlan, obj.ObservabilityPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCredentials", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCredentials []*AssistantSaveResponseCredentialsItem
+		obj.SetCredentials(fernTestValueCredentials)
+		assert.Equal(t, fernTestValueCredentials, obj.Credentials)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHooks", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueHooks []*AssistantSaveResponseHooksItem
+		obj.SetHooks(fernTestValueHooks)
+		assert.Equal(t, fernTestValueHooks, obj.Hooks)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLatestVersion", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueLatestVersion *string
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+		assert.Equal(t, fernTestValueLatestVersion, obj.LatestVersion)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModelDeprecations", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
+		assert.Equal(t, fernTestValueModelDeprecations, obj.ModelDeprecations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFallbackWarnings", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFallbackWarnings []*AssistantFallbackWarning
+		obj.SetFallbackWarnings(fernTestValueFallbackWarnings)
+		assert.Equal(t, fernTestValueFallbackWarnings, obj.FallbackWarnings)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetName", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoicemailMessage", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoicemailMessage *string
+		obj.SetVoicemailMessage(fernTestValueVoicemailMessage)
+		assert.Equal(t, fernTestValueVoicemailMessage, obj.VoicemailMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEndCallMessage", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueEndCallMessage *string
+		obj.SetEndCallMessage(fernTestValueEndCallMessage)
+		assert.Equal(t, fernTestValueEndCallMessage, obj.EndCallMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEndCallPhrases", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueEndCallPhrases []string
+		obj.SetEndCallPhrases(fernTestValueEndCallPhrases)
+		assert.Equal(t, fernTestValueEndCallPhrases, obj.EndCallPhrases)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCompliancePlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCompliancePlan *CompliancePlan
+		obj.SetCompliancePlan(fernTestValueCompliancePlan)
+		assert.Equal(t, fernTestValueCompliancePlan, obj.CompliancePlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMetadata", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMetadata map[string]any
+		obj.SetMetadata(fernTestValueMetadata)
+		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBackgroundSpeechDenoisingPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueBackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan
+		obj.SetBackgroundSpeechDenoisingPlan(fernTestValueBackgroundSpeechDenoisingPlan)
+		assert.Equal(t, fernTestValueBackgroundSpeechDenoisingPlan, obj.BackgroundSpeechDenoisingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAnalysisPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueAnalysisPlan *AnalysisPlan
+		obj.SetAnalysisPlan(fernTestValueAnalysisPlan)
+		assert.Equal(t, fernTestValueAnalysisPlan, obj.AnalysisPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArtifactPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueArtifactPlan *ArtifactPlan
+		obj.SetArtifactPlan(fernTestValueArtifactPlan)
+		assert.Equal(t, fernTestValueArtifactPlan, obj.ArtifactPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStartSpeakingPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueStartSpeakingPlan *StartSpeakingPlan
+		obj.SetStartSpeakingPlan(fernTestValueStartSpeakingPlan)
+		assert.Equal(t, fernTestValueStartSpeakingPlan, obj.StartSpeakingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStopSpeakingPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueStopSpeakingPlan *StopSpeakingPlan
+		obj.SetStopSpeakingPlan(fernTestValueStopSpeakingPlan)
+		assert.Equal(t, fernTestValueStopSpeakingPlan, obj.StopSpeakingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMonitorPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMonitorPlan *MonitorPlan
+		obj.SetMonitorPlan(fernTestValueMonitorPlan)
+		assert.Equal(t, fernTestValueMonitorPlan, obj.MonitorPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCredentialIds", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCredentialIds []string
+		obj.SetCredentialIds(fernTestValueCredentialIds)
+		assert.Equal(t, fernTestValueCredentialIds, obj.CredentialIds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetServer", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueServer *Server
+		obj.SetServer(fernTestValueServer)
+		assert.Equal(t, fernTestValueServer, obj.Server)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetKeypadInputPlan", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueKeypadInputPlan *KeypadInputPlan
+		obj.SetKeypadInputPlan(fernTestValueKeypadInputPlan)
+		assert.Equal(t, fernTestValueKeypadInputPlan, obj.KeypadInputPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetId", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueId string
+		obj.SetId(fernTestValueId)
+		assert.Equal(t, fernTestValueId, obj.Id)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOrgId", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueOrgId string
+		obj.SetOrgId(fernTestValueOrgId)
+		assert.Equal(t, fernTestValueOrgId, obj.OrgId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCreatedAt", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCreatedAt time.Time
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUpdatedAt", func(t *testing.T) {
+		obj := &AssistantSaveResponse{}
+		var fernTestValueUpdatedAt time.Time
+		obj.SetUpdatedAt(fernTestValueUpdatedAt)
+		assert.Equal(t, fernTestValueUpdatedAt, obj.UpdatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersAssistantSaveResponse(t *testing.T) {
+	t.Run("GetTranscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseTranscriber
+		obj.Transcriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTranscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetTranscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Transcriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTranscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTranscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTranscriber() // Should return zero value
+	})
+
+	t.Run("GetModel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseModel
+		obj.Model = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModel(), "getter should return the property value")
+	})
+
+	t.Run("GetModel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Model = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModel() // Should return zero value
+	})
+
+	t.Run("GetVoice", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseVoice
+		obj.Voice = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoice(), "getter should return the property value")
+	})
+
+	t.Run("GetVoice_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Voice = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoice(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoice_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoice() // Should return zero value
+	})
+
+	t.Run("GetFirstMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *string
+		obj.FirstMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.FirstMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessage() // Should return zero value
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *bool
+		obj.FirstMessageInterruptionsEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessageInterruptionsEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.FirstMessageInterruptionsEnabled = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessageInterruptionsEnabled(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessageInterruptionsEnabled() // Should return zero value
+	})
+
+	t.Run("GetFirstMessageMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseFirstMessageMode
+		obj.FirstMessageMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessageMode(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessageMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.FirstMessageMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessageMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessageMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessageMode() // Should return zero value
+	})
+
+	t.Run("GetVoicemailDetection", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseVoicemailDetection
+		obj.VoicemailDetection = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoicemailDetection(), "getter should return the property value")
+	})
+
+	t.Run("GetVoicemailDetection_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.VoicemailDetection = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoicemailDetection(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoicemailDetection_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoicemailDetection() // Should return zero value
+	})
+
+	t.Run("GetClientMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []AssistantSaveResponseClientMessagesItem
+		obj.ClientMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClientMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetClientMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ClientMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClientMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClientMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClientMessages() // Should return zero value
+	})
+
+	t.Run("GetServerMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []AssistantSaveResponseServerMessagesItem
+		obj.ServerMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetServerMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetServerMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ServerMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetServerMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetServerMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetServerMessages() // Should return zero value
+	})
+
+	t.Run("GetMaxDurationSeconds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *float64
+		obj.MaxDurationSeconds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMaxDurationSeconds(), "getter should return the property value")
+	})
+
+	t.Run("GetMaxDurationSeconds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.MaxDurationSeconds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMaxDurationSeconds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMaxDurationSeconds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMaxDurationSeconds() // Should return zero value
+	})
+
+	t.Run("GetBackgroundSound", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AssistantSaveResponseBackgroundSound
+		obj.BackgroundSound = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBackgroundSound(), "getter should return the property value")
+	})
+
+	t.Run("GetBackgroundSound_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.BackgroundSound = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBackgroundSound(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBackgroundSound_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBackgroundSound() // Should return zero value
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *bool
+		obj.ModelOutputInMessagesEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModelOutputInMessagesEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ModelOutputInMessagesEnabled = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModelOutputInMessagesEnabled(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModelOutputInMessagesEnabled() // Should return zero value
+	})
+
+	t.Run("GetTransportConfigurations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []*TransportConfigurationTwilio
+		obj.TransportConfigurations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTransportConfigurations(), "getter should return the property value")
+	})
+
+	t.Run("GetTransportConfigurations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.TransportConfigurations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTransportConfigurations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTransportConfigurations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTransportConfigurations() // Should return zero value
+	})
+
+	t.Run("GetObservabilityPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *LangfuseObservabilityPlan
+		obj.ObservabilityPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetObservabilityPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetObservabilityPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ObservabilityPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetObservabilityPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetObservabilityPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetObservabilityPlan() // Should return zero value
+	})
+
+	t.Run("GetCredentials", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []*AssistantSaveResponseCredentialsItem
+		obj.Credentials = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCredentials(), "getter should return the property value")
+	})
+
+	t.Run("GetCredentials_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Credentials = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCredentials(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCredentials_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCredentials() // Should return zero value
+	})
+
+	t.Run("GetHooks", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []*AssistantSaveResponseHooksItem
+		obj.Hooks = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHooks(), "getter should return the property value")
+	})
+
+	t.Run("GetHooks_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Hooks = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHooks(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHooks_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHooks() // Should return zero value
+	})
+
+	t.Run("GetLatestVersion", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *string
+		obj.LatestVersion = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLatestVersion(), "getter should return the property value")
+	})
+
+	t.Run("GetLatestVersion_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.LatestVersion = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLatestVersion(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLatestVersion_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLatestVersion() // Should return zero value
+	})
+
+	t.Run("GetModelDeprecations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []*ModelDeprecationNotice
+		obj.ModelDeprecations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModelDeprecations(), "getter should return the property value")
+	})
+
+	t.Run("GetModelDeprecations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ModelDeprecations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModelDeprecations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModelDeprecations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModelDeprecations() // Should return zero value
+	})
+
+	t.Run("GetFallbackWarnings", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []*AssistantFallbackWarning
+		obj.FallbackWarnings = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFallbackWarnings(), "getter should return the property value")
+	})
+
+	t.Run("GetFallbackWarnings_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.FallbackWarnings = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFallbackWarnings(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFallbackWarnings_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFallbackWarnings() // Should return zero value
+	})
+
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetVoicemailMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *string
+		obj.VoicemailMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoicemailMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetVoicemailMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.VoicemailMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoicemailMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoicemailMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoicemailMessage() // Should return zero value
+	})
+
+	t.Run("GetEndCallMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *string
+		obj.EndCallMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndCallMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetEndCallMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.EndCallMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndCallMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndCallMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndCallMessage() // Should return zero value
+	})
+
+	t.Run("GetEndCallPhrases", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []string
+		obj.EndCallPhrases = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndCallPhrases(), "getter should return the property value")
+	})
+
+	t.Run("GetEndCallPhrases_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.EndCallPhrases = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndCallPhrases(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndCallPhrases_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndCallPhrases() // Should return zero value
+	})
+
+	t.Run("GetCompliancePlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *CompliancePlan
+		obj.CompliancePlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCompliancePlan(), "getter should return the property value")
+	})
+
+	t.Run("GetCompliancePlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.CompliancePlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCompliancePlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCompliancePlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCompliancePlan() // Should return zero value
+	})
+
+	t.Run("GetMetadata", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected map[string]any
+		obj.Metadata = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMetadata(), "getter should return the property value")
+	})
+
+	t.Run("GetMetadata_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Metadata = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMetadata(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMetadata_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMetadata() // Should return zero value
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *BackgroundSpeechDenoisingPlan
+		obj.BackgroundSpeechDenoisingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBackgroundSpeechDenoisingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.BackgroundSpeechDenoisingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBackgroundSpeechDenoisingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBackgroundSpeechDenoisingPlan() // Should return zero value
+	})
+
+	t.Run("GetAnalysisPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *AnalysisPlan
+		obj.AnalysisPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnalysisPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetAnalysisPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.AnalysisPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnalysisPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnalysisPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnalysisPlan() // Should return zero value
+	})
+
+	t.Run("GetArtifactPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *ArtifactPlan
+		obj.ArtifactPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArtifactPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetArtifactPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.ArtifactPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArtifactPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArtifactPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArtifactPlan() // Should return zero value
+	})
+
+	t.Run("GetStartSpeakingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *StartSpeakingPlan
+		obj.StartSpeakingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStartSpeakingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetStartSpeakingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.StartSpeakingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStartSpeakingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStartSpeakingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStartSpeakingPlan() // Should return zero value
+	})
+
+	t.Run("GetStopSpeakingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *StopSpeakingPlan
+		obj.StopSpeakingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStopSpeakingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetStopSpeakingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.StopSpeakingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStopSpeakingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStopSpeakingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStopSpeakingPlan() // Should return zero value
+	})
+
+	t.Run("GetMonitorPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *MonitorPlan
+		obj.MonitorPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMonitorPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetMonitorPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.MonitorPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMonitorPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMonitorPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMonitorPlan() // Should return zero value
+	})
+
+	t.Run("GetCredentialIds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected []string
+		obj.CredentialIds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCredentialIds(), "getter should return the property value")
+	})
+
+	t.Run("GetCredentialIds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.CredentialIds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCredentialIds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCredentialIds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCredentialIds() // Should return zero value
+	})
+
+	t.Run("GetServer", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *Server
+		obj.Server = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetServer(), "getter should return the property value")
+	})
+
+	t.Run("GetServer_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.Server = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetServer(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetServer_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetServer() // Should return zero value
+	})
+
+	t.Run("GetKeypadInputPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected *KeypadInputPlan
+		obj.KeypadInputPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetKeypadInputPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetKeypadInputPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		obj.KeypadInputPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetKeypadInputPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetKeypadInputPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetKeypadInputPlan() // Should return zero value
+	})
+
+	t.Run("GetId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected string
+		obj.Id = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetId(), "getter should return the property value")
+	})
+
+	t.Run("GetId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetId() // Should return zero value
+	})
+
+	t.Run("GetOrgId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected string
+		obj.OrgId = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOrgId(), "getter should return the property value")
+	})
+
+	t.Run("GetOrgId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOrgId() // Should return zero value
+	})
+
+	t.Run("GetCreatedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected time.Time
+		obj.CreatedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreatedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreatedAt() // Should return zero value
+	})
+
+	t.Run("GetUpdatedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var expected time.Time
+		obj.UpdatedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUpdatedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetUpdatedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUpdatedAt() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitAssistantSaveResponse(t *testing.T) {
+	t.Run("SetTranscriber_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueTranscriber *AssistantSaveResponseTranscriber
+
+		// Act
+		obj.SetTranscriber(fernTestValueTranscriber)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModel *AssistantSaveResponseModel
+
+		// Act
+		obj.SetModel(fernTestValueModel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoice_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoice *AssistantSaveResponseVoice
+
+		// Act
+		obj.SetVoice(fernTestValueVoice)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessage *string
+
+		// Act
+		obj.SetFirstMessage(fernTestValueFirstMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessageInterruptionsEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessageInterruptionsEnabled *bool
+
+		// Act
+		obj.SetFirstMessageInterruptionsEnabled(fernTestValueFirstMessageInterruptionsEnabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessageMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFirstMessageMode *AssistantSaveResponseFirstMessageMode
+
+		// Act
+		obj.SetFirstMessageMode(fernTestValueFirstMessageMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoicemailDetection_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoicemailDetection *AssistantSaveResponseVoicemailDetection
+
+		// Act
+		obj.SetVoicemailDetection(fernTestValueVoicemailDetection)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClientMessages_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueClientMessages []AssistantSaveResponseClientMessagesItem
+
+		// Act
+		obj.SetClientMessages(fernTestValueClientMessages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetServerMessages_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueServerMessages []AssistantSaveResponseServerMessagesItem
+
+		// Act
+		obj.SetServerMessages(fernTestValueServerMessages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMaxDurationSeconds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMaxDurationSeconds *float64
+
+		// Act
+		obj.SetMaxDurationSeconds(fernTestValueMaxDurationSeconds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBackgroundSound_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueBackgroundSound *AssistantSaveResponseBackgroundSound
+
+		// Act
+		obj.SetBackgroundSound(fernTestValueBackgroundSound)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModelOutputInMessagesEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModelOutputInMessagesEnabled *bool
+
+		// Act
+		obj.SetModelOutputInMessagesEnabled(fernTestValueModelOutputInMessagesEnabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTransportConfigurations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueTransportConfigurations []*TransportConfigurationTwilio
+
+		// Act
+		obj.SetTransportConfigurations(fernTestValueTransportConfigurations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetObservabilityPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueObservabilityPlan *LangfuseObservabilityPlan
+
+		// Act
+		obj.SetObservabilityPlan(fernTestValueObservabilityPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCredentials_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCredentials []*AssistantSaveResponseCredentialsItem
+
+		// Act
+		obj.SetCredentials(fernTestValueCredentials)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHooks_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueHooks []*AssistantSaveResponseHooksItem
+
+		// Act
+		obj.SetHooks(fernTestValueHooks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLatestVersion_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueLatestVersion *string
+
+		// Act
+		obj.SetLatestVersion(fernTestValueLatestVersion)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModelDeprecations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueModelDeprecations []*ModelDeprecationNotice
+
+		// Act
+		obj.SetModelDeprecations(fernTestValueModelDeprecations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFallbackWarnings_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueFallbackWarnings []*AssistantFallbackWarning
+
+		// Act
+		obj.SetFallbackWarnings(fernTestValueFallbackWarnings)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoicemailMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueVoicemailMessage *string
+
+		// Act
+		obj.SetVoicemailMessage(fernTestValueVoicemailMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEndCallMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueEndCallMessage *string
+
+		// Act
+		obj.SetEndCallMessage(fernTestValueEndCallMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEndCallPhrases_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueEndCallPhrases []string
+
+		// Act
+		obj.SetEndCallPhrases(fernTestValueEndCallPhrases)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCompliancePlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCompliancePlan *CompliancePlan
+
+		// Act
+		obj.SetCompliancePlan(fernTestValueCompliancePlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMetadata map[string]any
+
+		// Act
+		obj.SetMetadata(fernTestValueMetadata)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBackgroundSpeechDenoisingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueBackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan
+
+		// Act
+		obj.SetBackgroundSpeechDenoisingPlan(fernTestValueBackgroundSpeechDenoisingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAnalysisPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueAnalysisPlan *AnalysisPlan
+
+		// Act
+		obj.SetAnalysisPlan(fernTestValueAnalysisPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArtifactPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueArtifactPlan *ArtifactPlan
+
+		// Act
+		obj.SetArtifactPlan(fernTestValueArtifactPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStartSpeakingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueStartSpeakingPlan *StartSpeakingPlan
+
+		// Act
+		obj.SetStartSpeakingPlan(fernTestValueStartSpeakingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStopSpeakingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueStopSpeakingPlan *StopSpeakingPlan
+
+		// Act
+		obj.SetStopSpeakingPlan(fernTestValueStopSpeakingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMonitorPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueMonitorPlan *MonitorPlan
+
+		// Act
+		obj.SetMonitorPlan(fernTestValueMonitorPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCredentialIds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCredentialIds []string
+
+		// Act
+		obj.SetCredentialIds(fernTestValueCredentialIds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetServer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueServer *Server
+
+		// Act
+		obj.SetServer(fernTestValueServer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetKeypadInputPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueKeypadInputPlan *KeypadInputPlan
+
+		// Act
+		obj.SetKeypadInputPlan(fernTestValueKeypadInputPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueId string
+
+		// Act
+		obj.SetId(fernTestValueId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOrgId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueOrgId string
+
+		// Act
+		obj.SetOrgId(fernTestValueOrgId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueCreatedAt time.Time
+
+		// Act
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUpdatedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+		var fernTestValueUpdatedAt time.Time
+
+		// Act
+		obj.SetUpdatedAt(fernTestValueUpdatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersAssistantSaveResponseBackgroundSound(t *testing.T) {
+	t.Run("GetAssistantSaveResponseBackgroundSoundZero", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseBackgroundSound{}
+		var expected AssistantSaveResponseBackgroundSoundZero
+		obj.AssistantSaveResponseBackgroundSoundZero = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssistantSaveResponseBackgroundSoundZero(), "getter should return the property value")
+	})
+
+	t.Run("GetAssistantSaveResponseBackgroundSoundZero_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseBackgroundSound
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssistantSaveResponseBackgroundSoundZero() // Should return zero value
+	})
+
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseBackgroundSound{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseBackgroundSound
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseCredentialsItem(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateElevenLabsCredentialDto
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetAnthropic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAnthropicCredentialDto
+		obj.Anthropic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropic(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Anthropic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropic() // Should return zero value
+	})
+
+	t.Run("GetAnthropicBedrock", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAnthropicBedrockCredentialDto
+		obj.AnthropicBedrock = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropicBedrock(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropicBedrock_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.AnthropicBedrock = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropicBedrock(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropicBedrock_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropicBedrock() // Should return zero value
+	})
+
+	t.Run("GetAnyscale", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAnyscaleCredentialDto
+		obj.Anyscale = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnyscale(), "getter should return the property value")
+	})
+
+	t.Run("GetAnyscale_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Anyscale = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnyscale(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnyscale_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnyscale() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAssemblyAiCredentialDto
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzureOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAzureOpenAiCredentialDto
+		obj.AzureOpenai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzureOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetAzureOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.AzureOpenai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzureOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzureOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzureOpenai() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateAzureCredentialDto
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetByoSipTrunk", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateByoSipTrunkCredentialDto
+		obj.ByoSipTrunk = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetByoSipTrunk(), "getter should return the property value")
+	})
+
+	t.Run("GetByoSipTrunk_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.ByoSipTrunk = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetByoSipTrunk(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetByoSipTrunk_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetByoSipTrunk() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateCartesiaCredentialDto
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetCerebras", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateCerebrasCredentialDto
+		obj.Cerebras = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCerebras(), "getter should return the property value")
+	})
+
+	t.Run("GetCerebras_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Cerebras = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCerebras(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCerebras_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCerebras() // Should return zero value
+	})
+
+	t.Run("GetCloudflare", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateCloudflareCredentialDto
+		obj.Cloudflare = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCloudflare(), "getter should return the property value")
+	})
+
+	t.Run("GetCloudflare_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Cloudflare = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCloudflare(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCloudflare_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCloudflare() // Should return zero value
+	})
+
+	t.Run("GetCustomLlm", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateCustomLlmCredentialDto
+		obj.CustomLlm = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomLlm(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomLlm_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.CustomLlm = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomLlm(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomLlm_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomLlm() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateDeepgramCredentialDto
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetDeepinfra", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateDeepInfraCredentialDto
+		obj.Deepinfra = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepinfra(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepinfra_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Deepinfra = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepinfra(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepinfra_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepinfra() // Should return zero value
+	})
+
+	t.Run("GetDeepSeek", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateDeepSeekCredentialDto
+		obj.DeepSeek = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepSeek(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepSeek_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.DeepSeek = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepSeek(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepSeek_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepSeek() // Should return zero value
+	})
+
+	t.Run("GetGcp", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGcpCredentialDto
+		obj.Gcp = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGcp(), "getter should return the property value")
+	})
+
+	t.Run("GetGcp_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Gcp = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGcp(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGcp_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGcp() // Should return zero value
+	})
+
+	t.Run("GetGladia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGladiaCredentialDto
+		obj.Gladia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGladia(), "getter should return the property value")
+	})
+
+	t.Run("GetGladia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Gladia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGladia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGladia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGladia() // Should return zero value
+	})
+
+	t.Run("GetGohighlevel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoHighLevelCredentialDto
+		obj.Gohighlevel = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGohighlevel(), "getter should return the property value")
+	})
+
+	t.Run("GetGohighlevel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Gohighlevel = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGohighlevel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGohighlevel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGohighlevel() // Should return zero value
+	})
+
+	t.Run("GetGoogleVertex", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoogleVertexCredentialDto
+		obj.GoogleVertex = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVertex(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVertex_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.GoogleVertex = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVertex(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVertex_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVertex() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoogleCredentialDto
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetGroq", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGroqCredentialDto
+		obj.Groq = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGroq(), "getter should return the property value")
+	})
+
+	t.Run("GetGroq_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Groq = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGroq(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGroq_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGroq() // Should return zero value
+	})
+
+	t.Run("GetInflectionAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateInflectionAiCredentialDto
+		obj.InflectionAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInflectionAi(), "getter should return the property value")
+	})
+
+	t.Run("GetInflectionAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.InflectionAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInflectionAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInflectionAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInflectionAi() // Should return zero value
+	})
+
+	t.Run("GetLangfuse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateLangfuseCredentialDto
+		obj.Langfuse = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLangfuse(), "getter should return the property value")
+	})
+
+	t.Run("GetLangfuse_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Langfuse = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLangfuse(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLangfuse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLangfuse() // Should return zero value
+	})
+
+	t.Run("GetLmnt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateLmntCredentialDto
+		obj.Lmnt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLmnt(), "getter should return the property value")
+	})
+
+	t.Run("GetLmnt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Lmnt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLmnt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLmnt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLmnt() // Should return zero value
+	})
+
+	t.Run("GetMake", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateMakeCredentialDto
+		obj.Make = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMake(), "getter should return the property value")
+	})
+
+	t.Run("GetMake_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Make = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMake(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMake_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMake() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateOpenAiCredentialDto
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetOpenrouter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateOpenRouterCredentialDto
+		obj.Openrouter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenrouter(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenrouter_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Openrouter = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenrouter(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenrouter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenrouter() // Should return zero value
+	})
+
+	t.Run("GetPerplexityAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreatePerplexityAiCredentialDto
+		obj.PerplexityAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPerplexityAi(), "getter should return the property value")
+	})
+
+	t.Run("GetPerplexityAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.PerplexityAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPerplexityAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPerplexityAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPerplexityAi() // Should return zero value
+	})
+
+	t.Run("GetPlayht", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreatePlayHtCredentialDto
+		obj.Playht = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlayht(), "getter should return the property value")
+	})
+
+	t.Run("GetPlayht_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Playht = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPlayht(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPlayht_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlayht() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateRimeAiCredentialDto
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetRunpod", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateRunpodCredentialDto
+		obj.Runpod = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRunpod(), "getter should return the property value")
+	})
+
+	t.Run("GetRunpod_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Runpod = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRunpod(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRunpod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRunpod() // Should return zero value
+	})
+
+	t.Run("GetS3", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateS3CredentialDto
+		obj.S3 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3(), "getter should return the property value")
+	})
+
+	t.Run("GetS3_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.S3 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3() // Should return zero value
+	})
+
+	t.Run("GetS3Compatible", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateS3CompatibleCredentialDto
+		obj.S3Compatible = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3Compatible(), "getter should return the property value")
+	})
+
+	t.Run("GetS3Compatible_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.S3Compatible = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3Compatible(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3Compatible_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3Compatible() // Should return zero value
+	})
+
+	t.Run("GetSupabase", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSupabaseCredentialDto
+		obj.Supabase = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSupabase(), "getter should return the property value")
+	})
+
+	t.Run("GetSupabase_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Supabase = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSupabase(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSupabase_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSupabase() // Should return zero value
+	})
+
+	t.Run("GetSmallestAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSmallestAiCredentialDto
+		obj.SmallestAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSmallestAi(), "getter should return the property value")
+	})
+
+	t.Run("GetSmallestAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.SmallestAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmallestAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSmallestAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSmallestAi() // Should return zero value
+	})
+
+	t.Run("GetTavus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateTavusCredentialDto
+		obj.Tavus = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTavus(), "getter should return the property value")
+	})
+
+	t.Run("GetTavus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Tavus = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTavus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTavus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTavus() // Should return zero value
+	})
+
+	t.Run("GetTogetherAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateTogetherAiCredentialDto
+		obj.TogetherAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTogetherAi(), "getter should return the property value")
+	})
+
+	t.Run("GetTogetherAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.TogetherAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTogetherAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTogetherAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTogetherAi() // Should return zero value
+	})
+
+	t.Run("GetTwilio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateTwilioCredentialDto
+		obj.Twilio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTwilio(), "getter should return the property value")
+	})
+
+	t.Run("GetTwilio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Twilio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTwilio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTwilio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTwilio() // Should return zero value
+	})
+
+	t.Run("GetVonage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateVonageCredentialDto
+		obj.Vonage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVonage(), "getter should return the property value")
+	})
+
+	t.Run("GetVonage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Vonage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVonage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVonage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVonage() // Should return zero value
+	})
+
+	t.Run("GetWebhook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateWebhookCredentialDto
+		obj.Webhook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWebhook(), "getter should return the property value")
+	})
+
+	t.Run("GetWebhook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Webhook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWebhook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWebhook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWebhook() // Should return zero value
+	})
+
+	t.Run("GetCustomCredential", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateCustomCredentialDto
+		obj.CustomCredential = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomCredential(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomCredential_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.CustomCredential = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomCredential(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomCredential_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomCredential() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateXAiCredentialDto
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateMicrosoftCredentialDto
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
+	t.Run("GetNeuphonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateNeuphonicCredentialDto
+		obj.Neuphonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNeuphonic(), "getter should return the property value")
+	})
+
+	t.Run("GetNeuphonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Neuphonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNeuphonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNeuphonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNeuphonic() // Should return zero value
+	})
+
+	t.Run("GetHume", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateHumeCredentialDto
+		obj.Hume = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHume(), "getter should return the property value")
+	})
+
+	t.Run("GetHume_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Hume = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHume(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHume_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHume() // Should return zero value
+	})
+
+	t.Run("GetMistral", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateMistralCredentialDto
+		obj.Mistral = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMistral(), "getter should return the property value")
+	})
+
+	t.Run("GetMistral_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Mistral = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMistral(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMistral_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMistral() // Should return zero value
+	})
+
+	t.Run("GetSpeechmatics", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSpeechmaticsCredentialDto
+		obj.Speechmatics = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSpeechmatics(), "getter should return the property value")
+	})
+
+	t.Run("GetSpeechmatics_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Speechmatics = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpeechmatics(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSpeechmatics_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSpeechmatics() // Should return zero value
+	})
+
+	t.Run("GetSoniox", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSonioxCredentialDto
+		obj.Soniox = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSoniox(), "getter should return the property value")
+	})
+
+	t.Run("GetSoniox_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Soniox = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSoniox(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSoniox_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSoniox() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateReson8CredentialDto
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoogleCalendarOAuth2ClientCredentialDto
+		obj.GoogleCalendarOauth2Client = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleCalendarOauth2Client(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.GoogleCalendarOauth2Client = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleCalendarOauth2Client(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleCalendarOauth2Client() // Should return zero value
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
+		obj.GoogleCalendarOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleCalendarOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.GoogleCalendarOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleCalendarOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleCalendarOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
+		obj.GoogleSheetsOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleSheetsOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.GoogleSheetsOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleSheetsOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleSheetsOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetSlackOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSlackOAuth2AuthorizationCredentialDto
+		obj.SlackOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSlackOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetSlackOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.SlackOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSlackOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSlackOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSlackOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetGhlOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateGoHighLevelMcpCredentialDto
+		obj.GhlOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGhlOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGhlOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.GhlOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGhlOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGhlOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGhlOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetInworld", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateInworldCredentialDto
+		obj.Inworld = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInworld(), "getter should return the property value")
+	})
+
+	t.Run("GetInworld_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Inworld = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInworld(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInworld_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInworld() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateMinimaxCredentialDto
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetWellsaid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateWellSaidCredentialDto
+		obj.Wellsaid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWellsaid(), "getter should return the property value")
+	})
+
+	t.Run("GetWellsaid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Wellsaid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWellsaid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWellsaid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWellsaid() // Should return zero value
+	})
+
+	t.Run("GetEmail", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateEmailCredentialDto
+		obj.Email = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmail(), "getter should return the property value")
+	})
+
+	t.Run("GetEmail_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.Email = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEmail(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEmail_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmail() // Should return zero value
+	})
+
+	t.Run("GetSlackWebhook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		var expected *CreateSlackWebhookCredentialDto
+		obj.SlackWebhook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSlackWebhook(), "getter should return the property value")
+	})
+
+	t.Run("GetSlackWebhook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseCredentialsItem{}
+		obj.SlackWebhook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSlackWebhook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSlackWebhook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSlackWebhook() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseHooksItem(t *testing.T) {
+	t.Run("GetCallHookCallEnding", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		var expected *CallHookCallEnding
+		obj.CallHookCallEnding = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCallEnding(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCallEnding_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		obj.CallHookCallEnding = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCallEnding(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCallEnding_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCallEnding() // Should return zero value
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		var expected *CallHookAssistantSpeechInterrupted
+		obj.CallHookAssistantSpeechInterrupted = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookAssistantSpeechInterrupted(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		obj.CallHookAssistantSpeechInterrupted = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookAssistantSpeechInterrupted(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookAssistantSpeechInterrupted() // Should return zero value
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		var expected *CallHookCustomerSpeechInterrupted
+		obj.CallHookCustomerSpeechInterrupted = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCustomerSpeechInterrupted(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		obj.CallHookCustomerSpeechInterrupted = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCustomerSpeechInterrupted(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCustomerSpeechInterrupted() // Should return zero value
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		var expected *CallHookCustomerSpeechTimeout
+		obj.CallHookCustomerSpeechTimeout = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCustomerSpeechTimeout(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		obj.CallHookCustomerSpeechTimeout = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCustomerSpeechTimeout(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCustomerSpeechTimeout() // Should return zero value
+	})
+
+	t.Run("GetSessionCreatedHook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		var expected *SessionCreatedHook
+		obj.SessionCreatedHook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSessionCreatedHook(), "getter should return the property value")
+	})
+
+	t.Run("GetSessionCreatedHook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseHooksItem{}
+		obj.SessionCreatedHook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSessionCreatedHook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSessionCreatedHook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSessionCreatedHook() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseModel(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAnthropic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *AnthropicModel
+		obj.Anthropic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropic(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Anthropic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropic() // Should return zero value
+	})
+
+	t.Run("GetAnthropicBedrock", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *AnthropicBedrockModel
+		obj.AnthropicBedrock = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropicBedrock(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropicBedrock_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.AnthropicBedrock = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropicBedrock(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropicBedrock_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropicBedrock() // Should return zero value
+	})
+
+	t.Run("GetAnyscale", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *AnyscaleModel
+		obj.Anyscale = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnyscale(), "getter should return the property value")
+	})
+
+	t.Run("GetAnyscale_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Anyscale = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnyscale(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnyscale_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnyscale() // Should return zero value
+	})
+
+	t.Run("GetCerebras", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *CerebrasModel
+		obj.Cerebras = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCerebras(), "getter should return the property value")
+	})
+
+	t.Run("GetCerebras_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Cerebras = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCerebras(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCerebras_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCerebras() // Should return zero value
+	})
+
+	t.Run("GetCustomLlm", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *CustomLlmModel
+		obj.CustomLlm = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomLlm(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomLlm_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.CustomLlm = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomLlm(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomLlm_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomLlm() // Should return zero value
+	})
+
+	t.Run("GetDeepinfra", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *DeepInfraModel
+		obj.Deepinfra = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepinfra(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepinfra_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Deepinfra = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepinfra(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepinfra_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepinfra() // Should return zero value
+	})
+
+	t.Run("GetDeepSeek", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *DeepSeekModel
+		obj.DeepSeek = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepSeek(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepSeek_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.DeepSeek = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepSeek(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepSeek_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepSeek() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *GoogleModel
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetGroq", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *GroqModel
+		obj.Groq = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGroq(), "getter should return the property value")
+	})
+
+	t.Run("GetGroq_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Groq = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGroq(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGroq_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGroq() // Should return zero value
+	})
+
+	t.Run("GetInflectionAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *InflectionAiModel
+		obj.InflectionAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInflectionAi(), "getter should return the property value")
+	})
+
+	t.Run("GetInflectionAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.InflectionAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInflectionAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInflectionAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInflectionAi() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *MinimaxLlmModel
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *OpenAiModel
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetOpenrouter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *OpenRouterModel
+		obj.Openrouter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenrouter(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenrouter_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Openrouter = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenrouter(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenrouter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenrouter() // Should return zero value
+	})
+
+	t.Run("GetPerplexityAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *PerplexityAiModel
+		obj.PerplexityAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPerplexityAi(), "getter should return the property value")
+	})
+
+	t.Run("GetPerplexityAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.PerplexityAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPerplexityAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPerplexityAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPerplexityAi() // Should return zero value
+	})
+
+	t.Run("GetPhonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *PhonicModel
+		obj.Phonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhonic(), "getter should return the property value")
+	})
+
+	t.Run("GetPhonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Phonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhonic() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *RimeAiModel
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetTogetherAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *TogetherAiModel
+		obj.TogetherAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTogetherAi(), "getter should return the property value")
+	})
+
+	t.Run("GetTogetherAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.TogetherAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTogetherAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTogetherAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTogetherAi() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *XaiModel
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		var expected *VapiModel
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseModel{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseTranscriber(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *AssemblyAiTranscriber
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *AzureSpeechTranscriber
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetCustomTranscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *CustomTranscriber
+		obj.CustomTranscriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomTranscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomTranscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.CustomTranscriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomTranscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomTranscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomTranscriber() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *DeepgramTranscriber
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *ElevenLabsTranscriber
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetGladia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *GladiaTranscriber
+		obj.Gladia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGladia(), "getter should return the property value")
+	})
+
+	t.Run("GetGladia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Gladia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGladia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGladia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGladia() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *GoogleTranscriber
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetSpeechmatics", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *SpeechmaticsTranscriber
+		obj.Speechmatics = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSpeechmatics(), "getter should return the property value")
+	})
+
+	t.Run("GetSpeechmatics_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Speechmatics = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpeechmatics(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSpeechmatics_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSpeechmatics() // Should return zero value
+	})
+
+	t.Run("GetTalkscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *TalkscriberTranscriber
+		obj.Talkscriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTalkscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetTalkscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Talkscriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTalkscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTalkscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTalkscriber() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *OpenAiTranscriber
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *CartesiaTranscriber
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetSoniox", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *SonioxTranscriber
+		obj.Soniox = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSoniox(), "getter should return the property value")
+	})
+
+	t.Run("GetSoniox_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Soniox = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSoniox(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSoniox_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSoniox() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *XaiTranscriber
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *Reson8Transcriber
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		var expected *VapiTranscriber
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseTranscriber{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseVoice(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *AssemblyAiVoice
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *AzureVoice
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *CartesiaVoice
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetCustomVoice", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *CustomVoice
+		obj.CustomVoice = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomVoice(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomVoice_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.CustomVoice = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomVoice(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomVoice_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomVoice() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *DeepgramVoice
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *ElevenLabsVoice
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetHume", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *HumeVoice
+		obj.Hume = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHume(), "getter should return the property value")
+	})
+
+	t.Run("GetHume_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Hume = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHume(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHume_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHume() // Should return zero value
+	})
+
+	t.Run("GetLmnt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *LmntVoice
+		obj.Lmnt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLmnt(), "getter should return the property value")
+	})
+
+	t.Run("GetLmnt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Lmnt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLmnt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLmnt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLmnt() // Should return zero value
+	})
+
+	t.Run("GetNeuphonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *NeuphonicVoice
+		obj.Neuphonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNeuphonic(), "getter should return the property value")
+	})
+
+	t.Run("GetNeuphonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Neuphonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNeuphonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNeuphonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNeuphonic() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *OpenAiVoice
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetPlayht", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *PlayHtVoice
+		obj.Playht = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlayht(), "getter should return the property value")
+	})
+
+	t.Run("GetPlayht_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Playht = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPlayht(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPlayht_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlayht() // Should return zero value
+	})
+
+	t.Run("GetWellsaid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *WellSaidVoice
+		obj.Wellsaid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWellsaid(), "getter should return the property value")
+	})
+
+	t.Run("GetWellsaid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Wellsaid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWellsaid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWellsaid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWellsaid() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *RimeAiVoice
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetSmallestAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *SmallestAiVoice
+		obj.SmallestAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSmallestAi(), "getter should return the property value")
+	})
+
+	t.Run("GetSmallestAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.SmallestAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmallestAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSmallestAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSmallestAi() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *VapiVoice
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+	t.Run("GetSesame", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *SesameVoice
+		obj.Sesame = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSesame(), "getter should return the property value")
+	})
+
+	t.Run("GetSesame_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Sesame = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSesame(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSesame_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSesame() // Should return zero value
+	})
+
+	t.Run("GetInworld", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *InworldVoice
+		obj.Inworld = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInworld(), "getter should return the property value")
+	})
+
+	t.Run("GetInworld_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Inworld = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInworld(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInworld_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInworld() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *MinimaxVoice
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *XaiVoice
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		var expected *MicrosoftVoice
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoice{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
+}
+
+func TestGettersAssistantSaveResponseVoicemailDetection(t *testing.T) {
+	t.Run("GetAssistantSaveResponseVoicemailDetectionZero", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		var expected AssistantSaveResponseVoicemailDetectionZero
+		obj.AssistantSaveResponseVoicemailDetectionZero = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssistantSaveResponseVoicemailDetectionZero(), "getter should return the property value")
+	})
+
+	t.Run("GetAssistantSaveResponseVoicemailDetectionZero_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssistantSaveResponseVoicemailDetectionZero() // Should return zero value
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		var expected *GoogleVoicemailDetectionPlan
+		obj.GoogleVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		obj.GoogleVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		var expected *OpenAiVoicemailDetectionPlan
+		obj.OpenAiVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenAiVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		obj.OpenAiVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenAiVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenAiVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		var expected *TwilioVoicemailDetectionPlan
+		obj.TwilioVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTwilioVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		obj.TwilioVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTwilioVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTwilioVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		var expected *VapiVoicemailDetectionPlan
+		obj.VapiVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapiVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponseVoicemailDetection{}
+		obj.VapiVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapiVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponseVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapiVoicemailDetectionPlan() // Should return zero value
 	})
 
 }
@@ -6011,6 +13461,105 @@ func TestGettersAssistantTranscriber(t *testing.T) {
 		_ = obj.GetSoniox() // Should return zero value
 	})
 
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		var expected *XaiTranscriber
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		var expected *Reson8Transcriber
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		var expected *VapiTranscriber
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantTranscriber{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
 }
 
 func TestGettersAssistantVoice(t *testing.T) {
@@ -6035,6 +13584,39 @@ func TestGettersAssistantVoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		var expected *AssemblyAiVoice
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
 	})
 
 	t.Run("GetAzure", func(t *testing.T) {
@@ -6466,39 +14048,6 @@ func TestGettersAssistantVoice(t *testing.T) {
 		_ = obj.GetSmallestAi() // Should return zero value
 	})
 
-	t.Run("GetTavus", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AssistantVoice{}
-		var expected *TavusVoice
-		obj.Tavus = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTavus(), "getter should return the property value")
-	})
-
-	t.Run("GetTavus_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &AssistantVoice{}
-		obj.Tavus = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTavus(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTavus_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *AssistantVoice
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTavus() // Should return zero value
-	})
-
 	t.Run("GetVapi", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -6629,6 +14178,72 @@ func TestGettersAssistantVoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		var expected *XaiVoice
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		var expected *MicrosoftVoice
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantVoice{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
 	})
 
 }
@@ -6780,6 +14395,6455 @@ func TestGettersAssistantVoicemailDetection(t *testing.T) {
 	t.Run("GetVapiVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *AssistantVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapiVoicemailDetectionPlan() // Should return zero value
+	})
+
+}
+
+func TestSettersCreateAssistantDto(t *testing.T) {
+	t.Run("SetTranscriber", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueTranscriber *CreateAssistantDtoTranscriber
+		obj.SetTranscriber(fernTestValueTranscriber)
+		assert.Equal(t, fernTestValueTranscriber, obj.Transcriber)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModel", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueModel *CreateAssistantDtoModel
+		obj.SetModel(fernTestValueModel)
+		assert.Equal(t, fernTestValueModel, obj.Model)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoice", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoice *CreateAssistantDtoVoice
+		obj.SetVoice(fernTestValueVoice)
+		assert.Equal(t, fernTestValueVoice, obj.Voice)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessage", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessage *string
+		obj.SetFirstMessage(fernTestValueFirstMessage)
+		assert.Equal(t, fernTestValueFirstMessage, obj.FirstMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessageInterruptionsEnabled", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessageInterruptionsEnabled *bool
+		obj.SetFirstMessageInterruptionsEnabled(fernTestValueFirstMessageInterruptionsEnabled)
+		assert.Equal(t, fernTestValueFirstMessageInterruptionsEnabled, obj.FirstMessageInterruptionsEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFirstMessageMode", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessageMode *CreateAssistantDtoFirstMessageMode
+		obj.SetFirstMessageMode(fernTestValueFirstMessageMode)
+		assert.Equal(t, fernTestValueFirstMessageMode, obj.FirstMessageMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoicemailDetection", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoicemailDetection *CreateAssistantDtoVoicemailDetection
+		obj.SetVoicemailDetection(fernTestValueVoicemailDetection)
+		assert.Equal(t, fernTestValueVoicemailDetection, obj.VoicemailDetection)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetClientMessages", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueClientMessages []CreateAssistantDtoClientMessagesItem
+		obj.SetClientMessages(fernTestValueClientMessages)
+		assert.Equal(t, fernTestValueClientMessages, obj.ClientMessages)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetServerMessages", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueServerMessages []CreateAssistantDtoServerMessagesItem
+		obj.SetServerMessages(fernTestValueServerMessages)
+		assert.Equal(t, fernTestValueServerMessages, obj.ServerMessages)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMaxDurationSeconds", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueMaxDurationSeconds *float64
+		obj.SetMaxDurationSeconds(fernTestValueMaxDurationSeconds)
+		assert.Equal(t, fernTestValueMaxDurationSeconds, obj.MaxDurationSeconds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBackgroundSound", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueBackgroundSound *CreateAssistantDtoBackgroundSound
+		obj.SetBackgroundSound(fernTestValueBackgroundSound)
+		assert.Equal(t, fernTestValueBackgroundSound, obj.BackgroundSound)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetModelOutputInMessagesEnabled", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueModelOutputInMessagesEnabled *bool
+		obj.SetModelOutputInMessagesEnabled(fernTestValueModelOutputInMessagesEnabled)
+		assert.Equal(t, fernTestValueModelOutputInMessagesEnabled, obj.ModelOutputInMessagesEnabled)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTransportConfigurations", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueTransportConfigurations []*TransportConfigurationTwilio
+		obj.SetTransportConfigurations(fernTestValueTransportConfigurations)
+		assert.Equal(t, fernTestValueTransportConfigurations, obj.TransportConfigurations)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetObservabilityPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueObservabilityPlan *LangfuseObservabilityPlan
+		obj.SetObservabilityPlan(fernTestValueObservabilityPlan)
+		assert.Equal(t, fernTestValueObservabilityPlan, obj.ObservabilityPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCredentials", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueCredentials []*CreateAssistantDtoCredentialsItem
+		obj.SetCredentials(fernTestValueCredentials)
+		assert.Equal(t, fernTestValueCredentials, obj.Credentials)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetHooks", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueHooks []*CreateAssistantDtoHooksItem
+		obj.SetHooks(fernTestValueHooks)
+		assert.Equal(t, fernTestValueHooks, obj.Hooks)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetName", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVoicemailMessage", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoicemailMessage *string
+		obj.SetVoicemailMessage(fernTestValueVoicemailMessage)
+		assert.Equal(t, fernTestValueVoicemailMessage, obj.VoicemailMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEndCallMessage", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueEndCallMessage *string
+		obj.SetEndCallMessage(fernTestValueEndCallMessage)
+		assert.Equal(t, fernTestValueEndCallMessage, obj.EndCallMessage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEndCallPhrases", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueEndCallPhrases []string
+		obj.SetEndCallPhrases(fernTestValueEndCallPhrases)
+		assert.Equal(t, fernTestValueEndCallPhrases, obj.EndCallPhrases)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCompliancePlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueCompliancePlan *CompliancePlan
+		obj.SetCompliancePlan(fernTestValueCompliancePlan)
+		assert.Equal(t, fernTestValueCompliancePlan, obj.CompliancePlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMetadata", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueMetadata map[string]any
+		obj.SetMetadata(fernTestValueMetadata)
+		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBackgroundSpeechDenoisingPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueBackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan
+		obj.SetBackgroundSpeechDenoisingPlan(fernTestValueBackgroundSpeechDenoisingPlan)
+		assert.Equal(t, fernTestValueBackgroundSpeechDenoisingPlan, obj.BackgroundSpeechDenoisingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAnalysisPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueAnalysisPlan *AnalysisPlan
+		obj.SetAnalysisPlan(fernTestValueAnalysisPlan)
+		assert.Equal(t, fernTestValueAnalysisPlan, obj.AnalysisPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArtifactPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueArtifactPlan *ArtifactPlan
+		obj.SetArtifactPlan(fernTestValueArtifactPlan)
+		assert.Equal(t, fernTestValueArtifactPlan, obj.ArtifactPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStartSpeakingPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueStartSpeakingPlan *StartSpeakingPlan
+		obj.SetStartSpeakingPlan(fernTestValueStartSpeakingPlan)
+		assert.Equal(t, fernTestValueStartSpeakingPlan, obj.StartSpeakingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStopSpeakingPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueStopSpeakingPlan *StopSpeakingPlan
+		obj.SetStopSpeakingPlan(fernTestValueStopSpeakingPlan)
+		assert.Equal(t, fernTestValueStopSpeakingPlan, obj.StopSpeakingPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMonitorPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueMonitorPlan *MonitorPlan
+		obj.SetMonitorPlan(fernTestValueMonitorPlan)
+		assert.Equal(t, fernTestValueMonitorPlan, obj.MonitorPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCredentialIds", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueCredentialIds []string
+		obj.SetCredentialIds(fernTestValueCredentialIds)
+		assert.Equal(t, fernTestValueCredentialIds, obj.CredentialIds)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetServer", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueServer *Server
+		obj.SetServer(fernTestValueServer)
+		assert.Equal(t, fernTestValueServer, obj.Server)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetKeypadInputPlan", func(t *testing.T) {
+		obj := &CreateAssistantDto{}
+		var fernTestValueKeypadInputPlan *KeypadInputPlan
+		obj.SetKeypadInputPlan(fernTestValueKeypadInputPlan)
+		assert.Equal(t, fernTestValueKeypadInputPlan, obj.KeypadInputPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateAssistantDto(t *testing.T) {
+	t.Run("GetTranscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoTranscriber
+		obj.Transcriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTranscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetTranscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Transcriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTranscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTranscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTranscriber() // Should return zero value
+	})
+
+	t.Run("GetModel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoModel
+		obj.Model = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModel(), "getter should return the property value")
+	})
+
+	t.Run("GetModel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Model = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModel() // Should return zero value
+	})
+
+	t.Run("GetVoice", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoVoice
+		obj.Voice = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoice(), "getter should return the property value")
+	})
+
+	t.Run("GetVoice_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Voice = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoice(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoice_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoice() // Should return zero value
+	})
+
+	t.Run("GetFirstMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *string
+		obj.FirstMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.FirstMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessage() // Should return zero value
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *bool
+		obj.FirstMessageInterruptionsEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessageInterruptionsEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.FirstMessageInterruptionsEnabled = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessageInterruptionsEnabled(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessageInterruptionsEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessageInterruptionsEnabled() // Should return zero value
+	})
+
+	t.Run("GetFirstMessageMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoFirstMessageMode
+		obj.FirstMessageMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFirstMessageMode(), "getter should return the property value")
+	})
+
+	t.Run("GetFirstMessageMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.FirstMessageMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFirstMessageMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFirstMessageMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFirstMessageMode() // Should return zero value
+	})
+
+	t.Run("GetVoicemailDetection", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoVoicemailDetection
+		obj.VoicemailDetection = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoicemailDetection(), "getter should return the property value")
+	})
+
+	t.Run("GetVoicemailDetection_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.VoicemailDetection = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoicemailDetection(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoicemailDetection_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoicemailDetection() // Should return zero value
+	})
+
+	t.Run("GetClientMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []CreateAssistantDtoClientMessagesItem
+		obj.ClientMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClientMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetClientMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.ClientMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClientMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClientMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClientMessages() // Should return zero value
+	})
+
+	t.Run("GetServerMessages", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []CreateAssistantDtoServerMessagesItem
+		obj.ServerMessages = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetServerMessages(), "getter should return the property value")
+	})
+
+	t.Run("GetServerMessages_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.ServerMessages = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetServerMessages(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetServerMessages_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetServerMessages() // Should return zero value
+	})
+
+	t.Run("GetMaxDurationSeconds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *float64
+		obj.MaxDurationSeconds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMaxDurationSeconds(), "getter should return the property value")
+	})
+
+	t.Run("GetMaxDurationSeconds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.MaxDurationSeconds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMaxDurationSeconds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMaxDurationSeconds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMaxDurationSeconds() // Should return zero value
+	})
+
+	t.Run("GetBackgroundSound", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CreateAssistantDtoBackgroundSound
+		obj.BackgroundSound = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBackgroundSound(), "getter should return the property value")
+	})
+
+	t.Run("GetBackgroundSound_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.BackgroundSound = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBackgroundSound(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBackgroundSound_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBackgroundSound() // Should return zero value
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *bool
+		obj.ModelOutputInMessagesEnabled = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetModelOutputInMessagesEnabled(), "getter should return the property value")
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.ModelOutputInMessagesEnabled = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetModelOutputInMessagesEnabled(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetModelOutputInMessagesEnabled_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetModelOutputInMessagesEnabled() // Should return zero value
+	})
+
+	t.Run("GetTransportConfigurations", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []*TransportConfigurationTwilio
+		obj.TransportConfigurations = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTransportConfigurations(), "getter should return the property value")
+	})
+
+	t.Run("GetTransportConfigurations_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.TransportConfigurations = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTransportConfigurations(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTransportConfigurations_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTransportConfigurations() // Should return zero value
+	})
+
+	t.Run("GetObservabilityPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *LangfuseObservabilityPlan
+		obj.ObservabilityPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetObservabilityPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetObservabilityPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.ObservabilityPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetObservabilityPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetObservabilityPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetObservabilityPlan() // Should return zero value
+	})
+
+	t.Run("GetCredentials", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []*CreateAssistantDtoCredentialsItem
+		obj.Credentials = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCredentials(), "getter should return the property value")
+	})
+
+	t.Run("GetCredentials_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Credentials = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCredentials(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCredentials_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCredentials() // Should return zero value
+	})
+
+	t.Run("GetHooks", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []*CreateAssistantDtoHooksItem
+		obj.Hooks = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHooks(), "getter should return the property value")
+	})
+
+	t.Run("GetHooks_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Hooks = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHooks(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHooks_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHooks() // Should return zero value
+	})
+
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetVoicemailMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *string
+		obj.VoicemailMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVoicemailMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetVoicemailMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.VoicemailMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVoicemailMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVoicemailMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVoicemailMessage() // Should return zero value
+	})
+
+	t.Run("GetEndCallMessage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *string
+		obj.EndCallMessage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndCallMessage(), "getter should return the property value")
+	})
+
+	t.Run("GetEndCallMessage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.EndCallMessage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndCallMessage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndCallMessage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndCallMessage() // Should return zero value
+	})
+
+	t.Run("GetEndCallPhrases", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []string
+		obj.EndCallPhrases = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEndCallPhrases(), "getter should return the property value")
+	})
+
+	t.Run("GetEndCallPhrases_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.EndCallPhrases = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEndCallPhrases(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEndCallPhrases_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEndCallPhrases() // Should return zero value
+	})
+
+	t.Run("GetCompliancePlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *CompliancePlan
+		obj.CompliancePlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCompliancePlan(), "getter should return the property value")
+	})
+
+	t.Run("GetCompliancePlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.CompliancePlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCompliancePlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCompliancePlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCompliancePlan() // Should return zero value
+	})
+
+	t.Run("GetMetadata", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected map[string]any
+		obj.Metadata = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMetadata(), "getter should return the property value")
+	})
+
+	t.Run("GetMetadata_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Metadata = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMetadata(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMetadata_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMetadata() // Should return zero value
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *BackgroundSpeechDenoisingPlan
+		obj.BackgroundSpeechDenoisingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBackgroundSpeechDenoisingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.BackgroundSpeechDenoisingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBackgroundSpeechDenoisingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBackgroundSpeechDenoisingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBackgroundSpeechDenoisingPlan() // Should return zero value
+	})
+
+	t.Run("GetAnalysisPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *AnalysisPlan
+		obj.AnalysisPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnalysisPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetAnalysisPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.AnalysisPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnalysisPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnalysisPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnalysisPlan() // Should return zero value
+	})
+
+	t.Run("GetArtifactPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *ArtifactPlan
+		obj.ArtifactPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArtifactPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetArtifactPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.ArtifactPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArtifactPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArtifactPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArtifactPlan() // Should return zero value
+	})
+
+	t.Run("GetStartSpeakingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *StartSpeakingPlan
+		obj.StartSpeakingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStartSpeakingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetStartSpeakingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.StartSpeakingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStartSpeakingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStartSpeakingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStartSpeakingPlan() // Should return zero value
+	})
+
+	t.Run("GetStopSpeakingPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *StopSpeakingPlan
+		obj.StopSpeakingPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStopSpeakingPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetStopSpeakingPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.StopSpeakingPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStopSpeakingPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStopSpeakingPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStopSpeakingPlan() // Should return zero value
+	})
+
+	t.Run("GetMonitorPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *MonitorPlan
+		obj.MonitorPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMonitorPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetMonitorPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.MonitorPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMonitorPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMonitorPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMonitorPlan() // Should return zero value
+	})
+
+	t.Run("GetCredentialIds", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected []string
+		obj.CredentialIds = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCredentialIds(), "getter should return the property value")
+	})
+
+	t.Run("GetCredentialIds_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.CredentialIds = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCredentialIds(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCredentialIds_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCredentialIds() // Should return zero value
+	})
+
+	t.Run("GetServer", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *Server
+		obj.Server = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetServer(), "getter should return the property value")
+	})
+
+	t.Run("GetServer_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.Server = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetServer(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetServer_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetServer() // Should return zero value
+	})
+
+	t.Run("GetKeypadInputPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var expected *KeypadInputPlan
+		obj.KeypadInputPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetKeypadInputPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetKeypadInputPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		obj.KeypadInputPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetKeypadInputPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetKeypadInputPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetKeypadInputPlan() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateAssistantDto(t *testing.T) {
+	t.Run("SetTranscriber_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueTranscriber *CreateAssistantDtoTranscriber
+
+		// Act
+		obj.SetTranscriber(fernTestValueTranscriber)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueModel *CreateAssistantDtoModel
+
+		// Act
+		obj.SetModel(fernTestValueModel)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoice_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoice *CreateAssistantDtoVoice
+
+		// Act
+		obj.SetVoice(fernTestValueVoice)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessage *string
+
+		// Act
+		obj.SetFirstMessage(fernTestValueFirstMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessageInterruptionsEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessageInterruptionsEnabled *bool
+
+		// Act
+		obj.SetFirstMessageInterruptionsEnabled(fernTestValueFirstMessageInterruptionsEnabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFirstMessageMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueFirstMessageMode *CreateAssistantDtoFirstMessageMode
+
+		// Act
+		obj.SetFirstMessageMode(fernTestValueFirstMessageMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoicemailDetection_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoicemailDetection *CreateAssistantDtoVoicemailDetection
+
+		// Act
+		obj.SetVoicemailDetection(fernTestValueVoicemailDetection)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClientMessages_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueClientMessages []CreateAssistantDtoClientMessagesItem
+
+		// Act
+		obj.SetClientMessages(fernTestValueClientMessages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetServerMessages_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueServerMessages []CreateAssistantDtoServerMessagesItem
+
+		// Act
+		obj.SetServerMessages(fernTestValueServerMessages)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMaxDurationSeconds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueMaxDurationSeconds *float64
+
+		// Act
+		obj.SetMaxDurationSeconds(fernTestValueMaxDurationSeconds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBackgroundSound_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueBackgroundSound *CreateAssistantDtoBackgroundSound
+
+		// Act
+		obj.SetBackgroundSound(fernTestValueBackgroundSound)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetModelOutputInMessagesEnabled_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueModelOutputInMessagesEnabled *bool
+
+		// Act
+		obj.SetModelOutputInMessagesEnabled(fernTestValueModelOutputInMessagesEnabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTransportConfigurations_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueTransportConfigurations []*TransportConfigurationTwilio
+
+		// Act
+		obj.SetTransportConfigurations(fernTestValueTransportConfigurations)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetObservabilityPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueObservabilityPlan *LangfuseObservabilityPlan
+
+		// Act
+		obj.SetObservabilityPlan(fernTestValueObservabilityPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCredentials_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueCredentials []*CreateAssistantDtoCredentialsItem
+
+		// Act
+		obj.SetCredentials(fernTestValueCredentials)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetHooks_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueHooks []*CreateAssistantDtoHooksItem
+
+		// Act
+		obj.SetHooks(fernTestValueHooks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVoicemailMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueVoicemailMessage *string
+
+		// Act
+		obj.SetVoicemailMessage(fernTestValueVoicemailMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEndCallMessage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueEndCallMessage *string
+
+		// Act
+		obj.SetEndCallMessage(fernTestValueEndCallMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEndCallPhrases_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueEndCallPhrases []string
+
+		// Act
+		obj.SetEndCallPhrases(fernTestValueEndCallPhrases)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCompliancePlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueCompliancePlan *CompliancePlan
+
+		// Act
+		obj.SetCompliancePlan(fernTestValueCompliancePlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueMetadata map[string]any
+
+		// Act
+		obj.SetMetadata(fernTestValueMetadata)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBackgroundSpeechDenoisingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueBackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan
+
+		// Act
+		obj.SetBackgroundSpeechDenoisingPlan(fernTestValueBackgroundSpeechDenoisingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAnalysisPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueAnalysisPlan *AnalysisPlan
+
+		// Act
+		obj.SetAnalysisPlan(fernTestValueAnalysisPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArtifactPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueArtifactPlan *ArtifactPlan
+
+		// Act
+		obj.SetArtifactPlan(fernTestValueArtifactPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStartSpeakingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueStartSpeakingPlan *StartSpeakingPlan
+
+		// Act
+		obj.SetStartSpeakingPlan(fernTestValueStartSpeakingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStopSpeakingPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueStopSpeakingPlan *StopSpeakingPlan
+
+		// Act
+		obj.SetStopSpeakingPlan(fernTestValueStopSpeakingPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMonitorPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueMonitorPlan *MonitorPlan
+
+		// Act
+		obj.SetMonitorPlan(fernTestValueMonitorPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCredentialIds_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueCredentialIds []string
+
+		// Act
+		obj.SetCredentialIds(fernTestValueCredentialIds)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetServer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueServer *Server
+
+		// Act
+		obj.SetServer(fernTestValueServer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetKeypadInputPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+		var fernTestValueKeypadInputPlan *KeypadInputPlan
+
+		// Act
+		obj.SetKeypadInputPlan(fernTestValueKeypadInputPlan)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersCreateAssistantDtoBackgroundSound(t *testing.T) {
+	t.Run("GetCreateAssistantDtoBackgroundSoundZero", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoBackgroundSound{}
+		var expected CreateAssistantDtoBackgroundSoundZero
+		obj.CreateAssistantDtoBackgroundSoundZero = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreateAssistantDtoBackgroundSoundZero(), "getter should return the property value")
+	})
+
+	t.Run("GetCreateAssistantDtoBackgroundSoundZero_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoBackgroundSound
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreateAssistantDtoBackgroundSoundZero() // Should return zero value
+	})
+
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoBackgroundSound{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoBackgroundSound
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoCredentialsItem(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateElevenLabsCredentialDto
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetAnthropic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAnthropicCredentialDto
+		obj.Anthropic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropic(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Anthropic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropic() // Should return zero value
+	})
+
+	t.Run("GetAnthropicBedrock", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAnthropicBedrockCredentialDto
+		obj.AnthropicBedrock = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropicBedrock(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropicBedrock_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.AnthropicBedrock = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropicBedrock(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropicBedrock_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropicBedrock() // Should return zero value
+	})
+
+	t.Run("GetAnyscale", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAnyscaleCredentialDto
+		obj.Anyscale = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnyscale(), "getter should return the property value")
+	})
+
+	t.Run("GetAnyscale_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Anyscale = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnyscale(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnyscale_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnyscale() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAssemblyAiCredentialDto
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzureOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAzureOpenAiCredentialDto
+		obj.AzureOpenai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzureOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetAzureOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.AzureOpenai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzureOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzureOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzureOpenai() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateAzureCredentialDto
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetByoSipTrunk", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateByoSipTrunkCredentialDto
+		obj.ByoSipTrunk = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetByoSipTrunk(), "getter should return the property value")
+	})
+
+	t.Run("GetByoSipTrunk_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.ByoSipTrunk = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetByoSipTrunk(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetByoSipTrunk_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetByoSipTrunk() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateCartesiaCredentialDto
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetCerebras", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateCerebrasCredentialDto
+		obj.Cerebras = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCerebras(), "getter should return the property value")
+	})
+
+	t.Run("GetCerebras_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Cerebras = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCerebras(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCerebras_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCerebras() // Should return zero value
+	})
+
+	t.Run("GetCloudflare", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateCloudflareCredentialDto
+		obj.Cloudflare = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCloudflare(), "getter should return the property value")
+	})
+
+	t.Run("GetCloudflare_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Cloudflare = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCloudflare(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCloudflare_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCloudflare() // Should return zero value
+	})
+
+	t.Run("GetCustomLlm", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateCustomLlmCredentialDto
+		obj.CustomLlm = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomLlm(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomLlm_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.CustomLlm = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomLlm(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomLlm_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomLlm() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateDeepgramCredentialDto
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetDeepinfra", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateDeepInfraCredentialDto
+		obj.Deepinfra = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepinfra(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepinfra_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Deepinfra = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepinfra(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepinfra_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepinfra() // Should return zero value
+	})
+
+	t.Run("GetDeepSeek", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateDeepSeekCredentialDto
+		obj.DeepSeek = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepSeek(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepSeek_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.DeepSeek = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepSeek(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepSeek_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepSeek() // Should return zero value
+	})
+
+	t.Run("GetGcp", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGcpCredentialDto
+		obj.Gcp = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGcp(), "getter should return the property value")
+	})
+
+	t.Run("GetGcp_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Gcp = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGcp(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGcp_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGcp() // Should return zero value
+	})
+
+	t.Run("GetGladia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGladiaCredentialDto
+		obj.Gladia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGladia(), "getter should return the property value")
+	})
+
+	t.Run("GetGladia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Gladia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGladia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGladia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGladia() // Should return zero value
+	})
+
+	t.Run("GetGohighlevel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoHighLevelCredentialDto
+		obj.Gohighlevel = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGohighlevel(), "getter should return the property value")
+	})
+
+	t.Run("GetGohighlevel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Gohighlevel = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGohighlevel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGohighlevel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGohighlevel() // Should return zero value
+	})
+
+	t.Run("GetGoogleVertex", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleVertexCredentialDto
+		obj.GoogleVertex = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVertex(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVertex_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.GoogleVertex = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVertex(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVertex_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVertex() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleCredentialDto
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetGroq", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGroqCredentialDto
+		obj.Groq = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGroq(), "getter should return the property value")
+	})
+
+	t.Run("GetGroq_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Groq = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGroq(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGroq_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGroq() // Should return zero value
+	})
+
+	t.Run("GetInflectionAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateInflectionAiCredentialDto
+		obj.InflectionAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInflectionAi(), "getter should return the property value")
+	})
+
+	t.Run("GetInflectionAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.InflectionAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInflectionAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInflectionAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInflectionAi() // Should return zero value
+	})
+
+	t.Run("GetLangfuse", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateLangfuseCredentialDto
+		obj.Langfuse = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLangfuse(), "getter should return the property value")
+	})
+
+	t.Run("GetLangfuse_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Langfuse = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLangfuse(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLangfuse_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLangfuse() // Should return zero value
+	})
+
+	t.Run("GetLmnt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateLmntCredentialDto
+		obj.Lmnt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLmnt(), "getter should return the property value")
+	})
+
+	t.Run("GetLmnt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Lmnt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLmnt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLmnt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLmnt() // Should return zero value
+	})
+
+	t.Run("GetMake", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateMakeCredentialDto
+		obj.Make = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMake(), "getter should return the property value")
+	})
+
+	t.Run("GetMake_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Make = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMake(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMake_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMake() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateOpenAiCredentialDto
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetOpenrouter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateOpenRouterCredentialDto
+		obj.Openrouter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenrouter(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenrouter_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Openrouter = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenrouter(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenrouter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenrouter() // Should return zero value
+	})
+
+	t.Run("GetPerplexityAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreatePerplexityAiCredentialDto
+		obj.PerplexityAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPerplexityAi(), "getter should return the property value")
+	})
+
+	t.Run("GetPerplexityAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.PerplexityAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPerplexityAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPerplexityAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPerplexityAi() // Should return zero value
+	})
+
+	t.Run("GetPlayht", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreatePlayHtCredentialDto
+		obj.Playht = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlayht(), "getter should return the property value")
+	})
+
+	t.Run("GetPlayht_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Playht = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPlayht(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPlayht_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlayht() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateRimeAiCredentialDto
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetRunpod", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateRunpodCredentialDto
+		obj.Runpod = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRunpod(), "getter should return the property value")
+	})
+
+	t.Run("GetRunpod_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Runpod = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRunpod(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRunpod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRunpod() // Should return zero value
+	})
+
+	t.Run("GetS3", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateS3CredentialDto
+		obj.S3 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3(), "getter should return the property value")
+	})
+
+	t.Run("GetS3_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.S3 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3() // Should return zero value
+	})
+
+	t.Run("GetS3Compatible", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateS3CompatibleCredentialDto
+		obj.S3Compatible = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3Compatible(), "getter should return the property value")
+	})
+
+	t.Run("GetS3Compatible_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.S3Compatible = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3Compatible(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3Compatible_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3Compatible() // Should return zero value
+	})
+
+	t.Run("GetSupabase", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSupabaseCredentialDto
+		obj.Supabase = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSupabase(), "getter should return the property value")
+	})
+
+	t.Run("GetSupabase_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Supabase = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSupabase(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSupabase_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSupabase() // Should return zero value
+	})
+
+	t.Run("GetSmallestAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSmallestAiCredentialDto
+		obj.SmallestAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSmallestAi(), "getter should return the property value")
+	})
+
+	t.Run("GetSmallestAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.SmallestAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmallestAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSmallestAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSmallestAi() // Should return zero value
+	})
+
+	t.Run("GetTavus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateTavusCredentialDto
+		obj.Tavus = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTavus(), "getter should return the property value")
+	})
+
+	t.Run("GetTavus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Tavus = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTavus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTavus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTavus() // Should return zero value
+	})
+
+	t.Run("GetTogetherAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateTogetherAiCredentialDto
+		obj.TogetherAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTogetherAi(), "getter should return the property value")
+	})
+
+	t.Run("GetTogetherAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.TogetherAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTogetherAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTogetherAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTogetherAi() // Should return zero value
+	})
+
+	t.Run("GetTwilio", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateTwilioCredentialDto
+		obj.Twilio = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTwilio(), "getter should return the property value")
+	})
+
+	t.Run("GetTwilio_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Twilio = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTwilio(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTwilio_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTwilio() // Should return zero value
+	})
+
+	t.Run("GetVonage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateVonageCredentialDto
+		obj.Vonage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVonage(), "getter should return the property value")
+	})
+
+	t.Run("GetVonage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Vonage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVonage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVonage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVonage() // Should return zero value
+	})
+
+	t.Run("GetWebhook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateWebhookCredentialDto
+		obj.Webhook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWebhook(), "getter should return the property value")
+	})
+
+	t.Run("GetWebhook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Webhook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWebhook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWebhook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWebhook() // Should return zero value
+	})
+
+	t.Run("GetCustomCredential", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateCustomCredentialDto
+		obj.CustomCredential = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomCredential(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomCredential_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.CustomCredential = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomCredential(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomCredential_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomCredential() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateXAiCredentialDto
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateMicrosoftCredentialDto
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
+	t.Run("GetNeuphonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateNeuphonicCredentialDto
+		obj.Neuphonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNeuphonic(), "getter should return the property value")
+	})
+
+	t.Run("GetNeuphonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Neuphonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNeuphonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNeuphonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNeuphonic() // Should return zero value
+	})
+
+	t.Run("GetHume", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateHumeCredentialDto
+		obj.Hume = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHume(), "getter should return the property value")
+	})
+
+	t.Run("GetHume_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Hume = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHume(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHume_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHume() // Should return zero value
+	})
+
+	t.Run("GetMistral", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateMistralCredentialDto
+		obj.Mistral = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMistral(), "getter should return the property value")
+	})
+
+	t.Run("GetMistral_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Mistral = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMistral(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMistral_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMistral() // Should return zero value
+	})
+
+	t.Run("GetSpeechmatics", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSpeechmaticsCredentialDto
+		obj.Speechmatics = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSpeechmatics(), "getter should return the property value")
+	})
+
+	t.Run("GetSpeechmatics_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Speechmatics = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpeechmatics(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSpeechmatics_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSpeechmatics() // Should return zero value
+	})
+
+	t.Run("GetSoniox", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSonioxCredentialDto
+		obj.Soniox = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSoniox(), "getter should return the property value")
+	})
+
+	t.Run("GetSoniox_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Soniox = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSoniox(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSoniox_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSoniox() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateReson8CredentialDto
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleCalendarOAuth2ClientCredentialDto
+		obj.GoogleCalendarOauth2Client = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleCalendarOauth2Client(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.GoogleCalendarOauth2Client = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleCalendarOauth2Client(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Client_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleCalendarOauth2Client() // Should return zero value
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
+		obj.GoogleCalendarOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleCalendarOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.GoogleCalendarOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleCalendarOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleCalendarOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleCalendarOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
+		obj.GoogleSheetsOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleSheetsOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.GoogleSheetsOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleSheetsOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleSheetsOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleSheetsOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetSlackOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSlackOAuth2AuthorizationCredentialDto
+		obj.SlackOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSlackOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetSlackOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.SlackOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSlackOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSlackOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSlackOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetGhlOauth2Authorization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateGoHighLevelMcpCredentialDto
+		obj.GhlOauth2Authorization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGhlOauth2Authorization(), "getter should return the property value")
+	})
+
+	t.Run("GetGhlOauth2Authorization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.GhlOauth2Authorization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGhlOauth2Authorization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGhlOauth2Authorization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGhlOauth2Authorization() // Should return zero value
+	})
+
+	t.Run("GetInworld", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateInworldCredentialDto
+		obj.Inworld = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInworld(), "getter should return the property value")
+	})
+
+	t.Run("GetInworld_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Inworld = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInworld(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInworld_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInworld() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateMinimaxCredentialDto
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetWellsaid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateWellSaidCredentialDto
+		obj.Wellsaid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWellsaid(), "getter should return the property value")
+	})
+
+	t.Run("GetWellsaid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Wellsaid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWellsaid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWellsaid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWellsaid() // Should return zero value
+	})
+
+	t.Run("GetEmail", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateEmailCredentialDto
+		obj.Email = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmail(), "getter should return the property value")
+	})
+
+	t.Run("GetEmail_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.Email = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEmail(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEmail_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmail() // Should return zero value
+	})
+
+	t.Run("GetSlackWebhook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		var expected *CreateSlackWebhookCredentialDto
+		obj.SlackWebhook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSlackWebhook(), "getter should return the property value")
+	})
+
+	t.Run("GetSlackWebhook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoCredentialsItem{}
+		obj.SlackWebhook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSlackWebhook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSlackWebhook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSlackWebhook() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoHooksItem(t *testing.T) {
+	t.Run("GetCallHookCallEnding", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		var expected *CallHookCallEnding
+		obj.CallHookCallEnding = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCallEnding(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCallEnding_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		obj.CallHookCallEnding = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCallEnding(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCallEnding_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCallEnding() // Should return zero value
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		var expected *CallHookAssistantSpeechInterrupted
+		obj.CallHookAssistantSpeechInterrupted = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookAssistantSpeechInterrupted(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		obj.CallHookAssistantSpeechInterrupted = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookAssistantSpeechInterrupted(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookAssistantSpeechInterrupted_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookAssistantSpeechInterrupted() // Should return zero value
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		var expected *CallHookCustomerSpeechInterrupted
+		obj.CallHookCustomerSpeechInterrupted = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCustomerSpeechInterrupted(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		obj.CallHookCustomerSpeechInterrupted = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCustomerSpeechInterrupted(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCustomerSpeechInterrupted_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCustomerSpeechInterrupted() // Should return zero value
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		var expected *CallHookCustomerSpeechTimeout
+		obj.CallHookCustomerSpeechTimeout = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCallHookCustomerSpeechTimeout(), "getter should return the property value")
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		obj.CallHookCustomerSpeechTimeout = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCallHookCustomerSpeechTimeout(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCallHookCustomerSpeechTimeout_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCallHookCustomerSpeechTimeout() // Should return zero value
+	})
+
+	t.Run("GetSessionCreatedHook", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		var expected *SessionCreatedHook
+		obj.SessionCreatedHook = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSessionCreatedHook(), "getter should return the property value")
+	})
+
+	t.Run("GetSessionCreatedHook_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoHooksItem{}
+		obj.SessionCreatedHook = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSessionCreatedHook(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSessionCreatedHook_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoHooksItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSessionCreatedHook() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoModel(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAnthropic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *AnthropicModel
+		obj.Anthropic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropic(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Anthropic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropic() // Should return zero value
+	})
+
+	t.Run("GetAnthropicBedrock", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *AnthropicBedrockModel
+		obj.AnthropicBedrock = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnthropicBedrock(), "getter should return the property value")
+	})
+
+	t.Run("GetAnthropicBedrock_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.AnthropicBedrock = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnthropicBedrock(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnthropicBedrock_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnthropicBedrock() // Should return zero value
+	})
+
+	t.Run("GetAnyscale", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *AnyscaleModel
+		obj.Anyscale = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnyscale(), "getter should return the property value")
+	})
+
+	t.Run("GetAnyscale_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Anyscale = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnyscale(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnyscale_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnyscale() // Should return zero value
+	})
+
+	t.Run("GetCerebras", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *CerebrasModel
+		obj.Cerebras = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCerebras(), "getter should return the property value")
+	})
+
+	t.Run("GetCerebras_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Cerebras = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCerebras(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCerebras_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCerebras() // Should return zero value
+	})
+
+	t.Run("GetCustomLlm", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *CustomLlmModel
+		obj.CustomLlm = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomLlm(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomLlm_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.CustomLlm = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomLlm(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomLlm_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomLlm() // Should return zero value
+	})
+
+	t.Run("GetDeepinfra", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *DeepInfraModel
+		obj.Deepinfra = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepinfra(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepinfra_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Deepinfra = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepinfra(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepinfra_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepinfra() // Should return zero value
+	})
+
+	t.Run("GetDeepSeek", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *DeepSeekModel
+		obj.DeepSeek = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepSeek(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepSeek_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.DeepSeek = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepSeek(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepSeek_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepSeek() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *GoogleModel
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetGroq", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *GroqModel
+		obj.Groq = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGroq(), "getter should return the property value")
+	})
+
+	t.Run("GetGroq_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Groq = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGroq(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGroq_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGroq() // Should return zero value
+	})
+
+	t.Run("GetInflectionAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *InflectionAiModel
+		obj.InflectionAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInflectionAi(), "getter should return the property value")
+	})
+
+	t.Run("GetInflectionAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.InflectionAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInflectionAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInflectionAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInflectionAi() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *MinimaxLlmModel
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *OpenAiModel
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetOpenrouter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *OpenRouterModel
+		obj.Openrouter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenrouter(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenrouter_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Openrouter = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenrouter(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenrouter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenrouter() // Should return zero value
+	})
+
+	t.Run("GetPerplexityAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *PerplexityAiModel
+		obj.PerplexityAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPerplexityAi(), "getter should return the property value")
+	})
+
+	t.Run("GetPerplexityAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.PerplexityAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPerplexityAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPerplexityAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPerplexityAi() // Should return zero value
+	})
+
+	t.Run("GetPhonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *PhonicModel
+		obj.Phonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhonic(), "getter should return the property value")
+	})
+
+	t.Run("GetPhonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Phonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhonic() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *RimeAiModel
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetTogetherAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *TogetherAiModel
+		obj.TogetherAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTogetherAi(), "getter should return the property value")
+	})
+
+	t.Run("GetTogetherAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.TogetherAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTogetherAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTogetherAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTogetherAi() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *XaiModel
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		var expected *VapiModel
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoModel{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoTranscriber(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *AssemblyAiTranscriber
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *AzureSpeechTranscriber
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetCustomTranscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *CustomTranscriber
+		obj.CustomTranscriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomTranscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomTranscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.CustomTranscriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomTranscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomTranscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomTranscriber() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *DeepgramTranscriber
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *ElevenLabsTranscriber
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetGladia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *GladiaTranscriber
+		obj.Gladia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGladia(), "getter should return the property value")
+	})
+
+	t.Run("GetGladia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Gladia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGladia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGladia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGladia() // Should return zero value
+	})
+
+	t.Run("GetGoogle", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *GoogleTranscriber
+		obj.Google = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogle(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Google = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogle(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogle_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogle() // Should return zero value
+	})
+
+	t.Run("GetSpeechmatics", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *SpeechmaticsTranscriber
+		obj.Speechmatics = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSpeechmatics(), "getter should return the property value")
+	})
+
+	t.Run("GetSpeechmatics_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Speechmatics = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpeechmatics(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSpeechmatics_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSpeechmatics() // Should return zero value
+	})
+
+	t.Run("GetTalkscriber", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *TalkscriberTranscriber
+		obj.Talkscriber = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTalkscriber(), "getter should return the property value")
+	})
+
+	t.Run("GetTalkscriber_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Talkscriber = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTalkscriber(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTalkscriber_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTalkscriber() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *OpenAiTranscriber
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *CartesiaTranscriber
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetSoniox", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *SonioxTranscriber
+		obj.Soniox = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSoniox(), "getter should return the property value")
+	})
+
+	t.Run("GetSoniox_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Soniox = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSoniox(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSoniox_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSoniox() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *XaiTranscriber
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *Reson8Transcriber
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		var expected *VapiTranscriber
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoTranscriber{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoVoice(t *testing.T) {
+	t.Run("GetProvider", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected string
+		obj.Provider = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProvider_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *AssemblyAiVoice
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
+	})
+
+	t.Run("GetAzure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *AzureVoice
+		obj.Azure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAzure(), "getter should return the property value")
+	})
+
+	t.Run("GetAzure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Azure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAzure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAzure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAzure() // Should return zero value
+	})
+
+	t.Run("GetCartesia", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *CartesiaVoice
+		obj.Cartesia = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesia(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesia_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Cartesia = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesia(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesia_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesia() // Should return zero value
+	})
+
+	t.Run("GetCustomVoice", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *CustomVoice
+		obj.CustomVoice = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomVoice(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomVoice_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.CustomVoice = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomVoice(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomVoice_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomVoice() // Should return zero value
+	})
+
+	t.Run("GetDeepgram", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *DeepgramVoice
+		obj.Deepgram = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeepgram(), "getter should return the property value")
+	})
+
+	t.Run("GetDeepgram_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Deepgram = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDeepgram(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDeepgram_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeepgram() // Should return zero value
+	})
+
+	t.Run("GetField11Labs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *ElevenLabsVoice
+		obj.Field11Labs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetField11Labs(), "getter should return the property value")
+	})
+
+	t.Run("GetField11Labs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Field11Labs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetField11Labs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetField11Labs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetField11Labs() // Should return zero value
+	})
+
+	t.Run("GetHume", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *HumeVoice
+		obj.Hume = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetHume(), "getter should return the property value")
+	})
+
+	t.Run("GetHume_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Hume = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetHume(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetHume_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetHume() // Should return zero value
+	})
+
+	t.Run("GetLmnt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *LmntVoice
+		obj.Lmnt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLmnt(), "getter should return the property value")
+	})
+
+	t.Run("GetLmnt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Lmnt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLmnt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLmnt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLmnt() // Should return zero value
+	})
+
+	t.Run("GetNeuphonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *NeuphonicVoice
+		obj.Neuphonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNeuphonic(), "getter should return the property value")
+	})
+
+	t.Run("GetNeuphonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Neuphonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNeuphonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNeuphonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNeuphonic() // Should return zero value
+	})
+
+	t.Run("GetOpenai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *OpenAiVoice
+		obj.Openai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenai(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Openai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenai() // Should return zero value
+	})
+
+	t.Run("GetPlayht", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *PlayHtVoice
+		obj.Playht = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlayht(), "getter should return the property value")
+	})
+
+	t.Run("GetPlayht_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Playht = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPlayht(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPlayht_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlayht() // Should return zero value
+	})
+
+	t.Run("GetWellsaid", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *WellSaidVoice
+		obj.Wellsaid = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWellsaid(), "getter should return the property value")
+	})
+
+	t.Run("GetWellsaid_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Wellsaid = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWellsaid(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWellsaid_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWellsaid() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *RimeAiVoice
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
+	t.Run("GetSmallestAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *SmallestAiVoice
+		obj.SmallestAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSmallestAi(), "getter should return the property value")
+	})
+
+	t.Run("GetSmallestAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.SmallestAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSmallestAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSmallestAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSmallestAi() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *VapiVoice
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
+	t.Run("GetSesame", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *SesameVoice
+		obj.Sesame = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSesame(), "getter should return the property value")
+	})
+
+	t.Run("GetSesame_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Sesame = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSesame(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSesame_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSesame() // Should return zero value
+	})
+
+	t.Run("GetInworld", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *InworldVoice
+		obj.Inworld = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInworld(), "getter should return the property value")
+	})
+
+	t.Run("GetInworld_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Inworld = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInworld(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInworld_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInworld() // Should return zero value
+	})
+
+	t.Run("GetMinimax", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *MinimaxVoice
+		obj.Minimax = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinimax(), "getter should return the property value")
+	})
+
+	t.Run("GetMinimax_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Minimax = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMinimax(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMinimax_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *XaiVoice
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		var expected *MicrosoftVoice
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoice{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
+}
+
+func TestGettersCreateAssistantDtoVoicemailDetection(t *testing.T) {
+	t.Run("GetCreateAssistantDtoVoicemailDetectionZero", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		var expected CreateAssistantDtoVoicemailDetectionZero
+		obj.CreateAssistantDtoVoicemailDetectionZero = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreateAssistantDtoVoicemailDetectionZero(), "getter should return the property value")
+	})
+
+	t.Run("GetCreateAssistantDtoVoicemailDetectionZero_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreateAssistantDtoVoicemailDetectionZero() // Should return zero value
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		var expected *GoogleVoicemailDetectionPlan
+		obj.GoogleVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		obj.GoogleVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		var expected *OpenAiVoicemailDetectionPlan
+		obj.OpenAiVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOpenAiVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		obj.OpenAiVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOpenAiVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOpenAiVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOpenAiVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		var expected *TwilioVoicemailDetectionPlan
+		obj.TwilioVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTwilioVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		obj.TwilioVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTwilioVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTwilioVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoicemailDetection
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTwilioVoicemailDetectionPlan() // Should return zero value
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		var expected *VapiVoicemailDetectionPlan
+		obj.VapiVoicemailDetectionPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapiVoicemailDetectionPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDtoVoicemailDetection{}
+		obj.VapiVoicemailDetectionPlan = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapiVoicemailDetectionPlan(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapiVoicemailDetectionPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDtoVoicemailDetection
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -7458,6 +21522,39 @@ func TestGettersUpdateAssistantDtoCredentialsItem(t *testing.T) {
 		_ = obj.GetGohighlevel() // Should return zero value
 	})
 
+	t.Run("GetGoogleVertex", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		var expected *CreateGoogleVertexCredentialDto
+		obj.GoogleVertex = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGoogleVertex(), "getter should return the property value")
+	})
+
+	t.Run("GetGoogleVertex_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		obj.GoogleVertex = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGoogleVertex(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGoogleVertex_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGoogleVertex() // Should return zero value
+	})
+
 	t.Run("GetGoogle", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -7887,6 +21984,39 @@ func TestGettersUpdateAssistantDtoCredentialsItem(t *testing.T) {
 		_ = obj.GetS3() // Should return zero value
 	})
 
+	t.Run("GetS3Compatible", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		var expected *CreateS3CompatibleCredentialDto
+		obj.S3Compatible = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetS3Compatible(), "getter should return the property value")
+	})
+
+	t.Run("GetS3Compatible_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		obj.S3Compatible = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetS3Compatible(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetS3Compatible_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetS3Compatible() // Should return zero value
+	})
+
 	t.Run("GetSupabase", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -8184,6 +22314,39 @@ func TestGettersUpdateAssistantDtoCredentialsItem(t *testing.T) {
 		_ = obj.GetXai() // Should return zero value
 	})
 
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		var expected *CreateMicrosoftCredentialDto
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoCredentialsItem{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoCredentialsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
+	})
+
 	t.Run("GetNeuphonic", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -8349,28 +22512,28 @@ func TestGettersUpdateAssistantDtoCredentialsItem(t *testing.T) {
 		_ = obj.GetSoniox() // Should return zero value
 	})
 
-	t.Run("GetTrieve", func(t *testing.T) {
+	t.Run("GetReson8", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateAssistantDtoCredentialsItem{}
-		var expected *CreateTrieveCredentialDto
-		obj.Trieve = expected
+		var expected *CreateReson8CredentialDto
+		obj.Reson8 = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetTrieve(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
 	})
 
-	t.Run("GetTrieve_NilValue", func(t *testing.T) {
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &UpdateAssistantDtoCredentialsItem{}
-		obj.Trieve = nil
+		obj.Reson8 = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetTrieve(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetTrieve_NilReceiver", func(t *testing.T) {
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *UpdateAssistantDtoCredentialsItem
 		// Should not panic - getters should handle nil receiver gracefully
@@ -8379,7 +22542,7 @@ func TestGettersUpdateAssistantDtoCredentialsItem(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetTrieve() // Should return zero value
+		_ = obj.GetReson8() // Should return zero value
 	})
 
 	t.Run("GetGoogleCalendarOauth2Client", func(t *testing.T) {
@@ -9368,6 +23531,72 @@ func TestGettersUpdateAssistantDtoModel(t *testing.T) {
 		_ = obj.GetPerplexityAi() // Should return zero value
 	})
 
+	t.Run("GetPhonic", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		var expected *PhonicModel
+		obj.Phonic = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhonic(), "getter should return the property value")
+	})
+
+	t.Run("GetPhonic_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		obj.Phonic = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhonic(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhonic_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhonic() // Should return zero value
+	})
+
+	t.Run("GetRimeAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		var expected *RimeAiModel
+		obj.RimeAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRimeAi(), "getter should return the property value")
+	})
+
+	t.Run("GetRimeAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		obj.RimeAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRimeAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRimeAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRimeAi() // Should return zero value
+	})
+
 	t.Run("GetTogetherAi", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -9432,6 +23661,39 @@ func TestGettersUpdateAssistantDtoModel(t *testing.T) {
 			}
 		}()
 		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		var expected *VapiModel
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoModel{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoModel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
 	})
 
 }
@@ -9856,6 +24118,105 @@ func TestGettersUpdateAssistantDtoTranscriber(t *testing.T) {
 		_ = obj.GetSoniox() // Should return zero value
 	})
 
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		var expected *XaiTranscriber
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetReson8", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		var expected *Reson8Transcriber
+		obj.Reson8 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetReson8(), "getter should return the property value")
+	})
+
+	t.Run("GetReson8_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		obj.Reson8 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetReson8(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetReson8_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetReson8() // Should return zero value
+	})
+
+	t.Run("GetVapi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		var expected *VapiTranscriber
+		obj.Vapi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVapi(), "getter should return the property value")
+	})
+
+	t.Run("GetVapi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoTranscriber{}
+		obj.Vapi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVapi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVapi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoTranscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVapi() // Should return zero value
+	})
+
 }
 
 func TestGettersUpdateAssistantDtoVoice(t *testing.T) {
@@ -9880,6 +24241,39 @@ func TestGettersUpdateAssistantDtoVoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetAssemblyAi", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		var expected *AssemblyAiVoice
+		obj.AssemblyAi = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAssemblyAi(), "getter should return the property value")
+	})
+
+	t.Run("GetAssemblyAi_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		obj.AssemblyAi = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAssemblyAi(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAssemblyAi_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAssemblyAi() // Should return zero value
 	})
 
 	t.Run("GetAzure", func(t *testing.T) {
@@ -10311,39 +24705,6 @@ func TestGettersUpdateAssistantDtoVoice(t *testing.T) {
 		_ = obj.GetSmallestAi() // Should return zero value
 	})
 
-	t.Run("GetTavus", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateAssistantDtoVoice{}
-		var expected *TavusVoice
-		obj.Tavus = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTavus(), "getter should return the property value")
-	})
-
-	t.Run("GetTavus_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &UpdateAssistantDtoVoice{}
-		obj.Tavus = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTavus(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTavus_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *UpdateAssistantDtoVoice
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTavus() // Should return zero value
-	})
-
 	t.Run("GetVapi", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -10474,6 +24835,72 @@ func TestGettersUpdateAssistantDtoVoice(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMinimax() // Should return zero value
+	})
+
+	t.Run("GetXai", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		var expected *XaiVoice
+		obj.Xai = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetXai(), "getter should return the property value")
+	})
+
+	t.Run("GetXai_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		obj.Xai = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetXai(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetXai_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetXai() // Should return zero value
+	})
+
+	t.Run("GetMicrosoft", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		var expected *MicrosoftVoice
+		obj.Microsoft = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMicrosoft(), "getter should return the property value")
+	})
+
+	t.Run("GetMicrosoft_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateAssistantDtoVoice{}
+		obj.Microsoft = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMicrosoft(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMicrosoft_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateAssistantDtoVoice
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMicrosoft() // Should return zero value
 	})
 
 }
@@ -11923,6 +26350,105 @@ func TestJSONMarshalingAssistant(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingAssistantFallbackWarning(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantFallbackWarning{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AssistantFallbackWarning
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AssistantFallbackWarning
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AssistantFallbackWarning
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingAssistantSaveResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AssistantSaveResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled AssistantSaveResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj AssistantSaveResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj AssistantSaveResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingCreateAssistantDto(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateAssistantDto{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateAssistantDto
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateAssistantDto
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateAssistantDto
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestStringAssistant(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -11934,6 +26460,54 @@ func TestStringAssistant(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *Assistant
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAssistantFallbackWarning(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AssistantFallbackWarning{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantFallbackWarning
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringAssistantSaveResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &AssistantSaveResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringCreateAssistantDto(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateAssistantDto{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -11952,6 +26526,34 @@ func TestEnumAssistantBackgroundSoundZero(t *testing.T) {
 		val, err := NewAssistantBackgroundSoundZeroFromString("office")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AssistantBackgroundSoundZero("office"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_white_noise", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantBackgroundSoundZeroFromString("white-noise")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantBackgroundSoundZero("white-noise"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_city", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantBackgroundSoundZeroFromString("city")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantBackgroundSoundZero("city"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crowd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantBackgroundSoundZeroFromString("crowd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantBackgroundSoundZero("crowd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_farm", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantBackgroundSoundZeroFromString("farm")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantBackgroundSoundZero("farm"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -12102,6 +26704,13 @@ func TestEnumAssistantClientMessagesItem(t *testing.T) {
 		assert.Equal(t, AssistantClientMessagesItem("assistant.started"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_guardrail_event", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantClientMessagesItemFromString("guardrail-event")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantClientMessagesItem("guardrail-event"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAssistantClientMessagesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12109,6 +26718,70 @@ func TestEnumAssistantClientMessagesItem(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAssistantClientMessagesItemFromString("conversation-update")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantFallbackWarningCode(t *testing.T) {
+	t.Run("NewFromString_fallback_voices_empty", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-voices-empty")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-voices-empty"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_voice_same_provider", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-voice-same-provider")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-voice-same-provider"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_voice_language_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-voice-language-unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-voice-language-unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_voice_invalid", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-voice-invalid")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-voice-invalid"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_transcribers_empty", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-transcribers-empty")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-transcribers-empty"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_transcriber_same_provider", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-transcriber-same-provider")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-transcriber-same-provider"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fallback_transcriber_language_unsupported", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-transcriber-language-unsupported")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantFallbackWarningCode("fallback-transcriber-language-unsupported"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantFallbackWarningCodeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantFallbackWarningCodeFromString("fallback-voices-empty")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -12145,6 +26818,494 @@ func TestEnumAssistantFirstMessageMode(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewAssistantFirstMessageModeFromString("assistant-speaks-first")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantSaveResponseBackgroundSoundZero(t *testing.T) {
+	t.Run("NewFromString_off", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("off")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("off"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_office", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("office")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("office"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_white_noise", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("white-noise")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("white-noise"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_city", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("city")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("city"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crowd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("crowd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("crowd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_farm", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("farm")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseBackgroundSoundZero("farm"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantSaveResponseBackgroundSoundZeroFromString("off")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantSaveResponseClientMessagesItem(t *testing.T) {
+	t.Run("NewFromString_conversation_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("conversation-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("conversation-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speechStarted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("assistant.speechStarted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("assistant.speechStarted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("function-call")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("function-call"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call_result", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("function-call-result")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("function-call-result"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hang", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("hang")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("hang"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("language-changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("language-changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_metadata", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("metadata")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("metadata"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_model_output", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("model-output")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("model-output"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_speech_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("speech-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("speech-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_status_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("status-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("status-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("transcript")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("transcript"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("tool-calls")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("tool-calls"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls_result", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("tool-calls-result")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("tool-calls-result"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("tool.completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("tool.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("transfer-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("transfer-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_interrupted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("user-interrupted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("user-interrupted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_voice_input", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("voice-input")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("voice-input"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_workflow_node_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("workflow.node.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("workflow.node.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("assistant.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("assistant.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_guardrail_event", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("guardrail-event")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseClientMessagesItem("guardrail-event"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantSaveResponseClientMessagesItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantSaveResponseClientMessagesItemFromString("conversation-update")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantSaveResponseFirstMessageMode(t *testing.T) {
+	t.Run("NewFromString_assistant_speaks_first", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseFirstMessageModeFromString("assistant-speaks-first")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseFirstMessageMode("assistant-speaks-first"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speaks_first_with_model_generated_message", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseFirstMessageModeFromString("assistant-speaks-first-with-model-generated-message")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseFirstMessageMode("assistant-speaks-first-with-model-generated-message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_waits_for_user", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseFirstMessageModeFromString("assistant-waits-for-user")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseFirstMessageMode("assistant-waits-for-user"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantSaveResponseFirstMessageModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantSaveResponseFirstMessageModeFromString("assistant-speaks-first")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantSaveResponseServerMessagesItem(t *testing.T) {
+	t.Run("NewFromString_assistant_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("assistant.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("assistant.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speechStarted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("assistant.speechStarted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("assistant.speechStarted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_conversation_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("conversation-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("conversation-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_end_of_call_report", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("end-of-call-report")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("end-of-call-report"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("function-call")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("function-call"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hang", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("hang")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("hang"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("language-changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("language-changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_change_detected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("language-change-detected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("language-change-detected"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_model_output", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("model-output")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("model-output"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_phone_call_control", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("phone-call-control")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("phone-call-control"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_provider_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("provider.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("provider.failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_speech_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("speech-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("speech-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_status_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("status-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("status-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("transcript")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("transcript"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript[transcriptType=_final_]", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("transcript[transcriptType=\"final\"]")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("transcript[transcriptType=\"final\"]"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("tool-calls")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("tool-calls"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_destination_request", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("transfer-destination-request")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("transfer-destination-request"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_handoff_destination_request", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("handoff-destination-request")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("handoff-destination-request"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("transfer-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("transfer-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_interrupted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("user-interrupted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("user-interrupted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_voice_input", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("voice-input")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("voice-input"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_chat_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("chat.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("chat.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_chat_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("chat.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("chat.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("session.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("session.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_updated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("session.updated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("session.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("session.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("session.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("call.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("call.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_delete_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("call.delete.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("call.delete.failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_artifact_upload", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("call.artifact.upload")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseServerMessagesItem("call.artifact.upload"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantSaveResponseServerMessagesItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantSaveResponseServerMessagesItemFromString("assistant.started")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumAssistantSaveResponseVoicemailDetectionZero(t *testing.T) {
+	t.Run("NewFromString_off", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantSaveResponseVoicemailDetectionZeroFromString("off")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantSaveResponseVoicemailDetectionZero("off"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewAssistantSaveResponseVoicemailDetectionZeroFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewAssistantSaveResponseVoicemailDetectionZeroFromString("off")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -12221,6 +27382,13 @@ func TestEnumAssistantServerMessagesItem(t *testing.T) {
 		val, err := NewAssistantServerMessagesItemFromString("phone-call-control")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, AssistantServerMessagesItem("phone-call-control"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_provider_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantServerMessagesItemFromString("provider.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantServerMessagesItem("provider.failed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_speech_update", func(t *testing.T) {
@@ -12342,6 +27510,13 @@ func TestEnumAssistantServerMessagesItem(t *testing.T) {
 		assert.Equal(t, AssistantServerMessagesItem("call.delete.failed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_call_artifact_upload", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewAssistantServerMessagesItemFromString("call.artifact.upload")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, AssistantServerMessagesItem("call.artifact.upload"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewAssistantServerMessagesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12378,6 +27553,494 @@ func TestEnumAssistantVoicemailDetectionZero(t *testing.T) {
 	})
 }
 
+func TestEnumCreateAssistantDtoBackgroundSoundZero(t *testing.T) {
+	t.Run("NewFromString_off", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("off")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("off"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_office", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("office")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("office"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_white_noise", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("white-noise")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("white-noise"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_city", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("city")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("city"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crowd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("crowd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("crowd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_farm", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("farm")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoBackgroundSoundZero("farm"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAssistantDtoBackgroundSoundZeroFromString("off")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAssistantDtoClientMessagesItem(t *testing.T) {
+	t.Run("NewFromString_conversation_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("conversation-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("conversation-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speechStarted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("assistant.speechStarted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("assistant.speechStarted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("function-call")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("function-call"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call_result", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("function-call-result")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("function-call-result"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hang", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("hang")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("hang"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("language-changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("language-changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_metadata", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("metadata")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("metadata"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_model_output", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("model-output")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("model-output"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_speech_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("speech-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("speech-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_status_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("status-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("status-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("transcript")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("transcript"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("tool-calls")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("tool-calls"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls_result", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("tool-calls-result")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("tool-calls-result"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_completed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("tool.completed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("tool.completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("transfer-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("transfer-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_interrupted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("user-interrupted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("user-interrupted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_voice_input", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("voice-input")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("voice-input"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_workflow_node_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("workflow.node.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("workflow.node.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("assistant.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("assistant.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_guardrail_event", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("guardrail-event")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoClientMessagesItem("guardrail-event"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAssistantDtoClientMessagesItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAssistantDtoClientMessagesItemFromString("conversation-update")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAssistantDtoFirstMessageMode(t *testing.T) {
+	t.Run("NewFromString_assistant_speaks_first", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoFirstMessageModeFromString("assistant-speaks-first")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoFirstMessageMode("assistant-speaks-first"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speaks_first_with_model_generated_message", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoFirstMessageModeFromString("assistant-speaks-first-with-model-generated-message")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoFirstMessageMode("assistant-speaks-first-with-model-generated-message"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_waits_for_user", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoFirstMessageModeFromString("assistant-waits-for-user")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoFirstMessageMode("assistant-waits-for-user"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAssistantDtoFirstMessageModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAssistantDtoFirstMessageModeFromString("assistant-speaks-first")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAssistantDtoServerMessagesItem(t *testing.T) {
+	t.Run("NewFromString_assistant_started", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("assistant.started")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("assistant.started"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_assistant_speechStarted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("assistant.speechStarted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("assistant.speechStarted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_conversation_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("conversation-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("conversation-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_end_of_call_report", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("end-of-call-report")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("end-of-call-report"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_function_call", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("function-call")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("function-call"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_hang", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("hang")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("hang"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("language-changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("language-changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_language_change_detected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("language-change-detected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("language-change-detected"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_model_output", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("model-output")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("model-output"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_phone_call_control", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("phone-call-control")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("phone-call-control"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_provider_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("provider.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("provider.failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_speech_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("speech-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("speech-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_status_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("status-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("status-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("transcript")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("transcript"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transcript[transcriptType=_final_]", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("transcript[transcriptType=\"final\"]")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("transcript[transcriptType=\"final\"]"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_tool_calls", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("tool-calls")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("tool-calls"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_destination_request", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("transfer-destination-request")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("transfer-destination-request"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_handoff_destination_request", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("handoff-destination-request")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("handoff-destination-request"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_transfer_update", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("transfer-update")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("transfer-update"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_user_interrupted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("user-interrupted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("user-interrupted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_voice_input", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("voice-input")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("voice-input"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_chat_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("chat.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("chat.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_chat_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("chat.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("chat.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_created", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("session.created")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("session.created"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_updated", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("session.updated")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("session.updated"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("session.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("session.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_deleted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("call.deleted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("call.deleted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_delete_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("call.delete.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("call.delete.failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_call_artifact_upload", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("call.artifact.upload")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoServerMessagesItem("call.artifact.upload"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAssistantDtoServerMessagesItemFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAssistantDtoServerMessagesItemFromString("assistant.started")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCreateAssistantDtoVoicemailDetectionZero(t *testing.T) {
+	t.Run("NewFromString_off", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateAssistantDtoVoicemailDetectionZeroFromString("off")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateAssistantDtoVoicemailDetectionZero("off"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateAssistantDtoVoicemailDetectionZeroFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateAssistantDtoVoicemailDetectionZeroFromString("off")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumUpdateAssistantDtoBackgroundSoundZero(t *testing.T) {
 	t.Run("NewFromString_off", func(t *testing.T) {
 		t.Parallel()
@@ -12391,6 +28054,34 @@ func TestEnumUpdateAssistantDtoBackgroundSoundZero(t *testing.T) {
 		val, err := NewUpdateAssistantDtoBackgroundSoundZeroFromString("office")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateAssistantDtoBackgroundSoundZero("office"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_white_noise", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoBackgroundSoundZeroFromString("white-noise")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoBackgroundSoundZero("white-noise"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_city", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoBackgroundSoundZeroFromString("city")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoBackgroundSoundZero("city"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_crowd", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoBackgroundSoundZeroFromString("crowd")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoBackgroundSoundZero("crowd"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_farm", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoBackgroundSoundZeroFromString("farm")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoBackgroundSoundZero("farm"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -12541,6 +28232,13 @@ func TestEnumUpdateAssistantDtoClientMessagesItem(t *testing.T) {
 		assert.Equal(t, UpdateAssistantDtoClientMessagesItem("assistant.started"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_guardrail_event", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoClientMessagesItemFromString("guardrail-event")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoClientMessagesItem("guardrail-event"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewUpdateAssistantDtoClientMessagesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12662,6 +28360,13 @@ func TestEnumUpdateAssistantDtoServerMessagesItem(t *testing.T) {
 		assert.Equal(t, UpdateAssistantDtoServerMessagesItem("phone-call-control"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_provider_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoServerMessagesItemFromString("provider.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoServerMessagesItem("provider.failed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_speech_update", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewUpdateAssistantDtoServerMessagesItemFromString("speech-update")
@@ -12781,6 +28486,13 @@ func TestEnumUpdateAssistantDtoServerMessagesItem(t *testing.T) {
 		assert.Equal(t, UpdateAssistantDtoServerMessagesItem("call.delete.failed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_call_artifact_upload", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateAssistantDtoServerMessagesItemFromString("call.artifact.upload")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateAssistantDtoServerMessagesItem("call.artifact.upload"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewUpdateAssistantDtoServerMessagesItemFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -12835,6 +28547,75 @@ func TestExtraPropertiesAssistant(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *Assistant
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAssistantFallbackWarning(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AssistantFallbackWarning{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantFallbackWarning
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesAssistantSaveResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &AssistantSaveResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *AssistantSaveResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCreateAssistantDto(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateAssistantDto{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateAssistantDto
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

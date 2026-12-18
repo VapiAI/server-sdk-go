@@ -15,6 +15,7 @@ var (
 )
 
 type ScorecardControllerGetRequest struct {
+	// The unique identifier of the scorecard.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -39,23 +40,27 @@ var (
 	scorecardControllerGetPaginatedRequestFieldId          = big.NewInt(1 << 0)
 	scorecardControllerGetPaginatedRequestFieldPage        = big.NewInt(1 << 1)
 	scorecardControllerGetPaginatedRequestFieldSortOrder   = big.NewInt(1 << 2)
-	scorecardControllerGetPaginatedRequestFieldLimit       = big.NewInt(1 << 3)
-	scorecardControllerGetPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 4)
-	scorecardControllerGetPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 5)
-	scorecardControllerGetPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 6)
-	scorecardControllerGetPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 7)
-	scorecardControllerGetPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 8)
-	scorecardControllerGetPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 9)
-	scorecardControllerGetPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 10)
-	scorecardControllerGetPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 11)
+	scorecardControllerGetPaginatedRequestFieldSortBy      = big.NewInt(1 << 3)
+	scorecardControllerGetPaginatedRequestFieldLimit       = big.NewInt(1 << 4)
+	scorecardControllerGetPaginatedRequestFieldCreatedAtGt = big.NewInt(1 << 5)
+	scorecardControllerGetPaginatedRequestFieldCreatedAtLt = big.NewInt(1 << 6)
+	scorecardControllerGetPaginatedRequestFieldCreatedAtGe = big.NewInt(1 << 7)
+	scorecardControllerGetPaginatedRequestFieldCreatedAtLe = big.NewInt(1 << 8)
+	scorecardControllerGetPaginatedRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
+	scorecardControllerGetPaginatedRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
+	scorecardControllerGetPaginatedRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
+	scorecardControllerGetPaginatedRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
 )
 
 type ScorecardControllerGetPaginatedRequest struct {
+	// Filters scorecards by ID.
 	Id *string `json:"-" url:"id,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *ScorecardControllerGetPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *ScorecardControllerGetPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -105,6 +110,13 @@ func (s *ScorecardControllerGetPaginatedRequest) SetPage(page *float64) {
 func (s *ScorecardControllerGetPaginatedRequest) SetSortOrder(sortOrder *ScorecardControllerGetPaginatedRequestSortOrder) {
 	s.SortOrder = sortOrder
 	s.require(scorecardControllerGetPaginatedRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ScorecardControllerGetPaginatedRequest) SetSortBy(sortBy *ScorecardControllerGetPaginatedRequestSortBy) {
+	s.SortBy = sortBy
+	s.require(scorecardControllerGetPaginatedRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -175,6 +187,7 @@ var (
 )
 
 type ScorecardControllerRemoveRequest struct {
+	// The unique identifier of the scorecard.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -204,6 +217,7 @@ var (
 )
 
 type UpdateScorecardDto struct {
+	// The unique identifier of the scorecard.
 	Id string `json:"-" url:"-"`
 	// This is the name of the scorecard. It is only for user reference and will not be used for any evaluation.
 	Name *string `json:"name,omitempty" url:"-"`
@@ -283,6 +297,7 @@ func (u *UpdateScorecardDto) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
+// A saved scorecard containing its evaluation metrics, scoring conditions, assistant associations, descriptive metadata, and lifecycle information.
 var (
 	scorecardFieldId           = big.NewInt(1 << 0)
 	scorecardFieldOrgId        = big.NewInt(1 << 1)
@@ -501,13 +516,16 @@ func (s *Scorecard) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
+// A paginated collection of scorecards and metadata describing the result set.
 var (
 	scorecardPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	scorecardPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type ScorecardPaginatedResponse struct {
-	Results  []*Scorecard    `json:"results" url:"results"`
+	// The scorecards returned for the current page.
+	Results []*Scorecard `json:"results" url:"results"`
+	// Pagination metadata for the scorecard result set.
 	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -599,6 +617,31 @@ func (s *ScorecardPaginatedResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+type ScorecardControllerGetPaginatedRequestSortBy string
+
+const (
+	ScorecardControllerGetPaginatedRequestSortByCreatedAt ScorecardControllerGetPaginatedRequestSortBy = "createdAt"
+	ScorecardControllerGetPaginatedRequestSortByDuration  ScorecardControllerGetPaginatedRequestSortBy = "duration"
+	ScorecardControllerGetPaginatedRequestSortByCost      ScorecardControllerGetPaginatedRequestSortBy = "cost"
+)
+
+func NewScorecardControllerGetPaginatedRequestSortByFromString(s string) (ScorecardControllerGetPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return ScorecardControllerGetPaginatedRequestSortByCreatedAt, nil
+	case "duration":
+		return ScorecardControllerGetPaginatedRequestSortByDuration, nil
+	case "cost":
+		return ScorecardControllerGetPaginatedRequestSortByCost, nil
+	}
+	var t ScorecardControllerGetPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s ScorecardControllerGetPaginatedRequestSortBy) Ptr() *ScorecardControllerGetPaginatedRequestSortBy {
+	return &s
 }
 
 type ScorecardControllerGetPaginatedRequestSortOrder string

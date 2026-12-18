@@ -15,6 +15,7 @@ var (
 )
 
 type DeleteAssistantsRequest struct {
+	// The unique identifier of the assistant.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -40,6 +41,7 @@ var (
 )
 
 type GetAssistantsRequest struct {
+	// The unique identifier of the assistant.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -166,6 +168,7 @@ func (l *ListAssistantsRequest) SetUpdatedAtLe(updatedAtLe *time.Time) {
 	l.require(listAssistantsRequestFieldUpdatedAtLe)
 }
 
+// A saved assistant configuration returned by the Vapi API. It defines how the assistant listens, reasons, speaks, handles conversations, sends events, and produces artifacts and analysis.
 var (
 	assistantFieldTranscriber                      = big.NewInt(1 << 0)
 	assistantFieldModel                            = big.NewInt(1 << 1)
@@ -183,25 +186,27 @@ var (
 	assistantFieldObservabilityPlan                = big.NewInt(1 << 13)
 	assistantFieldCredentials                      = big.NewInt(1 << 14)
 	assistantFieldHooks                            = big.NewInt(1 << 15)
-	assistantFieldName                             = big.NewInt(1 << 16)
-	assistantFieldVoicemailMessage                 = big.NewInt(1 << 17)
-	assistantFieldEndCallMessage                   = big.NewInt(1 << 18)
-	assistantFieldEndCallPhrases                   = big.NewInt(1 << 19)
-	assistantFieldCompliancePlan                   = big.NewInt(1 << 20)
-	assistantFieldMetadata                         = big.NewInt(1 << 21)
-	assistantFieldBackgroundSpeechDenoisingPlan    = big.NewInt(1 << 22)
-	assistantFieldAnalysisPlan                     = big.NewInt(1 << 23)
-	assistantFieldArtifactPlan                     = big.NewInt(1 << 24)
-	assistantFieldStartSpeakingPlan                = big.NewInt(1 << 25)
-	assistantFieldStopSpeakingPlan                 = big.NewInt(1 << 26)
-	assistantFieldMonitorPlan                      = big.NewInt(1 << 27)
-	assistantFieldCredentialIds                    = big.NewInt(1 << 28)
-	assistantFieldServer                           = big.NewInt(1 << 29)
-	assistantFieldKeypadInputPlan                  = big.NewInt(1 << 30)
-	assistantFieldId                               = big.NewInt(1 << 31)
-	assistantFieldOrgId                            = big.NewInt(1 << 32)
-	assistantFieldCreatedAt                        = big.NewInt(1 << 33)
-	assistantFieldUpdatedAt                        = big.NewInt(1 << 34)
+	assistantFieldLatestVersion                    = big.NewInt(1 << 16)
+	assistantFieldModelDeprecations                = big.NewInt(1 << 17)
+	assistantFieldName                             = big.NewInt(1 << 18)
+	assistantFieldVoicemailMessage                 = big.NewInt(1 << 19)
+	assistantFieldEndCallMessage                   = big.NewInt(1 << 20)
+	assistantFieldEndCallPhrases                   = big.NewInt(1 << 21)
+	assistantFieldCompliancePlan                   = big.NewInt(1 << 22)
+	assistantFieldMetadata                         = big.NewInt(1 << 23)
+	assistantFieldBackgroundSpeechDenoisingPlan    = big.NewInt(1 << 24)
+	assistantFieldAnalysisPlan                     = big.NewInt(1 << 25)
+	assistantFieldArtifactPlan                     = big.NewInt(1 << 26)
+	assistantFieldStartSpeakingPlan                = big.NewInt(1 << 27)
+	assistantFieldStopSpeakingPlan                 = big.NewInt(1 << 28)
+	assistantFieldMonitorPlan                      = big.NewInt(1 << 29)
+	assistantFieldCredentialIds                    = big.NewInt(1 << 30)
+	assistantFieldServer                           = big.NewInt(1 << 31)
+	assistantFieldKeypadInputPlan                  = big.NewInt(1 << 32)
+	assistantFieldId                               = big.NewInt(1 << 33)
+	assistantFieldOrgId                            = big.NewInt(1 << 34)
+	assistantFieldCreatedAt                        = big.NewInt(1 << 35)
+	assistantFieldUpdatedAt                        = big.NewInt(1 << 36)
 )
 
 type Assistant struct {
@@ -214,8 +219,9 @@ type Assistant struct {
 	// This is the first message that the assistant will say. This can also be a URL to a containerized audio file (mp3, wav, etc.).
 	//
 	// If unspecified, assistant will wait for user to speak and use the model to respond once they speak.
-	FirstMessage                     *string `json:"firstMessage,omitempty" url:"firstMessage,omitempty"`
-	FirstMessageInterruptionsEnabled *bool   `json:"firstMessageInterruptionsEnabled,omitempty" url:"firstMessageInterruptionsEnabled,omitempty"`
+	FirstMessage *string `json:"firstMessage,omitempty" url:"firstMessage,omitempty"`
+	// Set to `true` to allow the user to interrupt the assistant while it speaks the first message. Default is `false`.
+	FirstMessageInterruptionsEnabled *bool `json:"firstMessageInterruptionsEnabled,omitempty" url:"firstMessageInterruptionsEnabled,omitempty"`
 	// This is the mode for the first message. Default is 'assistant-speaks-first'.
 	//
 	// Use:
@@ -237,6 +243,7 @@ type Assistant struct {
 	// @default 600 (10 minutes)
 	MaxDurationSeconds *float64 `json:"maxDurationSeconds,omitempty" url:"maxDurationSeconds,omitempty"`
 	// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+	// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 	// You can also provide a custom sound by providing a URL to an audio file.
 	BackgroundSound *AssistantBackgroundSound `json:"backgroundSound,omitempty" url:"backgroundSound,omitempty"`
 	// This determines whether the model's output is used in conversation history rather than the transcription of assistant's speech.
@@ -253,6 +260,13 @@ type Assistant struct {
 	Credentials []*AssistantCredentialsItem `json:"credentials,omitempty" url:"credentials,omitempty"`
 	// This is a set of actions that will be performed on certain events.
 	Hooks []*AssistantHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
+	// This is the latest version label (e.g. `v3`) of the assistant in the
+	// version history. `null` while the org is not yet
+	// onboarded to versioning, or for assistants that have not yet been
+	// published under it.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example `model` or `model.fallbackModels[1]`), provider, stored model, and deprecation and retirement dates as `YYYY-MM-DD` in UTC. `replacementStatus` is `available` with a `replacementModel` when a replacement can be recommended, or `manual-action-required` with no replacement model when eligibility is unknown or no eligible replacement exists. `manual-action-required` can be transient when compliance context is unavailable; re-fetch before acting. HIPAA-required configurations, sparse drafts, and squads with unresolved assistant references currently require manual action. HIPAA requirements include the organization and assistant settings, including HIPAA with data retention. Recommendations reflect the response-time decision; they do not confirm a swap or authorize future execution. Examples: an available recommendation includes `{"replacementStatus":"available","replacementModel":"gpt-5"}`; a blocked recommendation includes `{"replacementStatus":"manual-action-required"}`. Ignored if sent back in a create or update request.
+	ModelDeprecations []*ModelDeprecationNotice `json:"modelDeprecations,omitempty" url:"modelDeprecations,omitempty"`
 	// This is the name of the assistant.
 	//
 	// This is required when you want to transfer between assistants in a call.
@@ -261,12 +275,11 @@ type Assistant struct {
 	//
 	// If unspecified, it will hang up.
 	VoicemailMessage *string `json:"voicemailMessage,omitempty" url:"voicemailMessage,omitempty"`
-	// This is the message that the assistant will say if it ends the call.
-	//
-	// If unspecified, it will hang up without saying anything.
+	// The message the assistant says when it ends the call with the Hang Up tool (`endCall`) and that tool has no messages. If the tool has a `request-start` message, the assistant says that message instead. If this field is unspecified or empty, the assistant says "Goodbye" in the transcriber's language. When an assistant hook runs `endCall`, this field isn't used and the assistant says "Goodbye" in English.
 	EndCallMessage *string `json:"endCallMessage,omitempty" url:"endCallMessage,omitempty"`
 	// This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.
-	EndCallPhrases []string        `json:"endCallPhrases,omitempty" url:"endCallPhrases,omitempty"`
+	EndCallPhrases []string `json:"endCallPhrases,omitempty" url:"endCallPhrases,omitempty"`
+	// Compliance settings for the assistant, including HIPAA and PCI behavior, security filtering, and recording consent.
 	CompliancePlan *CompliancePlan `json:"compliancePlan,omitempty" url:"compliancePlan,omitempty"`
 	// This is for metadata you want to store on the assistant.
 	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
@@ -318,7 +331,8 @@ type Assistant struct {
 	// 1. assistant.server.url
 	// 2. phoneNumber.serverUrl
 	// 3. org.serverUrl
-	Server          *Server          `json:"server,omitempty" url:"server,omitempty"`
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// Configuration for collecting and processing DTMF keypad input during calls.
 	KeypadInputPlan *KeypadInputPlan `json:"keypadInputPlan,omitempty" url:"keypadInputPlan,omitempty"`
 	// This is the unique identifier for the assistant.
 	Id string `json:"id" url:"id"`
@@ -446,6 +460,20 @@ func (a *Assistant) GetHooks() []*AssistantHooksItem {
 		return nil
 	}
 	return a.Hooks
+}
+
+func (a *Assistant) GetLatestVersion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LatestVersion
+}
+
+func (a *Assistant) GetModelDeprecations() []*ModelDeprecationNotice {
+	if a == nil {
+		return nil
+	}
+	return a.ModelDeprecations
 }
 
 func (a *Assistant) GetName() *string {
@@ -707,6 +735,20 @@ func (a *Assistant) SetHooks(hooks []*AssistantHooksItem) {
 	a.require(assistantFieldHooks)
 }
 
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Assistant) SetLatestVersion(latestVersion *string) {
+	a.LatestVersion = latestVersion
+	a.require(assistantFieldLatestVersion)
+}
+
+// SetModelDeprecations sets the ModelDeprecations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *Assistant) SetModelDeprecations(modelDeprecations []*ModelDeprecationNotice) {
+	a.ModelDeprecations = modelDeprecations
+	a.require(assistantFieldModelDeprecations)
+}
+
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *Assistant) SetName(name *string) {
@@ -895,6 +937,7 @@ func (a *Assistant) String() string {
 }
 
 // This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 // You can also provide a custom sound by providing a URL to an audio file.
 type AssistantBackgroundSound struct {
 	AssistantBackgroundSoundZero AssistantBackgroundSoundZero
@@ -961,8 +1004,12 @@ func (a *AssistantBackgroundSound) Accept(visitor AssistantBackgroundSoundVisito
 type AssistantBackgroundSoundZero string
 
 const (
-	AssistantBackgroundSoundZeroOff    AssistantBackgroundSoundZero = "off"
-	AssistantBackgroundSoundZeroOffice AssistantBackgroundSoundZero = "office"
+	AssistantBackgroundSoundZeroOff        AssistantBackgroundSoundZero = "off"
+	AssistantBackgroundSoundZeroOffice     AssistantBackgroundSoundZero = "office"
+	AssistantBackgroundSoundZeroWhiteNoise AssistantBackgroundSoundZero = "white-noise"
+	AssistantBackgroundSoundZeroCity       AssistantBackgroundSoundZero = "city"
+	AssistantBackgroundSoundZeroCrowd      AssistantBackgroundSoundZero = "crowd"
+	AssistantBackgroundSoundZeroFarm       AssistantBackgroundSoundZero = "farm"
 )
 
 func NewAssistantBackgroundSoundZeroFromString(s string) (AssistantBackgroundSoundZero, error) {
@@ -971,6 +1018,14 @@ func NewAssistantBackgroundSoundZeroFromString(s string) (AssistantBackgroundSou
 		return AssistantBackgroundSoundZeroOff, nil
 	case "office":
 		return AssistantBackgroundSoundZeroOffice, nil
+	case "white-noise":
+		return AssistantBackgroundSoundZeroWhiteNoise, nil
+	case "city":
+		return AssistantBackgroundSoundZeroCity, nil
+	case "crowd":
+		return AssistantBackgroundSoundZeroCrowd, nil
+	case "farm":
+		return AssistantBackgroundSoundZeroFarm, nil
 	}
 	var t AssistantBackgroundSoundZero
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1002,6 +1057,7 @@ const (
 	AssistantClientMessagesItemVoiceInput             AssistantClientMessagesItem = "voice-input"
 	AssistantClientMessagesItemWorkflowNodeStarted    AssistantClientMessagesItem = "workflow.node.started"
 	AssistantClientMessagesItemAssistantStarted       AssistantClientMessagesItem = "assistant.started"
+	AssistantClientMessagesItemGuardrailEvent         AssistantClientMessagesItem = "guardrail-event"
 )
 
 func NewAssistantClientMessagesItemFromString(s string) (AssistantClientMessagesItem, error) {
@@ -1044,6 +1100,8 @@ func NewAssistantClientMessagesItemFromString(s string) (AssistantClientMessages
 		return AssistantClientMessagesItemWorkflowNodeStarted, nil
 	case "assistant.started":
 		return AssistantClientMessagesItemAssistantStarted, nil
+	case "guardrail-event":
+		return AssistantClientMessagesItemGuardrailEvent, nil
 	}
 	var t AssistantClientMessagesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -1073,6 +1131,7 @@ type AssistantCredentialsItem struct {
 	Gcp                               *CreateGcpCredentialDto
 	Gladia                            *CreateGladiaCredentialDto
 	Gohighlevel                       *CreateGoHighLevelCredentialDto
+	GoogleVertex                      *CreateGoogleVertexCredentialDto
 	Google                            *CreateGoogleCredentialDto
 	Groq                              *CreateGroqCredentialDto
 	InflectionAi                      *CreateInflectionAiCredentialDto
@@ -1086,6 +1145,7 @@ type AssistantCredentialsItem struct {
 	RimeAi                            *CreateRimeAiCredentialDto
 	Runpod                            *CreateRunpodCredentialDto
 	S3                                *CreateS3CredentialDto
+	S3Compatible                      *CreateS3CompatibleCredentialDto
 	Supabase                          *CreateSupabaseCredentialDto
 	SmallestAi                        *CreateSmallestAiCredentialDto
 	Tavus                             *CreateTavusCredentialDto
@@ -1095,12 +1155,13 @@ type AssistantCredentialsItem struct {
 	Webhook                           *CreateWebhookCredentialDto
 	CustomCredential                  *CreateCustomCredentialDto
 	Xai                               *CreateXAiCredentialDto
+	Microsoft                         *CreateMicrosoftCredentialDto
 	Neuphonic                         *CreateNeuphonicCredentialDto
 	Hume                              *CreateHumeCredentialDto
 	Mistral                           *CreateMistralCredentialDto
 	Speechmatics                      *CreateSpeechmaticsCredentialDto
 	Soniox                            *CreateSonioxCredentialDto
-	Trieve                            *CreateTrieveCredentialDto
+	Reson8                            *CreateReson8CredentialDto
 	GoogleCalendarOauth2Client        *CreateGoogleCalendarOAuth2ClientCredentialDto
 	GoogleCalendarOauth2Authorization *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
 	GoogleSheetsOauth2Authorization   *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -1246,6 +1307,13 @@ func (a *AssistantCredentialsItem) GetGohighlevel() *CreateGoHighLevelCredential
 	return a.Gohighlevel
 }
 
+func (a *AssistantCredentialsItem) GetGoogleVertex() *CreateGoogleVertexCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleVertex
+}
+
 func (a *AssistantCredentialsItem) GetGoogle() *CreateGoogleCredentialDto {
 	if a == nil {
 		return nil
@@ -1337,6 +1405,13 @@ func (a *AssistantCredentialsItem) GetS3() *CreateS3CredentialDto {
 	return a.S3
 }
 
+func (a *AssistantCredentialsItem) GetS3Compatible() *CreateS3CompatibleCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.S3Compatible
+}
+
 func (a *AssistantCredentialsItem) GetSupabase() *CreateSupabaseCredentialDto {
 	if a == nil {
 		return nil
@@ -1400,6 +1475,13 @@ func (a *AssistantCredentialsItem) GetXai() *CreateXAiCredentialDto {
 	return a.Xai
 }
 
+func (a *AssistantCredentialsItem) GetMicrosoft() *CreateMicrosoftCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Microsoft
+}
+
 func (a *AssistantCredentialsItem) GetNeuphonic() *CreateNeuphonicCredentialDto {
 	if a == nil {
 		return nil
@@ -1435,11 +1517,11 @@ func (a *AssistantCredentialsItem) GetSoniox() *CreateSonioxCredentialDto {
 	return a.Soniox
 }
 
-func (a *AssistantCredentialsItem) GetTrieve() *CreateTrieveCredentialDto {
+func (a *AssistantCredentialsItem) GetReson8() *CreateReson8CredentialDto {
 	if a == nil {
 		return nil
 	}
-	return a.Trieve
+	return a.Reson8
 }
 
 func (a *AssistantCredentialsItem) GetGoogleCalendarOauth2Client() *CreateGoogleCalendarOAuth2ClientCredentialDto {
@@ -1632,6 +1714,12 @@ func (a *AssistantCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Gohighlevel = value
+	case "google-vertex":
+		value := new(CreateGoogleVertexCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GoogleVertex = value
 	case "google":
 		value := new(CreateGoogleCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1710,6 +1798,12 @@ func (a *AssistantCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.S3 = value
+	case "s3-compatible":
+		value := new(CreateS3CompatibleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.S3Compatible = value
 	case "supabase":
 		value := new(CreateSupabaseCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1764,6 +1858,12 @@ func (a *AssistantCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Xai = value
+	case "microsoft":
+		value := new(CreateMicrosoftCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Microsoft = value
 	case "neuphonic":
 		value := new(CreateNeuphonicCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1794,12 +1894,12 @@ func (a *AssistantCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Soniox = value
-	case "trieve":
-		value := new(CreateTrieveCredentialDto)
+	case "reson8":
+		value := new(CreateReson8CredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
-		a.Trieve = value
+		a.Reson8 = value
 	case "google.calendar.oauth2-client":
 		value := new(CreateGoogleCalendarOAuth2ClientCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -1922,6 +2022,9 @@ func (a AssistantCredentialsItem) MarshalJSON() ([]byte, error) {
 	if a.Gohighlevel != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Gohighlevel, "provider", "gohighlevel")
 	}
+	if a.GoogleVertex != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GoogleVertex, "provider", "google-vertex")
+	}
 	if a.Google != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Google, "provider", "google")
 	}
@@ -1961,6 +2064,9 @@ func (a AssistantCredentialsItem) MarshalJSON() ([]byte, error) {
 	if a.S3 != nil {
 		return internal.MarshalJSONWithExtraProperty(a.S3, "provider", "s3")
 	}
+	if a.S3Compatible != nil {
+		return internal.MarshalJSONWithExtraProperty(a.S3Compatible, "provider", "s3-compatible")
+	}
 	if a.Supabase != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Supabase, "provider", "supabase")
 	}
@@ -1988,6 +2094,9 @@ func (a AssistantCredentialsItem) MarshalJSON() ([]byte, error) {
 	if a.Xai != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
 	}
+	if a.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Microsoft, "provider", "microsoft")
+	}
 	if a.Neuphonic != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Neuphonic, "provider", "neuphonic")
 	}
@@ -2003,8 +2112,8 @@ func (a AssistantCredentialsItem) MarshalJSON() ([]byte, error) {
 	if a.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Soniox, "provider", "soniox")
 	}
-	if a.Trieve != nil {
-		return internal.MarshalJSONWithExtraProperty(a.Trieve, "provider", "trieve")
+	if a.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Reson8, "provider", "reson8")
 	}
 	if a.GoogleCalendarOauth2Client != nil {
 		return internal.MarshalJSONWithExtraProperty(a.GoogleCalendarOauth2Client, "provider", "google.calendar.oauth2-client")
@@ -2058,6 +2167,7 @@ type AssistantCredentialsItemVisitor interface {
 	VisitGcp(*CreateGcpCredentialDto) error
 	VisitGladia(*CreateGladiaCredentialDto) error
 	VisitGohighlevel(*CreateGoHighLevelCredentialDto) error
+	VisitGoogleVertex(*CreateGoogleVertexCredentialDto) error
 	VisitGoogle(*CreateGoogleCredentialDto) error
 	VisitGroq(*CreateGroqCredentialDto) error
 	VisitInflectionAi(*CreateInflectionAiCredentialDto) error
@@ -2071,6 +2181,7 @@ type AssistantCredentialsItemVisitor interface {
 	VisitRimeAi(*CreateRimeAiCredentialDto) error
 	VisitRunpod(*CreateRunpodCredentialDto) error
 	VisitS3(*CreateS3CredentialDto) error
+	VisitS3Compatible(*CreateS3CompatibleCredentialDto) error
 	VisitSupabase(*CreateSupabaseCredentialDto) error
 	VisitSmallestAi(*CreateSmallestAiCredentialDto) error
 	VisitTavus(*CreateTavusCredentialDto) error
@@ -2080,12 +2191,13 @@ type AssistantCredentialsItemVisitor interface {
 	VisitWebhook(*CreateWebhookCredentialDto) error
 	VisitCustomCredential(*CreateCustomCredentialDto) error
 	VisitXai(*CreateXAiCredentialDto) error
+	VisitMicrosoft(*CreateMicrosoftCredentialDto) error
 	VisitNeuphonic(*CreateNeuphonicCredentialDto) error
 	VisitHume(*CreateHumeCredentialDto) error
 	VisitMistral(*CreateMistralCredentialDto) error
 	VisitSpeechmatics(*CreateSpeechmaticsCredentialDto) error
 	VisitSoniox(*CreateSonioxCredentialDto) error
-	VisitTrieve(*CreateTrieveCredentialDto) error
+	VisitReson8(*CreateReson8CredentialDto) error
 	VisitGoogleCalendarOauth2Client(*CreateGoogleCalendarOAuth2ClientCredentialDto) error
 	VisitGoogleCalendarOauth2Authorization(*CreateGoogleCalendarOAuth2AuthorizationCredentialDto) error
 	VisitGoogleSheetsOauth2Authorization(*CreateGoogleSheetsOAuth2AuthorizationCredentialDto) error
@@ -2153,6 +2265,9 @@ func (a *AssistantCredentialsItem) Accept(visitor AssistantCredentialsItemVisito
 	if a.Gohighlevel != nil {
 		return visitor.VisitGohighlevel(a.Gohighlevel)
 	}
+	if a.GoogleVertex != nil {
+		return visitor.VisitGoogleVertex(a.GoogleVertex)
+	}
 	if a.Google != nil {
 		return visitor.VisitGoogle(a.Google)
 	}
@@ -2192,6 +2307,9 @@ func (a *AssistantCredentialsItem) Accept(visitor AssistantCredentialsItemVisito
 	if a.S3 != nil {
 		return visitor.VisitS3(a.S3)
 	}
+	if a.S3Compatible != nil {
+		return visitor.VisitS3Compatible(a.S3Compatible)
+	}
 	if a.Supabase != nil {
 		return visitor.VisitSupabase(a.Supabase)
 	}
@@ -2219,6 +2337,9 @@ func (a *AssistantCredentialsItem) Accept(visitor AssistantCredentialsItemVisito
 	if a.Xai != nil {
 		return visitor.VisitXai(a.Xai)
 	}
+	if a.Microsoft != nil {
+		return visitor.VisitMicrosoft(a.Microsoft)
+	}
 	if a.Neuphonic != nil {
 		return visitor.VisitNeuphonic(a.Neuphonic)
 	}
@@ -2234,8 +2355,8 @@ func (a *AssistantCredentialsItem) Accept(visitor AssistantCredentialsItemVisito
 	if a.Soniox != nil {
 		return visitor.VisitSoniox(a.Soniox)
 	}
-	if a.Trieve != nil {
-		return visitor.VisitTrieve(a.Trieve)
+	if a.Reson8 != nil {
+		return visitor.VisitReson8(a.Reson8)
 	}
 	if a.GoogleCalendarOauth2Client != nil {
 		return visitor.VisitGoogleCalendarOauth2Client(a.GoogleCalendarOauth2Client)
@@ -2329,6 +2450,9 @@ func (a *AssistantCredentialsItem) validate() error {
 	if a.Gohighlevel != nil {
 		fields = append(fields, "gohighlevel")
 	}
+	if a.GoogleVertex != nil {
+		fields = append(fields, "google-vertex")
+	}
 	if a.Google != nil {
 		fields = append(fields, "google")
 	}
@@ -2368,6 +2492,9 @@ func (a *AssistantCredentialsItem) validate() error {
 	if a.S3 != nil {
 		fields = append(fields, "s3")
 	}
+	if a.S3Compatible != nil {
+		fields = append(fields, "s3-compatible")
+	}
 	if a.Supabase != nil {
 		fields = append(fields, "supabase")
 	}
@@ -2395,6 +2522,9 @@ func (a *AssistantCredentialsItem) validate() error {
 	if a.Xai != nil {
 		fields = append(fields, "xai")
 	}
+	if a.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
 	if a.Neuphonic != nil {
 		fields = append(fields, "neuphonic")
 	}
@@ -2410,8 +2540,8 @@ func (a *AssistantCredentialsItem) validate() error {
 	if a.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
-	if a.Trieve != nil {
-		fields = append(fields, "trieve")
+	if a.Reson8 != nil {
+		fields = append(fields, "reson8")
 	}
 	if a.GoogleCalendarOauth2Client != nil {
 		fields = append(fields, "google.calendar.oauth2-client")
@@ -2464,6 +2594,165 @@ func (a *AssistantCredentialsItem) validate() error {
 		}
 	}
 	return nil
+}
+
+var (
+	assistantFallbackWarningFieldCode    = big.NewInt(1 << 0)
+	assistantFallbackWarningFieldSlot    = big.NewInt(1 << 1)
+	assistantFallbackWarningFieldMessage = big.NewInt(1 << 2)
+)
+
+type AssistantFallbackWarning struct {
+	// Machine-readable reason for the warning.
+	Code AssistantFallbackWarningCode `json:"code" url:"code"`
+	// Path of the setting the warning is about, relative to the assistant:
+	// `voice.fallbackPlan.voices[1]` for one fallback, or
+	// `voice.fallbackPlan.voices` for the whole list.
+	Slot string `json:"slot" url:"slot"`
+	// Human-readable explanation, in sentence case.
+	Message string `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssistantFallbackWarning) GetCode() AssistantFallbackWarningCode {
+	if a == nil {
+		return ""
+	}
+	return a.Code
+}
+
+func (a *AssistantFallbackWarning) GetSlot() string {
+	if a == nil {
+		return ""
+	}
+	return a.Slot
+}
+
+func (a *AssistantFallbackWarning) GetMessage() string {
+	if a == nil {
+		return ""
+	}
+	return a.Message
+}
+
+func (a *AssistantFallbackWarning) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssistantFallbackWarning) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantFallbackWarning) SetCode(code AssistantFallbackWarningCode) {
+	a.Code = code
+	a.require(assistantFallbackWarningFieldCode)
+}
+
+// SetSlot sets the Slot field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantFallbackWarning) SetSlot(slot string) {
+	a.Slot = slot
+	a.require(assistantFallbackWarningFieldSlot)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantFallbackWarning) SetMessage(message string) {
+	a.Message = message
+	a.require(assistantFallbackWarningFieldMessage)
+}
+
+func (a *AssistantFallbackWarning) UnmarshalJSON(data []byte) error {
+	type unmarshaler AssistantFallbackWarning
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AssistantFallbackWarning(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssistantFallbackWarning) MarshalJSON() ([]byte, error) {
+	type embed AssistantFallbackWarning
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssistantFallbackWarning) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// Machine-readable reason for the warning.
+type AssistantFallbackWarningCode string
+
+const (
+	AssistantFallbackWarningCodeFallbackVoicesEmpty                    AssistantFallbackWarningCode = "fallback-voices-empty"
+	AssistantFallbackWarningCodeFallbackVoiceSameProvider              AssistantFallbackWarningCode = "fallback-voice-same-provider"
+	AssistantFallbackWarningCodeFallbackVoiceLanguageUnsupported       AssistantFallbackWarningCode = "fallback-voice-language-unsupported"
+	AssistantFallbackWarningCodeFallbackVoiceInvalid                   AssistantFallbackWarningCode = "fallback-voice-invalid"
+	AssistantFallbackWarningCodeFallbackTranscribersEmpty              AssistantFallbackWarningCode = "fallback-transcribers-empty"
+	AssistantFallbackWarningCodeFallbackTranscriberSameProvider        AssistantFallbackWarningCode = "fallback-transcriber-same-provider"
+	AssistantFallbackWarningCodeFallbackTranscriberLanguageUnsupported AssistantFallbackWarningCode = "fallback-transcriber-language-unsupported"
+)
+
+func NewAssistantFallbackWarningCodeFromString(s string) (AssistantFallbackWarningCode, error) {
+	switch s {
+	case "fallback-voices-empty":
+		return AssistantFallbackWarningCodeFallbackVoicesEmpty, nil
+	case "fallback-voice-same-provider":
+		return AssistantFallbackWarningCodeFallbackVoiceSameProvider, nil
+	case "fallback-voice-language-unsupported":
+		return AssistantFallbackWarningCodeFallbackVoiceLanguageUnsupported, nil
+	case "fallback-voice-invalid":
+		return AssistantFallbackWarningCodeFallbackVoiceInvalid, nil
+	case "fallback-transcribers-empty":
+		return AssistantFallbackWarningCodeFallbackTranscribersEmpty, nil
+	case "fallback-transcriber-same-provider":
+		return AssistantFallbackWarningCodeFallbackTranscriberSameProvider, nil
+	case "fallback-transcriber-language-unsupported":
+		return AssistantFallbackWarningCodeFallbackTranscriberLanguageUnsupported, nil
+	}
+	var t AssistantFallbackWarningCode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantFallbackWarningCode) Ptr() *AssistantFallbackWarningCode {
+	return &a
 }
 
 // This is the mode for the first message. Default is 'assistant-speaks-first'.
@@ -2641,8 +2930,11 @@ type AssistantModel struct {
 	Openai           *OpenAiModel
 	Openrouter       *OpenRouterModel
 	PerplexityAi     *PerplexityAiModel
+	Phonic           *PhonicModel
+	RimeAi           *RimeAiModel
 	TogetherAi       *TogetherAiModel
 	Xai              *XaiModel
+	Vapi             *VapiModel
 }
 
 func (a *AssistantModel) GetProvider() string {
@@ -2750,6 +3042,20 @@ func (a *AssistantModel) GetPerplexityAi() *PerplexityAiModel {
 	return a.PerplexityAi
 }
 
+func (a *AssistantModel) GetPhonic() *PhonicModel {
+	if a == nil {
+		return nil
+	}
+	return a.Phonic
+}
+
+func (a *AssistantModel) GetRimeAi() *RimeAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.RimeAi
+}
+
 func (a *AssistantModel) GetTogetherAi() *TogetherAiModel {
 	if a == nil {
 		return nil
@@ -2762,6 +3068,13 @@ func (a *AssistantModel) GetXai() *XaiModel {
 		return nil
 	}
 	return a.Xai
+}
+
+func (a *AssistantModel) GetVapi() *VapiModel {
+	if a == nil {
+		return nil
+	}
+	return a.Vapi
 }
 
 func (a *AssistantModel) UnmarshalJSON(data []byte) error {
@@ -2860,6 +3173,18 @@ func (a *AssistantModel) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.PerplexityAi = value
+	case "phonic":
+		value := new(PhonicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Phonic = value
+	case "rime-ai":
+		value := new(RimeAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.RimeAi = value
 	case "together-ai":
 		value := new(TogetherAiModel)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -2872,6 +3197,12 @@ func (a *AssistantModel) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Xai = value
+	case "vapi":
+		value := new(VapiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vapi = value
 	}
 	return nil
 }
@@ -2922,11 +3253,20 @@ func (a AssistantModel) MarshalJSON() ([]byte, error) {
 	if a.PerplexityAi != nil {
 		return internal.MarshalJSONWithExtraProperty(a.PerplexityAi, "provider", "perplexity-ai")
 	}
+	if a.Phonic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Phonic, "provider", "phonic")
+	}
+	if a.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.RimeAi, "provider", "rime-ai")
+	}
 	if a.TogetherAi != nil {
 		return internal.MarshalJSONWithExtraProperty(a.TogetherAi, "provider", "together-ai")
 	}
 	if a.Xai != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
 }
@@ -2946,8 +3286,11 @@ type AssistantModelVisitor interface {
 	VisitOpenai(*OpenAiModel) error
 	VisitOpenrouter(*OpenRouterModel) error
 	VisitPerplexityAi(*PerplexityAiModel) error
+	VisitPhonic(*PhonicModel) error
+	VisitRimeAi(*RimeAiModel) error
 	VisitTogetherAi(*TogetherAiModel) error
 	VisitXai(*XaiModel) error
+	VisitVapi(*VapiModel) error
 }
 
 func (a *AssistantModel) Accept(visitor AssistantModelVisitor) error {
@@ -2993,11 +3336,20 @@ func (a *AssistantModel) Accept(visitor AssistantModelVisitor) error {
 	if a.PerplexityAi != nil {
 		return visitor.VisitPerplexityAi(a.PerplexityAi)
 	}
+	if a.Phonic != nil {
+		return visitor.VisitPhonic(a.Phonic)
+	}
+	if a.RimeAi != nil {
+		return visitor.VisitRimeAi(a.RimeAi)
+	}
 	if a.TogetherAi != nil {
 		return visitor.VisitTogetherAi(a.TogetherAi)
 	}
 	if a.Xai != nil {
 		return visitor.VisitXai(a.Xai)
+	}
+	if a.Vapi != nil {
+		return visitor.VisitVapi(a.Vapi)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", a)
 }
@@ -3049,11 +3401,20 @@ func (a *AssistantModel) validate() error {
 	if a.PerplexityAi != nil {
 		fields = append(fields, "perplexity-ai")
 	}
+	if a.Phonic != nil {
+		fields = append(fields, "phonic")
+	}
+	if a.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
 	if a.TogetherAi != nil {
 		fields = append(fields, "together-ai")
 	}
 	if a.Xai != nil {
 		fields = append(fields, "xai")
+	}
+	if a.Vapi != nil {
+		fields = append(fields, "vapi")
 	}
 	if len(fields) == 0 {
 		if a.Provider != "" {
@@ -3078,6 +3439,4362 @@ func (a *AssistantModel) validate() error {
 	return nil
 }
 
+var (
+	assistantSaveResponseFieldTranscriber                      = big.NewInt(1 << 0)
+	assistantSaveResponseFieldModel                            = big.NewInt(1 << 1)
+	assistantSaveResponseFieldVoice                            = big.NewInt(1 << 2)
+	assistantSaveResponseFieldFirstMessage                     = big.NewInt(1 << 3)
+	assistantSaveResponseFieldFirstMessageInterruptionsEnabled = big.NewInt(1 << 4)
+	assistantSaveResponseFieldFirstMessageMode                 = big.NewInt(1 << 5)
+	assistantSaveResponseFieldVoicemailDetection               = big.NewInt(1 << 6)
+	assistantSaveResponseFieldClientMessages                   = big.NewInt(1 << 7)
+	assistantSaveResponseFieldServerMessages                   = big.NewInt(1 << 8)
+	assistantSaveResponseFieldMaxDurationSeconds               = big.NewInt(1 << 9)
+	assistantSaveResponseFieldBackgroundSound                  = big.NewInt(1 << 10)
+	assistantSaveResponseFieldModelOutputInMessagesEnabled     = big.NewInt(1 << 11)
+	assistantSaveResponseFieldTransportConfigurations          = big.NewInt(1 << 12)
+	assistantSaveResponseFieldObservabilityPlan                = big.NewInt(1 << 13)
+	assistantSaveResponseFieldCredentials                      = big.NewInt(1 << 14)
+	assistantSaveResponseFieldHooks                            = big.NewInt(1 << 15)
+	assistantSaveResponseFieldLatestVersion                    = big.NewInt(1 << 16)
+	assistantSaveResponseFieldModelDeprecations                = big.NewInt(1 << 17)
+	assistantSaveResponseFieldFallbackWarnings                 = big.NewInt(1 << 18)
+	assistantSaveResponseFieldName                             = big.NewInt(1 << 19)
+	assistantSaveResponseFieldVoicemailMessage                 = big.NewInt(1 << 20)
+	assistantSaveResponseFieldEndCallMessage                   = big.NewInt(1 << 21)
+	assistantSaveResponseFieldEndCallPhrases                   = big.NewInt(1 << 22)
+	assistantSaveResponseFieldCompliancePlan                   = big.NewInt(1 << 23)
+	assistantSaveResponseFieldMetadata                         = big.NewInt(1 << 24)
+	assistantSaveResponseFieldBackgroundSpeechDenoisingPlan    = big.NewInt(1 << 25)
+	assistantSaveResponseFieldAnalysisPlan                     = big.NewInt(1 << 26)
+	assistantSaveResponseFieldArtifactPlan                     = big.NewInt(1 << 27)
+	assistantSaveResponseFieldStartSpeakingPlan                = big.NewInt(1 << 28)
+	assistantSaveResponseFieldStopSpeakingPlan                 = big.NewInt(1 << 29)
+	assistantSaveResponseFieldMonitorPlan                      = big.NewInt(1 << 30)
+	assistantSaveResponseFieldCredentialIds                    = big.NewInt(1 << 31)
+	assistantSaveResponseFieldServer                           = big.NewInt(1 << 32)
+	assistantSaveResponseFieldKeypadInputPlan                  = big.NewInt(1 << 33)
+	assistantSaveResponseFieldId                               = big.NewInt(1 << 34)
+	assistantSaveResponseFieldOrgId                            = big.NewInt(1 << 35)
+	assistantSaveResponseFieldCreatedAt                        = big.NewInt(1 << 36)
+	assistantSaveResponseFieldUpdatedAt                        = big.NewInt(1 << 37)
+)
+
+type AssistantSaveResponse struct {
+	// These are the options for the assistant's transcriber.
+	Transcriber *AssistantSaveResponseTranscriber `json:"transcriber,omitempty" url:"transcriber,omitempty"`
+	// These are the options for the assistant's LLM.
+	Model *AssistantSaveResponseModel `json:"model,omitempty" url:"model,omitempty"`
+	// These are the options for the assistant's voice.
+	Voice *AssistantSaveResponseVoice `json:"voice,omitempty" url:"voice,omitempty"`
+	// This is the first message that the assistant will say. This can also be a URL to a containerized audio file (mp3, wav, etc.).
+	//
+	// If unspecified, assistant will wait for user to speak and use the model to respond once they speak.
+	FirstMessage                     *string `json:"firstMessage,omitempty" url:"firstMessage,omitempty"`
+	FirstMessageInterruptionsEnabled *bool   `json:"firstMessageInterruptionsEnabled,omitempty" url:"firstMessageInterruptionsEnabled,omitempty"`
+	// This is the mode for the first message. Default is 'assistant-speaks-first'.
+	//
+	// Use:
+	// - 'assistant-speaks-first' to have the assistant speak first.
+	// - 'assistant-waits-for-user' to have the assistant wait for the user to speak first.
+	// - 'assistant-speaks-first-with-model-generated-message' to have the assistant speak first with a message generated by the model based on the conversation state. (`assistant.model.messages` at call start, `call.messages` at squad transfer points).
+	//
+	// @default 'assistant-speaks-first'
+	FirstMessageMode *AssistantSaveResponseFirstMessageMode `json:"firstMessageMode,omitempty" url:"firstMessageMode,omitempty"`
+	// These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool].
+	// By default, voicemail detection is disabled.
+	VoicemailDetection *AssistantSaveResponseVoicemailDetection `json:"voicemailDetection,omitempty" url:"voicemailDetection,omitempty"`
+	// These are the messages that will be sent to your Client SDKs. Default is conversation-update,function-call,hang,model-output,speech-update,status-update,transfer-update,transcript,tool-calls,user-interrupted,voice-input,workflow.node.started,assistant.started. You can check the shape of the messages in ClientMessage schema.
+	ClientMessages []AssistantSaveResponseClientMessagesItem `json:"clientMessages,omitempty" url:"clientMessages,omitempty"`
+	// These are the messages that will be sent to your Server URL. Default is conversation-update,end-of-call-report,function-call,hang,speech-update,status-update,tool-calls,transfer-destination-request,handoff-destination-request,user-interrupted,assistant.started. You can check the shape of the messages in ServerMessage schema.
+	ServerMessages []AssistantSaveResponseServerMessagesItem `json:"serverMessages,omitempty" url:"serverMessages,omitempty"`
+	// This is the maximum number of seconds that the call will last. When the call reaches this duration, it will be ended.
+	//
+	// @default 600 (10 minutes)
+	MaxDurationSeconds *float64 `json:"maxDurationSeconds,omitempty" url:"maxDurationSeconds,omitempty"`
+	// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+	// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
+	// You can also provide a custom sound by providing a URL to an audio file.
+	BackgroundSound *AssistantSaveResponseBackgroundSound `json:"backgroundSound,omitempty" url:"backgroundSound,omitempty"`
+	// This determines whether the model's output is used in conversation history rather than the transcription of assistant's speech.
+	//
+	// @default false
+	ModelOutputInMessagesEnabled *bool `json:"modelOutputInMessagesEnabled,omitempty" url:"modelOutputInMessagesEnabled,omitempty"`
+	// These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used.
+	TransportConfigurations []*TransportConfigurationTwilio `json:"transportConfigurations,omitempty" url:"transportConfigurations,omitempty"`
+	// This is the plan for observability of assistant's calls.
+	//
+	// Currently, only Langfuse is supported.
+	ObservabilityPlan *LangfuseObservabilityPlan `json:"observabilityPlan,omitempty" url:"observabilityPlan,omitempty"`
+	// These are dynamic credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can supplement an additional credentials using this. Dynamic credentials override existing credentials.
+	Credentials []*AssistantSaveResponseCredentialsItem `json:"credentials,omitempty" url:"credentials,omitempty"`
+	// This is a set of actions that will be performed on certain events.
+	Hooks []*AssistantSaveResponseHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
+	// This is the latest version label (e.g. `v3`) of the assistant in the
+	// version history. `null` while the org is not yet
+	// onboarded to versioning, or for assistants that have not yet been
+	// published under it.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example `model` or `model.fallbackModels[1]`), provider, stored model, and deprecation and retirement dates as `YYYY-MM-DD` in UTC. `replacementStatus` is `available` with a `replacementModel` when a replacement can be recommended, or `manual-action-required` with no replacement model when eligibility is unknown or no eligible replacement exists. `manual-action-required` can be transient when compliance context is unavailable; re-fetch before acting. HIPAA-required configurations, sparse drafts, and squads with unresolved assistant references currently require manual action. HIPAA requirements include the organization and assistant settings, including HIPAA with data retention. Recommendations reflect the response-time decision; they do not confirm a swap or authorize future execution. Examples: an available recommendation includes `{"replacementStatus":"available","replacementModel":"gpt-5"}`; a blocked recommendation includes `{"replacementStatus":"manual-action-required"}`. Ignored if sent back in a create or update request.
+	ModelDeprecations []*ModelDeprecationNotice `json:"modelDeprecations,omitempty" url:"modelDeprecations,omitempty"`
+	// Read-only. Fallback voices and transcribers that saved but may not work when the primary fails: an empty fallback list, a fallback on the same provider as the primary, a fallback that does not support the primary's language, or a fallback voice that failed its provider check. Present only on create, update and replace responses, and only when there is a warning. Ignored if sent back in a create or update request.
+	FallbackWarnings []*AssistantFallbackWarning `json:"fallbackWarnings,omitempty" url:"fallbackWarnings,omitempty"`
+	// This is the name of the assistant.
+	//
+	// This is required when you want to transfer between assistants in a call.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// This is the message that the assistant will say if the call is forwarded to voicemail.
+	//
+	// If unspecified, it will hang up.
+	VoicemailMessage *string `json:"voicemailMessage,omitempty" url:"voicemailMessage,omitempty"`
+	// This is the message that the assistant will say if it ends the call.
+	//
+	// If unspecified, it will hang up without saying anything.
+	EndCallMessage *string `json:"endCallMessage,omitempty" url:"endCallMessage,omitempty"`
+	// This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.
+	EndCallPhrases []string        `json:"endCallPhrases,omitempty" url:"endCallPhrases,omitempty"`
+	CompliancePlan *CompliancePlan `json:"compliancePlan,omitempty" url:"compliancePlan,omitempty"`
+	// This is for metadata you want to store on the assistant.
+	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// This enables filtering of noise and background speech while the user is talking.
+	//
+	// Features:
+	// - Smart denoising using Krisp
+	// - Fourier denoising
+	//
+	// Smart denoising can be combined with or used independently of Fourier denoising.
+	//
+	// Order of precedence:
+	// - Smart denoising
+	// - Fourier denoising
+	BackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan `json:"backgroundSpeechDenoisingPlan,omitempty" url:"backgroundSpeechDenoisingPlan,omitempty"`
+	// This is the plan for analysis of assistant's calls. Stored in `call.analysis`.
+	AnalysisPlan *AnalysisPlan `json:"analysisPlan,omitempty" url:"analysisPlan,omitempty"`
+	// This is the plan for artifacts generated during assistant's calls. Stored in `call.artifact`.
+	ArtifactPlan *ArtifactPlan `json:"artifactPlan,omitempty" url:"artifactPlan,omitempty"`
+	// This is the plan for when the assistant should start talking.
+	//
+	// You should configure this if you're running into these issues:
+	// - The assistant is too slow to start talking after the customer is done speaking.
+	// - The assistant is too fast to start talking after the customer is done speaking.
+	// - The assistant is so fast that it's actually interrupting the customer.
+	StartSpeakingPlan *StartSpeakingPlan `json:"startSpeakingPlan,omitempty" url:"startSpeakingPlan,omitempty"`
+	// This is the plan for when assistant should stop talking on customer interruption.
+	//
+	// You should configure this if you're running into these issues:
+	// - The assistant is too slow to recognize customer's interruption.
+	// - The assistant is too fast to recognize customer's interruption.
+	// - The assistant is getting interrupted by phrases that are just acknowledgments.
+	// - The assistant is getting interrupted by background noises.
+	// - The assistant is not properly stopping -- it starts talking right after getting interrupted.
+	StopSpeakingPlan *StopSpeakingPlan `json:"stopSpeakingPlan,omitempty" url:"stopSpeakingPlan,omitempty"`
+	// This is the plan for real-time monitoring of the assistant's calls.
+	//
+	// Usage:
+	// - To enable live listening of the assistant's calls, set `monitorPlan.listenEnabled` to `true`.
+	// - To enable live control of the assistant's calls, set `monitorPlan.controlEnabled` to `true`.
+	// - To attach monitors to the assistant, set `monitorPlan.monitorIds` to the set of monitor ids.
+	MonitorPlan *MonitorPlan `json:"monitorPlan,omitempty" url:"monitorPlan,omitempty"`
+	// These are the credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can provide a subset using this.
+	CredentialIds []string `json:"credentialIds,omitempty" url:"credentialIds,omitempty"`
+	// This is where Vapi will send webhooks. You can find all webhooks available along with their shape in ServerMessage schema.
+	//
+	// The order of precedence is:
+	//
+	// 1. assistant.server.url
+	// 2. phoneNumber.serverUrl
+	// 3. org.serverUrl
+	Server          *Server          `json:"server,omitempty" url:"server,omitempty"`
+	KeypadInputPlan *KeypadInputPlan `json:"keypadInputPlan,omitempty" url:"keypadInputPlan,omitempty"`
+	// This is the unique identifier for the assistant.
+	Id string `json:"id" url:"id"`
+	// This is the unique identifier for the org that this assistant belongs to.
+	OrgId string `json:"orgId" url:"orgId"`
+	// This is the ISO 8601 date-time string of when the assistant was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// This is the ISO 8601 date-time string of when the assistant was last updated.
+	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AssistantSaveResponse) GetTranscriber() *AssistantSaveResponseTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Transcriber
+}
+
+func (a *AssistantSaveResponse) GetModel() *AssistantSaveResponseModel {
+	if a == nil {
+		return nil
+	}
+	return a.Model
+}
+
+func (a *AssistantSaveResponse) GetVoice() *AssistantSaveResponseVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Voice
+}
+
+func (a *AssistantSaveResponse) GetFirstMessage() *string {
+	if a == nil {
+		return nil
+	}
+	return a.FirstMessage
+}
+
+func (a *AssistantSaveResponse) GetFirstMessageInterruptionsEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.FirstMessageInterruptionsEnabled
+}
+
+func (a *AssistantSaveResponse) GetFirstMessageMode() *AssistantSaveResponseFirstMessageMode {
+	if a == nil {
+		return nil
+	}
+	return a.FirstMessageMode
+}
+
+func (a *AssistantSaveResponse) GetVoicemailDetection() *AssistantSaveResponseVoicemailDetection {
+	if a == nil {
+		return nil
+	}
+	return a.VoicemailDetection
+}
+
+func (a *AssistantSaveResponse) GetClientMessages() []AssistantSaveResponseClientMessagesItem {
+	if a == nil {
+		return nil
+	}
+	return a.ClientMessages
+}
+
+func (a *AssistantSaveResponse) GetServerMessages() []AssistantSaveResponseServerMessagesItem {
+	if a == nil {
+		return nil
+	}
+	return a.ServerMessages
+}
+
+func (a *AssistantSaveResponse) GetMaxDurationSeconds() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.MaxDurationSeconds
+}
+
+func (a *AssistantSaveResponse) GetBackgroundSound() *AssistantSaveResponseBackgroundSound {
+	if a == nil {
+		return nil
+	}
+	return a.BackgroundSound
+}
+
+func (a *AssistantSaveResponse) GetModelOutputInMessagesEnabled() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.ModelOutputInMessagesEnabled
+}
+
+func (a *AssistantSaveResponse) GetTransportConfigurations() []*TransportConfigurationTwilio {
+	if a == nil {
+		return nil
+	}
+	return a.TransportConfigurations
+}
+
+func (a *AssistantSaveResponse) GetObservabilityPlan() *LangfuseObservabilityPlan {
+	if a == nil {
+		return nil
+	}
+	return a.ObservabilityPlan
+}
+
+func (a *AssistantSaveResponse) GetCredentials() []*AssistantSaveResponseCredentialsItem {
+	if a == nil {
+		return nil
+	}
+	return a.Credentials
+}
+
+func (a *AssistantSaveResponse) GetHooks() []*AssistantSaveResponseHooksItem {
+	if a == nil {
+		return nil
+	}
+	return a.Hooks
+}
+
+func (a *AssistantSaveResponse) GetLatestVersion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LatestVersion
+}
+
+func (a *AssistantSaveResponse) GetModelDeprecations() []*ModelDeprecationNotice {
+	if a == nil {
+		return nil
+	}
+	return a.ModelDeprecations
+}
+
+func (a *AssistantSaveResponse) GetFallbackWarnings() []*AssistantFallbackWarning {
+	if a == nil {
+		return nil
+	}
+	return a.FallbackWarnings
+}
+
+func (a *AssistantSaveResponse) GetName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Name
+}
+
+func (a *AssistantSaveResponse) GetVoicemailMessage() *string {
+	if a == nil {
+		return nil
+	}
+	return a.VoicemailMessage
+}
+
+func (a *AssistantSaveResponse) GetEndCallMessage() *string {
+	if a == nil {
+		return nil
+	}
+	return a.EndCallMessage
+}
+
+func (a *AssistantSaveResponse) GetEndCallPhrases() []string {
+	if a == nil {
+		return nil
+	}
+	return a.EndCallPhrases
+}
+
+func (a *AssistantSaveResponse) GetCompliancePlan() *CompliancePlan {
+	if a == nil {
+		return nil
+	}
+	return a.CompliancePlan
+}
+
+func (a *AssistantSaveResponse) GetMetadata() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
+}
+
+func (a *AssistantSaveResponse) GetBackgroundSpeechDenoisingPlan() *BackgroundSpeechDenoisingPlan {
+	if a == nil {
+		return nil
+	}
+	return a.BackgroundSpeechDenoisingPlan
+}
+
+func (a *AssistantSaveResponse) GetAnalysisPlan() *AnalysisPlan {
+	if a == nil {
+		return nil
+	}
+	return a.AnalysisPlan
+}
+
+func (a *AssistantSaveResponse) GetArtifactPlan() *ArtifactPlan {
+	if a == nil {
+		return nil
+	}
+	return a.ArtifactPlan
+}
+
+func (a *AssistantSaveResponse) GetStartSpeakingPlan() *StartSpeakingPlan {
+	if a == nil {
+		return nil
+	}
+	return a.StartSpeakingPlan
+}
+
+func (a *AssistantSaveResponse) GetStopSpeakingPlan() *StopSpeakingPlan {
+	if a == nil {
+		return nil
+	}
+	return a.StopSpeakingPlan
+}
+
+func (a *AssistantSaveResponse) GetMonitorPlan() *MonitorPlan {
+	if a == nil {
+		return nil
+	}
+	return a.MonitorPlan
+}
+
+func (a *AssistantSaveResponse) GetCredentialIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.CredentialIds
+}
+
+func (a *AssistantSaveResponse) GetServer() *Server {
+	if a == nil {
+		return nil
+	}
+	return a.Server
+}
+
+func (a *AssistantSaveResponse) GetKeypadInputPlan() *KeypadInputPlan {
+	if a == nil {
+		return nil
+	}
+	return a.KeypadInputPlan
+}
+
+func (a *AssistantSaveResponse) GetId() string {
+	if a == nil {
+		return ""
+	}
+	return a.Id
+}
+
+func (a *AssistantSaveResponse) GetOrgId() string {
+	if a == nil {
+		return ""
+	}
+	return a.OrgId
+}
+
+func (a *AssistantSaveResponse) GetCreatedAt() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.CreatedAt
+}
+
+func (a *AssistantSaveResponse) GetUpdatedAt() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.UpdatedAt
+}
+
+func (a *AssistantSaveResponse) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AssistantSaveResponse) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetTranscriber sets the Transcriber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetTranscriber(transcriber *AssistantSaveResponseTranscriber) {
+	a.Transcriber = transcriber
+	a.require(assistantSaveResponseFieldTranscriber)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetModel(model *AssistantSaveResponseModel) {
+	a.Model = model
+	a.require(assistantSaveResponseFieldModel)
+}
+
+// SetVoice sets the Voice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetVoice(voice *AssistantSaveResponseVoice) {
+	a.Voice = voice
+	a.require(assistantSaveResponseFieldVoice)
+}
+
+// SetFirstMessage sets the FirstMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetFirstMessage(firstMessage *string) {
+	a.FirstMessage = firstMessage
+	a.require(assistantSaveResponseFieldFirstMessage)
+}
+
+// SetFirstMessageInterruptionsEnabled sets the FirstMessageInterruptionsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetFirstMessageInterruptionsEnabled(firstMessageInterruptionsEnabled *bool) {
+	a.FirstMessageInterruptionsEnabled = firstMessageInterruptionsEnabled
+	a.require(assistantSaveResponseFieldFirstMessageInterruptionsEnabled)
+}
+
+// SetFirstMessageMode sets the FirstMessageMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetFirstMessageMode(firstMessageMode *AssistantSaveResponseFirstMessageMode) {
+	a.FirstMessageMode = firstMessageMode
+	a.require(assistantSaveResponseFieldFirstMessageMode)
+}
+
+// SetVoicemailDetection sets the VoicemailDetection field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetVoicemailDetection(voicemailDetection *AssistantSaveResponseVoicemailDetection) {
+	a.VoicemailDetection = voicemailDetection
+	a.require(assistantSaveResponseFieldVoicemailDetection)
+}
+
+// SetClientMessages sets the ClientMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetClientMessages(clientMessages []AssistantSaveResponseClientMessagesItem) {
+	a.ClientMessages = clientMessages
+	a.require(assistantSaveResponseFieldClientMessages)
+}
+
+// SetServerMessages sets the ServerMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetServerMessages(serverMessages []AssistantSaveResponseServerMessagesItem) {
+	a.ServerMessages = serverMessages
+	a.require(assistantSaveResponseFieldServerMessages)
+}
+
+// SetMaxDurationSeconds sets the MaxDurationSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetMaxDurationSeconds(maxDurationSeconds *float64) {
+	a.MaxDurationSeconds = maxDurationSeconds
+	a.require(assistantSaveResponseFieldMaxDurationSeconds)
+}
+
+// SetBackgroundSound sets the BackgroundSound field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetBackgroundSound(backgroundSound *AssistantSaveResponseBackgroundSound) {
+	a.BackgroundSound = backgroundSound
+	a.require(assistantSaveResponseFieldBackgroundSound)
+}
+
+// SetModelOutputInMessagesEnabled sets the ModelOutputInMessagesEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetModelOutputInMessagesEnabled(modelOutputInMessagesEnabled *bool) {
+	a.ModelOutputInMessagesEnabled = modelOutputInMessagesEnabled
+	a.require(assistantSaveResponseFieldModelOutputInMessagesEnabled)
+}
+
+// SetTransportConfigurations sets the TransportConfigurations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetTransportConfigurations(transportConfigurations []*TransportConfigurationTwilio) {
+	a.TransportConfigurations = transportConfigurations
+	a.require(assistantSaveResponseFieldTransportConfigurations)
+}
+
+// SetObservabilityPlan sets the ObservabilityPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetObservabilityPlan(observabilityPlan *LangfuseObservabilityPlan) {
+	a.ObservabilityPlan = observabilityPlan
+	a.require(assistantSaveResponseFieldObservabilityPlan)
+}
+
+// SetCredentials sets the Credentials field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetCredentials(credentials []*AssistantSaveResponseCredentialsItem) {
+	a.Credentials = credentials
+	a.require(assistantSaveResponseFieldCredentials)
+}
+
+// SetHooks sets the Hooks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetHooks(hooks []*AssistantSaveResponseHooksItem) {
+	a.Hooks = hooks
+	a.require(assistantSaveResponseFieldHooks)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetLatestVersion(latestVersion *string) {
+	a.LatestVersion = latestVersion
+	a.require(assistantSaveResponseFieldLatestVersion)
+}
+
+// SetModelDeprecations sets the ModelDeprecations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetModelDeprecations(modelDeprecations []*ModelDeprecationNotice) {
+	a.ModelDeprecations = modelDeprecations
+	a.require(assistantSaveResponseFieldModelDeprecations)
+}
+
+// SetFallbackWarnings sets the FallbackWarnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetFallbackWarnings(fallbackWarnings []*AssistantFallbackWarning) {
+	a.FallbackWarnings = fallbackWarnings
+	a.require(assistantSaveResponseFieldFallbackWarnings)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetName(name *string) {
+	a.Name = name
+	a.require(assistantSaveResponseFieldName)
+}
+
+// SetVoicemailMessage sets the VoicemailMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetVoicemailMessage(voicemailMessage *string) {
+	a.VoicemailMessage = voicemailMessage
+	a.require(assistantSaveResponseFieldVoicemailMessage)
+}
+
+// SetEndCallMessage sets the EndCallMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetEndCallMessage(endCallMessage *string) {
+	a.EndCallMessage = endCallMessage
+	a.require(assistantSaveResponseFieldEndCallMessage)
+}
+
+// SetEndCallPhrases sets the EndCallPhrases field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetEndCallPhrases(endCallPhrases []string) {
+	a.EndCallPhrases = endCallPhrases
+	a.require(assistantSaveResponseFieldEndCallPhrases)
+}
+
+// SetCompliancePlan sets the CompliancePlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetCompliancePlan(compliancePlan *CompliancePlan) {
+	a.CompliancePlan = compliancePlan
+	a.require(assistantSaveResponseFieldCompliancePlan)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetMetadata(metadata map[string]any) {
+	a.Metadata = metadata
+	a.require(assistantSaveResponseFieldMetadata)
+}
+
+// SetBackgroundSpeechDenoisingPlan sets the BackgroundSpeechDenoisingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetBackgroundSpeechDenoisingPlan(backgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan) {
+	a.BackgroundSpeechDenoisingPlan = backgroundSpeechDenoisingPlan
+	a.require(assistantSaveResponseFieldBackgroundSpeechDenoisingPlan)
+}
+
+// SetAnalysisPlan sets the AnalysisPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetAnalysisPlan(analysisPlan *AnalysisPlan) {
+	a.AnalysisPlan = analysisPlan
+	a.require(assistantSaveResponseFieldAnalysisPlan)
+}
+
+// SetArtifactPlan sets the ArtifactPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetArtifactPlan(artifactPlan *ArtifactPlan) {
+	a.ArtifactPlan = artifactPlan
+	a.require(assistantSaveResponseFieldArtifactPlan)
+}
+
+// SetStartSpeakingPlan sets the StartSpeakingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetStartSpeakingPlan(startSpeakingPlan *StartSpeakingPlan) {
+	a.StartSpeakingPlan = startSpeakingPlan
+	a.require(assistantSaveResponseFieldStartSpeakingPlan)
+}
+
+// SetStopSpeakingPlan sets the StopSpeakingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetStopSpeakingPlan(stopSpeakingPlan *StopSpeakingPlan) {
+	a.StopSpeakingPlan = stopSpeakingPlan
+	a.require(assistantSaveResponseFieldStopSpeakingPlan)
+}
+
+// SetMonitorPlan sets the MonitorPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetMonitorPlan(monitorPlan *MonitorPlan) {
+	a.MonitorPlan = monitorPlan
+	a.require(assistantSaveResponseFieldMonitorPlan)
+}
+
+// SetCredentialIds sets the CredentialIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetCredentialIds(credentialIds []string) {
+	a.CredentialIds = credentialIds
+	a.require(assistantSaveResponseFieldCredentialIds)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetServer(server *Server) {
+	a.Server = server
+	a.require(assistantSaveResponseFieldServer)
+}
+
+// SetKeypadInputPlan sets the KeypadInputPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetKeypadInputPlan(keypadInputPlan *KeypadInputPlan) {
+	a.KeypadInputPlan = keypadInputPlan
+	a.require(assistantSaveResponseFieldKeypadInputPlan)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetId(id string) {
+	a.Id = id
+	a.require(assistantSaveResponseFieldId)
+}
+
+// SetOrgId sets the OrgId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetOrgId(orgId string) {
+	a.OrgId = orgId
+	a.require(assistantSaveResponseFieldOrgId)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetCreatedAt(createdAt time.Time) {
+	a.CreatedAt = createdAt
+	a.require(assistantSaveResponseFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AssistantSaveResponse) SetUpdatedAt(updatedAt time.Time) {
+	a.UpdatedAt = updatedAt
+	a.require(assistantSaveResponseFieldUpdatedAt)
+}
+
+func (a *AssistantSaveResponse) UnmarshalJSON(data []byte) error {
+	type embed AssistantSaveResponse
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*a),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*a = AssistantSaveResponse(unmarshaler.embed)
+	a.CreatedAt = unmarshaler.CreatedAt.Time()
+	a.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AssistantSaveResponse) MarshalJSON() ([]byte, error) {
+	type embed AssistantSaveResponse
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:     embed(*a),
+		CreatedAt: internal.NewDateTime(a.CreatedAt),
+		UpdatedAt: internal.NewDateTime(a.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AssistantSaveResponse) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
+// You can also provide a custom sound by providing a URL to an audio file.
+type AssistantSaveResponseBackgroundSound struct {
+	AssistantSaveResponseBackgroundSoundZero AssistantSaveResponseBackgroundSoundZero
+	String                                   string
+
+	typ string
+}
+
+func (a *AssistantSaveResponseBackgroundSound) GetAssistantSaveResponseBackgroundSoundZero() AssistantSaveResponseBackgroundSoundZero {
+	if a == nil {
+		return ""
+	}
+	return a.AssistantSaveResponseBackgroundSoundZero
+}
+
+func (a *AssistantSaveResponseBackgroundSound) GetString() string {
+	if a == nil {
+		return ""
+	}
+	return a.String
+}
+
+func (a *AssistantSaveResponseBackgroundSound) UnmarshalJSON(data []byte) error {
+	var valueAssistantSaveResponseBackgroundSoundZero AssistantSaveResponseBackgroundSoundZero
+	if err := json.Unmarshal(data, &valueAssistantSaveResponseBackgroundSoundZero); err == nil {
+		a.typ = "AssistantSaveResponseBackgroundSoundZero"
+		a.AssistantSaveResponseBackgroundSoundZero = valueAssistantSaveResponseBackgroundSoundZero
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		a.typ = "String"
+		a.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
+}
+
+func (a AssistantSaveResponseBackgroundSound) MarshalJSON() ([]byte, error) {
+	if a.typ == "AssistantSaveResponseBackgroundSoundZero" || a.AssistantSaveResponseBackgroundSoundZero != "" {
+		return json.Marshal(a.AssistantSaveResponseBackgroundSoundZero)
+	}
+	if a.typ == "String" || a.String != "" {
+		return json.Marshal(a.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AssistantSaveResponseBackgroundSoundVisitor interface {
+	VisitAssistantSaveResponseBackgroundSoundZero(AssistantSaveResponseBackgroundSoundZero) error
+	VisitString(string) error
+}
+
+func (a *AssistantSaveResponseBackgroundSound) Accept(visitor AssistantSaveResponseBackgroundSoundVisitor) error {
+	if a.typ == "AssistantSaveResponseBackgroundSoundZero" || a.AssistantSaveResponseBackgroundSoundZero != "" {
+		return visitor.VisitAssistantSaveResponseBackgroundSoundZero(a.AssistantSaveResponseBackgroundSoundZero)
+	}
+	if a.typ == "String" || a.String != "" {
+		return visitor.VisitString(a.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AssistantSaveResponseBackgroundSoundZero string
+
+const (
+	AssistantSaveResponseBackgroundSoundZeroOff        AssistantSaveResponseBackgroundSoundZero = "off"
+	AssistantSaveResponseBackgroundSoundZeroOffice     AssistantSaveResponseBackgroundSoundZero = "office"
+	AssistantSaveResponseBackgroundSoundZeroWhiteNoise AssistantSaveResponseBackgroundSoundZero = "white-noise"
+	AssistantSaveResponseBackgroundSoundZeroCity       AssistantSaveResponseBackgroundSoundZero = "city"
+	AssistantSaveResponseBackgroundSoundZeroCrowd      AssistantSaveResponseBackgroundSoundZero = "crowd"
+	AssistantSaveResponseBackgroundSoundZeroFarm       AssistantSaveResponseBackgroundSoundZero = "farm"
+)
+
+func NewAssistantSaveResponseBackgroundSoundZeroFromString(s string) (AssistantSaveResponseBackgroundSoundZero, error) {
+	switch s {
+	case "off":
+		return AssistantSaveResponseBackgroundSoundZeroOff, nil
+	case "office":
+		return AssistantSaveResponseBackgroundSoundZeroOffice, nil
+	case "white-noise":
+		return AssistantSaveResponseBackgroundSoundZeroWhiteNoise, nil
+	case "city":
+		return AssistantSaveResponseBackgroundSoundZeroCity, nil
+	case "crowd":
+		return AssistantSaveResponseBackgroundSoundZeroCrowd, nil
+	case "farm":
+		return AssistantSaveResponseBackgroundSoundZeroFarm, nil
+	}
+	var t AssistantSaveResponseBackgroundSoundZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantSaveResponseBackgroundSoundZero) Ptr() *AssistantSaveResponseBackgroundSoundZero {
+	return &a
+}
+
+type AssistantSaveResponseClientMessagesItem string
+
+const (
+	AssistantSaveResponseClientMessagesItemConversationUpdate     AssistantSaveResponseClientMessagesItem = "conversation-update"
+	AssistantSaveResponseClientMessagesItemAssistantSpeechStarted AssistantSaveResponseClientMessagesItem = "assistant.speechStarted"
+	AssistantSaveResponseClientMessagesItemFunctionCall           AssistantSaveResponseClientMessagesItem = "function-call"
+	AssistantSaveResponseClientMessagesItemFunctionCallResult     AssistantSaveResponseClientMessagesItem = "function-call-result"
+	AssistantSaveResponseClientMessagesItemHang                   AssistantSaveResponseClientMessagesItem = "hang"
+	AssistantSaveResponseClientMessagesItemLanguageChanged        AssistantSaveResponseClientMessagesItem = "language-changed"
+	AssistantSaveResponseClientMessagesItemMetadata               AssistantSaveResponseClientMessagesItem = "metadata"
+	AssistantSaveResponseClientMessagesItemModelOutput            AssistantSaveResponseClientMessagesItem = "model-output"
+	AssistantSaveResponseClientMessagesItemSpeechUpdate           AssistantSaveResponseClientMessagesItem = "speech-update"
+	AssistantSaveResponseClientMessagesItemStatusUpdate           AssistantSaveResponseClientMessagesItem = "status-update"
+	AssistantSaveResponseClientMessagesItemTranscript             AssistantSaveResponseClientMessagesItem = "transcript"
+	AssistantSaveResponseClientMessagesItemToolCalls              AssistantSaveResponseClientMessagesItem = "tool-calls"
+	AssistantSaveResponseClientMessagesItemToolCallsResult        AssistantSaveResponseClientMessagesItem = "tool-calls-result"
+	AssistantSaveResponseClientMessagesItemToolCompleted          AssistantSaveResponseClientMessagesItem = "tool.completed"
+	AssistantSaveResponseClientMessagesItemTransferUpdate         AssistantSaveResponseClientMessagesItem = "transfer-update"
+	AssistantSaveResponseClientMessagesItemUserInterrupted        AssistantSaveResponseClientMessagesItem = "user-interrupted"
+	AssistantSaveResponseClientMessagesItemVoiceInput             AssistantSaveResponseClientMessagesItem = "voice-input"
+	AssistantSaveResponseClientMessagesItemWorkflowNodeStarted    AssistantSaveResponseClientMessagesItem = "workflow.node.started"
+	AssistantSaveResponseClientMessagesItemAssistantStarted       AssistantSaveResponseClientMessagesItem = "assistant.started"
+	AssistantSaveResponseClientMessagesItemGuardrailEvent         AssistantSaveResponseClientMessagesItem = "guardrail-event"
+)
+
+func NewAssistantSaveResponseClientMessagesItemFromString(s string) (AssistantSaveResponseClientMessagesItem, error) {
+	switch s {
+	case "conversation-update":
+		return AssistantSaveResponseClientMessagesItemConversationUpdate, nil
+	case "assistant.speechStarted":
+		return AssistantSaveResponseClientMessagesItemAssistantSpeechStarted, nil
+	case "function-call":
+		return AssistantSaveResponseClientMessagesItemFunctionCall, nil
+	case "function-call-result":
+		return AssistantSaveResponseClientMessagesItemFunctionCallResult, nil
+	case "hang":
+		return AssistantSaveResponseClientMessagesItemHang, nil
+	case "language-changed":
+		return AssistantSaveResponseClientMessagesItemLanguageChanged, nil
+	case "metadata":
+		return AssistantSaveResponseClientMessagesItemMetadata, nil
+	case "model-output":
+		return AssistantSaveResponseClientMessagesItemModelOutput, nil
+	case "speech-update":
+		return AssistantSaveResponseClientMessagesItemSpeechUpdate, nil
+	case "status-update":
+		return AssistantSaveResponseClientMessagesItemStatusUpdate, nil
+	case "transcript":
+		return AssistantSaveResponseClientMessagesItemTranscript, nil
+	case "tool-calls":
+		return AssistantSaveResponseClientMessagesItemToolCalls, nil
+	case "tool-calls-result":
+		return AssistantSaveResponseClientMessagesItemToolCallsResult, nil
+	case "tool.completed":
+		return AssistantSaveResponseClientMessagesItemToolCompleted, nil
+	case "transfer-update":
+		return AssistantSaveResponseClientMessagesItemTransferUpdate, nil
+	case "user-interrupted":
+		return AssistantSaveResponseClientMessagesItemUserInterrupted, nil
+	case "voice-input":
+		return AssistantSaveResponseClientMessagesItemVoiceInput, nil
+	case "workflow.node.started":
+		return AssistantSaveResponseClientMessagesItemWorkflowNodeStarted, nil
+	case "assistant.started":
+		return AssistantSaveResponseClientMessagesItemAssistantStarted, nil
+	case "guardrail-event":
+		return AssistantSaveResponseClientMessagesItemGuardrailEvent, nil
+	}
+	var t AssistantSaveResponseClientMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantSaveResponseClientMessagesItem) Ptr() *AssistantSaveResponseClientMessagesItem {
+	return &a
+}
+
+type AssistantSaveResponseCredentialsItem struct {
+	Provider                          string
+	Field11Labs                       *CreateElevenLabsCredentialDto
+	Anthropic                         *CreateAnthropicCredentialDto
+	AnthropicBedrock                  *CreateAnthropicBedrockCredentialDto
+	Anyscale                          *CreateAnyscaleCredentialDto
+	AssemblyAi                        *CreateAssemblyAiCredentialDto
+	AzureOpenai                       *CreateAzureOpenAiCredentialDto
+	Azure                             *CreateAzureCredentialDto
+	ByoSipTrunk                       *CreateByoSipTrunkCredentialDto
+	Cartesia                          *CreateCartesiaCredentialDto
+	Cerebras                          *CreateCerebrasCredentialDto
+	Cloudflare                        *CreateCloudflareCredentialDto
+	CustomLlm                         *CreateCustomLlmCredentialDto
+	Deepgram                          *CreateDeepgramCredentialDto
+	Deepinfra                         *CreateDeepInfraCredentialDto
+	DeepSeek                          *CreateDeepSeekCredentialDto
+	Gcp                               *CreateGcpCredentialDto
+	Gladia                            *CreateGladiaCredentialDto
+	Gohighlevel                       *CreateGoHighLevelCredentialDto
+	GoogleVertex                      *CreateGoogleVertexCredentialDto
+	Google                            *CreateGoogleCredentialDto
+	Groq                              *CreateGroqCredentialDto
+	InflectionAi                      *CreateInflectionAiCredentialDto
+	Langfuse                          *CreateLangfuseCredentialDto
+	Lmnt                              *CreateLmntCredentialDto
+	Make                              *CreateMakeCredentialDto
+	Openai                            *CreateOpenAiCredentialDto
+	Openrouter                        *CreateOpenRouterCredentialDto
+	PerplexityAi                      *CreatePerplexityAiCredentialDto
+	Playht                            *CreatePlayHtCredentialDto
+	RimeAi                            *CreateRimeAiCredentialDto
+	Runpod                            *CreateRunpodCredentialDto
+	S3                                *CreateS3CredentialDto
+	S3Compatible                      *CreateS3CompatibleCredentialDto
+	Supabase                          *CreateSupabaseCredentialDto
+	SmallestAi                        *CreateSmallestAiCredentialDto
+	Tavus                             *CreateTavusCredentialDto
+	TogetherAi                        *CreateTogetherAiCredentialDto
+	Twilio                            *CreateTwilioCredentialDto
+	Vonage                            *CreateVonageCredentialDto
+	Webhook                           *CreateWebhookCredentialDto
+	CustomCredential                  *CreateCustomCredentialDto
+	Xai                               *CreateXAiCredentialDto
+	Microsoft                         *CreateMicrosoftCredentialDto
+	Neuphonic                         *CreateNeuphonicCredentialDto
+	Hume                              *CreateHumeCredentialDto
+	Mistral                           *CreateMistralCredentialDto
+	Speechmatics                      *CreateSpeechmaticsCredentialDto
+	Soniox                            *CreateSonioxCredentialDto
+	Reson8                            *CreateReson8CredentialDto
+	GoogleCalendarOauth2Client        *CreateGoogleCalendarOAuth2ClientCredentialDto
+	GoogleCalendarOauth2Authorization *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
+	GoogleSheetsOauth2Authorization   *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
+	SlackOauth2Authorization          *CreateSlackOAuth2AuthorizationCredentialDto
+	GhlOauth2Authorization            *CreateGoHighLevelMcpCredentialDto
+	Inworld                           *CreateInworldCredentialDto
+	Minimax                           *CreateMinimaxCredentialDto
+	Wellsaid                          *CreateWellSaidCredentialDto
+	Email                             *CreateEmailCredentialDto
+	SlackWebhook                      *CreateSlackWebhookCredentialDto
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetProvider() string {
+	if a == nil {
+		return ""
+	}
+	return a.Provider
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetField11Labs() *CreateElevenLabsCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Field11Labs
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAnthropic() *CreateAnthropicCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Anthropic
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAnthropicBedrock() *CreateAnthropicBedrockCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.AnthropicBedrock
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAnyscale() *CreateAnyscaleCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Anyscale
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAssemblyAi() *CreateAssemblyAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.AssemblyAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAzureOpenai() *CreateAzureOpenAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.AzureOpenai
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetAzure() *CreateAzureCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Azure
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetByoSipTrunk() *CreateByoSipTrunkCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.ByoSipTrunk
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetCartesia() *CreateCartesiaCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Cartesia
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetCerebras() *CreateCerebrasCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Cerebras
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetCloudflare() *CreateCloudflareCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Cloudflare
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetCustomLlm() *CreateCustomLlmCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.CustomLlm
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetDeepgram() *CreateDeepgramCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Deepgram
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetDeepinfra() *CreateDeepInfraCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Deepinfra
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetDeepSeek() *CreateDeepSeekCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.DeepSeek
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGcp() *CreateGcpCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Gcp
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGladia() *CreateGladiaCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Gladia
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGohighlevel() *CreateGoHighLevelCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Gohighlevel
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGoogleVertex() *CreateGoogleVertexCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleVertex
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGoogle() *CreateGoogleCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Google
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGroq() *CreateGroqCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Groq
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetInflectionAi() *CreateInflectionAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.InflectionAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetLangfuse() *CreateLangfuseCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Langfuse
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetLmnt() *CreateLmntCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Lmnt
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetMake() *CreateMakeCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Make
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetOpenai() *CreateOpenAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Openai
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetOpenrouter() *CreateOpenRouterCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Openrouter
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetPerplexityAi() *CreatePerplexityAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.PerplexityAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetPlayht() *CreatePlayHtCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Playht
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetRimeAi() *CreateRimeAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.RimeAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetRunpod() *CreateRunpodCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Runpod
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetS3() *CreateS3CredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.S3
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetS3Compatible() *CreateS3CompatibleCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.S3Compatible
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSupabase() *CreateSupabaseCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Supabase
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSmallestAi() *CreateSmallestAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.SmallestAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetTavus() *CreateTavusCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Tavus
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetTogetherAi() *CreateTogetherAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.TogetherAi
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetTwilio() *CreateTwilioCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Twilio
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetVonage() *CreateVonageCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Vonage
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetWebhook() *CreateWebhookCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Webhook
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetCustomCredential() *CreateCustomCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.CustomCredential
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetXai() *CreateXAiCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetMicrosoft() *CreateMicrosoftCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Microsoft
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetNeuphonic() *CreateNeuphonicCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Neuphonic
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetHume() *CreateHumeCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Hume
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetMistral() *CreateMistralCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Mistral
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSpeechmatics() *CreateSpeechmaticsCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Speechmatics
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSoniox() *CreateSonioxCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Soniox
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetReson8() *CreateReson8CredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Reson8
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGoogleCalendarOauth2Client() *CreateGoogleCalendarOAuth2ClientCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleCalendarOauth2Client
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGoogleCalendarOauth2Authorization() *CreateGoogleCalendarOAuth2AuthorizationCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleCalendarOauth2Authorization
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGoogleSheetsOauth2Authorization() *CreateGoogleSheetsOAuth2AuthorizationCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleSheetsOauth2Authorization
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSlackOauth2Authorization() *CreateSlackOAuth2AuthorizationCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.SlackOauth2Authorization
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetGhlOauth2Authorization() *CreateGoHighLevelMcpCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.GhlOauth2Authorization
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetInworld() *CreateInworldCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Inworld
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetMinimax() *CreateMinimaxCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Minimax
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetWellsaid() *CreateWellSaidCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Wellsaid
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetEmail() *CreateEmailCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.Email
+}
+
+func (a *AssistantSaveResponseCredentialsItem) GetSlackWebhook() *CreateSlackWebhookCredentialDto {
+	if a == nil {
+		return nil
+	}
+	return a.SlackWebhook
+}
+
+func (a *AssistantSaveResponseCredentialsItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	a.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", a)
+	}
+	switch unmarshaler.Provider {
+	case "11labs":
+		value := new(CreateElevenLabsCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Field11Labs = value
+	case "anthropic":
+		value := new(CreateAnthropicCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Anthropic = value
+	case "anthropic-bedrock":
+		value := new(CreateAnthropicBedrockCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AnthropicBedrock = value
+	case "anyscale":
+		value := new(CreateAnyscaleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Anyscale = value
+	case "assembly-ai":
+		value := new(CreateAssemblyAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AssemblyAi = value
+	case "azure-openai":
+		value := new(CreateAzureOpenAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AzureOpenai = value
+	case "azure":
+		value := new(CreateAzureCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Azure = value
+	case "byo-sip-trunk":
+		value := new(CreateByoSipTrunkCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.ByoSipTrunk = value
+	case "cartesia":
+		value := new(CreateCartesiaCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cartesia = value
+	case "cerebras":
+		value := new(CreateCerebrasCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cerebras = value
+	case "cloudflare":
+		value := new(CreateCloudflareCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cloudflare = value
+	case "custom-llm":
+		value := new(CreateCustomLlmCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.CustomLlm = value
+	case "deepgram":
+		value := new(CreateDeepgramCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Deepgram = value
+	case "deepinfra":
+		value := new(CreateDeepInfraCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Deepinfra = value
+	case "deep-seek":
+		value := new(CreateDeepSeekCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.DeepSeek = value
+	case "gcp":
+		value := new(CreateGcpCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Gcp = value
+	case "gladia":
+		value := new(CreateGladiaCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Gladia = value
+	case "gohighlevel":
+		value := new(CreateGoHighLevelCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Gohighlevel = value
+	case "google-vertex":
+		value := new(CreateGoogleVertexCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GoogleVertex = value
+	case "google":
+		value := new(CreateGoogleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Google = value
+	case "groq":
+		value := new(CreateGroqCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Groq = value
+	case "inflection-ai":
+		value := new(CreateInflectionAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.InflectionAi = value
+	case "langfuse":
+		value := new(CreateLangfuseCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Langfuse = value
+	case "lmnt":
+		value := new(CreateLmntCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Lmnt = value
+	case "make":
+		value := new(CreateMakeCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Make = value
+	case "openai":
+		value := new(CreateOpenAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openai = value
+	case "openrouter":
+		value := new(CreateOpenRouterCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openrouter = value
+	case "perplexity-ai":
+		value := new(CreatePerplexityAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.PerplexityAi = value
+	case "playht":
+		value := new(CreatePlayHtCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Playht = value
+	case "rime-ai":
+		value := new(CreateRimeAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.RimeAi = value
+	case "runpod":
+		value := new(CreateRunpodCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Runpod = value
+	case "s3":
+		value := new(CreateS3CredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.S3 = value
+	case "s3-compatible":
+		value := new(CreateS3CompatibleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.S3Compatible = value
+	case "supabase":
+		value := new(CreateSupabaseCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Supabase = value
+	case "smallest-ai":
+		value := new(CreateSmallestAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.SmallestAi = value
+	case "tavus":
+		value := new(CreateTavusCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Tavus = value
+	case "together-ai":
+		value := new(CreateTogetherAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.TogetherAi = value
+	case "twilio":
+		value := new(CreateTwilioCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Twilio = value
+	case "vonage":
+		value := new(CreateVonageCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vonage = value
+	case "webhook":
+		value := new(CreateWebhookCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Webhook = value
+	case "custom-credential":
+		value := new(CreateCustomCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.CustomCredential = value
+	case "xai":
+		value := new(CreateXAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "microsoft":
+		value := new(CreateMicrosoftCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Microsoft = value
+	case "neuphonic":
+		value := new(CreateNeuphonicCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Neuphonic = value
+	case "hume":
+		value := new(CreateHumeCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Hume = value
+	case "mistral":
+		value := new(CreateMistralCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Mistral = value
+	case "speechmatics":
+		value := new(CreateSpeechmaticsCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Speechmatics = value
+	case "soniox":
+		value := new(CreateSonioxCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Soniox = value
+	case "reson8":
+		value := new(CreateReson8CredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Reson8 = value
+	case "google.calendar.oauth2-client":
+		value := new(CreateGoogleCalendarOAuth2ClientCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GoogleCalendarOauth2Client = value
+	case "google.calendar.oauth2-authorization":
+		value := new(CreateGoogleCalendarOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GoogleCalendarOauth2Authorization = value
+	case "google.sheets.oauth2-authorization":
+		value := new(CreateGoogleSheetsOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GoogleSheetsOauth2Authorization = value
+	case "slack.oauth2-authorization":
+		value := new(CreateSlackOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.SlackOauth2Authorization = value
+	case "ghl.oauth2-authorization":
+		value := new(CreateGoHighLevelMcpCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.GhlOauth2Authorization = value
+	case "inworld":
+		value := new(CreateInworldCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Inworld = value
+	case "minimax":
+		value := new(CreateMinimaxCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Minimax = value
+	case "wellsaid":
+		value := new(CreateWellSaidCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Wellsaid = value
+	case "email":
+		value := new(CreateEmailCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Email = value
+	case "slack-webhook":
+		value := new(CreateSlackWebhookCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.SlackWebhook = value
+	}
+	return nil
+}
+
+func (a AssistantSaveResponseCredentialsItem) MarshalJSON() ([]byte, error) {
+	if err := a.validate(); err != nil {
+		return nil, err
+	}
+	if a.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Field11Labs, "provider", "11labs")
+	}
+	if a.Anthropic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Anthropic, "provider", "anthropic")
+	}
+	if a.AnthropicBedrock != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AnthropicBedrock, "provider", "anthropic-bedrock")
+	}
+	if a.Anyscale != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Anyscale, "provider", "anyscale")
+	}
+	if a.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AssemblyAi, "provider", "assembly-ai")
+	}
+	if a.AzureOpenai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AzureOpenai, "provider", "azure-openai")
+	}
+	if a.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Azure, "provider", "azure")
+	}
+	if a.ByoSipTrunk != nil {
+		return internal.MarshalJSONWithExtraProperty(a.ByoSipTrunk, "provider", "byo-sip-trunk")
+	}
+	if a.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cartesia, "provider", "cartesia")
+	}
+	if a.Cerebras != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cerebras, "provider", "cerebras")
+	}
+	if a.Cloudflare != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cloudflare, "provider", "cloudflare")
+	}
+	if a.CustomLlm != nil {
+		return internal.MarshalJSONWithExtraProperty(a.CustomLlm, "provider", "custom-llm")
+	}
+	if a.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Deepgram, "provider", "deepgram")
+	}
+	if a.Deepinfra != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Deepinfra, "provider", "deepinfra")
+	}
+	if a.DeepSeek != nil {
+		return internal.MarshalJSONWithExtraProperty(a.DeepSeek, "provider", "deep-seek")
+	}
+	if a.Gcp != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Gcp, "provider", "gcp")
+	}
+	if a.Gladia != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Gladia, "provider", "gladia")
+	}
+	if a.Gohighlevel != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Gohighlevel, "provider", "gohighlevel")
+	}
+	if a.GoogleVertex != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GoogleVertex, "provider", "google-vertex")
+	}
+	if a.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Google, "provider", "google")
+	}
+	if a.Groq != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Groq, "provider", "groq")
+	}
+	if a.InflectionAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.InflectionAi, "provider", "inflection-ai")
+	}
+	if a.Langfuse != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Langfuse, "provider", "langfuse")
+	}
+	if a.Lmnt != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Lmnt, "provider", "lmnt")
+	}
+	if a.Make != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Make, "provider", "make")
+	}
+	if a.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openai, "provider", "openai")
+	}
+	if a.Openrouter != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openrouter, "provider", "openrouter")
+	}
+	if a.PerplexityAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.PerplexityAi, "provider", "perplexity-ai")
+	}
+	if a.Playht != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Playht, "provider", "playht")
+	}
+	if a.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.RimeAi, "provider", "rime-ai")
+	}
+	if a.Runpod != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Runpod, "provider", "runpod")
+	}
+	if a.S3 != nil {
+		return internal.MarshalJSONWithExtraProperty(a.S3, "provider", "s3")
+	}
+	if a.S3Compatible != nil {
+		return internal.MarshalJSONWithExtraProperty(a.S3Compatible, "provider", "s3-compatible")
+	}
+	if a.Supabase != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Supabase, "provider", "supabase")
+	}
+	if a.SmallestAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.SmallestAi, "provider", "smallest-ai")
+	}
+	if a.Tavus != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Tavus, "provider", "tavus")
+	}
+	if a.TogetherAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.TogetherAi, "provider", "together-ai")
+	}
+	if a.Twilio != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Twilio, "provider", "twilio")
+	}
+	if a.Vonage != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vonage, "provider", "vonage")
+	}
+	if a.Webhook != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Webhook, "provider", "webhook")
+	}
+	if a.CustomCredential != nil {
+		return internal.MarshalJSONWithExtraProperty(a.CustomCredential, "provider", "custom-credential")
+	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Microsoft, "provider", "microsoft")
+	}
+	if a.Neuphonic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Neuphonic, "provider", "neuphonic")
+	}
+	if a.Hume != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Hume, "provider", "hume")
+	}
+	if a.Mistral != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Mistral, "provider", "mistral")
+	}
+	if a.Speechmatics != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Speechmatics, "provider", "speechmatics")
+	}
+	if a.Soniox != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Soniox, "provider", "soniox")
+	}
+	if a.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Reson8, "provider", "reson8")
+	}
+	if a.GoogleCalendarOauth2Client != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GoogleCalendarOauth2Client, "provider", "google.calendar.oauth2-client")
+	}
+	if a.GoogleCalendarOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GoogleCalendarOauth2Authorization, "provider", "google.calendar.oauth2-authorization")
+	}
+	if a.GoogleSheetsOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GoogleSheetsOauth2Authorization, "provider", "google.sheets.oauth2-authorization")
+	}
+	if a.SlackOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(a.SlackOauth2Authorization, "provider", "slack.oauth2-authorization")
+	}
+	if a.GhlOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(a.GhlOauth2Authorization, "provider", "ghl.oauth2-authorization")
+	}
+	if a.Inworld != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Inworld, "provider", "inworld")
+	}
+	if a.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Minimax, "provider", "minimax")
+	}
+	if a.Wellsaid != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Wellsaid, "provider", "wellsaid")
+	}
+	if a.Email != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Email, "provider", "email")
+	}
+	if a.SlackWebhook != nil {
+		return internal.MarshalJSONWithExtraProperty(a.SlackWebhook, "provider", "slack-webhook")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+type AssistantSaveResponseCredentialsItemVisitor interface {
+	VisitField11Labs(*CreateElevenLabsCredentialDto) error
+	VisitAnthropic(*CreateAnthropicCredentialDto) error
+	VisitAnthropicBedrock(*CreateAnthropicBedrockCredentialDto) error
+	VisitAnyscale(*CreateAnyscaleCredentialDto) error
+	VisitAssemblyAi(*CreateAssemblyAiCredentialDto) error
+	VisitAzureOpenai(*CreateAzureOpenAiCredentialDto) error
+	VisitAzure(*CreateAzureCredentialDto) error
+	VisitByoSipTrunk(*CreateByoSipTrunkCredentialDto) error
+	VisitCartesia(*CreateCartesiaCredentialDto) error
+	VisitCerebras(*CreateCerebrasCredentialDto) error
+	VisitCloudflare(*CreateCloudflareCredentialDto) error
+	VisitCustomLlm(*CreateCustomLlmCredentialDto) error
+	VisitDeepgram(*CreateDeepgramCredentialDto) error
+	VisitDeepinfra(*CreateDeepInfraCredentialDto) error
+	VisitDeepSeek(*CreateDeepSeekCredentialDto) error
+	VisitGcp(*CreateGcpCredentialDto) error
+	VisitGladia(*CreateGladiaCredentialDto) error
+	VisitGohighlevel(*CreateGoHighLevelCredentialDto) error
+	VisitGoogleVertex(*CreateGoogleVertexCredentialDto) error
+	VisitGoogle(*CreateGoogleCredentialDto) error
+	VisitGroq(*CreateGroqCredentialDto) error
+	VisitInflectionAi(*CreateInflectionAiCredentialDto) error
+	VisitLangfuse(*CreateLangfuseCredentialDto) error
+	VisitLmnt(*CreateLmntCredentialDto) error
+	VisitMake(*CreateMakeCredentialDto) error
+	VisitOpenai(*CreateOpenAiCredentialDto) error
+	VisitOpenrouter(*CreateOpenRouterCredentialDto) error
+	VisitPerplexityAi(*CreatePerplexityAiCredentialDto) error
+	VisitPlayht(*CreatePlayHtCredentialDto) error
+	VisitRimeAi(*CreateRimeAiCredentialDto) error
+	VisitRunpod(*CreateRunpodCredentialDto) error
+	VisitS3(*CreateS3CredentialDto) error
+	VisitS3Compatible(*CreateS3CompatibleCredentialDto) error
+	VisitSupabase(*CreateSupabaseCredentialDto) error
+	VisitSmallestAi(*CreateSmallestAiCredentialDto) error
+	VisitTavus(*CreateTavusCredentialDto) error
+	VisitTogetherAi(*CreateTogetherAiCredentialDto) error
+	VisitTwilio(*CreateTwilioCredentialDto) error
+	VisitVonage(*CreateVonageCredentialDto) error
+	VisitWebhook(*CreateWebhookCredentialDto) error
+	VisitCustomCredential(*CreateCustomCredentialDto) error
+	VisitXai(*CreateXAiCredentialDto) error
+	VisitMicrosoft(*CreateMicrosoftCredentialDto) error
+	VisitNeuphonic(*CreateNeuphonicCredentialDto) error
+	VisitHume(*CreateHumeCredentialDto) error
+	VisitMistral(*CreateMistralCredentialDto) error
+	VisitSpeechmatics(*CreateSpeechmaticsCredentialDto) error
+	VisitSoniox(*CreateSonioxCredentialDto) error
+	VisitReson8(*CreateReson8CredentialDto) error
+	VisitGoogleCalendarOauth2Client(*CreateGoogleCalendarOAuth2ClientCredentialDto) error
+	VisitGoogleCalendarOauth2Authorization(*CreateGoogleCalendarOAuth2AuthorizationCredentialDto) error
+	VisitGoogleSheetsOauth2Authorization(*CreateGoogleSheetsOAuth2AuthorizationCredentialDto) error
+	VisitSlackOauth2Authorization(*CreateSlackOAuth2AuthorizationCredentialDto) error
+	VisitGhlOauth2Authorization(*CreateGoHighLevelMcpCredentialDto) error
+	VisitInworld(*CreateInworldCredentialDto) error
+	VisitMinimax(*CreateMinimaxCredentialDto) error
+	VisitWellsaid(*CreateWellSaidCredentialDto) error
+	VisitEmail(*CreateEmailCredentialDto) error
+	VisitSlackWebhook(*CreateSlackWebhookCredentialDto) error
+}
+
+func (a *AssistantSaveResponseCredentialsItem) Accept(visitor AssistantSaveResponseCredentialsItemVisitor) error {
+	if a.Field11Labs != nil {
+		return visitor.VisitField11Labs(a.Field11Labs)
+	}
+	if a.Anthropic != nil {
+		return visitor.VisitAnthropic(a.Anthropic)
+	}
+	if a.AnthropicBedrock != nil {
+		return visitor.VisitAnthropicBedrock(a.AnthropicBedrock)
+	}
+	if a.Anyscale != nil {
+		return visitor.VisitAnyscale(a.Anyscale)
+	}
+	if a.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(a.AssemblyAi)
+	}
+	if a.AzureOpenai != nil {
+		return visitor.VisitAzureOpenai(a.AzureOpenai)
+	}
+	if a.Azure != nil {
+		return visitor.VisitAzure(a.Azure)
+	}
+	if a.ByoSipTrunk != nil {
+		return visitor.VisitByoSipTrunk(a.ByoSipTrunk)
+	}
+	if a.Cartesia != nil {
+		return visitor.VisitCartesia(a.Cartesia)
+	}
+	if a.Cerebras != nil {
+		return visitor.VisitCerebras(a.Cerebras)
+	}
+	if a.Cloudflare != nil {
+		return visitor.VisitCloudflare(a.Cloudflare)
+	}
+	if a.CustomLlm != nil {
+		return visitor.VisitCustomLlm(a.CustomLlm)
+	}
+	if a.Deepgram != nil {
+		return visitor.VisitDeepgram(a.Deepgram)
+	}
+	if a.Deepinfra != nil {
+		return visitor.VisitDeepinfra(a.Deepinfra)
+	}
+	if a.DeepSeek != nil {
+		return visitor.VisitDeepSeek(a.DeepSeek)
+	}
+	if a.Gcp != nil {
+		return visitor.VisitGcp(a.Gcp)
+	}
+	if a.Gladia != nil {
+		return visitor.VisitGladia(a.Gladia)
+	}
+	if a.Gohighlevel != nil {
+		return visitor.VisitGohighlevel(a.Gohighlevel)
+	}
+	if a.GoogleVertex != nil {
+		return visitor.VisitGoogleVertex(a.GoogleVertex)
+	}
+	if a.Google != nil {
+		return visitor.VisitGoogle(a.Google)
+	}
+	if a.Groq != nil {
+		return visitor.VisitGroq(a.Groq)
+	}
+	if a.InflectionAi != nil {
+		return visitor.VisitInflectionAi(a.InflectionAi)
+	}
+	if a.Langfuse != nil {
+		return visitor.VisitLangfuse(a.Langfuse)
+	}
+	if a.Lmnt != nil {
+		return visitor.VisitLmnt(a.Lmnt)
+	}
+	if a.Make != nil {
+		return visitor.VisitMake(a.Make)
+	}
+	if a.Openai != nil {
+		return visitor.VisitOpenai(a.Openai)
+	}
+	if a.Openrouter != nil {
+		return visitor.VisitOpenrouter(a.Openrouter)
+	}
+	if a.PerplexityAi != nil {
+		return visitor.VisitPerplexityAi(a.PerplexityAi)
+	}
+	if a.Playht != nil {
+		return visitor.VisitPlayht(a.Playht)
+	}
+	if a.RimeAi != nil {
+		return visitor.VisitRimeAi(a.RimeAi)
+	}
+	if a.Runpod != nil {
+		return visitor.VisitRunpod(a.Runpod)
+	}
+	if a.S3 != nil {
+		return visitor.VisitS3(a.S3)
+	}
+	if a.S3Compatible != nil {
+		return visitor.VisitS3Compatible(a.S3Compatible)
+	}
+	if a.Supabase != nil {
+		return visitor.VisitSupabase(a.Supabase)
+	}
+	if a.SmallestAi != nil {
+		return visitor.VisitSmallestAi(a.SmallestAi)
+	}
+	if a.Tavus != nil {
+		return visitor.VisitTavus(a.Tavus)
+	}
+	if a.TogetherAi != nil {
+		return visitor.VisitTogetherAi(a.TogetherAi)
+	}
+	if a.Twilio != nil {
+		return visitor.VisitTwilio(a.Twilio)
+	}
+	if a.Vonage != nil {
+		return visitor.VisitVonage(a.Vonage)
+	}
+	if a.Webhook != nil {
+		return visitor.VisitWebhook(a.Webhook)
+	}
+	if a.CustomCredential != nil {
+		return visitor.VisitCustomCredential(a.CustomCredential)
+	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Microsoft != nil {
+		return visitor.VisitMicrosoft(a.Microsoft)
+	}
+	if a.Neuphonic != nil {
+		return visitor.VisitNeuphonic(a.Neuphonic)
+	}
+	if a.Hume != nil {
+		return visitor.VisitHume(a.Hume)
+	}
+	if a.Mistral != nil {
+		return visitor.VisitMistral(a.Mistral)
+	}
+	if a.Speechmatics != nil {
+		return visitor.VisitSpeechmatics(a.Speechmatics)
+	}
+	if a.Soniox != nil {
+		return visitor.VisitSoniox(a.Soniox)
+	}
+	if a.Reson8 != nil {
+		return visitor.VisitReson8(a.Reson8)
+	}
+	if a.GoogleCalendarOauth2Client != nil {
+		return visitor.VisitGoogleCalendarOauth2Client(a.GoogleCalendarOauth2Client)
+	}
+	if a.GoogleCalendarOauth2Authorization != nil {
+		return visitor.VisitGoogleCalendarOauth2Authorization(a.GoogleCalendarOauth2Authorization)
+	}
+	if a.GoogleSheetsOauth2Authorization != nil {
+		return visitor.VisitGoogleSheetsOauth2Authorization(a.GoogleSheetsOauth2Authorization)
+	}
+	if a.SlackOauth2Authorization != nil {
+		return visitor.VisitSlackOauth2Authorization(a.SlackOauth2Authorization)
+	}
+	if a.GhlOauth2Authorization != nil {
+		return visitor.VisitGhlOauth2Authorization(a.GhlOauth2Authorization)
+	}
+	if a.Inworld != nil {
+		return visitor.VisitInworld(a.Inworld)
+	}
+	if a.Minimax != nil {
+		return visitor.VisitMinimax(a.Minimax)
+	}
+	if a.Wellsaid != nil {
+		return visitor.VisitWellsaid(a.Wellsaid)
+	}
+	if a.Email != nil {
+		return visitor.VisitEmail(a.Email)
+	}
+	if a.SlackWebhook != nil {
+		return visitor.VisitSlackWebhook(a.SlackWebhook)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+func (a *AssistantSaveResponseCredentialsItem) validate() error {
+	if a == nil {
+		return fmt.Errorf("type %T is nil", a)
+	}
+	var fields []string
+	if a.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if a.Anthropic != nil {
+		fields = append(fields, "anthropic")
+	}
+	if a.AnthropicBedrock != nil {
+		fields = append(fields, "anthropic-bedrock")
+	}
+	if a.Anyscale != nil {
+		fields = append(fields, "anyscale")
+	}
+	if a.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if a.AzureOpenai != nil {
+		fields = append(fields, "azure-openai")
+	}
+	if a.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if a.ByoSipTrunk != nil {
+		fields = append(fields, "byo-sip-trunk")
+	}
+	if a.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if a.Cerebras != nil {
+		fields = append(fields, "cerebras")
+	}
+	if a.Cloudflare != nil {
+		fields = append(fields, "cloudflare")
+	}
+	if a.CustomLlm != nil {
+		fields = append(fields, "custom-llm")
+	}
+	if a.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if a.Deepinfra != nil {
+		fields = append(fields, "deepinfra")
+	}
+	if a.DeepSeek != nil {
+		fields = append(fields, "deep-seek")
+	}
+	if a.Gcp != nil {
+		fields = append(fields, "gcp")
+	}
+	if a.Gladia != nil {
+		fields = append(fields, "gladia")
+	}
+	if a.Gohighlevel != nil {
+		fields = append(fields, "gohighlevel")
+	}
+	if a.GoogleVertex != nil {
+		fields = append(fields, "google-vertex")
+	}
+	if a.Google != nil {
+		fields = append(fields, "google")
+	}
+	if a.Groq != nil {
+		fields = append(fields, "groq")
+	}
+	if a.InflectionAi != nil {
+		fields = append(fields, "inflection-ai")
+	}
+	if a.Langfuse != nil {
+		fields = append(fields, "langfuse")
+	}
+	if a.Lmnt != nil {
+		fields = append(fields, "lmnt")
+	}
+	if a.Make != nil {
+		fields = append(fields, "make")
+	}
+	if a.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if a.Openrouter != nil {
+		fields = append(fields, "openrouter")
+	}
+	if a.PerplexityAi != nil {
+		fields = append(fields, "perplexity-ai")
+	}
+	if a.Playht != nil {
+		fields = append(fields, "playht")
+	}
+	if a.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if a.Runpod != nil {
+		fields = append(fields, "runpod")
+	}
+	if a.S3 != nil {
+		fields = append(fields, "s3")
+	}
+	if a.S3Compatible != nil {
+		fields = append(fields, "s3-compatible")
+	}
+	if a.Supabase != nil {
+		fields = append(fields, "supabase")
+	}
+	if a.SmallestAi != nil {
+		fields = append(fields, "smallest-ai")
+	}
+	if a.Tavus != nil {
+		fields = append(fields, "tavus")
+	}
+	if a.TogetherAi != nil {
+		fields = append(fields, "together-ai")
+	}
+	if a.Twilio != nil {
+		fields = append(fields, "twilio")
+	}
+	if a.Vonage != nil {
+		fields = append(fields, "vonage")
+	}
+	if a.Webhook != nil {
+		fields = append(fields, "webhook")
+	}
+	if a.CustomCredential != nil {
+		fields = append(fields, "custom-credential")
+	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
+	if a.Neuphonic != nil {
+		fields = append(fields, "neuphonic")
+	}
+	if a.Hume != nil {
+		fields = append(fields, "hume")
+	}
+	if a.Mistral != nil {
+		fields = append(fields, "mistral")
+	}
+	if a.Speechmatics != nil {
+		fields = append(fields, "speechmatics")
+	}
+	if a.Soniox != nil {
+		fields = append(fields, "soniox")
+	}
+	if a.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if a.GoogleCalendarOauth2Client != nil {
+		fields = append(fields, "google.calendar.oauth2-client")
+	}
+	if a.GoogleCalendarOauth2Authorization != nil {
+		fields = append(fields, "google.calendar.oauth2-authorization")
+	}
+	if a.GoogleSheetsOauth2Authorization != nil {
+		fields = append(fields, "google.sheets.oauth2-authorization")
+	}
+	if a.SlackOauth2Authorization != nil {
+		fields = append(fields, "slack.oauth2-authorization")
+	}
+	if a.GhlOauth2Authorization != nil {
+		fields = append(fields, "ghl.oauth2-authorization")
+	}
+	if a.Inworld != nil {
+		fields = append(fields, "inworld")
+	}
+	if a.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if a.Wellsaid != nil {
+		fields = append(fields, "wellsaid")
+	}
+	if a.Email != nil {
+		fields = append(fields, "email")
+	}
+	if a.SlackWebhook != nil {
+		fields = append(fields, "slack-webhook")
+	}
+	if len(fields) == 0 {
+		if a.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", a, a.Provider)
+		}
+		return fmt.Errorf("type %T is empty", a)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", a, fields)
+	}
+	if a.Provider != "" {
+		field := fields[0]
+		if a.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				a,
+				a.Provider,
+				a,
+			)
+		}
+	}
+	return nil
+}
+
+// This is the mode for the first message. Default is 'assistant-speaks-first'.
+//
+// Use:
+// - 'assistant-speaks-first' to have the assistant speak first.
+// - 'assistant-waits-for-user' to have the assistant wait for the user to speak first.
+// - 'assistant-speaks-first-with-model-generated-message' to have the assistant speak first with a message generated by the model based on the conversation state. (`assistant.model.messages` at call start, `call.messages` at squad transfer points).
+//
+// @default 'assistant-speaks-first'
+type AssistantSaveResponseFirstMessageMode string
+
+const (
+	AssistantSaveResponseFirstMessageModeAssistantSpeaksFirst                          AssistantSaveResponseFirstMessageMode = "assistant-speaks-first"
+	AssistantSaveResponseFirstMessageModeAssistantSpeaksFirstWithModelGeneratedMessage AssistantSaveResponseFirstMessageMode = "assistant-speaks-first-with-model-generated-message"
+	AssistantSaveResponseFirstMessageModeAssistantWaitsForUser                         AssistantSaveResponseFirstMessageMode = "assistant-waits-for-user"
+)
+
+func NewAssistantSaveResponseFirstMessageModeFromString(s string) (AssistantSaveResponseFirstMessageMode, error) {
+	switch s {
+	case "assistant-speaks-first":
+		return AssistantSaveResponseFirstMessageModeAssistantSpeaksFirst, nil
+	case "assistant-speaks-first-with-model-generated-message":
+		return AssistantSaveResponseFirstMessageModeAssistantSpeaksFirstWithModelGeneratedMessage, nil
+	case "assistant-waits-for-user":
+		return AssistantSaveResponseFirstMessageModeAssistantWaitsForUser, nil
+	}
+	var t AssistantSaveResponseFirstMessageMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantSaveResponseFirstMessageMode) Ptr() *AssistantSaveResponseFirstMessageMode {
+	return &a
+}
+
+type AssistantSaveResponseHooksItem struct {
+	CallHookCallEnding                 *CallHookCallEnding
+	CallHookAssistantSpeechInterrupted *CallHookAssistantSpeechInterrupted
+	CallHookCustomerSpeechInterrupted  *CallHookCustomerSpeechInterrupted
+	CallHookCustomerSpeechTimeout      *CallHookCustomerSpeechTimeout
+	SessionCreatedHook                 *SessionCreatedHook
+
+	typ string
+}
+
+func (a *AssistantSaveResponseHooksItem) GetCallHookCallEnding() *CallHookCallEnding {
+	if a == nil {
+		return nil
+	}
+	return a.CallHookCallEnding
+}
+
+func (a *AssistantSaveResponseHooksItem) GetCallHookAssistantSpeechInterrupted() *CallHookAssistantSpeechInterrupted {
+	if a == nil {
+		return nil
+	}
+	return a.CallHookAssistantSpeechInterrupted
+}
+
+func (a *AssistantSaveResponseHooksItem) GetCallHookCustomerSpeechInterrupted() *CallHookCustomerSpeechInterrupted {
+	if a == nil {
+		return nil
+	}
+	return a.CallHookCustomerSpeechInterrupted
+}
+
+func (a *AssistantSaveResponseHooksItem) GetCallHookCustomerSpeechTimeout() *CallHookCustomerSpeechTimeout {
+	if a == nil {
+		return nil
+	}
+	return a.CallHookCustomerSpeechTimeout
+}
+
+func (a *AssistantSaveResponseHooksItem) GetSessionCreatedHook() *SessionCreatedHook {
+	if a == nil {
+		return nil
+	}
+	return a.SessionCreatedHook
+}
+
+func (a *AssistantSaveResponseHooksItem) UnmarshalJSON(data []byte) error {
+	valueCallHookCallEnding := new(CallHookCallEnding)
+	if err := json.Unmarshal(data, &valueCallHookCallEnding); err == nil {
+		a.typ = "CallHookCallEnding"
+		a.CallHookCallEnding = valueCallHookCallEnding
+		return nil
+	}
+	valueCallHookAssistantSpeechInterrupted := new(CallHookAssistantSpeechInterrupted)
+	if err := json.Unmarshal(data, &valueCallHookAssistantSpeechInterrupted); err == nil {
+		a.typ = "CallHookAssistantSpeechInterrupted"
+		a.CallHookAssistantSpeechInterrupted = valueCallHookAssistantSpeechInterrupted
+		return nil
+	}
+	valueCallHookCustomerSpeechInterrupted := new(CallHookCustomerSpeechInterrupted)
+	if err := json.Unmarshal(data, &valueCallHookCustomerSpeechInterrupted); err == nil {
+		a.typ = "CallHookCustomerSpeechInterrupted"
+		a.CallHookCustomerSpeechInterrupted = valueCallHookCustomerSpeechInterrupted
+		return nil
+	}
+	valueCallHookCustomerSpeechTimeout := new(CallHookCustomerSpeechTimeout)
+	if err := json.Unmarshal(data, &valueCallHookCustomerSpeechTimeout); err == nil {
+		a.typ = "CallHookCustomerSpeechTimeout"
+		a.CallHookCustomerSpeechTimeout = valueCallHookCustomerSpeechTimeout
+		return nil
+	}
+	valueSessionCreatedHook := new(SessionCreatedHook)
+	if err := json.Unmarshal(data, &valueSessionCreatedHook); err == nil {
+		a.typ = "SessionCreatedHook"
+		a.SessionCreatedHook = valueSessionCreatedHook
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
+}
+
+func (a AssistantSaveResponseHooksItem) MarshalJSON() ([]byte, error) {
+	if a.typ == "CallHookCallEnding" || a.CallHookCallEnding != nil {
+		return json.Marshal(a.CallHookCallEnding)
+	}
+	if a.typ == "CallHookAssistantSpeechInterrupted" || a.CallHookAssistantSpeechInterrupted != nil {
+		return json.Marshal(a.CallHookAssistantSpeechInterrupted)
+	}
+	if a.typ == "CallHookCustomerSpeechInterrupted" || a.CallHookCustomerSpeechInterrupted != nil {
+		return json.Marshal(a.CallHookCustomerSpeechInterrupted)
+	}
+	if a.typ == "CallHookCustomerSpeechTimeout" || a.CallHookCustomerSpeechTimeout != nil {
+		return json.Marshal(a.CallHookCustomerSpeechTimeout)
+	}
+	if a.typ == "SessionCreatedHook" || a.SessionCreatedHook != nil {
+		return json.Marshal(a.SessionCreatedHook)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AssistantSaveResponseHooksItemVisitor interface {
+	VisitCallHookCallEnding(*CallHookCallEnding) error
+	VisitCallHookAssistantSpeechInterrupted(*CallHookAssistantSpeechInterrupted) error
+	VisitCallHookCustomerSpeechInterrupted(*CallHookCustomerSpeechInterrupted) error
+	VisitCallHookCustomerSpeechTimeout(*CallHookCustomerSpeechTimeout) error
+	VisitSessionCreatedHook(*SessionCreatedHook) error
+}
+
+func (a *AssistantSaveResponseHooksItem) Accept(visitor AssistantSaveResponseHooksItemVisitor) error {
+	if a.typ == "CallHookCallEnding" || a.CallHookCallEnding != nil {
+		return visitor.VisitCallHookCallEnding(a.CallHookCallEnding)
+	}
+	if a.typ == "CallHookAssistantSpeechInterrupted" || a.CallHookAssistantSpeechInterrupted != nil {
+		return visitor.VisitCallHookAssistantSpeechInterrupted(a.CallHookAssistantSpeechInterrupted)
+	}
+	if a.typ == "CallHookCustomerSpeechInterrupted" || a.CallHookCustomerSpeechInterrupted != nil {
+		return visitor.VisitCallHookCustomerSpeechInterrupted(a.CallHookCustomerSpeechInterrupted)
+	}
+	if a.typ == "CallHookCustomerSpeechTimeout" || a.CallHookCustomerSpeechTimeout != nil {
+		return visitor.VisitCallHookCustomerSpeechTimeout(a.CallHookCustomerSpeechTimeout)
+	}
+	if a.typ == "SessionCreatedHook" || a.SessionCreatedHook != nil {
+		return visitor.VisitSessionCreatedHook(a.SessionCreatedHook)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+// These are the options for the assistant's LLM.
+type AssistantSaveResponseModel struct {
+	Provider         string
+	Anthropic        *AnthropicModel
+	AnthropicBedrock *AnthropicBedrockModel
+	Anyscale         *AnyscaleModel
+	Cerebras         *CerebrasModel
+	CustomLlm        *CustomLlmModel
+	Deepinfra        *DeepInfraModel
+	DeepSeek         *DeepSeekModel
+	Google           *GoogleModel
+	Groq             *GroqModel
+	InflectionAi     *InflectionAiModel
+	Minimax          *MinimaxLlmModel
+	Openai           *OpenAiModel
+	Openrouter       *OpenRouterModel
+	PerplexityAi     *PerplexityAiModel
+	Phonic           *PhonicModel
+	RimeAi           *RimeAiModel
+	TogetherAi       *TogetherAiModel
+	Xai              *XaiModel
+	Vapi             *VapiModel
+}
+
+func (a *AssistantSaveResponseModel) GetProvider() string {
+	if a == nil {
+		return ""
+	}
+	return a.Provider
+}
+
+func (a *AssistantSaveResponseModel) GetAnthropic() *AnthropicModel {
+	if a == nil {
+		return nil
+	}
+	return a.Anthropic
+}
+
+func (a *AssistantSaveResponseModel) GetAnthropicBedrock() *AnthropicBedrockModel {
+	if a == nil {
+		return nil
+	}
+	return a.AnthropicBedrock
+}
+
+func (a *AssistantSaveResponseModel) GetAnyscale() *AnyscaleModel {
+	if a == nil {
+		return nil
+	}
+	return a.Anyscale
+}
+
+func (a *AssistantSaveResponseModel) GetCerebras() *CerebrasModel {
+	if a == nil {
+		return nil
+	}
+	return a.Cerebras
+}
+
+func (a *AssistantSaveResponseModel) GetCustomLlm() *CustomLlmModel {
+	if a == nil {
+		return nil
+	}
+	return a.CustomLlm
+}
+
+func (a *AssistantSaveResponseModel) GetDeepinfra() *DeepInfraModel {
+	if a == nil {
+		return nil
+	}
+	return a.Deepinfra
+}
+
+func (a *AssistantSaveResponseModel) GetDeepSeek() *DeepSeekModel {
+	if a == nil {
+		return nil
+	}
+	return a.DeepSeek
+}
+
+func (a *AssistantSaveResponseModel) GetGoogle() *GoogleModel {
+	if a == nil {
+		return nil
+	}
+	return a.Google
+}
+
+func (a *AssistantSaveResponseModel) GetGroq() *GroqModel {
+	if a == nil {
+		return nil
+	}
+	return a.Groq
+}
+
+func (a *AssistantSaveResponseModel) GetInflectionAi() *InflectionAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.InflectionAi
+}
+
+func (a *AssistantSaveResponseModel) GetMinimax() *MinimaxLlmModel {
+	if a == nil {
+		return nil
+	}
+	return a.Minimax
+}
+
+func (a *AssistantSaveResponseModel) GetOpenai() *OpenAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.Openai
+}
+
+func (a *AssistantSaveResponseModel) GetOpenrouter() *OpenRouterModel {
+	if a == nil {
+		return nil
+	}
+	return a.Openrouter
+}
+
+func (a *AssistantSaveResponseModel) GetPerplexityAi() *PerplexityAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.PerplexityAi
+}
+
+func (a *AssistantSaveResponseModel) GetPhonic() *PhonicModel {
+	if a == nil {
+		return nil
+	}
+	return a.Phonic
+}
+
+func (a *AssistantSaveResponseModel) GetRimeAi() *RimeAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.RimeAi
+}
+
+func (a *AssistantSaveResponseModel) GetTogetherAi() *TogetherAiModel {
+	if a == nil {
+		return nil
+	}
+	return a.TogetherAi
+}
+
+func (a *AssistantSaveResponseModel) GetXai() *XaiModel {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantSaveResponseModel) GetVapi() *VapiModel {
+	if a == nil {
+		return nil
+	}
+	return a.Vapi
+}
+
+func (a *AssistantSaveResponseModel) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	a.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", a)
+	}
+	switch unmarshaler.Provider {
+	case "anthropic":
+		value := new(AnthropicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Anthropic = value
+	case "anthropic-bedrock":
+		value := new(AnthropicBedrockModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AnthropicBedrock = value
+	case "anyscale":
+		value := new(AnyscaleModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Anyscale = value
+	case "cerebras":
+		value := new(CerebrasModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cerebras = value
+	case "custom-llm":
+		value := new(CustomLlmModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.CustomLlm = value
+	case "deepinfra":
+		value := new(DeepInfraModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Deepinfra = value
+	case "deep-seek":
+		value := new(DeepSeekModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.DeepSeek = value
+	case "google":
+		value := new(GoogleModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Google = value
+	case "groq":
+		value := new(GroqModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Groq = value
+	case "inflection-ai":
+		value := new(InflectionAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.InflectionAi = value
+	case "minimax":
+		value := new(MinimaxLlmModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Minimax = value
+	case "openai":
+		value := new(OpenAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openai = value
+	case "openrouter":
+		value := new(OpenRouterModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openrouter = value
+	case "perplexity-ai":
+		value := new(PerplexityAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.PerplexityAi = value
+	case "phonic":
+		value := new(PhonicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Phonic = value
+	case "rime-ai":
+		value := new(RimeAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.RimeAi = value
+	case "together-ai":
+		value := new(TogetherAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.TogetherAi = value
+	case "xai":
+		value := new(XaiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "vapi":
+		value := new(VapiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vapi = value
+	}
+	return nil
+}
+
+func (a AssistantSaveResponseModel) MarshalJSON() ([]byte, error) {
+	if err := a.validate(); err != nil {
+		return nil, err
+	}
+	if a.Anthropic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Anthropic, "provider", "anthropic")
+	}
+	if a.AnthropicBedrock != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AnthropicBedrock, "provider", "anthropic-bedrock")
+	}
+	if a.Anyscale != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Anyscale, "provider", "anyscale")
+	}
+	if a.Cerebras != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cerebras, "provider", "cerebras")
+	}
+	if a.CustomLlm != nil {
+		return internal.MarshalJSONWithExtraProperty(a.CustomLlm, "provider", "custom-llm")
+	}
+	if a.Deepinfra != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Deepinfra, "provider", "deepinfra")
+	}
+	if a.DeepSeek != nil {
+		return internal.MarshalJSONWithExtraProperty(a.DeepSeek, "provider", "deep-seek")
+	}
+	if a.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Google, "provider", "google")
+	}
+	if a.Groq != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Groq, "provider", "groq")
+	}
+	if a.InflectionAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.InflectionAi, "provider", "inflection-ai")
+	}
+	if a.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Minimax, "provider", "minimax")
+	}
+	if a.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openai, "provider", "openai")
+	}
+	if a.Openrouter != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openrouter, "provider", "openrouter")
+	}
+	if a.PerplexityAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.PerplexityAi, "provider", "perplexity-ai")
+	}
+	if a.Phonic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Phonic, "provider", "phonic")
+	}
+	if a.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.RimeAi, "provider", "rime-ai")
+	}
+	if a.TogetherAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.TogetherAi, "provider", "together-ai")
+	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+type AssistantSaveResponseModelVisitor interface {
+	VisitAnthropic(*AnthropicModel) error
+	VisitAnthropicBedrock(*AnthropicBedrockModel) error
+	VisitAnyscale(*AnyscaleModel) error
+	VisitCerebras(*CerebrasModel) error
+	VisitCustomLlm(*CustomLlmModel) error
+	VisitDeepinfra(*DeepInfraModel) error
+	VisitDeepSeek(*DeepSeekModel) error
+	VisitGoogle(*GoogleModel) error
+	VisitGroq(*GroqModel) error
+	VisitInflectionAi(*InflectionAiModel) error
+	VisitMinimax(*MinimaxLlmModel) error
+	VisitOpenai(*OpenAiModel) error
+	VisitOpenrouter(*OpenRouterModel) error
+	VisitPerplexityAi(*PerplexityAiModel) error
+	VisitPhonic(*PhonicModel) error
+	VisitRimeAi(*RimeAiModel) error
+	VisitTogetherAi(*TogetherAiModel) error
+	VisitXai(*XaiModel) error
+	VisitVapi(*VapiModel) error
+}
+
+func (a *AssistantSaveResponseModel) Accept(visitor AssistantSaveResponseModelVisitor) error {
+	if a.Anthropic != nil {
+		return visitor.VisitAnthropic(a.Anthropic)
+	}
+	if a.AnthropicBedrock != nil {
+		return visitor.VisitAnthropicBedrock(a.AnthropicBedrock)
+	}
+	if a.Anyscale != nil {
+		return visitor.VisitAnyscale(a.Anyscale)
+	}
+	if a.Cerebras != nil {
+		return visitor.VisitCerebras(a.Cerebras)
+	}
+	if a.CustomLlm != nil {
+		return visitor.VisitCustomLlm(a.CustomLlm)
+	}
+	if a.Deepinfra != nil {
+		return visitor.VisitDeepinfra(a.Deepinfra)
+	}
+	if a.DeepSeek != nil {
+		return visitor.VisitDeepSeek(a.DeepSeek)
+	}
+	if a.Google != nil {
+		return visitor.VisitGoogle(a.Google)
+	}
+	if a.Groq != nil {
+		return visitor.VisitGroq(a.Groq)
+	}
+	if a.InflectionAi != nil {
+		return visitor.VisitInflectionAi(a.InflectionAi)
+	}
+	if a.Minimax != nil {
+		return visitor.VisitMinimax(a.Minimax)
+	}
+	if a.Openai != nil {
+		return visitor.VisitOpenai(a.Openai)
+	}
+	if a.Openrouter != nil {
+		return visitor.VisitOpenrouter(a.Openrouter)
+	}
+	if a.PerplexityAi != nil {
+		return visitor.VisitPerplexityAi(a.PerplexityAi)
+	}
+	if a.Phonic != nil {
+		return visitor.VisitPhonic(a.Phonic)
+	}
+	if a.RimeAi != nil {
+		return visitor.VisitRimeAi(a.RimeAi)
+	}
+	if a.TogetherAi != nil {
+		return visitor.VisitTogetherAi(a.TogetherAi)
+	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Vapi != nil {
+		return visitor.VisitVapi(a.Vapi)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+func (a *AssistantSaveResponseModel) validate() error {
+	if a == nil {
+		return fmt.Errorf("type %T is nil", a)
+	}
+	var fields []string
+	if a.Anthropic != nil {
+		fields = append(fields, "anthropic")
+	}
+	if a.AnthropicBedrock != nil {
+		fields = append(fields, "anthropic-bedrock")
+	}
+	if a.Anyscale != nil {
+		fields = append(fields, "anyscale")
+	}
+	if a.Cerebras != nil {
+		fields = append(fields, "cerebras")
+	}
+	if a.CustomLlm != nil {
+		fields = append(fields, "custom-llm")
+	}
+	if a.Deepinfra != nil {
+		fields = append(fields, "deepinfra")
+	}
+	if a.DeepSeek != nil {
+		fields = append(fields, "deep-seek")
+	}
+	if a.Google != nil {
+		fields = append(fields, "google")
+	}
+	if a.Groq != nil {
+		fields = append(fields, "groq")
+	}
+	if a.InflectionAi != nil {
+		fields = append(fields, "inflection-ai")
+	}
+	if a.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if a.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if a.Openrouter != nil {
+		fields = append(fields, "openrouter")
+	}
+	if a.PerplexityAi != nil {
+		fields = append(fields, "perplexity-ai")
+	}
+	if a.Phonic != nil {
+		fields = append(fields, "phonic")
+	}
+	if a.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if a.TogetherAi != nil {
+		fields = append(fields, "together-ai")
+	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if len(fields) == 0 {
+		if a.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", a, a.Provider)
+		}
+		return fmt.Errorf("type %T is empty", a)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", a, fields)
+	}
+	if a.Provider != "" {
+		field := fields[0]
+		if a.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				a,
+				a.Provider,
+				a,
+			)
+		}
+	}
+	return nil
+}
+
+type AssistantSaveResponseServerMessagesItem string
+
+const (
+	AssistantSaveResponseServerMessagesItemAssistantStarted              AssistantSaveResponseServerMessagesItem = "assistant.started"
+	AssistantSaveResponseServerMessagesItemAssistantSpeechStarted        AssistantSaveResponseServerMessagesItem = "assistant.speechStarted"
+	AssistantSaveResponseServerMessagesItemConversationUpdate            AssistantSaveResponseServerMessagesItem = "conversation-update"
+	AssistantSaveResponseServerMessagesItemEndOfCallReport               AssistantSaveResponseServerMessagesItem = "end-of-call-report"
+	AssistantSaveResponseServerMessagesItemFunctionCall                  AssistantSaveResponseServerMessagesItem = "function-call"
+	AssistantSaveResponseServerMessagesItemHang                          AssistantSaveResponseServerMessagesItem = "hang"
+	AssistantSaveResponseServerMessagesItemLanguageChanged               AssistantSaveResponseServerMessagesItem = "language-changed"
+	AssistantSaveResponseServerMessagesItemLanguageChangeDetected        AssistantSaveResponseServerMessagesItem = "language-change-detected"
+	AssistantSaveResponseServerMessagesItemModelOutput                   AssistantSaveResponseServerMessagesItem = "model-output"
+	AssistantSaveResponseServerMessagesItemPhoneCallControl              AssistantSaveResponseServerMessagesItem = "phone-call-control"
+	AssistantSaveResponseServerMessagesItemProviderFailed                AssistantSaveResponseServerMessagesItem = "provider.failed"
+	AssistantSaveResponseServerMessagesItemSpeechUpdate                  AssistantSaveResponseServerMessagesItem = "speech-update"
+	AssistantSaveResponseServerMessagesItemStatusUpdate                  AssistantSaveResponseServerMessagesItem = "status-update"
+	AssistantSaveResponseServerMessagesItemTranscript                    AssistantSaveResponseServerMessagesItem = "transcript"
+	AssistantSaveResponseServerMessagesItemTranscriptTranscriptTypeFinal AssistantSaveResponseServerMessagesItem = "transcript[transcriptType=\"final\"]"
+	AssistantSaveResponseServerMessagesItemToolCalls                     AssistantSaveResponseServerMessagesItem = "tool-calls"
+	AssistantSaveResponseServerMessagesItemTransferDestinationRequest    AssistantSaveResponseServerMessagesItem = "transfer-destination-request"
+	AssistantSaveResponseServerMessagesItemHandoffDestinationRequest     AssistantSaveResponseServerMessagesItem = "handoff-destination-request"
+	AssistantSaveResponseServerMessagesItemTransferUpdate                AssistantSaveResponseServerMessagesItem = "transfer-update"
+	AssistantSaveResponseServerMessagesItemUserInterrupted               AssistantSaveResponseServerMessagesItem = "user-interrupted"
+	AssistantSaveResponseServerMessagesItemVoiceInput                    AssistantSaveResponseServerMessagesItem = "voice-input"
+	AssistantSaveResponseServerMessagesItemChatCreated                   AssistantSaveResponseServerMessagesItem = "chat.created"
+	AssistantSaveResponseServerMessagesItemChatDeleted                   AssistantSaveResponseServerMessagesItem = "chat.deleted"
+	AssistantSaveResponseServerMessagesItemSessionCreated                AssistantSaveResponseServerMessagesItem = "session.created"
+	AssistantSaveResponseServerMessagesItemSessionUpdated                AssistantSaveResponseServerMessagesItem = "session.updated"
+	AssistantSaveResponseServerMessagesItemSessionDeleted                AssistantSaveResponseServerMessagesItem = "session.deleted"
+	AssistantSaveResponseServerMessagesItemCallDeleted                   AssistantSaveResponseServerMessagesItem = "call.deleted"
+	AssistantSaveResponseServerMessagesItemCallDeleteFailed              AssistantSaveResponseServerMessagesItem = "call.delete.failed"
+	AssistantSaveResponseServerMessagesItemCallArtifactUpload            AssistantSaveResponseServerMessagesItem = "call.artifact.upload"
+)
+
+func NewAssistantSaveResponseServerMessagesItemFromString(s string) (AssistantSaveResponseServerMessagesItem, error) {
+	switch s {
+	case "assistant.started":
+		return AssistantSaveResponseServerMessagesItemAssistantStarted, nil
+	case "assistant.speechStarted":
+		return AssistantSaveResponseServerMessagesItemAssistantSpeechStarted, nil
+	case "conversation-update":
+		return AssistantSaveResponseServerMessagesItemConversationUpdate, nil
+	case "end-of-call-report":
+		return AssistantSaveResponseServerMessagesItemEndOfCallReport, nil
+	case "function-call":
+		return AssistantSaveResponseServerMessagesItemFunctionCall, nil
+	case "hang":
+		return AssistantSaveResponseServerMessagesItemHang, nil
+	case "language-changed":
+		return AssistantSaveResponseServerMessagesItemLanguageChanged, nil
+	case "language-change-detected":
+		return AssistantSaveResponseServerMessagesItemLanguageChangeDetected, nil
+	case "model-output":
+		return AssistantSaveResponseServerMessagesItemModelOutput, nil
+	case "phone-call-control":
+		return AssistantSaveResponseServerMessagesItemPhoneCallControl, nil
+	case "provider.failed":
+		return AssistantSaveResponseServerMessagesItemProviderFailed, nil
+	case "speech-update":
+		return AssistantSaveResponseServerMessagesItemSpeechUpdate, nil
+	case "status-update":
+		return AssistantSaveResponseServerMessagesItemStatusUpdate, nil
+	case "transcript":
+		return AssistantSaveResponseServerMessagesItemTranscript, nil
+	case "transcript[transcriptType=\"final\"]":
+		return AssistantSaveResponseServerMessagesItemTranscriptTranscriptTypeFinal, nil
+	case "tool-calls":
+		return AssistantSaveResponseServerMessagesItemToolCalls, nil
+	case "transfer-destination-request":
+		return AssistantSaveResponseServerMessagesItemTransferDestinationRequest, nil
+	case "handoff-destination-request":
+		return AssistantSaveResponseServerMessagesItemHandoffDestinationRequest, nil
+	case "transfer-update":
+		return AssistantSaveResponseServerMessagesItemTransferUpdate, nil
+	case "user-interrupted":
+		return AssistantSaveResponseServerMessagesItemUserInterrupted, nil
+	case "voice-input":
+		return AssistantSaveResponseServerMessagesItemVoiceInput, nil
+	case "chat.created":
+		return AssistantSaveResponseServerMessagesItemChatCreated, nil
+	case "chat.deleted":
+		return AssistantSaveResponseServerMessagesItemChatDeleted, nil
+	case "session.created":
+		return AssistantSaveResponseServerMessagesItemSessionCreated, nil
+	case "session.updated":
+		return AssistantSaveResponseServerMessagesItemSessionUpdated, nil
+	case "session.deleted":
+		return AssistantSaveResponseServerMessagesItemSessionDeleted, nil
+	case "call.deleted":
+		return AssistantSaveResponseServerMessagesItemCallDeleted, nil
+	case "call.delete.failed":
+		return AssistantSaveResponseServerMessagesItemCallDeleteFailed, nil
+	case "call.artifact.upload":
+		return AssistantSaveResponseServerMessagesItemCallArtifactUpload, nil
+	}
+	var t AssistantSaveResponseServerMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantSaveResponseServerMessagesItem) Ptr() *AssistantSaveResponseServerMessagesItem {
+	return &a
+}
+
+// These are the options for the assistant's transcriber.
+type AssistantSaveResponseTranscriber struct {
+	Provider          string
+	AssemblyAi        *AssemblyAiTranscriber
+	Azure             *AzureSpeechTranscriber
+	CustomTranscriber *CustomTranscriber
+	Deepgram          *DeepgramTranscriber
+	Field11Labs       *ElevenLabsTranscriber
+	Gladia            *GladiaTranscriber
+	Google            *GoogleTranscriber
+	Speechmatics      *SpeechmaticsTranscriber
+	Talkscriber       *TalkscriberTranscriber
+	Openai            *OpenAiTranscriber
+	Cartesia          *CartesiaTranscriber
+	Soniox            *SonioxTranscriber
+	Xai               *XaiTranscriber
+	Reson8            *Reson8Transcriber
+	Vapi              *VapiTranscriber
+}
+
+func (a *AssistantSaveResponseTranscriber) GetProvider() string {
+	if a == nil {
+		return ""
+	}
+	return a.Provider
+}
+
+func (a *AssistantSaveResponseTranscriber) GetAssemblyAi() *AssemblyAiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.AssemblyAi
+}
+
+func (a *AssistantSaveResponseTranscriber) GetAzure() *AzureSpeechTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Azure
+}
+
+func (a *AssistantSaveResponseTranscriber) GetCustomTranscriber() *CustomTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.CustomTranscriber
+}
+
+func (a *AssistantSaveResponseTranscriber) GetDeepgram() *DeepgramTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Deepgram
+}
+
+func (a *AssistantSaveResponseTranscriber) GetField11Labs() *ElevenLabsTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Field11Labs
+}
+
+func (a *AssistantSaveResponseTranscriber) GetGladia() *GladiaTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Gladia
+}
+
+func (a *AssistantSaveResponseTranscriber) GetGoogle() *GoogleTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Google
+}
+
+func (a *AssistantSaveResponseTranscriber) GetSpeechmatics() *SpeechmaticsTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Speechmatics
+}
+
+func (a *AssistantSaveResponseTranscriber) GetTalkscriber() *TalkscriberTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Talkscriber
+}
+
+func (a *AssistantSaveResponseTranscriber) GetOpenai() *OpenAiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Openai
+}
+
+func (a *AssistantSaveResponseTranscriber) GetCartesia() *CartesiaTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Cartesia
+}
+
+func (a *AssistantSaveResponseTranscriber) GetSoniox() *SonioxTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Soniox
+}
+
+func (a *AssistantSaveResponseTranscriber) GetXai() *XaiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantSaveResponseTranscriber) GetReson8() *Reson8Transcriber {
+	if a == nil {
+		return nil
+	}
+	return a.Reson8
+}
+
+func (a *AssistantSaveResponseTranscriber) GetVapi() *VapiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Vapi
+}
+
+func (a *AssistantSaveResponseTranscriber) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	a.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", a)
+	}
+	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AssemblyAi = value
+	case "azure":
+		value := new(AzureSpeechTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Azure = value
+	case "custom-transcriber":
+		value := new(CustomTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.CustomTranscriber = value
+	case "deepgram":
+		value := new(DeepgramTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Deepgram = value
+	case "11labs":
+		value := new(ElevenLabsTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Field11Labs = value
+	case "gladia":
+		value := new(GladiaTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Gladia = value
+	case "google":
+		value := new(GoogleTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Google = value
+	case "speechmatics":
+		value := new(SpeechmaticsTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Speechmatics = value
+	case "talkscriber":
+		value := new(TalkscriberTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Talkscriber = value
+	case "openai":
+		value := new(OpenAiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openai = value
+	case "cartesia":
+		value := new(CartesiaTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cartesia = value
+	case "soniox":
+		value := new(SonioxTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Soniox = value
+	case "xai":
+		value := new(XaiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "reson8":
+		value := new(Reson8Transcriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Reson8 = value
+	case "vapi":
+		value := new(VapiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vapi = value
+	}
+	return nil
+}
+
+func (a AssistantSaveResponseTranscriber) MarshalJSON() ([]byte, error) {
+	if err := a.validate(); err != nil {
+		return nil, err
+	}
+	if a.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AssemblyAi, "provider", "assembly-ai")
+	}
+	if a.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Azure, "provider", "azure")
+	}
+	if a.CustomTranscriber != nil {
+		return internal.MarshalJSONWithExtraProperty(a.CustomTranscriber, "provider", "custom-transcriber")
+	}
+	if a.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Deepgram, "provider", "deepgram")
+	}
+	if a.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Field11Labs, "provider", "11labs")
+	}
+	if a.Gladia != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Gladia, "provider", "gladia")
+	}
+	if a.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Google, "provider", "google")
+	}
+	if a.Speechmatics != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Speechmatics, "provider", "speechmatics")
+	}
+	if a.Talkscriber != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Talkscriber, "provider", "talkscriber")
+	}
+	if a.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openai, "provider", "openai")
+	}
+	if a.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cartesia, "provider", "cartesia")
+	}
+	if a.Soniox != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Soniox, "provider", "soniox")
+	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Reson8, "provider", "reson8")
+	}
+	if a.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+type AssistantSaveResponseTranscriberVisitor interface {
+	VisitAssemblyAi(*AssemblyAiTranscriber) error
+	VisitAzure(*AzureSpeechTranscriber) error
+	VisitCustomTranscriber(*CustomTranscriber) error
+	VisitDeepgram(*DeepgramTranscriber) error
+	VisitField11Labs(*ElevenLabsTranscriber) error
+	VisitGladia(*GladiaTranscriber) error
+	VisitGoogle(*GoogleTranscriber) error
+	VisitSpeechmatics(*SpeechmaticsTranscriber) error
+	VisitTalkscriber(*TalkscriberTranscriber) error
+	VisitOpenai(*OpenAiTranscriber) error
+	VisitCartesia(*CartesiaTranscriber) error
+	VisitSoniox(*SonioxTranscriber) error
+	VisitXai(*XaiTranscriber) error
+	VisitReson8(*Reson8Transcriber) error
+	VisitVapi(*VapiTranscriber) error
+}
+
+func (a *AssistantSaveResponseTranscriber) Accept(visitor AssistantSaveResponseTranscriberVisitor) error {
+	if a.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(a.AssemblyAi)
+	}
+	if a.Azure != nil {
+		return visitor.VisitAzure(a.Azure)
+	}
+	if a.CustomTranscriber != nil {
+		return visitor.VisitCustomTranscriber(a.CustomTranscriber)
+	}
+	if a.Deepgram != nil {
+		return visitor.VisitDeepgram(a.Deepgram)
+	}
+	if a.Field11Labs != nil {
+		return visitor.VisitField11Labs(a.Field11Labs)
+	}
+	if a.Gladia != nil {
+		return visitor.VisitGladia(a.Gladia)
+	}
+	if a.Google != nil {
+		return visitor.VisitGoogle(a.Google)
+	}
+	if a.Speechmatics != nil {
+		return visitor.VisitSpeechmatics(a.Speechmatics)
+	}
+	if a.Talkscriber != nil {
+		return visitor.VisitTalkscriber(a.Talkscriber)
+	}
+	if a.Openai != nil {
+		return visitor.VisitOpenai(a.Openai)
+	}
+	if a.Cartesia != nil {
+		return visitor.VisitCartesia(a.Cartesia)
+	}
+	if a.Soniox != nil {
+		return visitor.VisitSoniox(a.Soniox)
+	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Reson8 != nil {
+		return visitor.VisitReson8(a.Reson8)
+	}
+	if a.Vapi != nil {
+		return visitor.VisitVapi(a.Vapi)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+func (a *AssistantSaveResponseTranscriber) validate() error {
+	if a == nil {
+		return fmt.Errorf("type %T is nil", a)
+	}
+	var fields []string
+	if a.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if a.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if a.CustomTranscriber != nil {
+		fields = append(fields, "custom-transcriber")
+	}
+	if a.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if a.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if a.Gladia != nil {
+		fields = append(fields, "gladia")
+	}
+	if a.Google != nil {
+		fields = append(fields, "google")
+	}
+	if a.Speechmatics != nil {
+		fields = append(fields, "speechmatics")
+	}
+	if a.Talkscriber != nil {
+		fields = append(fields, "talkscriber")
+	}
+	if a.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if a.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if a.Soniox != nil {
+		fields = append(fields, "soniox")
+	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if a.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if len(fields) == 0 {
+		if a.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", a, a.Provider)
+		}
+		return fmt.Errorf("type %T is empty", a)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", a, fields)
+	}
+	if a.Provider != "" {
+		field := fields[0]
+		if a.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				a,
+				a.Provider,
+				a,
+			)
+		}
+	}
+	return nil
+}
+
+// These are the options for the assistant's voice.
+type AssistantSaveResponseVoice struct {
+	Provider    string
+	AssemblyAi  *AssemblyAiVoice
+	Azure       *AzureVoice
+	Cartesia    *CartesiaVoice
+	CustomVoice *CustomVoice
+	Deepgram    *DeepgramVoice
+	Field11Labs *ElevenLabsVoice
+	Hume        *HumeVoice
+	Lmnt        *LmntVoice
+	Neuphonic   *NeuphonicVoice
+	Openai      *OpenAiVoice
+	Playht      *PlayHtVoice
+	Wellsaid    *WellSaidVoice
+	RimeAi      *RimeAiVoice
+	SmallestAi  *SmallestAiVoice
+	Vapi        *VapiVoice
+	Sesame      *SesameVoice
+	Inworld     *InworldVoice
+	Minimax     *MinimaxVoice
+	Xai         *XaiVoice
+	Microsoft   *MicrosoftVoice
+}
+
+func (a *AssistantSaveResponseVoice) GetProvider() string {
+	if a == nil {
+		return ""
+	}
+	return a.Provider
+}
+
+func (a *AssistantSaveResponseVoice) GetAssemblyAi() *AssemblyAiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.AssemblyAi
+}
+
+func (a *AssistantSaveResponseVoice) GetAzure() *AzureVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Azure
+}
+
+func (a *AssistantSaveResponseVoice) GetCartesia() *CartesiaVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Cartesia
+}
+
+func (a *AssistantSaveResponseVoice) GetCustomVoice() *CustomVoice {
+	if a == nil {
+		return nil
+	}
+	return a.CustomVoice
+}
+
+func (a *AssistantSaveResponseVoice) GetDeepgram() *DeepgramVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Deepgram
+}
+
+func (a *AssistantSaveResponseVoice) GetField11Labs() *ElevenLabsVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Field11Labs
+}
+
+func (a *AssistantSaveResponseVoice) GetHume() *HumeVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Hume
+}
+
+func (a *AssistantSaveResponseVoice) GetLmnt() *LmntVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Lmnt
+}
+
+func (a *AssistantSaveResponseVoice) GetNeuphonic() *NeuphonicVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Neuphonic
+}
+
+func (a *AssistantSaveResponseVoice) GetOpenai() *OpenAiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Openai
+}
+
+func (a *AssistantSaveResponseVoice) GetPlayht() *PlayHtVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Playht
+}
+
+func (a *AssistantSaveResponseVoice) GetWellsaid() *WellSaidVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Wellsaid
+}
+
+func (a *AssistantSaveResponseVoice) GetRimeAi() *RimeAiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.RimeAi
+}
+
+func (a *AssistantSaveResponseVoice) GetSmallestAi() *SmallestAiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.SmallestAi
+}
+
+func (a *AssistantSaveResponseVoice) GetVapi() *VapiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Vapi
+}
+
+func (a *AssistantSaveResponseVoice) GetSesame() *SesameVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Sesame
+}
+
+func (a *AssistantSaveResponseVoice) GetInworld() *InworldVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Inworld
+}
+
+func (a *AssistantSaveResponseVoice) GetMinimax() *MinimaxVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Minimax
+}
+
+func (a *AssistantSaveResponseVoice) GetXai() *XaiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantSaveResponseVoice) GetMicrosoft() *MicrosoftVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Microsoft
+}
+
+func (a *AssistantSaveResponseVoice) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	a.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", a)
+	}
+	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AssemblyAi = value
+	case "azure":
+		value := new(AzureVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Azure = value
+	case "cartesia":
+		value := new(CartesiaVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Cartesia = value
+	case "custom-voice":
+		value := new(CustomVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.CustomVoice = value
+	case "deepgram":
+		value := new(DeepgramVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Deepgram = value
+	case "11labs":
+		value := new(ElevenLabsVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Field11Labs = value
+	case "hume":
+		value := new(HumeVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Hume = value
+	case "lmnt":
+		value := new(LmntVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Lmnt = value
+	case "neuphonic":
+		value := new(NeuphonicVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Neuphonic = value
+	case "openai":
+		value := new(OpenAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Openai = value
+	case "playht":
+		value := new(PlayHtVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Playht = value
+	case "wellsaid":
+		value := new(WellSaidVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Wellsaid = value
+	case "rime-ai":
+		value := new(RimeAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.RimeAi = value
+	case "smallest-ai":
+		value := new(SmallestAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.SmallestAi = value
+	case "vapi":
+		value := new(VapiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vapi = value
+	case "sesame":
+		value := new(SesameVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Sesame = value
+	case "inworld":
+		value := new(InworldVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Inworld = value
+	case "minimax":
+		value := new(MinimaxVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Minimax = value
+	case "xai":
+		value := new(XaiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "microsoft":
+		value := new(MicrosoftVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Microsoft = value
+	}
+	return nil
+}
+
+func (a AssistantSaveResponseVoice) MarshalJSON() ([]byte, error) {
+	if err := a.validate(); err != nil {
+		return nil, err
+	}
+	if a.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AssemblyAi, "provider", "assembly-ai")
+	}
+	if a.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Azure, "provider", "azure")
+	}
+	if a.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Cartesia, "provider", "cartesia")
+	}
+	if a.CustomVoice != nil {
+		return internal.MarshalJSONWithExtraProperty(a.CustomVoice, "provider", "custom-voice")
+	}
+	if a.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Deepgram, "provider", "deepgram")
+	}
+	if a.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Field11Labs, "provider", "11labs")
+	}
+	if a.Hume != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Hume, "provider", "hume")
+	}
+	if a.Lmnt != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Lmnt, "provider", "lmnt")
+	}
+	if a.Neuphonic != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Neuphonic, "provider", "neuphonic")
+	}
+	if a.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Openai, "provider", "openai")
+	}
+	if a.Playht != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Playht, "provider", "playht")
+	}
+	if a.Wellsaid != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Wellsaid, "provider", "wellsaid")
+	}
+	if a.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.RimeAi, "provider", "rime-ai")
+	}
+	if a.SmallestAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.SmallestAi, "provider", "smallest-ai")
+	}
+	if a.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
+	}
+	if a.Sesame != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Sesame, "provider", "sesame")
+	}
+	if a.Inworld != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Inworld, "provider", "inworld")
+	}
+	if a.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Minimax, "provider", "minimax")
+	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Microsoft, "provider", "microsoft")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+type AssistantSaveResponseVoiceVisitor interface {
+	VisitAssemblyAi(*AssemblyAiVoice) error
+	VisitAzure(*AzureVoice) error
+	VisitCartesia(*CartesiaVoice) error
+	VisitCustomVoice(*CustomVoice) error
+	VisitDeepgram(*DeepgramVoice) error
+	VisitField11Labs(*ElevenLabsVoice) error
+	VisitHume(*HumeVoice) error
+	VisitLmnt(*LmntVoice) error
+	VisitNeuphonic(*NeuphonicVoice) error
+	VisitOpenai(*OpenAiVoice) error
+	VisitPlayht(*PlayHtVoice) error
+	VisitWellsaid(*WellSaidVoice) error
+	VisitRimeAi(*RimeAiVoice) error
+	VisitSmallestAi(*SmallestAiVoice) error
+	VisitVapi(*VapiVoice) error
+	VisitSesame(*SesameVoice) error
+	VisitInworld(*InworldVoice) error
+	VisitMinimax(*MinimaxVoice) error
+	VisitXai(*XaiVoice) error
+	VisitMicrosoft(*MicrosoftVoice) error
+}
+
+func (a *AssistantSaveResponseVoice) Accept(visitor AssistantSaveResponseVoiceVisitor) error {
+	if a.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(a.AssemblyAi)
+	}
+	if a.Azure != nil {
+		return visitor.VisitAzure(a.Azure)
+	}
+	if a.Cartesia != nil {
+		return visitor.VisitCartesia(a.Cartesia)
+	}
+	if a.CustomVoice != nil {
+		return visitor.VisitCustomVoice(a.CustomVoice)
+	}
+	if a.Deepgram != nil {
+		return visitor.VisitDeepgram(a.Deepgram)
+	}
+	if a.Field11Labs != nil {
+		return visitor.VisitField11Labs(a.Field11Labs)
+	}
+	if a.Hume != nil {
+		return visitor.VisitHume(a.Hume)
+	}
+	if a.Lmnt != nil {
+		return visitor.VisitLmnt(a.Lmnt)
+	}
+	if a.Neuphonic != nil {
+		return visitor.VisitNeuphonic(a.Neuphonic)
+	}
+	if a.Openai != nil {
+		return visitor.VisitOpenai(a.Openai)
+	}
+	if a.Playht != nil {
+		return visitor.VisitPlayht(a.Playht)
+	}
+	if a.Wellsaid != nil {
+		return visitor.VisitWellsaid(a.Wellsaid)
+	}
+	if a.RimeAi != nil {
+		return visitor.VisitRimeAi(a.RimeAi)
+	}
+	if a.SmallestAi != nil {
+		return visitor.VisitSmallestAi(a.SmallestAi)
+	}
+	if a.Vapi != nil {
+		return visitor.VisitVapi(a.Vapi)
+	}
+	if a.Sesame != nil {
+		return visitor.VisitSesame(a.Sesame)
+	}
+	if a.Inworld != nil {
+		return visitor.VisitInworld(a.Inworld)
+	}
+	if a.Minimax != nil {
+		return visitor.VisitMinimax(a.Minimax)
+	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Microsoft != nil {
+		return visitor.VisitMicrosoft(a.Microsoft)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", a)
+}
+
+func (a *AssistantSaveResponseVoice) validate() error {
+	if a == nil {
+		return fmt.Errorf("type %T is nil", a)
+	}
+	var fields []string
+	if a.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if a.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if a.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if a.CustomVoice != nil {
+		fields = append(fields, "custom-voice")
+	}
+	if a.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if a.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if a.Hume != nil {
+		fields = append(fields, "hume")
+	}
+	if a.Lmnt != nil {
+		fields = append(fields, "lmnt")
+	}
+	if a.Neuphonic != nil {
+		fields = append(fields, "neuphonic")
+	}
+	if a.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if a.Playht != nil {
+		fields = append(fields, "playht")
+	}
+	if a.Wellsaid != nil {
+		fields = append(fields, "wellsaid")
+	}
+	if a.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if a.SmallestAi != nil {
+		fields = append(fields, "smallest-ai")
+	}
+	if a.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if a.Sesame != nil {
+		fields = append(fields, "sesame")
+	}
+	if a.Inworld != nil {
+		fields = append(fields, "inworld")
+	}
+	if a.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
+	if len(fields) == 0 {
+		if a.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", a, a.Provider)
+		}
+		return fmt.Errorf("type %T is empty", a)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", a, fields)
+	}
+	if a.Provider != "" {
+		field := fields[0]
+		if a.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				a,
+				a.Provider,
+				a,
+			)
+		}
+	}
+	return nil
+}
+
+// These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool].
+// By default, voicemail detection is disabled.
+type AssistantSaveResponseVoicemailDetection struct {
+	AssistantSaveResponseVoicemailDetectionZero AssistantSaveResponseVoicemailDetectionZero
+	GoogleVoicemailDetectionPlan                *GoogleVoicemailDetectionPlan
+	OpenAiVoicemailDetectionPlan                *OpenAiVoicemailDetectionPlan
+	TwilioVoicemailDetectionPlan                *TwilioVoicemailDetectionPlan
+	VapiVoicemailDetectionPlan                  *VapiVoicemailDetectionPlan
+
+	typ string
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) GetAssistantSaveResponseVoicemailDetectionZero() AssistantSaveResponseVoicemailDetectionZero {
+	if a == nil {
+		return ""
+	}
+	return a.AssistantSaveResponseVoicemailDetectionZero
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) GetGoogleVoicemailDetectionPlan() *GoogleVoicemailDetectionPlan {
+	if a == nil {
+		return nil
+	}
+	return a.GoogleVoicemailDetectionPlan
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) GetOpenAiVoicemailDetectionPlan() *OpenAiVoicemailDetectionPlan {
+	if a == nil {
+		return nil
+	}
+	return a.OpenAiVoicemailDetectionPlan
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) GetTwilioVoicemailDetectionPlan() *TwilioVoicemailDetectionPlan {
+	if a == nil {
+		return nil
+	}
+	return a.TwilioVoicemailDetectionPlan
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) GetVapiVoicemailDetectionPlan() *VapiVoicemailDetectionPlan {
+	if a == nil {
+		return nil
+	}
+	return a.VapiVoicemailDetectionPlan
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) UnmarshalJSON(data []byte) error {
+	var valueAssistantSaveResponseVoicemailDetectionZero AssistantSaveResponseVoicemailDetectionZero
+	if err := json.Unmarshal(data, &valueAssistantSaveResponseVoicemailDetectionZero); err == nil {
+		a.typ = "AssistantSaveResponseVoicemailDetectionZero"
+		a.AssistantSaveResponseVoicemailDetectionZero = valueAssistantSaveResponseVoicemailDetectionZero
+		return nil
+	}
+	valueGoogleVoicemailDetectionPlan := new(GoogleVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueGoogleVoicemailDetectionPlan); err == nil {
+		a.typ = "GoogleVoicemailDetectionPlan"
+		a.GoogleVoicemailDetectionPlan = valueGoogleVoicemailDetectionPlan
+		return nil
+	}
+	valueOpenAiVoicemailDetectionPlan := new(OpenAiVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueOpenAiVoicemailDetectionPlan); err == nil {
+		a.typ = "OpenAiVoicemailDetectionPlan"
+		a.OpenAiVoicemailDetectionPlan = valueOpenAiVoicemailDetectionPlan
+		return nil
+	}
+	valueTwilioVoicemailDetectionPlan := new(TwilioVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueTwilioVoicemailDetectionPlan); err == nil {
+		a.typ = "TwilioVoicemailDetectionPlan"
+		a.TwilioVoicemailDetectionPlan = valueTwilioVoicemailDetectionPlan
+		return nil
+	}
+	valueVapiVoicemailDetectionPlan := new(VapiVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueVapiVoicemailDetectionPlan); err == nil {
+		a.typ = "VapiVoicemailDetectionPlan"
+		a.VapiVoicemailDetectionPlan = valueVapiVoicemailDetectionPlan
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, a)
+}
+
+func (a AssistantSaveResponseVoicemailDetection) MarshalJSON() ([]byte, error) {
+	if a.typ == "AssistantSaveResponseVoicemailDetectionZero" || a.AssistantSaveResponseVoicemailDetectionZero != "" {
+		return json.Marshal(a.AssistantSaveResponseVoicemailDetectionZero)
+	}
+	if a.typ == "GoogleVoicemailDetectionPlan" || a.GoogleVoicemailDetectionPlan != nil {
+		return json.Marshal(a.GoogleVoicemailDetectionPlan)
+	}
+	if a.typ == "OpenAiVoicemailDetectionPlan" || a.OpenAiVoicemailDetectionPlan != nil {
+		return json.Marshal(a.OpenAiVoicemailDetectionPlan)
+	}
+	if a.typ == "TwilioVoicemailDetectionPlan" || a.TwilioVoicemailDetectionPlan != nil {
+		return json.Marshal(a.TwilioVoicemailDetectionPlan)
+	}
+	if a.typ == "VapiVoicemailDetectionPlan" || a.VapiVoicemailDetectionPlan != nil {
+		return json.Marshal(a.VapiVoicemailDetectionPlan)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AssistantSaveResponseVoicemailDetectionVisitor interface {
+	VisitAssistantSaveResponseVoicemailDetectionZero(AssistantSaveResponseVoicemailDetectionZero) error
+	VisitGoogleVoicemailDetectionPlan(*GoogleVoicemailDetectionPlan) error
+	VisitOpenAiVoicemailDetectionPlan(*OpenAiVoicemailDetectionPlan) error
+	VisitTwilioVoicemailDetectionPlan(*TwilioVoicemailDetectionPlan) error
+	VisitVapiVoicemailDetectionPlan(*VapiVoicemailDetectionPlan) error
+}
+
+func (a *AssistantSaveResponseVoicemailDetection) Accept(visitor AssistantSaveResponseVoicemailDetectionVisitor) error {
+	if a.typ == "AssistantSaveResponseVoicemailDetectionZero" || a.AssistantSaveResponseVoicemailDetectionZero != "" {
+		return visitor.VisitAssistantSaveResponseVoicemailDetectionZero(a.AssistantSaveResponseVoicemailDetectionZero)
+	}
+	if a.typ == "GoogleVoicemailDetectionPlan" || a.GoogleVoicemailDetectionPlan != nil {
+		return visitor.VisitGoogleVoicemailDetectionPlan(a.GoogleVoicemailDetectionPlan)
+	}
+	if a.typ == "OpenAiVoicemailDetectionPlan" || a.OpenAiVoicemailDetectionPlan != nil {
+		return visitor.VisitOpenAiVoicemailDetectionPlan(a.OpenAiVoicemailDetectionPlan)
+	}
+	if a.typ == "TwilioVoicemailDetectionPlan" || a.TwilioVoicemailDetectionPlan != nil {
+		return visitor.VisitTwilioVoicemailDetectionPlan(a.TwilioVoicemailDetectionPlan)
+	}
+	if a.typ == "VapiVoicemailDetectionPlan" || a.VapiVoicemailDetectionPlan != nil {
+		return visitor.VisitVapiVoicemailDetectionPlan(a.VapiVoicemailDetectionPlan)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", a)
+}
+
+type AssistantSaveResponseVoicemailDetectionZero string
+
+const (
+	AssistantSaveResponseVoicemailDetectionZeroOff AssistantSaveResponseVoicemailDetectionZero = "off"
+)
+
+func NewAssistantSaveResponseVoicemailDetectionZeroFromString(s string) (AssistantSaveResponseVoicemailDetectionZero, error) {
+	switch s {
+	case "off":
+		return AssistantSaveResponseVoicemailDetectionZeroOff, nil
+	}
+	var t AssistantSaveResponseVoicemailDetectionZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AssistantSaveResponseVoicemailDetectionZero) Ptr() *AssistantSaveResponseVoicemailDetectionZero {
+	return &a
+}
+
 type AssistantServerMessagesItem string
 
 const (
@@ -3091,6 +7808,7 @@ const (
 	AssistantServerMessagesItemLanguageChangeDetected        AssistantServerMessagesItem = "language-change-detected"
 	AssistantServerMessagesItemModelOutput                   AssistantServerMessagesItem = "model-output"
 	AssistantServerMessagesItemPhoneCallControl              AssistantServerMessagesItem = "phone-call-control"
+	AssistantServerMessagesItemProviderFailed                AssistantServerMessagesItem = "provider.failed"
 	AssistantServerMessagesItemSpeechUpdate                  AssistantServerMessagesItem = "speech-update"
 	AssistantServerMessagesItemStatusUpdate                  AssistantServerMessagesItem = "status-update"
 	AssistantServerMessagesItemTranscript                    AssistantServerMessagesItem = "transcript"
@@ -3108,6 +7826,7 @@ const (
 	AssistantServerMessagesItemSessionDeleted                AssistantServerMessagesItem = "session.deleted"
 	AssistantServerMessagesItemCallDeleted                   AssistantServerMessagesItem = "call.deleted"
 	AssistantServerMessagesItemCallDeleteFailed              AssistantServerMessagesItem = "call.delete.failed"
+	AssistantServerMessagesItemCallArtifactUpload            AssistantServerMessagesItem = "call.artifact.upload"
 )
 
 func NewAssistantServerMessagesItemFromString(s string) (AssistantServerMessagesItem, error) {
@@ -3132,6 +7851,8 @@ func NewAssistantServerMessagesItemFromString(s string) (AssistantServerMessages
 		return AssistantServerMessagesItemModelOutput, nil
 	case "phone-call-control":
 		return AssistantServerMessagesItemPhoneCallControl, nil
+	case "provider.failed":
+		return AssistantServerMessagesItemProviderFailed, nil
 	case "speech-update":
 		return AssistantServerMessagesItemSpeechUpdate, nil
 	case "status-update":
@@ -3166,6 +7887,8 @@ func NewAssistantServerMessagesItemFromString(s string) (AssistantServerMessages
 		return AssistantServerMessagesItemCallDeleted, nil
 	case "call.delete.failed":
 		return AssistantServerMessagesItemCallDeleteFailed, nil
+	case "call.artifact.upload":
+		return AssistantServerMessagesItemCallArtifactUpload, nil
 	}
 	var t AssistantServerMessagesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3190,6 +7913,9 @@ type AssistantTranscriber struct {
 	Openai            *OpenAiTranscriber
 	Cartesia          *CartesiaTranscriber
 	Soniox            *SonioxTranscriber
+	Xai               *XaiTranscriber
+	Reson8            *Reson8Transcriber
+	Vapi              *VapiTranscriber
 }
 
 func (a *AssistantTranscriber) GetProvider() string {
@@ -3283,6 +8009,27 @@ func (a *AssistantTranscriber) GetSoniox() *SonioxTranscriber {
 	return a.Soniox
 }
 
+func (a *AssistantTranscriber) GetXai() *XaiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantTranscriber) GetReson8() *Reson8Transcriber {
+	if a == nil {
+		return nil
+	}
+	return a.Reson8
+}
+
+func (a *AssistantTranscriber) GetVapi() *VapiTranscriber {
+	if a == nil {
+		return nil
+	}
+	return a.Vapi
+}
+
 func (a *AssistantTranscriber) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -3367,6 +8114,24 @@ func (a *AssistantTranscriber) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Soniox = value
+	case "xai":
+		value := new(XaiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "reson8":
+		value := new(Reson8Transcriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Reson8 = value
+	case "vapi":
+		value := new(VapiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Vapi = value
 	}
 	return nil
 }
@@ -3411,6 +8176,15 @@ func (a AssistantTranscriber) MarshalJSON() ([]byte, error) {
 	if a.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Soniox, "provider", "soniox")
 	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Reson8, "provider", "reson8")
+	}
+	if a.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
 }
 
@@ -3427,6 +8201,9 @@ type AssistantTranscriberVisitor interface {
 	VisitOpenai(*OpenAiTranscriber) error
 	VisitCartesia(*CartesiaTranscriber) error
 	VisitSoniox(*SonioxTranscriber) error
+	VisitXai(*XaiTranscriber) error
+	VisitReson8(*Reson8Transcriber) error
+	VisitVapi(*VapiTranscriber) error
 }
 
 func (a *AssistantTranscriber) Accept(visitor AssistantTranscriberVisitor) error {
@@ -3465,6 +8242,15 @@ func (a *AssistantTranscriber) Accept(visitor AssistantTranscriberVisitor) error
 	}
 	if a.Soniox != nil {
 		return visitor.VisitSoniox(a.Soniox)
+	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Reson8 != nil {
+		return visitor.VisitReson8(a.Reson8)
+	}
+	if a.Vapi != nil {
+		return visitor.VisitVapi(a.Vapi)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", a)
 }
@@ -3510,6 +8296,15 @@ func (a *AssistantTranscriber) validate() error {
 	if a.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if a.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
 	if len(fields) == 0 {
 		if a.Provider != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", a, a.Provider)
@@ -3536,6 +8331,7 @@ func (a *AssistantTranscriber) validate() error {
 // These are the options for the assistant's voice.
 type AssistantVoice struct {
 	Provider    string
+	AssemblyAi  *AssemblyAiVoice
 	Azure       *AzureVoice
 	Cartesia    *CartesiaVoice
 	CustomVoice *CustomVoice
@@ -3549,11 +8345,12 @@ type AssistantVoice struct {
 	Wellsaid    *WellSaidVoice
 	RimeAi      *RimeAiVoice
 	SmallestAi  *SmallestAiVoice
-	Tavus       *TavusVoice
 	Vapi        *VapiVoice
 	Sesame      *SesameVoice
 	Inworld     *InworldVoice
 	Minimax     *MinimaxVoice
+	Xai         *XaiVoice
+	Microsoft   *MicrosoftVoice
 }
 
 func (a *AssistantVoice) GetProvider() string {
@@ -3561,6 +8358,13 @@ func (a *AssistantVoice) GetProvider() string {
 		return ""
 	}
 	return a.Provider
+}
+
+func (a *AssistantVoice) GetAssemblyAi() *AssemblyAiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.AssemblyAi
 }
 
 func (a *AssistantVoice) GetAzure() *AzureVoice {
@@ -3654,13 +8458,6 @@ func (a *AssistantVoice) GetSmallestAi() *SmallestAiVoice {
 	return a.SmallestAi
 }
 
-func (a *AssistantVoice) GetTavus() *TavusVoice {
-	if a == nil {
-		return nil
-	}
-	return a.Tavus
-}
-
 func (a *AssistantVoice) GetVapi() *VapiVoice {
 	if a == nil {
 		return nil
@@ -3689,6 +8486,20 @@ func (a *AssistantVoice) GetMinimax() *MinimaxVoice {
 	return a.Minimax
 }
 
+func (a *AssistantVoice) GetXai() *XaiVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Xai
+}
+
+func (a *AssistantVoice) GetMicrosoft() *MicrosoftVoice {
+	if a == nil {
+		return nil
+	}
+	return a.Microsoft
+}
+
 func (a *AssistantVoice) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -3701,6 +8512,12 @@ func (a *AssistantVoice) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("%T did not include discriminant provider", a)
 	}
 	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.AssemblyAi = value
 	case "azure":
 		value := new(AzureVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -3779,12 +8596,6 @@ func (a *AssistantVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.SmallestAi = value
-	case "tavus":
-		value := new(TavusVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		a.Tavus = value
 	case "vapi":
 		value := new(VapiVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -3809,6 +8620,18 @@ func (a *AssistantVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		a.Minimax = value
+	case "xai":
+		value := new(XaiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Xai = value
+	case "microsoft":
+		value := new(MicrosoftVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		a.Microsoft = value
 	}
 	return nil
 }
@@ -3816,6 +8639,9 @@ func (a *AssistantVoice) UnmarshalJSON(data []byte) error {
 func (a AssistantVoice) MarshalJSON() ([]byte, error) {
 	if err := a.validate(); err != nil {
 		return nil, err
+	}
+	if a.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(a.AssemblyAi, "provider", "assembly-ai")
 	}
 	if a.Azure != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Azure, "provider", "azure")
@@ -3856,9 +8682,6 @@ func (a AssistantVoice) MarshalJSON() ([]byte, error) {
 	if a.SmallestAi != nil {
 		return internal.MarshalJSONWithExtraProperty(a.SmallestAi, "provider", "smallest-ai")
 	}
-	if a.Tavus != nil {
-		return internal.MarshalJSONWithExtraProperty(a.Tavus, "provider", "tavus")
-	}
 	if a.Vapi != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Vapi, "provider", "vapi")
 	}
@@ -3871,10 +8694,17 @@ func (a AssistantVoice) MarshalJSON() ([]byte, error) {
 	if a.Minimax != nil {
 		return internal.MarshalJSONWithExtraProperty(a.Minimax, "provider", "minimax")
 	}
+	if a.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Xai, "provider", "xai")
+	}
+	if a.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(a.Microsoft, "provider", "microsoft")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", a)
 }
 
 type AssistantVoiceVisitor interface {
+	VisitAssemblyAi(*AssemblyAiVoice) error
 	VisitAzure(*AzureVoice) error
 	VisitCartesia(*CartesiaVoice) error
 	VisitCustomVoice(*CustomVoice) error
@@ -3888,14 +8718,18 @@ type AssistantVoiceVisitor interface {
 	VisitWellsaid(*WellSaidVoice) error
 	VisitRimeAi(*RimeAiVoice) error
 	VisitSmallestAi(*SmallestAiVoice) error
-	VisitTavus(*TavusVoice) error
 	VisitVapi(*VapiVoice) error
 	VisitSesame(*SesameVoice) error
 	VisitInworld(*InworldVoice) error
 	VisitMinimax(*MinimaxVoice) error
+	VisitXai(*XaiVoice) error
+	VisitMicrosoft(*MicrosoftVoice) error
 }
 
 func (a *AssistantVoice) Accept(visitor AssistantVoiceVisitor) error {
+	if a.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(a.AssemblyAi)
+	}
 	if a.Azure != nil {
 		return visitor.VisitAzure(a.Azure)
 	}
@@ -3935,9 +8769,6 @@ func (a *AssistantVoice) Accept(visitor AssistantVoiceVisitor) error {
 	if a.SmallestAi != nil {
 		return visitor.VisitSmallestAi(a.SmallestAi)
 	}
-	if a.Tavus != nil {
-		return visitor.VisitTavus(a.Tavus)
-	}
 	if a.Vapi != nil {
 		return visitor.VisitVapi(a.Vapi)
 	}
@@ -3950,6 +8781,12 @@ func (a *AssistantVoice) Accept(visitor AssistantVoiceVisitor) error {
 	if a.Minimax != nil {
 		return visitor.VisitMinimax(a.Minimax)
 	}
+	if a.Xai != nil {
+		return visitor.VisitXai(a.Xai)
+	}
+	if a.Microsoft != nil {
+		return visitor.VisitMicrosoft(a.Microsoft)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", a)
 }
 
@@ -3958,6 +8795,9 @@ func (a *AssistantVoice) validate() error {
 		return fmt.Errorf("type %T is nil", a)
 	}
 	var fields []string
+	if a.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
 	if a.Azure != nil {
 		fields = append(fields, "azure")
 	}
@@ -3997,9 +8837,6 @@ func (a *AssistantVoice) validate() error {
 	if a.SmallestAi != nil {
 		fields = append(fields, "smallest-ai")
 	}
-	if a.Tavus != nil {
-		fields = append(fields, "tavus")
-	}
 	if a.Vapi != nil {
 		fields = append(fields, "vapi")
 	}
@@ -4011,6 +8848,12 @@ func (a *AssistantVoice) validate() error {
 	}
 	if a.Minimax != nil {
 		fields = append(fields, "minimax")
+	}
+	if a.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if a.Microsoft != nil {
+		fields = append(fields, "microsoft")
 	}
 	if len(fields) == 0 {
 		if a.Provider != "" {
@@ -4181,7 +9024,4232 @@ func (a AssistantVoicemailDetectionZero) Ptr() *AssistantVoicemailDetectionZero 
 	return &a
 }
 
+// Configuration used to create an assistant, including its model, voice, transcriber, prompts, tools, messaging, and conversation behavior.
+var (
+	createAssistantDtoFieldTranscriber                      = big.NewInt(1 << 0)
+	createAssistantDtoFieldModel                            = big.NewInt(1 << 1)
+	createAssistantDtoFieldVoice                            = big.NewInt(1 << 2)
+	createAssistantDtoFieldFirstMessage                     = big.NewInt(1 << 3)
+	createAssistantDtoFieldFirstMessageInterruptionsEnabled = big.NewInt(1 << 4)
+	createAssistantDtoFieldFirstMessageMode                 = big.NewInt(1 << 5)
+	createAssistantDtoFieldVoicemailDetection               = big.NewInt(1 << 6)
+	createAssistantDtoFieldClientMessages                   = big.NewInt(1 << 7)
+	createAssistantDtoFieldServerMessages                   = big.NewInt(1 << 8)
+	createAssistantDtoFieldMaxDurationSeconds               = big.NewInt(1 << 9)
+	createAssistantDtoFieldBackgroundSound                  = big.NewInt(1 << 10)
+	createAssistantDtoFieldModelOutputInMessagesEnabled     = big.NewInt(1 << 11)
+	createAssistantDtoFieldTransportConfigurations          = big.NewInt(1 << 12)
+	createAssistantDtoFieldObservabilityPlan                = big.NewInt(1 << 13)
+	createAssistantDtoFieldCredentials                      = big.NewInt(1 << 14)
+	createAssistantDtoFieldHooks                            = big.NewInt(1 << 15)
+	createAssistantDtoFieldName                             = big.NewInt(1 << 16)
+	createAssistantDtoFieldVoicemailMessage                 = big.NewInt(1 << 17)
+	createAssistantDtoFieldEndCallMessage                   = big.NewInt(1 << 18)
+	createAssistantDtoFieldEndCallPhrases                   = big.NewInt(1 << 19)
+	createAssistantDtoFieldCompliancePlan                   = big.NewInt(1 << 20)
+	createAssistantDtoFieldMetadata                         = big.NewInt(1 << 21)
+	createAssistantDtoFieldBackgroundSpeechDenoisingPlan    = big.NewInt(1 << 22)
+	createAssistantDtoFieldAnalysisPlan                     = big.NewInt(1 << 23)
+	createAssistantDtoFieldArtifactPlan                     = big.NewInt(1 << 24)
+	createAssistantDtoFieldStartSpeakingPlan                = big.NewInt(1 << 25)
+	createAssistantDtoFieldStopSpeakingPlan                 = big.NewInt(1 << 26)
+	createAssistantDtoFieldMonitorPlan                      = big.NewInt(1 << 27)
+	createAssistantDtoFieldCredentialIds                    = big.NewInt(1 << 28)
+	createAssistantDtoFieldServer                           = big.NewInt(1 << 29)
+	createAssistantDtoFieldKeypadInputPlan                  = big.NewInt(1 << 30)
+)
+
+type CreateAssistantDto struct {
+	// These are the options for the assistant's transcriber.
+	Transcriber *CreateAssistantDtoTranscriber `json:"transcriber,omitempty" url:"transcriber,omitempty"`
+	// These are the options for the assistant's LLM.
+	Model *CreateAssistantDtoModel `json:"model,omitempty" url:"model,omitempty"`
+	// These are the options for the assistant's voice.
+	Voice *CreateAssistantDtoVoice `json:"voice,omitempty" url:"voice,omitempty"`
+	// This is the first message that the assistant will say. This can also be a URL to a containerized audio file (mp3, wav, etc.).
+	//
+	// If unspecified, assistant will wait for user to speak and use the model to respond once they speak.
+	FirstMessage *string `json:"firstMessage,omitempty" url:"firstMessage,omitempty"`
+	// Set to `true` to allow the user to interrupt the assistant while it speaks the first message. Default is `false`.
+	FirstMessageInterruptionsEnabled *bool `json:"firstMessageInterruptionsEnabled,omitempty" url:"firstMessageInterruptionsEnabled,omitempty"`
+	// This is the mode for the first message. Default is 'assistant-speaks-first'.
+	//
+	// Use:
+	// - 'assistant-speaks-first' to have the assistant speak first.
+	// - 'assistant-waits-for-user' to have the assistant wait for the user to speak first.
+	// - 'assistant-speaks-first-with-model-generated-message' to have the assistant speak first with a message generated by the model based on the conversation state. (`assistant.model.messages` at call start, `call.messages` at squad transfer points).
+	//
+	// @default 'assistant-speaks-first'
+	FirstMessageMode *CreateAssistantDtoFirstMessageMode `json:"firstMessageMode,omitempty" url:"firstMessageMode,omitempty"`
+	// These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool].
+	// By default, voicemail detection is disabled.
+	VoicemailDetection *CreateAssistantDtoVoicemailDetection `json:"voicemailDetection,omitempty" url:"voicemailDetection,omitempty"`
+	// These are the messages that will be sent to your Client SDKs. Default is conversation-update,function-call,hang,model-output,speech-update,status-update,transfer-update,transcript,tool-calls,user-interrupted,voice-input,workflow.node.started,assistant.started. You can check the shape of the messages in ClientMessage schema.
+	ClientMessages []CreateAssistantDtoClientMessagesItem `json:"clientMessages,omitempty" url:"clientMessages,omitempty"`
+	// These are the messages that will be sent to your Server URL. Default is conversation-update,end-of-call-report,function-call,hang,speech-update,status-update,tool-calls,transfer-destination-request,handoff-destination-request,user-interrupted,assistant.started. You can check the shape of the messages in ServerMessage schema.
+	ServerMessages []CreateAssistantDtoServerMessagesItem `json:"serverMessages,omitempty" url:"serverMessages,omitempty"`
+	// This is the maximum number of seconds that the call will last. When the call reaches this duration, it will be ended.
+	//
+	// @default 600 (10 minutes)
+	MaxDurationSeconds *float64 `json:"maxDurationSeconds,omitempty" url:"maxDurationSeconds,omitempty"`
+	// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+	// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
+	// You can also provide a custom sound by providing a URL to an audio file.
+	BackgroundSound *CreateAssistantDtoBackgroundSound `json:"backgroundSound,omitempty" url:"backgroundSound,omitempty"`
+	// This determines whether the model's output is used in conversation history rather than the transcription of assistant's speech.
+	//
+	// @default false
+	ModelOutputInMessagesEnabled *bool `json:"modelOutputInMessagesEnabled,omitempty" url:"modelOutputInMessagesEnabled,omitempty"`
+	// These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used.
+	TransportConfigurations []*TransportConfigurationTwilio `json:"transportConfigurations,omitempty" url:"transportConfigurations,omitempty"`
+	// This is the plan for observability of assistant's calls.
+	//
+	// Currently, only Langfuse is supported.
+	ObservabilityPlan *LangfuseObservabilityPlan `json:"observabilityPlan,omitempty" url:"observabilityPlan,omitempty"`
+	// These are dynamic credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can supplement an additional credentials using this. Dynamic credentials override existing credentials.
+	Credentials []*CreateAssistantDtoCredentialsItem `json:"credentials,omitempty" url:"credentials,omitempty"`
+	// This is a set of actions that will be performed on certain events.
+	Hooks []*CreateAssistantDtoHooksItem `json:"hooks,omitempty" url:"hooks,omitempty"`
+	// This is the name of the assistant.
+	//
+	// This is required when you want to transfer between assistants in a call.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// This is the message that the assistant will say if the call is forwarded to voicemail.
+	//
+	// If unspecified, it will hang up.
+	VoicemailMessage *string `json:"voicemailMessage,omitempty" url:"voicemailMessage,omitempty"`
+	// The message the assistant says when it ends the call with the Hang Up tool (`endCall`) and that tool has no messages. If the tool has a `request-start` message, the assistant says that message instead. If this field is unspecified or empty, the assistant says "Goodbye" in the transcriber's language. When an assistant hook runs `endCall`, this field isn't used and the assistant says "Goodbye" in English.
+	EndCallMessage *string `json:"endCallMessage,omitempty" url:"endCallMessage,omitempty"`
+	// This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.
+	EndCallPhrases []string `json:"endCallPhrases,omitempty" url:"endCallPhrases,omitempty"`
+	// Compliance settings for the assistant, including HIPAA and PCI behavior, security filtering, and recording consent.
+	CompliancePlan *CompliancePlan `json:"compliancePlan,omitempty" url:"compliancePlan,omitempty"`
+	// This is for metadata you want to store on the assistant.
+	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// This enables filtering of noise and background speech while the user is talking.
+	//
+	// Features:
+	// - Smart denoising using Krisp
+	// - Fourier denoising
+	//
+	// Smart denoising can be combined with or used independently of Fourier denoising.
+	//
+	// Order of precedence:
+	// - Smart denoising
+	// - Fourier denoising
+	BackgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan `json:"backgroundSpeechDenoisingPlan,omitempty" url:"backgroundSpeechDenoisingPlan,omitempty"`
+	// This is the plan for analysis of assistant's calls. Stored in `call.analysis`.
+	AnalysisPlan *AnalysisPlan `json:"analysisPlan,omitempty" url:"analysisPlan,omitempty"`
+	// This is the plan for artifacts generated during assistant's calls. Stored in `call.artifact`.
+	ArtifactPlan *ArtifactPlan `json:"artifactPlan,omitempty" url:"artifactPlan,omitempty"`
+	// This is the plan for when the assistant should start talking.
+	//
+	// You should configure this if you're running into these issues:
+	// - The assistant is too slow to start talking after the customer is done speaking.
+	// - The assistant is too fast to start talking after the customer is done speaking.
+	// - The assistant is so fast that it's actually interrupting the customer.
+	StartSpeakingPlan *StartSpeakingPlan `json:"startSpeakingPlan,omitempty" url:"startSpeakingPlan,omitempty"`
+	// This is the plan for when assistant should stop talking on customer interruption.
+	//
+	// You should configure this if you're running into these issues:
+	// - The assistant is too slow to recognize customer's interruption.
+	// - The assistant is too fast to recognize customer's interruption.
+	// - The assistant is getting interrupted by phrases that are just acknowledgments.
+	// - The assistant is getting interrupted by background noises.
+	// - The assistant is not properly stopping -- it starts talking right after getting interrupted.
+	StopSpeakingPlan *StopSpeakingPlan `json:"stopSpeakingPlan,omitempty" url:"stopSpeakingPlan,omitempty"`
+	// This is the plan for real-time monitoring of the assistant's calls.
+	//
+	// Usage:
+	// - To enable live listening of the assistant's calls, set `monitorPlan.listenEnabled` to `true`.
+	// - To enable live control of the assistant's calls, set `monitorPlan.controlEnabled` to `true`.
+	// - To attach monitors to the assistant, set `monitorPlan.monitorIds` to the set of monitor ids.
+	MonitorPlan *MonitorPlan `json:"monitorPlan,omitempty" url:"monitorPlan,omitempty"`
+	// These are the credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can provide a subset using this.
+	CredentialIds []string `json:"credentialIds,omitempty" url:"credentialIds,omitempty"`
+	// This is where Vapi will send webhooks. You can find all webhooks available along with their shape in ServerMessage schema.
+	//
+	// The order of precedence is:
+	//
+	// 1. assistant.server.url
+	// 2. phoneNumber.serverUrl
+	// 3. org.serverUrl
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// Configuration for collecting and processing DTMF keypad input during calls.
+	KeypadInputPlan *KeypadInputPlan `json:"keypadInputPlan,omitempty" url:"keypadInputPlan,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateAssistantDto) GetTranscriber() *CreateAssistantDtoTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Transcriber
+}
+
+func (c *CreateAssistantDto) GetModel() *CreateAssistantDtoModel {
+	if c == nil {
+		return nil
+	}
+	return c.Model
+}
+
+func (c *CreateAssistantDto) GetVoice() *CreateAssistantDtoVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Voice
+}
+
+func (c *CreateAssistantDto) GetFirstMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.FirstMessage
+}
+
+func (c *CreateAssistantDto) GetFirstMessageInterruptionsEnabled() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.FirstMessageInterruptionsEnabled
+}
+
+func (c *CreateAssistantDto) GetFirstMessageMode() *CreateAssistantDtoFirstMessageMode {
+	if c == nil {
+		return nil
+	}
+	return c.FirstMessageMode
+}
+
+func (c *CreateAssistantDto) GetVoicemailDetection() *CreateAssistantDtoVoicemailDetection {
+	if c == nil {
+		return nil
+	}
+	return c.VoicemailDetection
+}
+
+func (c *CreateAssistantDto) GetClientMessages() []CreateAssistantDtoClientMessagesItem {
+	if c == nil {
+		return nil
+	}
+	return c.ClientMessages
+}
+
+func (c *CreateAssistantDto) GetServerMessages() []CreateAssistantDtoServerMessagesItem {
+	if c == nil {
+		return nil
+	}
+	return c.ServerMessages
+}
+
+func (c *CreateAssistantDto) GetMaxDurationSeconds() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MaxDurationSeconds
+}
+
+func (c *CreateAssistantDto) GetBackgroundSound() *CreateAssistantDtoBackgroundSound {
+	if c == nil {
+		return nil
+	}
+	return c.BackgroundSound
+}
+
+func (c *CreateAssistantDto) GetModelOutputInMessagesEnabled() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ModelOutputInMessagesEnabled
+}
+
+func (c *CreateAssistantDto) GetTransportConfigurations() []*TransportConfigurationTwilio {
+	if c == nil {
+		return nil
+	}
+	return c.TransportConfigurations
+}
+
+func (c *CreateAssistantDto) GetObservabilityPlan() *LangfuseObservabilityPlan {
+	if c == nil {
+		return nil
+	}
+	return c.ObservabilityPlan
+}
+
+func (c *CreateAssistantDto) GetCredentials() []*CreateAssistantDtoCredentialsItem {
+	if c == nil {
+		return nil
+	}
+	return c.Credentials
+}
+
+func (c *CreateAssistantDto) GetHooks() []*CreateAssistantDtoHooksItem {
+	if c == nil {
+		return nil
+	}
+	return c.Hooks
+}
+
+func (c *CreateAssistantDto) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
+func (c *CreateAssistantDto) GetVoicemailMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.VoicemailMessage
+}
+
+func (c *CreateAssistantDto) GetEndCallMessage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EndCallMessage
+}
+
+func (c *CreateAssistantDto) GetEndCallPhrases() []string {
+	if c == nil {
+		return nil
+	}
+	return c.EndCallPhrases
+}
+
+func (c *CreateAssistantDto) GetCompliancePlan() *CompliancePlan {
+	if c == nil {
+		return nil
+	}
+	return c.CompliancePlan
+}
+
+func (c *CreateAssistantDto) GetMetadata() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.Metadata
+}
+
+func (c *CreateAssistantDto) GetBackgroundSpeechDenoisingPlan() *BackgroundSpeechDenoisingPlan {
+	if c == nil {
+		return nil
+	}
+	return c.BackgroundSpeechDenoisingPlan
+}
+
+func (c *CreateAssistantDto) GetAnalysisPlan() *AnalysisPlan {
+	if c == nil {
+		return nil
+	}
+	return c.AnalysisPlan
+}
+
+func (c *CreateAssistantDto) GetArtifactPlan() *ArtifactPlan {
+	if c == nil {
+		return nil
+	}
+	return c.ArtifactPlan
+}
+
+func (c *CreateAssistantDto) GetStartSpeakingPlan() *StartSpeakingPlan {
+	if c == nil {
+		return nil
+	}
+	return c.StartSpeakingPlan
+}
+
+func (c *CreateAssistantDto) GetStopSpeakingPlan() *StopSpeakingPlan {
+	if c == nil {
+		return nil
+	}
+	return c.StopSpeakingPlan
+}
+
+func (c *CreateAssistantDto) GetMonitorPlan() *MonitorPlan {
+	if c == nil {
+		return nil
+	}
+	return c.MonitorPlan
+}
+
+func (c *CreateAssistantDto) GetCredentialIds() []string {
+	if c == nil {
+		return nil
+	}
+	return c.CredentialIds
+}
+
+func (c *CreateAssistantDto) GetServer() *Server {
+	if c == nil {
+		return nil
+	}
+	return c.Server
+}
+
+func (c *CreateAssistantDto) GetKeypadInputPlan() *KeypadInputPlan {
+	if c == nil {
+		return nil
+	}
+	return c.KeypadInputPlan
+}
+
+func (c *CreateAssistantDto) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateAssistantDto) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetTranscriber sets the Transcriber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetTranscriber(transcriber *CreateAssistantDtoTranscriber) {
+	c.Transcriber = transcriber
+	c.require(createAssistantDtoFieldTranscriber)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetModel(model *CreateAssistantDtoModel) {
+	c.Model = model
+	c.require(createAssistantDtoFieldModel)
+}
+
+// SetVoice sets the Voice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetVoice(voice *CreateAssistantDtoVoice) {
+	c.Voice = voice
+	c.require(createAssistantDtoFieldVoice)
+}
+
+// SetFirstMessage sets the FirstMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetFirstMessage(firstMessage *string) {
+	c.FirstMessage = firstMessage
+	c.require(createAssistantDtoFieldFirstMessage)
+}
+
+// SetFirstMessageInterruptionsEnabled sets the FirstMessageInterruptionsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetFirstMessageInterruptionsEnabled(firstMessageInterruptionsEnabled *bool) {
+	c.FirstMessageInterruptionsEnabled = firstMessageInterruptionsEnabled
+	c.require(createAssistantDtoFieldFirstMessageInterruptionsEnabled)
+}
+
+// SetFirstMessageMode sets the FirstMessageMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetFirstMessageMode(firstMessageMode *CreateAssistantDtoFirstMessageMode) {
+	c.FirstMessageMode = firstMessageMode
+	c.require(createAssistantDtoFieldFirstMessageMode)
+}
+
+// SetVoicemailDetection sets the VoicemailDetection field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetVoicemailDetection(voicemailDetection *CreateAssistantDtoVoicemailDetection) {
+	c.VoicemailDetection = voicemailDetection
+	c.require(createAssistantDtoFieldVoicemailDetection)
+}
+
+// SetClientMessages sets the ClientMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetClientMessages(clientMessages []CreateAssistantDtoClientMessagesItem) {
+	c.ClientMessages = clientMessages
+	c.require(createAssistantDtoFieldClientMessages)
+}
+
+// SetServerMessages sets the ServerMessages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetServerMessages(serverMessages []CreateAssistantDtoServerMessagesItem) {
+	c.ServerMessages = serverMessages
+	c.require(createAssistantDtoFieldServerMessages)
+}
+
+// SetMaxDurationSeconds sets the MaxDurationSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetMaxDurationSeconds(maxDurationSeconds *float64) {
+	c.MaxDurationSeconds = maxDurationSeconds
+	c.require(createAssistantDtoFieldMaxDurationSeconds)
+}
+
+// SetBackgroundSound sets the BackgroundSound field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetBackgroundSound(backgroundSound *CreateAssistantDtoBackgroundSound) {
+	c.BackgroundSound = backgroundSound
+	c.require(createAssistantDtoFieldBackgroundSound)
+}
+
+// SetModelOutputInMessagesEnabled sets the ModelOutputInMessagesEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetModelOutputInMessagesEnabled(modelOutputInMessagesEnabled *bool) {
+	c.ModelOutputInMessagesEnabled = modelOutputInMessagesEnabled
+	c.require(createAssistantDtoFieldModelOutputInMessagesEnabled)
+}
+
+// SetTransportConfigurations sets the TransportConfigurations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetTransportConfigurations(transportConfigurations []*TransportConfigurationTwilio) {
+	c.TransportConfigurations = transportConfigurations
+	c.require(createAssistantDtoFieldTransportConfigurations)
+}
+
+// SetObservabilityPlan sets the ObservabilityPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetObservabilityPlan(observabilityPlan *LangfuseObservabilityPlan) {
+	c.ObservabilityPlan = observabilityPlan
+	c.require(createAssistantDtoFieldObservabilityPlan)
+}
+
+// SetCredentials sets the Credentials field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetCredentials(credentials []*CreateAssistantDtoCredentialsItem) {
+	c.Credentials = credentials
+	c.require(createAssistantDtoFieldCredentials)
+}
+
+// SetHooks sets the Hooks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetHooks(hooks []*CreateAssistantDtoHooksItem) {
+	c.Hooks = hooks
+	c.require(createAssistantDtoFieldHooks)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetName(name *string) {
+	c.Name = name
+	c.require(createAssistantDtoFieldName)
+}
+
+// SetVoicemailMessage sets the VoicemailMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetVoicemailMessage(voicemailMessage *string) {
+	c.VoicemailMessage = voicemailMessage
+	c.require(createAssistantDtoFieldVoicemailMessage)
+}
+
+// SetEndCallMessage sets the EndCallMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetEndCallMessage(endCallMessage *string) {
+	c.EndCallMessage = endCallMessage
+	c.require(createAssistantDtoFieldEndCallMessage)
+}
+
+// SetEndCallPhrases sets the EndCallPhrases field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetEndCallPhrases(endCallPhrases []string) {
+	c.EndCallPhrases = endCallPhrases
+	c.require(createAssistantDtoFieldEndCallPhrases)
+}
+
+// SetCompliancePlan sets the CompliancePlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetCompliancePlan(compliancePlan *CompliancePlan) {
+	c.CompliancePlan = compliancePlan
+	c.require(createAssistantDtoFieldCompliancePlan)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetMetadata(metadata map[string]any) {
+	c.Metadata = metadata
+	c.require(createAssistantDtoFieldMetadata)
+}
+
+// SetBackgroundSpeechDenoisingPlan sets the BackgroundSpeechDenoisingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetBackgroundSpeechDenoisingPlan(backgroundSpeechDenoisingPlan *BackgroundSpeechDenoisingPlan) {
+	c.BackgroundSpeechDenoisingPlan = backgroundSpeechDenoisingPlan
+	c.require(createAssistantDtoFieldBackgroundSpeechDenoisingPlan)
+}
+
+// SetAnalysisPlan sets the AnalysisPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetAnalysisPlan(analysisPlan *AnalysisPlan) {
+	c.AnalysisPlan = analysisPlan
+	c.require(createAssistantDtoFieldAnalysisPlan)
+}
+
+// SetArtifactPlan sets the ArtifactPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetArtifactPlan(artifactPlan *ArtifactPlan) {
+	c.ArtifactPlan = artifactPlan
+	c.require(createAssistantDtoFieldArtifactPlan)
+}
+
+// SetStartSpeakingPlan sets the StartSpeakingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetStartSpeakingPlan(startSpeakingPlan *StartSpeakingPlan) {
+	c.StartSpeakingPlan = startSpeakingPlan
+	c.require(createAssistantDtoFieldStartSpeakingPlan)
+}
+
+// SetStopSpeakingPlan sets the StopSpeakingPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetStopSpeakingPlan(stopSpeakingPlan *StopSpeakingPlan) {
+	c.StopSpeakingPlan = stopSpeakingPlan
+	c.require(createAssistantDtoFieldStopSpeakingPlan)
+}
+
+// SetMonitorPlan sets the MonitorPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetMonitorPlan(monitorPlan *MonitorPlan) {
+	c.MonitorPlan = monitorPlan
+	c.require(createAssistantDtoFieldMonitorPlan)
+}
+
+// SetCredentialIds sets the CredentialIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetCredentialIds(credentialIds []string) {
+	c.CredentialIds = credentialIds
+	c.require(createAssistantDtoFieldCredentialIds)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetServer(server *Server) {
+	c.Server = server
+	c.require(createAssistantDtoFieldServer)
+}
+
+// SetKeypadInputPlan sets the KeypadInputPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateAssistantDto) SetKeypadInputPlan(keypadInputPlan *KeypadInputPlan) {
+	c.KeypadInputPlan = keypadInputPlan
+	c.require(createAssistantDtoFieldKeypadInputPlan)
+}
+
+func (c *CreateAssistantDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateAssistantDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateAssistantDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateAssistantDto) MarshalJSON() ([]byte, error) {
+	type embed CreateAssistantDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateAssistantDto) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 // This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
+// You can also provide a custom sound by providing a URL to an audio file.
+type CreateAssistantDtoBackgroundSound struct {
+	CreateAssistantDtoBackgroundSoundZero CreateAssistantDtoBackgroundSoundZero
+	String                                string
+
+	typ string
+}
+
+func (c *CreateAssistantDtoBackgroundSound) GetCreateAssistantDtoBackgroundSoundZero() CreateAssistantDtoBackgroundSoundZero {
+	if c == nil {
+		return ""
+	}
+	return c.CreateAssistantDtoBackgroundSoundZero
+}
+
+func (c *CreateAssistantDtoBackgroundSound) GetString() string {
+	if c == nil {
+		return ""
+	}
+	return c.String
+}
+
+func (c *CreateAssistantDtoBackgroundSound) UnmarshalJSON(data []byte) error {
+	var valueCreateAssistantDtoBackgroundSoundZero CreateAssistantDtoBackgroundSoundZero
+	if err := json.Unmarshal(data, &valueCreateAssistantDtoBackgroundSoundZero); err == nil {
+		c.typ = "CreateAssistantDtoBackgroundSoundZero"
+		c.CreateAssistantDtoBackgroundSoundZero = valueCreateAssistantDtoBackgroundSoundZero
+		return nil
+	}
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		c.typ = "String"
+		c.String = valueString
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateAssistantDtoBackgroundSound) MarshalJSON() ([]byte, error) {
+	if c.typ == "CreateAssistantDtoBackgroundSoundZero" || c.CreateAssistantDtoBackgroundSoundZero != "" {
+		return json.Marshal(c.CreateAssistantDtoBackgroundSoundZero)
+	}
+	if c.typ == "String" || c.String != "" {
+		return json.Marshal(c.String)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAssistantDtoBackgroundSoundVisitor interface {
+	VisitCreateAssistantDtoBackgroundSoundZero(CreateAssistantDtoBackgroundSoundZero) error
+	VisitString(string) error
+}
+
+func (c *CreateAssistantDtoBackgroundSound) Accept(visitor CreateAssistantDtoBackgroundSoundVisitor) error {
+	if c.typ == "CreateAssistantDtoBackgroundSoundZero" || c.CreateAssistantDtoBackgroundSoundZero != "" {
+		return visitor.VisitCreateAssistantDtoBackgroundSoundZero(c.CreateAssistantDtoBackgroundSoundZero)
+	}
+	if c.typ == "String" || c.String != "" {
+		return visitor.VisitString(c.String)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAssistantDtoBackgroundSoundZero string
+
+const (
+	CreateAssistantDtoBackgroundSoundZeroOff        CreateAssistantDtoBackgroundSoundZero = "off"
+	CreateAssistantDtoBackgroundSoundZeroOffice     CreateAssistantDtoBackgroundSoundZero = "office"
+	CreateAssistantDtoBackgroundSoundZeroWhiteNoise CreateAssistantDtoBackgroundSoundZero = "white-noise"
+	CreateAssistantDtoBackgroundSoundZeroCity       CreateAssistantDtoBackgroundSoundZero = "city"
+	CreateAssistantDtoBackgroundSoundZeroCrowd      CreateAssistantDtoBackgroundSoundZero = "crowd"
+	CreateAssistantDtoBackgroundSoundZeroFarm       CreateAssistantDtoBackgroundSoundZero = "farm"
+)
+
+func NewCreateAssistantDtoBackgroundSoundZeroFromString(s string) (CreateAssistantDtoBackgroundSoundZero, error) {
+	switch s {
+	case "off":
+		return CreateAssistantDtoBackgroundSoundZeroOff, nil
+	case "office":
+		return CreateAssistantDtoBackgroundSoundZeroOffice, nil
+	case "white-noise":
+		return CreateAssistantDtoBackgroundSoundZeroWhiteNoise, nil
+	case "city":
+		return CreateAssistantDtoBackgroundSoundZeroCity, nil
+	case "crowd":
+		return CreateAssistantDtoBackgroundSoundZeroCrowd, nil
+	case "farm":
+		return CreateAssistantDtoBackgroundSoundZeroFarm, nil
+	}
+	var t CreateAssistantDtoBackgroundSoundZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAssistantDtoBackgroundSoundZero) Ptr() *CreateAssistantDtoBackgroundSoundZero {
+	return &c
+}
+
+type CreateAssistantDtoClientMessagesItem string
+
+const (
+	CreateAssistantDtoClientMessagesItemConversationUpdate     CreateAssistantDtoClientMessagesItem = "conversation-update"
+	CreateAssistantDtoClientMessagesItemAssistantSpeechStarted CreateAssistantDtoClientMessagesItem = "assistant.speechStarted"
+	CreateAssistantDtoClientMessagesItemFunctionCall           CreateAssistantDtoClientMessagesItem = "function-call"
+	CreateAssistantDtoClientMessagesItemFunctionCallResult     CreateAssistantDtoClientMessagesItem = "function-call-result"
+	CreateAssistantDtoClientMessagesItemHang                   CreateAssistantDtoClientMessagesItem = "hang"
+	CreateAssistantDtoClientMessagesItemLanguageChanged        CreateAssistantDtoClientMessagesItem = "language-changed"
+	CreateAssistantDtoClientMessagesItemMetadata               CreateAssistantDtoClientMessagesItem = "metadata"
+	CreateAssistantDtoClientMessagesItemModelOutput            CreateAssistantDtoClientMessagesItem = "model-output"
+	CreateAssistantDtoClientMessagesItemSpeechUpdate           CreateAssistantDtoClientMessagesItem = "speech-update"
+	CreateAssistantDtoClientMessagesItemStatusUpdate           CreateAssistantDtoClientMessagesItem = "status-update"
+	CreateAssistantDtoClientMessagesItemTranscript             CreateAssistantDtoClientMessagesItem = "transcript"
+	CreateAssistantDtoClientMessagesItemToolCalls              CreateAssistantDtoClientMessagesItem = "tool-calls"
+	CreateAssistantDtoClientMessagesItemToolCallsResult        CreateAssistantDtoClientMessagesItem = "tool-calls-result"
+	CreateAssistantDtoClientMessagesItemToolCompleted          CreateAssistantDtoClientMessagesItem = "tool.completed"
+	CreateAssistantDtoClientMessagesItemTransferUpdate         CreateAssistantDtoClientMessagesItem = "transfer-update"
+	CreateAssistantDtoClientMessagesItemUserInterrupted        CreateAssistantDtoClientMessagesItem = "user-interrupted"
+	CreateAssistantDtoClientMessagesItemVoiceInput             CreateAssistantDtoClientMessagesItem = "voice-input"
+	CreateAssistantDtoClientMessagesItemWorkflowNodeStarted    CreateAssistantDtoClientMessagesItem = "workflow.node.started"
+	CreateAssistantDtoClientMessagesItemAssistantStarted       CreateAssistantDtoClientMessagesItem = "assistant.started"
+	CreateAssistantDtoClientMessagesItemGuardrailEvent         CreateAssistantDtoClientMessagesItem = "guardrail-event"
+)
+
+func NewCreateAssistantDtoClientMessagesItemFromString(s string) (CreateAssistantDtoClientMessagesItem, error) {
+	switch s {
+	case "conversation-update":
+		return CreateAssistantDtoClientMessagesItemConversationUpdate, nil
+	case "assistant.speechStarted":
+		return CreateAssistantDtoClientMessagesItemAssistantSpeechStarted, nil
+	case "function-call":
+		return CreateAssistantDtoClientMessagesItemFunctionCall, nil
+	case "function-call-result":
+		return CreateAssistantDtoClientMessagesItemFunctionCallResult, nil
+	case "hang":
+		return CreateAssistantDtoClientMessagesItemHang, nil
+	case "language-changed":
+		return CreateAssistantDtoClientMessagesItemLanguageChanged, nil
+	case "metadata":
+		return CreateAssistantDtoClientMessagesItemMetadata, nil
+	case "model-output":
+		return CreateAssistantDtoClientMessagesItemModelOutput, nil
+	case "speech-update":
+		return CreateAssistantDtoClientMessagesItemSpeechUpdate, nil
+	case "status-update":
+		return CreateAssistantDtoClientMessagesItemStatusUpdate, nil
+	case "transcript":
+		return CreateAssistantDtoClientMessagesItemTranscript, nil
+	case "tool-calls":
+		return CreateAssistantDtoClientMessagesItemToolCalls, nil
+	case "tool-calls-result":
+		return CreateAssistantDtoClientMessagesItemToolCallsResult, nil
+	case "tool.completed":
+		return CreateAssistantDtoClientMessagesItemToolCompleted, nil
+	case "transfer-update":
+		return CreateAssistantDtoClientMessagesItemTransferUpdate, nil
+	case "user-interrupted":
+		return CreateAssistantDtoClientMessagesItemUserInterrupted, nil
+	case "voice-input":
+		return CreateAssistantDtoClientMessagesItemVoiceInput, nil
+	case "workflow.node.started":
+		return CreateAssistantDtoClientMessagesItemWorkflowNodeStarted, nil
+	case "assistant.started":
+		return CreateAssistantDtoClientMessagesItemAssistantStarted, nil
+	case "guardrail-event":
+		return CreateAssistantDtoClientMessagesItemGuardrailEvent, nil
+	}
+	var t CreateAssistantDtoClientMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAssistantDtoClientMessagesItem) Ptr() *CreateAssistantDtoClientMessagesItem {
+	return &c
+}
+
+type CreateAssistantDtoCredentialsItem struct {
+	Provider                          string
+	Field11Labs                       *CreateElevenLabsCredentialDto
+	Anthropic                         *CreateAnthropicCredentialDto
+	AnthropicBedrock                  *CreateAnthropicBedrockCredentialDto
+	Anyscale                          *CreateAnyscaleCredentialDto
+	AssemblyAi                        *CreateAssemblyAiCredentialDto
+	AzureOpenai                       *CreateAzureOpenAiCredentialDto
+	Azure                             *CreateAzureCredentialDto
+	ByoSipTrunk                       *CreateByoSipTrunkCredentialDto
+	Cartesia                          *CreateCartesiaCredentialDto
+	Cerebras                          *CreateCerebrasCredentialDto
+	Cloudflare                        *CreateCloudflareCredentialDto
+	CustomLlm                         *CreateCustomLlmCredentialDto
+	Deepgram                          *CreateDeepgramCredentialDto
+	Deepinfra                         *CreateDeepInfraCredentialDto
+	DeepSeek                          *CreateDeepSeekCredentialDto
+	Gcp                               *CreateGcpCredentialDto
+	Gladia                            *CreateGladiaCredentialDto
+	Gohighlevel                       *CreateGoHighLevelCredentialDto
+	GoogleVertex                      *CreateGoogleVertexCredentialDto
+	Google                            *CreateGoogleCredentialDto
+	Groq                              *CreateGroqCredentialDto
+	InflectionAi                      *CreateInflectionAiCredentialDto
+	Langfuse                          *CreateLangfuseCredentialDto
+	Lmnt                              *CreateLmntCredentialDto
+	Make                              *CreateMakeCredentialDto
+	Openai                            *CreateOpenAiCredentialDto
+	Openrouter                        *CreateOpenRouterCredentialDto
+	PerplexityAi                      *CreatePerplexityAiCredentialDto
+	Playht                            *CreatePlayHtCredentialDto
+	RimeAi                            *CreateRimeAiCredentialDto
+	Runpod                            *CreateRunpodCredentialDto
+	S3                                *CreateS3CredentialDto
+	S3Compatible                      *CreateS3CompatibleCredentialDto
+	Supabase                          *CreateSupabaseCredentialDto
+	SmallestAi                        *CreateSmallestAiCredentialDto
+	Tavus                             *CreateTavusCredentialDto
+	TogetherAi                        *CreateTogetherAiCredentialDto
+	Twilio                            *CreateTwilioCredentialDto
+	Vonage                            *CreateVonageCredentialDto
+	Webhook                           *CreateWebhookCredentialDto
+	CustomCredential                  *CreateCustomCredentialDto
+	Xai                               *CreateXAiCredentialDto
+	Microsoft                         *CreateMicrosoftCredentialDto
+	Neuphonic                         *CreateNeuphonicCredentialDto
+	Hume                              *CreateHumeCredentialDto
+	Mistral                           *CreateMistralCredentialDto
+	Speechmatics                      *CreateSpeechmaticsCredentialDto
+	Soniox                            *CreateSonioxCredentialDto
+	Reson8                            *CreateReson8CredentialDto
+	GoogleCalendarOauth2Client        *CreateGoogleCalendarOAuth2ClientCredentialDto
+	GoogleCalendarOauth2Authorization *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
+	GoogleSheetsOauth2Authorization   *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
+	SlackOauth2Authorization          *CreateSlackOAuth2AuthorizationCredentialDto
+	GhlOauth2Authorization            *CreateGoHighLevelMcpCredentialDto
+	Inworld                           *CreateInworldCredentialDto
+	Minimax                           *CreateMinimaxCredentialDto
+	Wellsaid                          *CreateWellSaidCredentialDto
+	Email                             *CreateEmailCredentialDto
+	SlackWebhook                      *CreateSlackWebhookCredentialDto
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetField11Labs() *CreateElevenLabsCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Field11Labs
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAnthropic() *CreateAnthropicCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Anthropic
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAnthropicBedrock() *CreateAnthropicBedrockCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.AnthropicBedrock
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAnyscale() *CreateAnyscaleCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Anyscale
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAssemblyAi() *CreateAssemblyAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.AssemblyAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAzureOpenai() *CreateAzureOpenAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.AzureOpenai
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetAzure() *CreateAzureCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Azure
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetByoSipTrunk() *CreateByoSipTrunkCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.ByoSipTrunk
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetCartesia() *CreateCartesiaCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Cartesia
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetCerebras() *CreateCerebrasCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Cerebras
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetCloudflare() *CreateCloudflareCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Cloudflare
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetCustomLlm() *CreateCustomLlmCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.CustomLlm
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetDeepgram() *CreateDeepgramCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Deepgram
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetDeepinfra() *CreateDeepInfraCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Deepinfra
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetDeepSeek() *CreateDeepSeekCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.DeepSeek
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGcp() *CreateGcpCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Gcp
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGladia() *CreateGladiaCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Gladia
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGohighlevel() *CreateGoHighLevelCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Gohighlevel
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGoogleVertex() *CreateGoogleVertexCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleVertex
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGoogle() *CreateGoogleCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Google
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGroq() *CreateGroqCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Groq
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetInflectionAi() *CreateInflectionAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.InflectionAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetLangfuse() *CreateLangfuseCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Langfuse
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetLmnt() *CreateLmntCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Lmnt
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetMake() *CreateMakeCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Make
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetOpenai() *CreateOpenAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Openai
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetOpenrouter() *CreateOpenRouterCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Openrouter
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetPerplexityAi() *CreatePerplexityAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.PerplexityAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetPlayht() *CreatePlayHtCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Playht
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetRimeAi() *CreateRimeAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.RimeAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetRunpod() *CreateRunpodCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Runpod
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetS3() *CreateS3CredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.S3
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetS3Compatible() *CreateS3CompatibleCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.S3Compatible
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSupabase() *CreateSupabaseCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Supabase
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSmallestAi() *CreateSmallestAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.SmallestAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetTavus() *CreateTavusCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Tavus
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetTogetherAi() *CreateTogetherAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.TogetherAi
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetTwilio() *CreateTwilioCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Twilio
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetVonage() *CreateVonageCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Vonage
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetWebhook() *CreateWebhookCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Webhook
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetCustomCredential() *CreateCustomCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.CustomCredential
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetXai() *CreateXAiCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetMicrosoft() *CreateMicrosoftCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Microsoft
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetNeuphonic() *CreateNeuphonicCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Neuphonic
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetHume() *CreateHumeCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Hume
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetMistral() *CreateMistralCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Mistral
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSpeechmatics() *CreateSpeechmaticsCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Speechmatics
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSoniox() *CreateSonioxCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Soniox
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetReson8() *CreateReson8CredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Reson8
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGoogleCalendarOauth2Client() *CreateGoogleCalendarOAuth2ClientCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleCalendarOauth2Client
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGoogleCalendarOauth2Authorization() *CreateGoogleCalendarOAuth2AuthorizationCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleCalendarOauth2Authorization
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGoogleSheetsOauth2Authorization() *CreateGoogleSheetsOAuth2AuthorizationCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleSheetsOauth2Authorization
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSlackOauth2Authorization() *CreateSlackOAuth2AuthorizationCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.SlackOauth2Authorization
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetGhlOauth2Authorization() *CreateGoHighLevelMcpCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.GhlOauth2Authorization
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetInworld() *CreateInworldCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Inworld
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetMinimax() *CreateMinimaxCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Minimax
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetWellsaid() *CreateWellSaidCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Wellsaid
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetEmail() *CreateEmailCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.Email
+}
+
+func (c *CreateAssistantDtoCredentialsItem) GetSlackWebhook() *CreateSlackWebhookCredentialDto {
+	if c == nil {
+		return nil
+	}
+	return c.SlackWebhook
+}
+
+func (c *CreateAssistantDtoCredentialsItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "11labs":
+		value := new(CreateElevenLabsCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Field11Labs = value
+	case "anthropic":
+		value := new(CreateAnthropicCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Anthropic = value
+	case "anthropic-bedrock":
+		value := new(CreateAnthropicBedrockCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AnthropicBedrock = value
+	case "anyscale":
+		value := new(CreateAnyscaleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Anyscale = value
+	case "assembly-ai":
+		value := new(CreateAssemblyAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AssemblyAi = value
+	case "azure-openai":
+		value := new(CreateAzureOpenAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AzureOpenai = value
+	case "azure":
+		value := new(CreateAzureCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Azure = value
+	case "byo-sip-trunk":
+		value := new(CreateByoSipTrunkCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.ByoSipTrunk = value
+	case "cartesia":
+		value := new(CreateCartesiaCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cartesia = value
+	case "cerebras":
+		value := new(CreateCerebrasCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cerebras = value
+	case "cloudflare":
+		value := new(CreateCloudflareCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cloudflare = value
+	case "custom-llm":
+		value := new(CreateCustomLlmCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.CustomLlm = value
+	case "deepgram":
+		value := new(CreateDeepgramCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Deepgram = value
+	case "deepinfra":
+		value := new(CreateDeepInfraCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Deepinfra = value
+	case "deep-seek":
+		value := new(CreateDeepSeekCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.DeepSeek = value
+	case "gcp":
+		value := new(CreateGcpCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Gcp = value
+	case "gladia":
+		value := new(CreateGladiaCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Gladia = value
+	case "gohighlevel":
+		value := new(CreateGoHighLevelCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Gohighlevel = value
+	case "google-vertex":
+		value := new(CreateGoogleVertexCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GoogleVertex = value
+	case "google":
+		value := new(CreateGoogleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Google = value
+	case "groq":
+		value := new(CreateGroqCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Groq = value
+	case "inflection-ai":
+		value := new(CreateInflectionAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.InflectionAi = value
+	case "langfuse":
+		value := new(CreateLangfuseCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Langfuse = value
+	case "lmnt":
+		value := new(CreateLmntCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Lmnt = value
+	case "make":
+		value := new(CreateMakeCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Make = value
+	case "openai":
+		value := new(CreateOpenAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openai = value
+	case "openrouter":
+		value := new(CreateOpenRouterCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openrouter = value
+	case "perplexity-ai":
+		value := new(CreatePerplexityAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.PerplexityAi = value
+	case "playht":
+		value := new(CreatePlayHtCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Playht = value
+	case "rime-ai":
+		value := new(CreateRimeAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.RimeAi = value
+	case "runpod":
+		value := new(CreateRunpodCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Runpod = value
+	case "s3":
+		value := new(CreateS3CredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.S3 = value
+	case "s3-compatible":
+		value := new(CreateS3CompatibleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.S3Compatible = value
+	case "supabase":
+		value := new(CreateSupabaseCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Supabase = value
+	case "smallest-ai":
+		value := new(CreateSmallestAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.SmallestAi = value
+	case "tavus":
+		value := new(CreateTavusCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Tavus = value
+	case "together-ai":
+		value := new(CreateTogetherAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.TogetherAi = value
+	case "twilio":
+		value := new(CreateTwilioCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Twilio = value
+	case "vonage":
+		value := new(CreateVonageCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vonage = value
+	case "webhook":
+		value := new(CreateWebhookCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Webhook = value
+	case "custom-credential":
+		value := new(CreateCustomCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.CustomCredential = value
+	case "xai":
+		value := new(CreateXAiCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "microsoft":
+		value := new(CreateMicrosoftCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Microsoft = value
+	case "neuphonic":
+		value := new(CreateNeuphonicCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Neuphonic = value
+	case "hume":
+		value := new(CreateHumeCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Hume = value
+	case "mistral":
+		value := new(CreateMistralCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Mistral = value
+	case "speechmatics":
+		value := new(CreateSpeechmaticsCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Speechmatics = value
+	case "soniox":
+		value := new(CreateSonioxCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Soniox = value
+	case "reson8":
+		value := new(CreateReson8CredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Reson8 = value
+	case "google.calendar.oauth2-client":
+		value := new(CreateGoogleCalendarOAuth2ClientCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GoogleCalendarOauth2Client = value
+	case "google.calendar.oauth2-authorization":
+		value := new(CreateGoogleCalendarOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GoogleCalendarOauth2Authorization = value
+	case "google.sheets.oauth2-authorization":
+		value := new(CreateGoogleSheetsOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GoogleSheetsOauth2Authorization = value
+	case "slack.oauth2-authorization":
+		value := new(CreateSlackOAuth2AuthorizationCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.SlackOauth2Authorization = value
+	case "ghl.oauth2-authorization":
+		value := new(CreateGoHighLevelMcpCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.GhlOauth2Authorization = value
+	case "inworld":
+		value := new(CreateInworldCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Inworld = value
+	case "minimax":
+		value := new(CreateMinimaxCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Minimax = value
+	case "wellsaid":
+		value := new(CreateWellSaidCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Wellsaid = value
+	case "email":
+		value := new(CreateEmailCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Email = value
+	case "slack-webhook":
+		value := new(CreateSlackWebhookCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.SlackWebhook = value
+	}
+	return nil
+}
+
+func (c CreateAssistantDtoCredentialsItem) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Field11Labs, "provider", "11labs")
+	}
+	if c.Anthropic != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Anthropic, "provider", "anthropic")
+	}
+	if c.AnthropicBedrock != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AnthropicBedrock, "provider", "anthropic-bedrock")
+	}
+	if c.Anyscale != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Anyscale, "provider", "anyscale")
+	}
+	if c.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AssemblyAi, "provider", "assembly-ai")
+	}
+	if c.AzureOpenai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AzureOpenai, "provider", "azure-openai")
+	}
+	if c.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
+	}
+	if c.ByoSipTrunk != nil {
+		return internal.MarshalJSONWithExtraProperty(c.ByoSipTrunk, "provider", "byo-sip-trunk")
+	}
+	if c.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cartesia, "provider", "cartesia")
+	}
+	if c.Cerebras != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cerebras, "provider", "cerebras")
+	}
+	if c.Cloudflare != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cloudflare, "provider", "cloudflare")
+	}
+	if c.CustomLlm != nil {
+		return internal.MarshalJSONWithExtraProperty(c.CustomLlm, "provider", "custom-llm")
+	}
+	if c.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Deepgram, "provider", "deepgram")
+	}
+	if c.Deepinfra != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Deepinfra, "provider", "deepinfra")
+	}
+	if c.DeepSeek != nil {
+		return internal.MarshalJSONWithExtraProperty(c.DeepSeek, "provider", "deep-seek")
+	}
+	if c.Gcp != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Gcp, "provider", "gcp")
+	}
+	if c.Gladia != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Gladia, "provider", "gladia")
+	}
+	if c.Gohighlevel != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Gohighlevel, "provider", "gohighlevel")
+	}
+	if c.GoogleVertex != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GoogleVertex, "provider", "google-vertex")
+	}
+	if c.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
+	}
+	if c.Groq != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Groq, "provider", "groq")
+	}
+	if c.InflectionAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.InflectionAi, "provider", "inflection-ai")
+	}
+	if c.Langfuse != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Langfuse, "provider", "langfuse")
+	}
+	if c.Lmnt != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Lmnt, "provider", "lmnt")
+	}
+	if c.Make != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Make, "provider", "make")
+	}
+	if c.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
+	}
+	if c.Openrouter != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openrouter, "provider", "openrouter")
+	}
+	if c.PerplexityAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.PerplexityAi, "provider", "perplexity-ai")
+	}
+	if c.Playht != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Playht, "provider", "playht")
+	}
+	if c.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.RimeAi, "provider", "rime-ai")
+	}
+	if c.Runpod != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Runpod, "provider", "runpod")
+	}
+	if c.S3 != nil {
+		return internal.MarshalJSONWithExtraProperty(c.S3, "provider", "s3")
+	}
+	if c.S3Compatible != nil {
+		return internal.MarshalJSONWithExtraProperty(c.S3Compatible, "provider", "s3-compatible")
+	}
+	if c.Supabase != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Supabase, "provider", "supabase")
+	}
+	if c.SmallestAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.SmallestAi, "provider", "smallest-ai")
+	}
+	if c.Tavus != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Tavus, "provider", "tavus")
+	}
+	if c.TogetherAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.TogetherAi, "provider", "together-ai")
+	}
+	if c.Twilio != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Twilio, "provider", "twilio")
+	}
+	if c.Vonage != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vonage, "provider", "vonage")
+	}
+	if c.Webhook != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Webhook, "provider", "webhook")
+	}
+	if c.CustomCredential != nil {
+		return internal.MarshalJSONWithExtraProperty(c.CustomCredential, "provider", "custom-credential")
+	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Microsoft, "provider", "microsoft")
+	}
+	if c.Neuphonic != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Neuphonic, "provider", "neuphonic")
+	}
+	if c.Hume != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Hume, "provider", "hume")
+	}
+	if c.Mistral != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Mistral, "provider", "mistral")
+	}
+	if c.Speechmatics != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Speechmatics, "provider", "speechmatics")
+	}
+	if c.Soniox != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Soniox, "provider", "soniox")
+	}
+	if c.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Reson8, "provider", "reson8")
+	}
+	if c.GoogleCalendarOauth2Client != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GoogleCalendarOauth2Client, "provider", "google.calendar.oauth2-client")
+	}
+	if c.GoogleCalendarOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GoogleCalendarOauth2Authorization, "provider", "google.calendar.oauth2-authorization")
+	}
+	if c.GoogleSheetsOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GoogleSheetsOauth2Authorization, "provider", "google.sheets.oauth2-authorization")
+	}
+	if c.SlackOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(c.SlackOauth2Authorization, "provider", "slack.oauth2-authorization")
+	}
+	if c.GhlOauth2Authorization != nil {
+		return internal.MarshalJSONWithExtraProperty(c.GhlOauth2Authorization, "provider", "ghl.oauth2-authorization")
+	}
+	if c.Inworld != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Inworld, "provider", "inworld")
+	}
+	if c.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Minimax, "provider", "minimax")
+	}
+	if c.Wellsaid != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Wellsaid, "provider", "wellsaid")
+	}
+	if c.Email != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Email, "provider", "email")
+	}
+	if c.SlackWebhook != nil {
+		return internal.MarshalJSONWithExtraProperty(c.SlackWebhook, "provider", "slack-webhook")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateAssistantDtoCredentialsItemVisitor interface {
+	VisitField11Labs(*CreateElevenLabsCredentialDto) error
+	VisitAnthropic(*CreateAnthropicCredentialDto) error
+	VisitAnthropicBedrock(*CreateAnthropicBedrockCredentialDto) error
+	VisitAnyscale(*CreateAnyscaleCredentialDto) error
+	VisitAssemblyAi(*CreateAssemblyAiCredentialDto) error
+	VisitAzureOpenai(*CreateAzureOpenAiCredentialDto) error
+	VisitAzure(*CreateAzureCredentialDto) error
+	VisitByoSipTrunk(*CreateByoSipTrunkCredentialDto) error
+	VisitCartesia(*CreateCartesiaCredentialDto) error
+	VisitCerebras(*CreateCerebrasCredentialDto) error
+	VisitCloudflare(*CreateCloudflareCredentialDto) error
+	VisitCustomLlm(*CreateCustomLlmCredentialDto) error
+	VisitDeepgram(*CreateDeepgramCredentialDto) error
+	VisitDeepinfra(*CreateDeepInfraCredentialDto) error
+	VisitDeepSeek(*CreateDeepSeekCredentialDto) error
+	VisitGcp(*CreateGcpCredentialDto) error
+	VisitGladia(*CreateGladiaCredentialDto) error
+	VisitGohighlevel(*CreateGoHighLevelCredentialDto) error
+	VisitGoogleVertex(*CreateGoogleVertexCredentialDto) error
+	VisitGoogle(*CreateGoogleCredentialDto) error
+	VisitGroq(*CreateGroqCredentialDto) error
+	VisitInflectionAi(*CreateInflectionAiCredentialDto) error
+	VisitLangfuse(*CreateLangfuseCredentialDto) error
+	VisitLmnt(*CreateLmntCredentialDto) error
+	VisitMake(*CreateMakeCredentialDto) error
+	VisitOpenai(*CreateOpenAiCredentialDto) error
+	VisitOpenrouter(*CreateOpenRouterCredentialDto) error
+	VisitPerplexityAi(*CreatePerplexityAiCredentialDto) error
+	VisitPlayht(*CreatePlayHtCredentialDto) error
+	VisitRimeAi(*CreateRimeAiCredentialDto) error
+	VisitRunpod(*CreateRunpodCredentialDto) error
+	VisitS3(*CreateS3CredentialDto) error
+	VisitS3Compatible(*CreateS3CompatibleCredentialDto) error
+	VisitSupabase(*CreateSupabaseCredentialDto) error
+	VisitSmallestAi(*CreateSmallestAiCredentialDto) error
+	VisitTavus(*CreateTavusCredentialDto) error
+	VisitTogetherAi(*CreateTogetherAiCredentialDto) error
+	VisitTwilio(*CreateTwilioCredentialDto) error
+	VisitVonage(*CreateVonageCredentialDto) error
+	VisitWebhook(*CreateWebhookCredentialDto) error
+	VisitCustomCredential(*CreateCustomCredentialDto) error
+	VisitXai(*CreateXAiCredentialDto) error
+	VisitMicrosoft(*CreateMicrosoftCredentialDto) error
+	VisitNeuphonic(*CreateNeuphonicCredentialDto) error
+	VisitHume(*CreateHumeCredentialDto) error
+	VisitMistral(*CreateMistralCredentialDto) error
+	VisitSpeechmatics(*CreateSpeechmaticsCredentialDto) error
+	VisitSoniox(*CreateSonioxCredentialDto) error
+	VisitReson8(*CreateReson8CredentialDto) error
+	VisitGoogleCalendarOauth2Client(*CreateGoogleCalendarOAuth2ClientCredentialDto) error
+	VisitGoogleCalendarOauth2Authorization(*CreateGoogleCalendarOAuth2AuthorizationCredentialDto) error
+	VisitGoogleSheetsOauth2Authorization(*CreateGoogleSheetsOAuth2AuthorizationCredentialDto) error
+	VisitSlackOauth2Authorization(*CreateSlackOAuth2AuthorizationCredentialDto) error
+	VisitGhlOauth2Authorization(*CreateGoHighLevelMcpCredentialDto) error
+	VisitInworld(*CreateInworldCredentialDto) error
+	VisitMinimax(*CreateMinimaxCredentialDto) error
+	VisitWellsaid(*CreateWellSaidCredentialDto) error
+	VisitEmail(*CreateEmailCredentialDto) error
+	VisitSlackWebhook(*CreateSlackWebhookCredentialDto) error
+}
+
+func (c *CreateAssistantDtoCredentialsItem) Accept(visitor CreateAssistantDtoCredentialsItemVisitor) error {
+	if c.Field11Labs != nil {
+		return visitor.VisitField11Labs(c.Field11Labs)
+	}
+	if c.Anthropic != nil {
+		return visitor.VisitAnthropic(c.Anthropic)
+	}
+	if c.AnthropicBedrock != nil {
+		return visitor.VisitAnthropicBedrock(c.AnthropicBedrock)
+	}
+	if c.Anyscale != nil {
+		return visitor.VisitAnyscale(c.Anyscale)
+	}
+	if c.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(c.AssemblyAi)
+	}
+	if c.AzureOpenai != nil {
+		return visitor.VisitAzureOpenai(c.AzureOpenai)
+	}
+	if c.Azure != nil {
+		return visitor.VisitAzure(c.Azure)
+	}
+	if c.ByoSipTrunk != nil {
+		return visitor.VisitByoSipTrunk(c.ByoSipTrunk)
+	}
+	if c.Cartesia != nil {
+		return visitor.VisitCartesia(c.Cartesia)
+	}
+	if c.Cerebras != nil {
+		return visitor.VisitCerebras(c.Cerebras)
+	}
+	if c.Cloudflare != nil {
+		return visitor.VisitCloudflare(c.Cloudflare)
+	}
+	if c.CustomLlm != nil {
+		return visitor.VisitCustomLlm(c.CustomLlm)
+	}
+	if c.Deepgram != nil {
+		return visitor.VisitDeepgram(c.Deepgram)
+	}
+	if c.Deepinfra != nil {
+		return visitor.VisitDeepinfra(c.Deepinfra)
+	}
+	if c.DeepSeek != nil {
+		return visitor.VisitDeepSeek(c.DeepSeek)
+	}
+	if c.Gcp != nil {
+		return visitor.VisitGcp(c.Gcp)
+	}
+	if c.Gladia != nil {
+		return visitor.VisitGladia(c.Gladia)
+	}
+	if c.Gohighlevel != nil {
+		return visitor.VisitGohighlevel(c.Gohighlevel)
+	}
+	if c.GoogleVertex != nil {
+		return visitor.VisitGoogleVertex(c.GoogleVertex)
+	}
+	if c.Google != nil {
+		return visitor.VisitGoogle(c.Google)
+	}
+	if c.Groq != nil {
+		return visitor.VisitGroq(c.Groq)
+	}
+	if c.InflectionAi != nil {
+		return visitor.VisitInflectionAi(c.InflectionAi)
+	}
+	if c.Langfuse != nil {
+		return visitor.VisitLangfuse(c.Langfuse)
+	}
+	if c.Lmnt != nil {
+		return visitor.VisitLmnt(c.Lmnt)
+	}
+	if c.Make != nil {
+		return visitor.VisitMake(c.Make)
+	}
+	if c.Openai != nil {
+		return visitor.VisitOpenai(c.Openai)
+	}
+	if c.Openrouter != nil {
+		return visitor.VisitOpenrouter(c.Openrouter)
+	}
+	if c.PerplexityAi != nil {
+		return visitor.VisitPerplexityAi(c.PerplexityAi)
+	}
+	if c.Playht != nil {
+		return visitor.VisitPlayht(c.Playht)
+	}
+	if c.RimeAi != nil {
+		return visitor.VisitRimeAi(c.RimeAi)
+	}
+	if c.Runpod != nil {
+		return visitor.VisitRunpod(c.Runpod)
+	}
+	if c.S3 != nil {
+		return visitor.VisitS3(c.S3)
+	}
+	if c.S3Compatible != nil {
+		return visitor.VisitS3Compatible(c.S3Compatible)
+	}
+	if c.Supabase != nil {
+		return visitor.VisitSupabase(c.Supabase)
+	}
+	if c.SmallestAi != nil {
+		return visitor.VisitSmallestAi(c.SmallestAi)
+	}
+	if c.Tavus != nil {
+		return visitor.VisitTavus(c.Tavus)
+	}
+	if c.TogetherAi != nil {
+		return visitor.VisitTogetherAi(c.TogetherAi)
+	}
+	if c.Twilio != nil {
+		return visitor.VisitTwilio(c.Twilio)
+	}
+	if c.Vonage != nil {
+		return visitor.VisitVonage(c.Vonage)
+	}
+	if c.Webhook != nil {
+		return visitor.VisitWebhook(c.Webhook)
+	}
+	if c.CustomCredential != nil {
+		return visitor.VisitCustomCredential(c.CustomCredential)
+	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Microsoft != nil {
+		return visitor.VisitMicrosoft(c.Microsoft)
+	}
+	if c.Neuphonic != nil {
+		return visitor.VisitNeuphonic(c.Neuphonic)
+	}
+	if c.Hume != nil {
+		return visitor.VisitHume(c.Hume)
+	}
+	if c.Mistral != nil {
+		return visitor.VisitMistral(c.Mistral)
+	}
+	if c.Speechmatics != nil {
+		return visitor.VisitSpeechmatics(c.Speechmatics)
+	}
+	if c.Soniox != nil {
+		return visitor.VisitSoniox(c.Soniox)
+	}
+	if c.Reson8 != nil {
+		return visitor.VisitReson8(c.Reson8)
+	}
+	if c.GoogleCalendarOauth2Client != nil {
+		return visitor.VisitGoogleCalendarOauth2Client(c.GoogleCalendarOauth2Client)
+	}
+	if c.GoogleCalendarOauth2Authorization != nil {
+		return visitor.VisitGoogleCalendarOauth2Authorization(c.GoogleCalendarOauth2Authorization)
+	}
+	if c.GoogleSheetsOauth2Authorization != nil {
+		return visitor.VisitGoogleSheetsOauth2Authorization(c.GoogleSheetsOauth2Authorization)
+	}
+	if c.SlackOauth2Authorization != nil {
+		return visitor.VisitSlackOauth2Authorization(c.SlackOauth2Authorization)
+	}
+	if c.GhlOauth2Authorization != nil {
+		return visitor.VisitGhlOauth2Authorization(c.GhlOauth2Authorization)
+	}
+	if c.Inworld != nil {
+		return visitor.VisitInworld(c.Inworld)
+	}
+	if c.Minimax != nil {
+		return visitor.VisitMinimax(c.Minimax)
+	}
+	if c.Wellsaid != nil {
+		return visitor.VisitWellsaid(c.Wellsaid)
+	}
+	if c.Email != nil {
+		return visitor.VisitEmail(c.Email)
+	}
+	if c.SlackWebhook != nil {
+		return visitor.VisitSlackWebhook(c.SlackWebhook)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateAssistantDtoCredentialsItem) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if c.Anthropic != nil {
+		fields = append(fields, "anthropic")
+	}
+	if c.AnthropicBedrock != nil {
+		fields = append(fields, "anthropic-bedrock")
+	}
+	if c.Anyscale != nil {
+		fields = append(fields, "anyscale")
+	}
+	if c.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if c.AzureOpenai != nil {
+		fields = append(fields, "azure-openai")
+	}
+	if c.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if c.ByoSipTrunk != nil {
+		fields = append(fields, "byo-sip-trunk")
+	}
+	if c.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if c.Cerebras != nil {
+		fields = append(fields, "cerebras")
+	}
+	if c.Cloudflare != nil {
+		fields = append(fields, "cloudflare")
+	}
+	if c.CustomLlm != nil {
+		fields = append(fields, "custom-llm")
+	}
+	if c.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if c.Deepinfra != nil {
+		fields = append(fields, "deepinfra")
+	}
+	if c.DeepSeek != nil {
+		fields = append(fields, "deep-seek")
+	}
+	if c.Gcp != nil {
+		fields = append(fields, "gcp")
+	}
+	if c.Gladia != nil {
+		fields = append(fields, "gladia")
+	}
+	if c.Gohighlevel != nil {
+		fields = append(fields, "gohighlevel")
+	}
+	if c.GoogleVertex != nil {
+		fields = append(fields, "google-vertex")
+	}
+	if c.Google != nil {
+		fields = append(fields, "google")
+	}
+	if c.Groq != nil {
+		fields = append(fields, "groq")
+	}
+	if c.InflectionAi != nil {
+		fields = append(fields, "inflection-ai")
+	}
+	if c.Langfuse != nil {
+		fields = append(fields, "langfuse")
+	}
+	if c.Lmnt != nil {
+		fields = append(fields, "lmnt")
+	}
+	if c.Make != nil {
+		fields = append(fields, "make")
+	}
+	if c.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if c.Openrouter != nil {
+		fields = append(fields, "openrouter")
+	}
+	if c.PerplexityAi != nil {
+		fields = append(fields, "perplexity-ai")
+	}
+	if c.Playht != nil {
+		fields = append(fields, "playht")
+	}
+	if c.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if c.Runpod != nil {
+		fields = append(fields, "runpod")
+	}
+	if c.S3 != nil {
+		fields = append(fields, "s3")
+	}
+	if c.S3Compatible != nil {
+		fields = append(fields, "s3-compatible")
+	}
+	if c.Supabase != nil {
+		fields = append(fields, "supabase")
+	}
+	if c.SmallestAi != nil {
+		fields = append(fields, "smallest-ai")
+	}
+	if c.Tavus != nil {
+		fields = append(fields, "tavus")
+	}
+	if c.TogetherAi != nil {
+		fields = append(fields, "together-ai")
+	}
+	if c.Twilio != nil {
+		fields = append(fields, "twilio")
+	}
+	if c.Vonage != nil {
+		fields = append(fields, "vonage")
+	}
+	if c.Webhook != nil {
+		fields = append(fields, "webhook")
+	}
+	if c.CustomCredential != nil {
+		fields = append(fields, "custom-credential")
+	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
+	if c.Neuphonic != nil {
+		fields = append(fields, "neuphonic")
+	}
+	if c.Hume != nil {
+		fields = append(fields, "hume")
+	}
+	if c.Mistral != nil {
+		fields = append(fields, "mistral")
+	}
+	if c.Speechmatics != nil {
+		fields = append(fields, "speechmatics")
+	}
+	if c.Soniox != nil {
+		fields = append(fields, "soniox")
+	}
+	if c.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if c.GoogleCalendarOauth2Client != nil {
+		fields = append(fields, "google.calendar.oauth2-client")
+	}
+	if c.GoogleCalendarOauth2Authorization != nil {
+		fields = append(fields, "google.calendar.oauth2-authorization")
+	}
+	if c.GoogleSheetsOauth2Authorization != nil {
+		fields = append(fields, "google.sheets.oauth2-authorization")
+	}
+	if c.SlackOauth2Authorization != nil {
+		fields = append(fields, "slack.oauth2-authorization")
+	}
+	if c.GhlOauth2Authorization != nil {
+		fields = append(fields, "ghl.oauth2-authorization")
+	}
+	if c.Inworld != nil {
+		fields = append(fields, "inworld")
+	}
+	if c.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if c.Wellsaid != nil {
+		fields = append(fields, "wellsaid")
+	}
+	if c.Email != nil {
+		fields = append(fields, "email")
+	}
+	if c.SlackWebhook != nil {
+		fields = append(fields, "slack-webhook")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
+// This is the mode for the first message. Default is 'assistant-speaks-first'.
+//
+// Use:
+// - 'assistant-speaks-first' to have the assistant speak first.
+// - 'assistant-waits-for-user' to have the assistant wait for the user to speak first.
+// - 'assistant-speaks-first-with-model-generated-message' to have the assistant speak first with a message generated by the model based on the conversation state. (`assistant.model.messages` at call start, `call.messages` at squad transfer points).
+//
+// @default 'assistant-speaks-first'
+type CreateAssistantDtoFirstMessageMode string
+
+const (
+	CreateAssistantDtoFirstMessageModeAssistantSpeaksFirst                          CreateAssistantDtoFirstMessageMode = "assistant-speaks-first"
+	CreateAssistantDtoFirstMessageModeAssistantSpeaksFirstWithModelGeneratedMessage CreateAssistantDtoFirstMessageMode = "assistant-speaks-first-with-model-generated-message"
+	CreateAssistantDtoFirstMessageModeAssistantWaitsForUser                         CreateAssistantDtoFirstMessageMode = "assistant-waits-for-user"
+)
+
+func NewCreateAssistantDtoFirstMessageModeFromString(s string) (CreateAssistantDtoFirstMessageMode, error) {
+	switch s {
+	case "assistant-speaks-first":
+		return CreateAssistantDtoFirstMessageModeAssistantSpeaksFirst, nil
+	case "assistant-speaks-first-with-model-generated-message":
+		return CreateAssistantDtoFirstMessageModeAssistantSpeaksFirstWithModelGeneratedMessage, nil
+	case "assistant-waits-for-user":
+		return CreateAssistantDtoFirstMessageModeAssistantWaitsForUser, nil
+	}
+	var t CreateAssistantDtoFirstMessageMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAssistantDtoFirstMessageMode) Ptr() *CreateAssistantDtoFirstMessageMode {
+	return &c
+}
+
+type CreateAssistantDtoHooksItem struct {
+	CallHookCallEnding                 *CallHookCallEnding
+	CallHookAssistantSpeechInterrupted *CallHookAssistantSpeechInterrupted
+	CallHookCustomerSpeechInterrupted  *CallHookCustomerSpeechInterrupted
+	CallHookCustomerSpeechTimeout      *CallHookCustomerSpeechTimeout
+	SessionCreatedHook                 *SessionCreatedHook
+
+	typ string
+}
+
+func (c *CreateAssistantDtoHooksItem) GetCallHookCallEnding() *CallHookCallEnding {
+	if c == nil {
+		return nil
+	}
+	return c.CallHookCallEnding
+}
+
+func (c *CreateAssistantDtoHooksItem) GetCallHookAssistantSpeechInterrupted() *CallHookAssistantSpeechInterrupted {
+	if c == nil {
+		return nil
+	}
+	return c.CallHookAssistantSpeechInterrupted
+}
+
+func (c *CreateAssistantDtoHooksItem) GetCallHookCustomerSpeechInterrupted() *CallHookCustomerSpeechInterrupted {
+	if c == nil {
+		return nil
+	}
+	return c.CallHookCustomerSpeechInterrupted
+}
+
+func (c *CreateAssistantDtoHooksItem) GetCallHookCustomerSpeechTimeout() *CallHookCustomerSpeechTimeout {
+	if c == nil {
+		return nil
+	}
+	return c.CallHookCustomerSpeechTimeout
+}
+
+func (c *CreateAssistantDtoHooksItem) GetSessionCreatedHook() *SessionCreatedHook {
+	if c == nil {
+		return nil
+	}
+	return c.SessionCreatedHook
+}
+
+func (c *CreateAssistantDtoHooksItem) UnmarshalJSON(data []byte) error {
+	valueCallHookCallEnding := new(CallHookCallEnding)
+	if err := json.Unmarshal(data, &valueCallHookCallEnding); err == nil {
+		c.typ = "CallHookCallEnding"
+		c.CallHookCallEnding = valueCallHookCallEnding
+		return nil
+	}
+	valueCallHookAssistantSpeechInterrupted := new(CallHookAssistantSpeechInterrupted)
+	if err := json.Unmarshal(data, &valueCallHookAssistantSpeechInterrupted); err == nil {
+		c.typ = "CallHookAssistantSpeechInterrupted"
+		c.CallHookAssistantSpeechInterrupted = valueCallHookAssistantSpeechInterrupted
+		return nil
+	}
+	valueCallHookCustomerSpeechInterrupted := new(CallHookCustomerSpeechInterrupted)
+	if err := json.Unmarshal(data, &valueCallHookCustomerSpeechInterrupted); err == nil {
+		c.typ = "CallHookCustomerSpeechInterrupted"
+		c.CallHookCustomerSpeechInterrupted = valueCallHookCustomerSpeechInterrupted
+		return nil
+	}
+	valueCallHookCustomerSpeechTimeout := new(CallHookCustomerSpeechTimeout)
+	if err := json.Unmarshal(data, &valueCallHookCustomerSpeechTimeout); err == nil {
+		c.typ = "CallHookCustomerSpeechTimeout"
+		c.CallHookCustomerSpeechTimeout = valueCallHookCustomerSpeechTimeout
+		return nil
+	}
+	valueSessionCreatedHook := new(SessionCreatedHook)
+	if err := json.Unmarshal(data, &valueSessionCreatedHook); err == nil {
+		c.typ = "SessionCreatedHook"
+		c.SessionCreatedHook = valueSessionCreatedHook
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateAssistantDtoHooksItem) MarshalJSON() ([]byte, error) {
+	if c.typ == "CallHookCallEnding" || c.CallHookCallEnding != nil {
+		return json.Marshal(c.CallHookCallEnding)
+	}
+	if c.typ == "CallHookAssistantSpeechInterrupted" || c.CallHookAssistantSpeechInterrupted != nil {
+		return json.Marshal(c.CallHookAssistantSpeechInterrupted)
+	}
+	if c.typ == "CallHookCustomerSpeechInterrupted" || c.CallHookCustomerSpeechInterrupted != nil {
+		return json.Marshal(c.CallHookCustomerSpeechInterrupted)
+	}
+	if c.typ == "CallHookCustomerSpeechTimeout" || c.CallHookCustomerSpeechTimeout != nil {
+		return json.Marshal(c.CallHookCustomerSpeechTimeout)
+	}
+	if c.typ == "SessionCreatedHook" || c.SessionCreatedHook != nil {
+		return json.Marshal(c.SessionCreatedHook)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAssistantDtoHooksItemVisitor interface {
+	VisitCallHookCallEnding(*CallHookCallEnding) error
+	VisitCallHookAssistantSpeechInterrupted(*CallHookAssistantSpeechInterrupted) error
+	VisitCallHookCustomerSpeechInterrupted(*CallHookCustomerSpeechInterrupted) error
+	VisitCallHookCustomerSpeechTimeout(*CallHookCustomerSpeechTimeout) error
+	VisitSessionCreatedHook(*SessionCreatedHook) error
+}
+
+func (c *CreateAssistantDtoHooksItem) Accept(visitor CreateAssistantDtoHooksItemVisitor) error {
+	if c.typ == "CallHookCallEnding" || c.CallHookCallEnding != nil {
+		return visitor.VisitCallHookCallEnding(c.CallHookCallEnding)
+	}
+	if c.typ == "CallHookAssistantSpeechInterrupted" || c.CallHookAssistantSpeechInterrupted != nil {
+		return visitor.VisitCallHookAssistantSpeechInterrupted(c.CallHookAssistantSpeechInterrupted)
+	}
+	if c.typ == "CallHookCustomerSpeechInterrupted" || c.CallHookCustomerSpeechInterrupted != nil {
+		return visitor.VisitCallHookCustomerSpeechInterrupted(c.CallHookCustomerSpeechInterrupted)
+	}
+	if c.typ == "CallHookCustomerSpeechTimeout" || c.CallHookCustomerSpeechTimeout != nil {
+		return visitor.VisitCallHookCustomerSpeechTimeout(c.CallHookCustomerSpeechTimeout)
+	}
+	if c.typ == "SessionCreatedHook" || c.SessionCreatedHook != nil {
+		return visitor.VisitSessionCreatedHook(c.SessionCreatedHook)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+// These are the options for the assistant's LLM.
+type CreateAssistantDtoModel struct {
+	Provider         string
+	Anthropic        *AnthropicModel
+	AnthropicBedrock *AnthropicBedrockModel
+	Anyscale         *AnyscaleModel
+	Cerebras         *CerebrasModel
+	CustomLlm        *CustomLlmModel
+	Deepinfra        *DeepInfraModel
+	DeepSeek         *DeepSeekModel
+	Google           *GoogleModel
+	Groq             *GroqModel
+	InflectionAi     *InflectionAiModel
+	Minimax          *MinimaxLlmModel
+	Openai           *OpenAiModel
+	Openrouter       *OpenRouterModel
+	PerplexityAi     *PerplexityAiModel
+	Phonic           *PhonicModel
+	RimeAi           *RimeAiModel
+	TogetherAi       *TogetherAiModel
+	Xai              *XaiModel
+	Vapi             *VapiModel
+}
+
+func (c *CreateAssistantDtoModel) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CreateAssistantDtoModel) GetAnthropic() *AnthropicModel {
+	if c == nil {
+		return nil
+	}
+	return c.Anthropic
+}
+
+func (c *CreateAssistantDtoModel) GetAnthropicBedrock() *AnthropicBedrockModel {
+	if c == nil {
+		return nil
+	}
+	return c.AnthropicBedrock
+}
+
+func (c *CreateAssistantDtoModel) GetAnyscale() *AnyscaleModel {
+	if c == nil {
+		return nil
+	}
+	return c.Anyscale
+}
+
+func (c *CreateAssistantDtoModel) GetCerebras() *CerebrasModel {
+	if c == nil {
+		return nil
+	}
+	return c.Cerebras
+}
+
+func (c *CreateAssistantDtoModel) GetCustomLlm() *CustomLlmModel {
+	if c == nil {
+		return nil
+	}
+	return c.CustomLlm
+}
+
+func (c *CreateAssistantDtoModel) GetDeepinfra() *DeepInfraModel {
+	if c == nil {
+		return nil
+	}
+	return c.Deepinfra
+}
+
+func (c *CreateAssistantDtoModel) GetDeepSeek() *DeepSeekModel {
+	if c == nil {
+		return nil
+	}
+	return c.DeepSeek
+}
+
+func (c *CreateAssistantDtoModel) GetGoogle() *GoogleModel {
+	if c == nil {
+		return nil
+	}
+	return c.Google
+}
+
+func (c *CreateAssistantDtoModel) GetGroq() *GroqModel {
+	if c == nil {
+		return nil
+	}
+	return c.Groq
+}
+
+func (c *CreateAssistantDtoModel) GetInflectionAi() *InflectionAiModel {
+	if c == nil {
+		return nil
+	}
+	return c.InflectionAi
+}
+
+func (c *CreateAssistantDtoModel) GetMinimax() *MinimaxLlmModel {
+	if c == nil {
+		return nil
+	}
+	return c.Minimax
+}
+
+func (c *CreateAssistantDtoModel) GetOpenai() *OpenAiModel {
+	if c == nil {
+		return nil
+	}
+	return c.Openai
+}
+
+func (c *CreateAssistantDtoModel) GetOpenrouter() *OpenRouterModel {
+	if c == nil {
+		return nil
+	}
+	return c.Openrouter
+}
+
+func (c *CreateAssistantDtoModel) GetPerplexityAi() *PerplexityAiModel {
+	if c == nil {
+		return nil
+	}
+	return c.PerplexityAi
+}
+
+func (c *CreateAssistantDtoModel) GetPhonic() *PhonicModel {
+	if c == nil {
+		return nil
+	}
+	return c.Phonic
+}
+
+func (c *CreateAssistantDtoModel) GetRimeAi() *RimeAiModel {
+	if c == nil {
+		return nil
+	}
+	return c.RimeAi
+}
+
+func (c *CreateAssistantDtoModel) GetTogetherAi() *TogetherAiModel {
+	if c == nil {
+		return nil
+	}
+	return c.TogetherAi
+}
+
+func (c *CreateAssistantDtoModel) GetXai() *XaiModel {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateAssistantDtoModel) GetVapi() *VapiModel {
+	if c == nil {
+		return nil
+	}
+	return c.Vapi
+}
+
+func (c *CreateAssistantDtoModel) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "anthropic":
+		value := new(AnthropicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Anthropic = value
+	case "anthropic-bedrock":
+		value := new(AnthropicBedrockModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AnthropicBedrock = value
+	case "anyscale":
+		value := new(AnyscaleModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Anyscale = value
+	case "cerebras":
+		value := new(CerebrasModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cerebras = value
+	case "custom-llm":
+		value := new(CustomLlmModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.CustomLlm = value
+	case "deepinfra":
+		value := new(DeepInfraModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Deepinfra = value
+	case "deep-seek":
+		value := new(DeepSeekModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.DeepSeek = value
+	case "google":
+		value := new(GoogleModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Google = value
+	case "groq":
+		value := new(GroqModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Groq = value
+	case "inflection-ai":
+		value := new(InflectionAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.InflectionAi = value
+	case "minimax":
+		value := new(MinimaxLlmModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Minimax = value
+	case "openai":
+		value := new(OpenAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openai = value
+	case "openrouter":
+		value := new(OpenRouterModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openrouter = value
+	case "perplexity-ai":
+		value := new(PerplexityAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.PerplexityAi = value
+	case "phonic":
+		value := new(PhonicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Phonic = value
+	case "rime-ai":
+		value := new(RimeAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.RimeAi = value
+	case "together-ai":
+		value := new(TogetherAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.TogetherAi = value
+	case "xai":
+		value := new(XaiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "vapi":
+		value := new(VapiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vapi = value
+	}
+	return nil
+}
+
+func (c CreateAssistantDtoModel) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.Anthropic != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Anthropic, "provider", "anthropic")
+	}
+	if c.AnthropicBedrock != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AnthropicBedrock, "provider", "anthropic-bedrock")
+	}
+	if c.Anyscale != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Anyscale, "provider", "anyscale")
+	}
+	if c.Cerebras != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cerebras, "provider", "cerebras")
+	}
+	if c.CustomLlm != nil {
+		return internal.MarshalJSONWithExtraProperty(c.CustomLlm, "provider", "custom-llm")
+	}
+	if c.Deepinfra != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Deepinfra, "provider", "deepinfra")
+	}
+	if c.DeepSeek != nil {
+		return internal.MarshalJSONWithExtraProperty(c.DeepSeek, "provider", "deep-seek")
+	}
+	if c.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
+	}
+	if c.Groq != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Groq, "provider", "groq")
+	}
+	if c.InflectionAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.InflectionAi, "provider", "inflection-ai")
+	}
+	if c.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Minimax, "provider", "minimax")
+	}
+	if c.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
+	}
+	if c.Openrouter != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openrouter, "provider", "openrouter")
+	}
+	if c.PerplexityAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.PerplexityAi, "provider", "perplexity-ai")
+	}
+	if c.Phonic != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Phonic, "provider", "phonic")
+	}
+	if c.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.RimeAi, "provider", "rime-ai")
+	}
+	if c.TogetherAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.TogetherAi, "provider", "together-ai")
+	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateAssistantDtoModelVisitor interface {
+	VisitAnthropic(*AnthropicModel) error
+	VisitAnthropicBedrock(*AnthropicBedrockModel) error
+	VisitAnyscale(*AnyscaleModel) error
+	VisitCerebras(*CerebrasModel) error
+	VisitCustomLlm(*CustomLlmModel) error
+	VisitDeepinfra(*DeepInfraModel) error
+	VisitDeepSeek(*DeepSeekModel) error
+	VisitGoogle(*GoogleModel) error
+	VisitGroq(*GroqModel) error
+	VisitInflectionAi(*InflectionAiModel) error
+	VisitMinimax(*MinimaxLlmModel) error
+	VisitOpenai(*OpenAiModel) error
+	VisitOpenrouter(*OpenRouterModel) error
+	VisitPerplexityAi(*PerplexityAiModel) error
+	VisitPhonic(*PhonicModel) error
+	VisitRimeAi(*RimeAiModel) error
+	VisitTogetherAi(*TogetherAiModel) error
+	VisitXai(*XaiModel) error
+	VisitVapi(*VapiModel) error
+}
+
+func (c *CreateAssistantDtoModel) Accept(visitor CreateAssistantDtoModelVisitor) error {
+	if c.Anthropic != nil {
+		return visitor.VisitAnthropic(c.Anthropic)
+	}
+	if c.AnthropicBedrock != nil {
+		return visitor.VisitAnthropicBedrock(c.AnthropicBedrock)
+	}
+	if c.Anyscale != nil {
+		return visitor.VisitAnyscale(c.Anyscale)
+	}
+	if c.Cerebras != nil {
+		return visitor.VisitCerebras(c.Cerebras)
+	}
+	if c.CustomLlm != nil {
+		return visitor.VisitCustomLlm(c.CustomLlm)
+	}
+	if c.Deepinfra != nil {
+		return visitor.VisitDeepinfra(c.Deepinfra)
+	}
+	if c.DeepSeek != nil {
+		return visitor.VisitDeepSeek(c.DeepSeek)
+	}
+	if c.Google != nil {
+		return visitor.VisitGoogle(c.Google)
+	}
+	if c.Groq != nil {
+		return visitor.VisitGroq(c.Groq)
+	}
+	if c.InflectionAi != nil {
+		return visitor.VisitInflectionAi(c.InflectionAi)
+	}
+	if c.Minimax != nil {
+		return visitor.VisitMinimax(c.Minimax)
+	}
+	if c.Openai != nil {
+		return visitor.VisitOpenai(c.Openai)
+	}
+	if c.Openrouter != nil {
+		return visitor.VisitOpenrouter(c.Openrouter)
+	}
+	if c.PerplexityAi != nil {
+		return visitor.VisitPerplexityAi(c.PerplexityAi)
+	}
+	if c.Phonic != nil {
+		return visitor.VisitPhonic(c.Phonic)
+	}
+	if c.RimeAi != nil {
+		return visitor.VisitRimeAi(c.RimeAi)
+	}
+	if c.TogetherAi != nil {
+		return visitor.VisitTogetherAi(c.TogetherAi)
+	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Vapi != nil {
+		return visitor.VisitVapi(c.Vapi)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateAssistantDtoModel) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.Anthropic != nil {
+		fields = append(fields, "anthropic")
+	}
+	if c.AnthropicBedrock != nil {
+		fields = append(fields, "anthropic-bedrock")
+	}
+	if c.Anyscale != nil {
+		fields = append(fields, "anyscale")
+	}
+	if c.Cerebras != nil {
+		fields = append(fields, "cerebras")
+	}
+	if c.CustomLlm != nil {
+		fields = append(fields, "custom-llm")
+	}
+	if c.Deepinfra != nil {
+		fields = append(fields, "deepinfra")
+	}
+	if c.DeepSeek != nil {
+		fields = append(fields, "deep-seek")
+	}
+	if c.Google != nil {
+		fields = append(fields, "google")
+	}
+	if c.Groq != nil {
+		fields = append(fields, "groq")
+	}
+	if c.InflectionAi != nil {
+		fields = append(fields, "inflection-ai")
+	}
+	if c.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if c.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if c.Openrouter != nil {
+		fields = append(fields, "openrouter")
+	}
+	if c.PerplexityAi != nil {
+		fields = append(fields, "perplexity-ai")
+	}
+	if c.Phonic != nil {
+		fields = append(fields, "phonic")
+	}
+	if c.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if c.TogetherAi != nil {
+		fields = append(fields, "together-ai")
+	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
+type CreateAssistantDtoServerMessagesItem string
+
+const (
+	CreateAssistantDtoServerMessagesItemAssistantStarted              CreateAssistantDtoServerMessagesItem = "assistant.started"
+	CreateAssistantDtoServerMessagesItemAssistantSpeechStarted        CreateAssistantDtoServerMessagesItem = "assistant.speechStarted"
+	CreateAssistantDtoServerMessagesItemConversationUpdate            CreateAssistantDtoServerMessagesItem = "conversation-update"
+	CreateAssistantDtoServerMessagesItemEndOfCallReport               CreateAssistantDtoServerMessagesItem = "end-of-call-report"
+	CreateAssistantDtoServerMessagesItemFunctionCall                  CreateAssistantDtoServerMessagesItem = "function-call"
+	CreateAssistantDtoServerMessagesItemHang                          CreateAssistantDtoServerMessagesItem = "hang"
+	CreateAssistantDtoServerMessagesItemLanguageChanged               CreateAssistantDtoServerMessagesItem = "language-changed"
+	CreateAssistantDtoServerMessagesItemLanguageChangeDetected        CreateAssistantDtoServerMessagesItem = "language-change-detected"
+	CreateAssistantDtoServerMessagesItemModelOutput                   CreateAssistantDtoServerMessagesItem = "model-output"
+	CreateAssistantDtoServerMessagesItemPhoneCallControl              CreateAssistantDtoServerMessagesItem = "phone-call-control"
+	CreateAssistantDtoServerMessagesItemProviderFailed                CreateAssistantDtoServerMessagesItem = "provider.failed"
+	CreateAssistantDtoServerMessagesItemSpeechUpdate                  CreateAssistantDtoServerMessagesItem = "speech-update"
+	CreateAssistantDtoServerMessagesItemStatusUpdate                  CreateAssistantDtoServerMessagesItem = "status-update"
+	CreateAssistantDtoServerMessagesItemTranscript                    CreateAssistantDtoServerMessagesItem = "transcript"
+	CreateAssistantDtoServerMessagesItemTranscriptTranscriptTypeFinal CreateAssistantDtoServerMessagesItem = "transcript[transcriptType=\"final\"]"
+	CreateAssistantDtoServerMessagesItemToolCalls                     CreateAssistantDtoServerMessagesItem = "tool-calls"
+	CreateAssistantDtoServerMessagesItemTransferDestinationRequest    CreateAssistantDtoServerMessagesItem = "transfer-destination-request"
+	CreateAssistantDtoServerMessagesItemHandoffDestinationRequest     CreateAssistantDtoServerMessagesItem = "handoff-destination-request"
+	CreateAssistantDtoServerMessagesItemTransferUpdate                CreateAssistantDtoServerMessagesItem = "transfer-update"
+	CreateAssistantDtoServerMessagesItemUserInterrupted               CreateAssistantDtoServerMessagesItem = "user-interrupted"
+	CreateAssistantDtoServerMessagesItemVoiceInput                    CreateAssistantDtoServerMessagesItem = "voice-input"
+	CreateAssistantDtoServerMessagesItemChatCreated                   CreateAssistantDtoServerMessagesItem = "chat.created"
+	CreateAssistantDtoServerMessagesItemChatDeleted                   CreateAssistantDtoServerMessagesItem = "chat.deleted"
+	CreateAssistantDtoServerMessagesItemSessionCreated                CreateAssistantDtoServerMessagesItem = "session.created"
+	CreateAssistantDtoServerMessagesItemSessionUpdated                CreateAssistantDtoServerMessagesItem = "session.updated"
+	CreateAssistantDtoServerMessagesItemSessionDeleted                CreateAssistantDtoServerMessagesItem = "session.deleted"
+	CreateAssistantDtoServerMessagesItemCallDeleted                   CreateAssistantDtoServerMessagesItem = "call.deleted"
+	CreateAssistantDtoServerMessagesItemCallDeleteFailed              CreateAssistantDtoServerMessagesItem = "call.delete.failed"
+	CreateAssistantDtoServerMessagesItemCallArtifactUpload            CreateAssistantDtoServerMessagesItem = "call.artifact.upload"
+)
+
+func NewCreateAssistantDtoServerMessagesItemFromString(s string) (CreateAssistantDtoServerMessagesItem, error) {
+	switch s {
+	case "assistant.started":
+		return CreateAssistantDtoServerMessagesItemAssistantStarted, nil
+	case "assistant.speechStarted":
+		return CreateAssistantDtoServerMessagesItemAssistantSpeechStarted, nil
+	case "conversation-update":
+		return CreateAssistantDtoServerMessagesItemConversationUpdate, nil
+	case "end-of-call-report":
+		return CreateAssistantDtoServerMessagesItemEndOfCallReport, nil
+	case "function-call":
+		return CreateAssistantDtoServerMessagesItemFunctionCall, nil
+	case "hang":
+		return CreateAssistantDtoServerMessagesItemHang, nil
+	case "language-changed":
+		return CreateAssistantDtoServerMessagesItemLanguageChanged, nil
+	case "language-change-detected":
+		return CreateAssistantDtoServerMessagesItemLanguageChangeDetected, nil
+	case "model-output":
+		return CreateAssistantDtoServerMessagesItemModelOutput, nil
+	case "phone-call-control":
+		return CreateAssistantDtoServerMessagesItemPhoneCallControl, nil
+	case "provider.failed":
+		return CreateAssistantDtoServerMessagesItemProviderFailed, nil
+	case "speech-update":
+		return CreateAssistantDtoServerMessagesItemSpeechUpdate, nil
+	case "status-update":
+		return CreateAssistantDtoServerMessagesItemStatusUpdate, nil
+	case "transcript":
+		return CreateAssistantDtoServerMessagesItemTranscript, nil
+	case "transcript[transcriptType=\"final\"]":
+		return CreateAssistantDtoServerMessagesItemTranscriptTranscriptTypeFinal, nil
+	case "tool-calls":
+		return CreateAssistantDtoServerMessagesItemToolCalls, nil
+	case "transfer-destination-request":
+		return CreateAssistantDtoServerMessagesItemTransferDestinationRequest, nil
+	case "handoff-destination-request":
+		return CreateAssistantDtoServerMessagesItemHandoffDestinationRequest, nil
+	case "transfer-update":
+		return CreateAssistantDtoServerMessagesItemTransferUpdate, nil
+	case "user-interrupted":
+		return CreateAssistantDtoServerMessagesItemUserInterrupted, nil
+	case "voice-input":
+		return CreateAssistantDtoServerMessagesItemVoiceInput, nil
+	case "chat.created":
+		return CreateAssistantDtoServerMessagesItemChatCreated, nil
+	case "chat.deleted":
+		return CreateAssistantDtoServerMessagesItemChatDeleted, nil
+	case "session.created":
+		return CreateAssistantDtoServerMessagesItemSessionCreated, nil
+	case "session.updated":
+		return CreateAssistantDtoServerMessagesItemSessionUpdated, nil
+	case "session.deleted":
+		return CreateAssistantDtoServerMessagesItemSessionDeleted, nil
+	case "call.deleted":
+		return CreateAssistantDtoServerMessagesItemCallDeleted, nil
+	case "call.delete.failed":
+		return CreateAssistantDtoServerMessagesItemCallDeleteFailed, nil
+	case "call.artifact.upload":
+		return CreateAssistantDtoServerMessagesItemCallArtifactUpload, nil
+	}
+	var t CreateAssistantDtoServerMessagesItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAssistantDtoServerMessagesItem) Ptr() *CreateAssistantDtoServerMessagesItem {
+	return &c
+}
+
+// These are the options for the assistant's transcriber.
+type CreateAssistantDtoTranscriber struct {
+	Provider          string
+	AssemblyAi        *AssemblyAiTranscriber
+	Azure             *AzureSpeechTranscriber
+	CustomTranscriber *CustomTranscriber
+	Deepgram          *DeepgramTranscriber
+	Field11Labs       *ElevenLabsTranscriber
+	Gladia            *GladiaTranscriber
+	Google            *GoogleTranscriber
+	Speechmatics      *SpeechmaticsTranscriber
+	Talkscriber       *TalkscriberTranscriber
+	Openai            *OpenAiTranscriber
+	Cartesia          *CartesiaTranscriber
+	Soniox            *SonioxTranscriber
+	Xai               *XaiTranscriber
+	Reson8            *Reson8Transcriber
+	Vapi              *VapiTranscriber
+}
+
+func (c *CreateAssistantDtoTranscriber) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CreateAssistantDtoTranscriber) GetAssemblyAi() *AssemblyAiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.AssemblyAi
+}
+
+func (c *CreateAssistantDtoTranscriber) GetAzure() *AzureSpeechTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Azure
+}
+
+func (c *CreateAssistantDtoTranscriber) GetCustomTranscriber() *CustomTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.CustomTranscriber
+}
+
+func (c *CreateAssistantDtoTranscriber) GetDeepgram() *DeepgramTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Deepgram
+}
+
+func (c *CreateAssistantDtoTranscriber) GetField11Labs() *ElevenLabsTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Field11Labs
+}
+
+func (c *CreateAssistantDtoTranscriber) GetGladia() *GladiaTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Gladia
+}
+
+func (c *CreateAssistantDtoTranscriber) GetGoogle() *GoogleTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Google
+}
+
+func (c *CreateAssistantDtoTranscriber) GetSpeechmatics() *SpeechmaticsTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Speechmatics
+}
+
+func (c *CreateAssistantDtoTranscriber) GetTalkscriber() *TalkscriberTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Talkscriber
+}
+
+func (c *CreateAssistantDtoTranscriber) GetOpenai() *OpenAiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Openai
+}
+
+func (c *CreateAssistantDtoTranscriber) GetCartesia() *CartesiaTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Cartesia
+}
+
+func (c *CreateAssistantDtoTranscriber) GetSoniox() *SonioxTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Soniox
+}
+
+func (c *CreateAssistantDtoTranscriber) GetXai() *XaiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateAssistantDtoTranscriber) GetReson8() *Reson8Transcriber {
+	if c == nil {
+		return nil
+	}
+	return c.Reson8
+}
+
+func (c *CreateAssistantDtoTranscriber) GetVapi() *VapiTranscriber {
+	if c == nil {
+		return nil
+	}
+	return c.Vapi
+}
+
+func (c *CreateAssistantDtoTranscriber) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AssemblyAi = value
+	case "azure":
+		value := new(AzureSpeechTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Azure = value
+	case "custom-transcriber":
+		value := new(CustomTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.CustomTranscriber = value
+	case "deepgram":
+		value := new(DeepgramTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Deepgram = value
+	case "11labs":
+		value := new(ElevenLabsTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Field11Labs = value
+	case "gladia":
+		value := new(GladiaTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Gladia = value
+	case "google":
+		value := new(GoogleTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Google = value
+	case "speechmatics":
+		value := new(SpeechmaticsTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Speechmatics = value
+	case "talkscriber":
+		value := new(TalkscriberTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Talkscriber = value
+	case "openai":
+		value := new(OpenAiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openai = value
+	case "cartesia":
+		value := new(CartesiaTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cartesia = value
+	case "soniox":
+		value := new(SonioxTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Soniox = value
+	case "xai":
+		value := new(XaiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "reson8":
+		value := new(Reson8Transcriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Reson8 = value
+	case "vapi":
+		value := new(VapiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vapi = value
+	}
+	return nil
+}
+
+func (c CreateAssistantDtoTranscriber) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AssemblyAi, "provider", "assembly-ai")
+	}
+	if c.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
+	}
+	if c.CustomTranscriber != nil {
+		return internal.MarshalJSONWithExtraProperty(c.CustomTranscriber, "provider", "custom-transcriber")
+	}
+	if c.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Deepgram, "provider", "deepgram")
+	}
+	if c.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Field11Labs, "provider", "11labs")
+	}
+	if c.Gladia != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Gladia, "provider", "gladia")
+	}
+	if c.Google != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Google, "provider", "google")
+	}
+	if c.Speechmatics != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Speechmatics, "provider", "speechmatics")
+	}
+	if c.Talkscriber != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Talkscriber, "provider", "talkscriber")
+	}
+	if c.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
+	}
+	if c.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cartesia, "provider", "cartesia")
+	}
+	if c.Soniox != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Soniox, "provider", "soniox")
+	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Reson8, "provider", "reson8")
+	}
+	if c.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateAssistantDtoTranscriberVisitor interface {
+	VisitAssemblyAi(*AssemblyAiTranscriber) error
+	VisitAzure(*AzureSpeechTranscriber) error
+	VisitCustomTranscriber(*CustomTranscriber) error
+	VisitDeepgram(*DeepgramTranscriber) error
+	VisitField11Labs(*ElevenLabsTranscriber) error
+	VisitGladia(*GladiaTranscriber) error
+	VisitGoogle(*GoogleTranscriber) error
+	VisitSpeechmatics(*SpeechmaticsTranscriber) error
+	VisitTalkscriber(*TalkscriberTranscriber) error
+	VisitOpenai(*OpenAiTranscriber) error
+	VisitCartesia(*CartesiaTranscriber) error
+	VisitSoniox(*SonioxTranscriber) error
+	VisitXai(*XaiTranscriber) error
+	VisitReson8(*Reson8Transcriber) error
+	VisitVapi(*VapiTranscriber) error
+}
+
+func (c *CreateAssistantDtoTranscriber) Accept(visitor CreateAssistantDtoTranscriberVisitor) error {
+	if c.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(c.AssemblyAi)
+	}
+	if c.Azure != nil {
+		return visitor.VisitAzure(c.Azure)
+	}
+	if c.CustomTranscriber != nil {
+		return visitor.VisitCustomTranscriber(c.CustomTranscriber)
+	}
+	if c.Deepgram != nil {
+		return visitor.VisitDeepgram(c.Deepgram)
+	}
+	if c.Field11Labs != nil {
+		return visitor.VisitField11Labs(c.Field11Labs)
+	}
+	if c.Gladia != nil {
+		return visitor.VisitGladia(c.Gladia)
+	}
+	if c.Google != nil {
+		return visitor.VisitGoogle(c.Google)
+	}
+	if c.Speechmatics != nil {
+		return visitor.VisitSpeechmatics(c.Speechmatics)
+	}
+	if c.Talkscriber != nil {
+		return visitor.VisitTalkscriber(c.Talkscriber)
+	}
+	if c.Openai != nil {
+		return visitor.VisitOpenai(c.Openai)
+	}
+	if c.Cartesia != nil {
+		return visitor.VisitCartesia(c.Cartesia)
+	}
+	if c.Soniox != nil {
+		return visitor.VisitSoniox(c.Soniox)
+	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Reson8 != nil {
+		return visitor.VisitReson8(c.Reson8)
+	}
+	if c.Vapi != nil {
+		return visitor.VisitVapi(c.Vapi)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateAssistantDtoTranscriber) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if c.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if c.CustomTranscriber != nil {
+		fields = append(fields, "custom-transcriber")
+	}
+	if c.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if c.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if c.Gladia != nil {
+		fields = append(fields, "gladia")
+	}
+	if c.Google != nil {
+		fields = append(fields, "google")
+	}
+	if c.Speechmatics != nil {
+		fields = append(fields, "speechmatics")
+	}
+	if c.Talkscriber != nil {
+		fields = append(fields, "talkscriber")
+	}
+	if c.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if c.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if c.Soniox != nil {
+		fields = append(fields, "soniox")
+	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if c.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
+// These are the options for the assistant's voice.
+type CreateAssistantDtoVoice struct {
+	Provider    string
+	AssemblyAi  *AssemblyAiVoice
+	Azure       *AzureVoice
+	Cartesia    *CartesiaVoice
+	CustomVoice *CustomVoice
+	Deepgram    *DeepgramVoice
+	Field11Labs *ElevenLabsVoice
+	Hume        *HumeVoice
+	Lmnt        *LmntVoice
+	Neuphonic   *NeuphonicVoice
+	Openai      *OpenAiVoice
+	Playht      *PlayHtVoice
+	Wellsaid    *WellSaidVoice
+	RimeAi      *RimeAiVoice
+	SmallestAi  *SmallestAiVoice
+	Vapi        *VapiVoice
+	Sesame      *SesameVoice
+	Inworld     *InworldVoice
+	Minimax     *MinimaxVoice
+	Xai         *XaiVoice
+	Microsoft   *MicrosoftVoice
+}
+
+func (c *CreateAssistantDtoVoice) GetProvider() string {
+	if c == nil {
+		return ""
+	}
+	return c.Provider
+}
+
+func (c *CreateAssistantDtoVoice) GetAssemblyAi() *AssemblyAiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.AssemblyAi
+}
+
+func (c *CreateAssistantDtoVoice) GetAzure() *AzureVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Azure
+}
+
+func (c *CreateAssistantDtoVoice) GetCartesia() *CartesiaVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Cartesia
+}
+
+func (c *CreateAssistantDtoVoice) GetCustomVoice() *CustomVoice {
+	if c == nil {
+		return nil
+	}
+	return c.CustomVoice
+}
+
+func (c *CreateAssistantDtoVoice) GetDeepgram() *DeepgramVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Deepgram
+}
+
+func (c *CreateAssistantDtoVoice) GetField11Labs() *ElevenLabsVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Field11Labs
+}
+
+func (c *CreateAssistantDtoVoice) GetHume() *HumeVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Hume
+}
+
+func (c *CreateAssistantDtoVoice) GetLmnt() *LmntVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Lmnt
+}
+
+func (c *CreateAssistantDtoVoice) GetNeuphonic() *NeuphonicVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Neuphonic
+}
+
+func (c *CreateAssistantDtoVoice) GetOpenai() *OpenAiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Openai
+}
+
+func (c *CreateAssistantDtoVoice) GetPlayht() *PlayHtVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Playht
+}
+
+func (c *CreateAssistantDtoVoice) GetWellsaid() *WellSaidVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Wellsaid
+}
+
+func (c *CreateAssistantDtoVoice) GetRimeAi() *RimeAiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.RimeAi
+}
+
+func (c *CreateAssistantDtoVoice) GetSmallestAi() *SmallestAiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.SmallestAi
+}
+
+func (c *CreateAssistantDtoVoice) GetVapi() *VapiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Vapi
+}
+
+func (c *CreateAssistantDtoVoice) GetSesame() *SesameVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Sesame
+}
+
+func (c *CreateAssistantDtoVoice) GetInworld() *InworldVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Inworld
+}
+
+func (c *CreateAssistantDtoVoice) GetMinimax() *MinimaxVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Minimax
+}
+
+func (c *CreateAssistantDtoVoice) GetXai() *XaiVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Xai
+}
+
+func (c *CreateAssistantDtoVoice) GetMicrosoft() *MicrosoftVoice {
+	if c == nil {
+		return nil
+	}
+	return c.Microsoft
+}
+
+func (c *CreateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Provider = unmarshaler.Provider
+	if unmarshaler.Provider == "" {
+		return fmt.Errorf("%T did not include discriminant provider", c)
+	}
+	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.AssemblyAi = value
+	case "azure":
+		value := new(AzureVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Azure = value
+	case "cartesia":
+		value := new(CartesiaVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Cartesia = value
+	case "custom-voice":
+		value := new(CustomVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.CustomVoice = value
+	case "deepgram":
+		value := new(DeepgramVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Deepgram = value
+	case "11labs":
+		value := new(ElevenLabsVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Field11Labs = value
+	case "hume":
+		value := new(HumeVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Hume = value
+	case "lmnt":
+		value := new(LmntVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Lmnt = value
+	case "neuphonic":
+		value := new(NeuphonicVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Neuphonic = value
+	case "openai":
+		value := new(OpenAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Openai = value
+	case "playht":
+		value := new(PlayHtVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Playht = value
+	case "wellsaid":
+		value := new(WellSaidVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Wellsaid = value
+	case "rime-ai":
+		value := new(RimeAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.RimeAi = value
+	case "smallest-ai":
+		value := new(SmallestAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.SmallestAi = value
+	case "vapi":
+		value := new(VapiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Vapi = value
+	case "sesame":
+		value := new(SesameVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Sesame = value
+	case "inworld":
+		value := new(InworldVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Inworld = value
+	case "minimax":
+		value := new(MinimaxVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Minimax = value
+	case "xai":
+		value := new(XaiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Xai = value
+	case "microsoft":
+		value := new(MicrosoftVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Microsoft = value
+	}
+	return nil
+}
+
+func (c CreateAssistantDtoVoice) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.AssemblyAi, "provider", "assembly-ai")
+	}
+	if c.Azure != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Azure, "provider", "azure")
+	}
+	if c.Cartesia != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Cartesia, "provider", "cartesia")
+	}
+	if c.CustomVoice != nil {
+		return internal.MarshalJSONWithExtraProperty(c.CustomVoice, "provider", "custom-voice")
+	}
+	if c.Deepgram != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Deepgram, "provider", "deepgram")
+	}
+	if c.Field11Labs != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Field11Labs, "provider", "11labs")
+	}
+	if c.Hume != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Hume, "provider", "hume")
+	}
+	if c.Lmnt != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Lmnt, "provider", "lmnt")
+	}
+	if c.Neuphonic != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Neuphonic, "provider", "neuphonic")
+	}
+	if c.Openai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Openai, "provider", "openai")
+	}
+	if c.Playht != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Playht, "provider", "playht")
+	}
+	if c.Wellsaid != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Wellsaid, "provider", "wellsaid")
+	}
+	if c.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.RimeAi, "provider", "rime-ai")
+	}
+	if c.SmallestAi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.SmallestAi, "provider", "smallest-ai")
+	}
+	if c.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Vapi, "provider", "vapi")
+	}
+	if c.Sesame != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Sesame, "provider", "sesame")
+	}
+	if c.Inworld != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Inworld, "provider", "inworld")
+	}
+	if c.Minimax != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Minimax, "provider", "minimax")
+	}
+	if c.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Xai, "provider", "xai")
+	}
+	if c.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Microsoft, "provider", "microsoft")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateAssistantDtoVoiceVisitor interface {
+	VisitAssemblyAi(*AssemblyAiVoice) error
+	VisitAzure(*AzureVoice) error
+	VisitCartesia(*CartesiaVoice) error
+	VisitCustomVoice(*CustomVoice) error
+	VisitDeepgram(*DeepgramVoice) error
+	VisitField11Labs(*ElevenLabsVoice) error
+	VisitHume(*HumeVoice) error
+	VisitLmnt(*LmntVoice) error
+	VisitNeuphonic(*NeuphonicVoice) error
+	VisitOpenai(*OpenAiVoice) error
+	VisitPlayht(*PlayHtVoice) error
+	VisitWellsaid(*WellSaidVoice) error
+	VisitRimeAi(*RimeAiVoice) error
+	VisitSmallestAi(*SmallestAiVoice) error
+	VisitVapi(*VapiVoice) error
+	VisitSesame(*SesameVoice) error
+	VisitInworld(*InworldVoice) error
+	VisitMinimax(*MinimaxVoice) error
+	VisitXai(*XaiVoice) error
+	VisitMicrosoft(*MicrosoftVoice) error
+}
+
+func (c *CreateAssistantDtoVoice) Accept(visitor CreateAssistantDtoVoiceVisitor) error {
+	if c.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(c.AssemblyAi)
+	}
+	if c.Azure != nil {
+		return visitor.VisitAzure(c.Azure)
+	}
+	if c.Cartesia != nil {
+		return visitor.VisitCartesia(c.Cartesia)
+	}
+	if c.CustomVoice != nil {
+		return visitor.VisitCustomVoice(c.CustomVoice)
+	}
+	if c.Deepgram != nil {
+		return visitor.VisitDeepgram(c.Deepgram)
+	}
+	if c.Field11Labs != nil {
+		return visitor.VisitField11Labs(c.Field11Labs)
+	}
+	if c.Hume != nil {
+		return visitor.VisitHume(c.Hume)
+	}
+	if c.Lmnt != nil {
+		return visitor.VisitLmnt(c.Lmnt)
+	}
+	if c.Neuphonic != nil {
+		return visitor.VisitNeuphonic(c.Neuphonic)
+	}
+	if c.Openai != nil {
+		return visitor.VisitOpenai(c.Openai)
+	}
+	if c.Playht != nil {
+		return visitor.VisitPlayht(c.Playht)
+	}
+	if c.Wellsaid != nil {
+		return visitor.VisitWellsaid(c.Wellsaid)
+	}
+	if c.RimeAi != nil {
+		return visitor.VisitRimeAi(c.RimeAi)
+	}
+	if c.SmallestAi != nil {
+		return visitor.VisitSmallestAi(c.SmallestAi)
+	}
+	if c.Vapi != nil {
+		return visitor.VisitVapi(c.Vapi)
+	}
+	if c.Sesame != nil {
+		return visitor.VisitSesame(c.Sesame)
+	}
+	if c.Inworld != nil {
+		return visitor.VisitInworld(c.Inworld)
+	}
+	if c.Minimax != nil {
+		return visitor.VisitMinimax(c.Minimax)
+	}
+	if c.Xai != nil {
+		return visitor.VisitXai(c.Xai)
+	}
+	if c.Microsoft != nil {
+		return visitor.VisitMicrosoft(c.Microsoft)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateAssistantDtoVoice) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
+	if c.Azure != nil {
+		fields = append(fields, "azure")
+	}
+	if c.Cartesia != nil {
+		fields = append(fields, "cartesia")
+	}
+	if c.CustomVoice != nil {
+		fields = append(fields, "custom-voice")
+	}
+	if c.Deepgram != nil {
+		fields = append(fields, "deepgram")
+	}
+	if c.Field11Labs != nil {
+		fields = append(fields, "11labs")
+	}
+	if c.Hume != nil {
+		fields = append(fields, "hume")
+	}
+	if c.Lmnt != nil {
+		fields = append(fields, "lmnt")
+	}
+	if c.Neuphonic != nil {
+		fields = append(fields, "neuphonic")
+	}
+	if c.Openai != nil {
+		fields = append(fields, "openai")
+	}
+	if c.Playht != nil {
+		fields = append(fields, "playht")
+	}
+	if c.Wellsaid != nil {
+		fields = append(fields, "wellsaid")
+	}
+	if c.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
+	if c.SmallestAi != nil {
+		fields = append(fields, "smallest-ai")
+	}
+	if c.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
+	if c.Sesame != nil {
+		fields = append(fields, "sesame")
+	}
+	if c.Inworld != nil {
+		fields = append(fields, "inworld")
+	}
+	if c.Minimax != nil {
+		fields = append(fields, "minimax")
+	}
+	if c.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if c.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
+	if len(fields) == 0 {
+		if c.Provider != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Provider)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Provider != "" {
+		field := fields[0]
+		if c.Provider != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Provider,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
+// These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool].
+// By default, voicemail detection is disabled.
+type CreateAssistantDtoVoicemailDetection struct {
+	CreateAssistantDtoVoicemailDetectionZero CreateAssistantDtoVoicemailDetectionZero
+	GoogleVoicemailDetectionPlan             *GoogleVoicemailDetectionPlan
+	OpenAiVoicemailDetectionPlan             *OpenAiVoicemailDetectionPlan
+	TwilioVoicemailDetectionPlan             *TwilioVoicemailDetectionPlan
+	VapiVoicemailDetectionPlan               *VapiVoicemailDetectionPlan
+
+	typ string
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) GetCreateAssistantDtoVoicemailDetectionZero() CreateAssistantDtoVoicemailDetectionZero {
+	if c == nil {
+		return ""
+	}
+	return c.CreateAssistantDtoVoicemailDetectionZero
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) GetGoogleVoicemailDetectionPlan() *GoogleVoicemailDetectionPlan {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleVoicemailDetectionPlan
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) GetOpenAiVoicemailDetectionPlan() *OpenAiVoicemailDetectionPlan {
+	if c == nil {
+		return nil
+	}
+	return c.OpenAiVoicemailDetectionPlan
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) GetTwilioVoicemailDetectionPlan() *TwilioVoicemailDetectionPlan {
+	if c == nil {
+		return nil
+	}
+	return c.TwilioVoicemailDetectionPlan
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) GetVapiVoicemailDetectionPlan() *VapiVoicemailDetectionPlan {
+	if c == nil {
+		return nil
+	}
+	return c.VapiVoicemailDetectionPlan
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) UnmarshalJSON(data []byte) error {
+	var valueCreateAssistantDtoVoicemailDetectionZero CreateAssistantDtoVoicemailDetectionZero
+	if err := json.Unmarshal(data, &valueCreateAssistantDtoVoicemailDetectionZero); err == nil {
+		c.typ = "CreateAssistantDtoVoicemailDetectionZero"
+		c.CreateAssistantDtoVoicemailDetectionZero = valueCreateAssistantDtoVoicemailDetectionZero
+		return nil
+	}
+	valueGoogleVoicemailDetectionPlan := new(GoogleVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueGoogleVoicemailDetectionPlan); err == nil {
+		c.typ = "GoogleVoicemailDetectionPlan"
+		c.GoogleVoicemailDetectionPlan = valueGoogleVoicemailDetectionPlan
+		return nil
+	}
+	valueOpenAiVoicemailDetectionPlan := new(OpenAiVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueOpenAiVoicemailDetectionPlan); err == nil {
+		c.typ = "OpenAiVoicemailDetectionPlan"
+		c.OpenAiVoicemailDetectionPlan = valueOpenAiVoicemailDetectionPlan
+		return nil
+	}
+	valueTwilioVoicemailDetectionPlan := new(TwilioVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueTwilioVoicemailDetectionPlan); err == nil {
+		c.typ = "TwilioVoicemailDetectionPlan"
+		c.TwilioVoicemailDetectionPlan = valueTwilioVoicemailDetectionPlan
+		return nil
+	}
+	valueVapiVoicemailDetectionPlan := new(VapiVoicemailDetectionPlan)
+	if err := json.Unmarshal(data, &valueVapiVoicemailDetectionPlan); err == nil {
+		c.typ = "VapiVoicemailDetectionPlan"
+		c.VapiVoicemailDetectionPlan = valueVapiVoicemailDetectionPlan
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c CreateAssistantDtoVoicemailDetection) MarshalJSON() ([]byte, error) {
+	if c.typ == "CreateAssistantDtoVoicemailDetectionZero" || c.CreateAssistantDtoVoicemailDetectionZero != "" {
+		return json.Marshal(c.CreateAssistantDtoVoicemailDetectionZero)
+	}
+	if c.typ == "GoogleVoicemailDetectionPlan" || c.GoogleVoicemailDetectionPlan != nil {
+		return json.Marshal(c.GoogleVoicemailDetectionPlan)
+	}
+	if c.typ == "OpenAiVoicemailDetectionPlan" || c.OpenAiVoicemailDetectionPlan != nil {
+		return json.Marshal(c.OpenAiVoicemailDetectionPlan)
+	}
+	if c.typ == "TwilioVoicemailDetectionPlan" || c.TwilioVoicemailDetectionPlan != nil {
+		return json.Marshal(c.TwilioVoicemailDetectionPlan)
+	}
+	if c.typ == "VapiVoicemailDetectionPlan" || c.VapiVoicemailDetectionPlan != nil {
+		return json.Marshal(c.VapiVoicemailDetectionPlan)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAssistantDtoVoicemailDetectionVisitor interface {
+	VisitCreateAssistantDtoVoicemailDetectionZero(CreateAssistantDtoVoicemailDetectionZero) error
+	VisitGoogleVoicemailDetectionPlan(*GoogleVoicemailDetectionPlan) error
+	VisitOpenAiVoicemailDetectionPlan(*OpenAiVoicemailDetectionPlan) error
+	VisitTwilioVoicemailDetectionPlan(*TwilioVoicemailDetectionPlan) error
+	VisitVapiVoicemailDetectionPlan(*VapiVoicemailDetectionPlan) error
+}
+
+func (c *CreateAssistantDtoVoicemailDetection) Accept(visitor CreateAssistantDtoVoicemailDetectionVisitor) error {
+	if c.typ == "CreateAssistantDtoVoicemailDetectionZero" || c.CreateAssistantDtoVoicemailDetectionZero != "" {
+		return visitor.VisitCreateAssistantDtoVoicemailDetectionZero(c.CreateAssistantDtoVoicemailDetectionZero)
+	}
+	if c.typ == "GoogleVoicemailDetectionPlan" || c.GoogleVoicemailDetectionPlan != nil {
+		return visitor.VisitGoogleVoicemailDetectionPlan(c.GoogleVoicemailDetectionPlan)
+	}
+	if c.typ == "OpenAiVoicemailDetectionPlan" || c.OpenAiVoicemailDetectionPlan != nil {
+		return visitor.VisitOpenAiVoicemailDetectionPlan(c.OpenAiVoicemailDetectionPlan)
+	}
+	if c.typ == "TwilioVoicemailDetectionPlan" || c.TwilioVoicemailDetectionPlan != nil {
+		return visitor.VisitTwilioVoicemailDetectionPlan(c.TwilioVoicemailDetectionPlan)
+	}
+	if c.typ == "VapiVoicemailDetectionPlan" || c.VapiVoicemailDetectionPlan != nil {
+		return visitor.VisitVapiVoicemailDetectionPlan(c.VapiVoicemailDetectionPlan)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type CreateAssistantDtoVoicemailDetectionZero string
+
+const (
+	CreateAssistantDtoVoicemailDetectionZeroOff CreateAssistantDtoVoicemailDetectionZero = "off"
+)
+
+func NewCreateAssistantDtoVoicemailDetectionZeroFromString(s string) (CreateAssistantDtoVoicemailDetectionZero, error) {
+	switch s {
+	case "off":
+		return CreateAssistantDtoVoicemailDetectionZeroOff, nil
+	}
+	var t CreateAssistantDtoVoicemailDetectionZero
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateAssistantDtoVoicemailDetectionZero) Ptr() *CreateAssistantDtoVoicemailDetectionZero {
+	return &c
+}
+
+// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 // You can also provide a custom sound by providing a URL to an audio file.
 type UpdateAssistantDtoBackgroundSound struct {
 	UpdateAssistantDtoBackgroundSoundZero UpdateAssistantDtoBackgroundSoundZero
@@ -4248,8 +13316,12 @@ func (u *UpdateAssistantDtoBackgroundSound) Accept(visitor UpdateAssistantDtoBac
 type UpdateAssistantDtoBackgroundSoundZero string
 
 const (
-	UpdateAssistantDtoBackgroundSoundZeroOff    UpdateAssistantDtoBackgroundSoundZero = "off"
-	UpdateAssistantDtoBackgroundSoundZeroOffice UpdateAssistantDtoBackgroundSoundZero = "office"
+	UpdateAssistantDtoBackgroundSoundZeroOff        UpdateAssistantDtoBackgroundSoundZero = "off"
+	UpdateAssistantDtoBackgroundSoundZeroOffice     UpdateAssistantDtoBackgroundSoundZero = "office"
+	UpdateAssistantDtoBackgroundSoundZeroWhiteNoise UpdateAssistantDtoBackgroundSoundZero = "white-noise"
+	UpdateAssistantDtoBackgroundSoundZeroCity       UpdateAssistantDtoBackgroundSoundZero = "city"
+	UpdateAssistantDtoBackgroundSoundZeroCrowd      UpdateAssistantDtoBackgroundSoundZero = "crowd"
+	UpdateAssistantDtoBackgroundSoundZeroFarm       UpdateAssistantDtoBackgroundSoundZero = "farm"
 )
 
 func NewUpdateAssistantDtoBackgroundSoundZeroFromString(s string) (UpdateAssistantDtoBackgroundSoundZero, error) {
@@ -4258,6 +13330,14 @@ func NewUpdateAssistantDtoBackgroundSoundZeroFromString(s string) (UpdateAssista
 		return UpdateAssistantDtoBackgroundSoundZeroOff, nil
 	case "office":
 		return UpdateAssistantDtoBackgroundSoundZeroOffice, nil
+	case "white-noise":
+		return UpdateAssistantDtoBackgroundSoundZeroWhiteNoise, nil
+	case "city":
+		return UpdateAssistantDtoBackgroundSoundZeroCity, nil
+	case "crowd":
+		return UpdateAssistantDtoBackgroundSoundZeroCrowd, nil
+	case "farm":
+		return UpdateAssistantDtoBackgroundSoundZeroFarm, nil
 	}
 	var t UpdateAssistantDtoBackgroundSoundZero
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4289,6 +13369,7 @@ const (
 	UpdateAssistantDtoClientMessagesItemVoiceInput             UpdateAssistantDtoClientMessagesItem = "voice-input"
 	UpdateAssistantDtoClientMessagesItemWorkflowNodeStarted    UpdateAssistantDtoClientMessagesItem = "workflow.node.started"
 	UpdateAssistantDtoClientMessagesItemAssistantStarted       UpdateAssistantDtoClientMessagesItem = "assistant.started"
+	UpdateAssistantDtoClientMessagesItemGuardrailEvent         UpdateAssistantDtoClientMessagesItem = "guardrail-event"
 )
 
 func NewUpdateAssistantDtoClientMessagesItemFromString(s string) (UpdateAssistantDtoClientMessagesItem, error) {
@@ -4331,6 +13412,8 @@ func NewUpdateAssistantDtoClientMessagesItemFromString(s string) (UpdateAssistan
 		return UpdateAssistantDtoClientMessagesItemWorkflowNodeStarted, nil
 	case "assistant.started":
 		return UpdateAssistantDtoClientMessagesItemAssistantStarted, nil
+	case "guardrail-event":
+		return UpdateAssistantDtoClientMessagesItemGuardrailEvent, nil
 	}
 	var t UpdateAssistantDtoClientMessagesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4360,6 +13443,7 @@ type UpdateAssistantDtoCredentialsItem struct {
 	Gcp                               *CreateGcpCredentialDto
 	Gladia                            *CreateGladiaCredentialDto
 	Gohighlevel                       *CreateGoHighLevelCredentialDto
+	GoogleVertex                      *CreateGoogleVertexCredentialDto
 	Google                            *CreateGoogleCredentialDto
 	Groq                              *CreateGroqCredentialDto
 	InflectionAi                      *CreateInflectionAiCredentialDto
@@ -4373,6 +13457,7 @@ type UpdateAssistantDtoCredentialsItem struct {
 	RimeAi                            *CreateRimeAiCredentialDto
 	Runpod                            *CreateRunpodCredentialDto
 	S3                                *CreateS3CredentialDto
+	S3Compatible                      *CreateS3CompatibleCredentialDto
 	Supabase                          *CreateSupabaseCredentialDto
 	SmallestAi                        *CreateSmallestAiCredentialDto
 	Tavus                             *CreateTavusCredentialDto
@@ -4382,12 +13467,13 @@ type UpdateAssistantDtoCredentialsItem struct {
 	Webhook                           *CreateWebhookCredentialDto
 	CustomCredential                  *CreateCustomCredentialDto
 	Xai                               *CreateXAiCredentialDto
+	Microsoft                         *CreateMicrosoftCredentialDto
 	Neuphonic                         *CreateNeuphonicCredentialDto
 	Hume                              *CreateHumeCredentialDto
 	Mistral                           *CreateMistralCredentialDto
 	Speechmatics                      *CreateSpeechmaticsCredentialDto
 	Soniox                            *CreateSonioxCredentialDto
-	Trieve                            *CreateTrieveCredentialDto
+	Reson8                            *CreateReson8CredentialDto
 	GoogleCalendarOauth2Client        *CreateGoogleCalendarOAuth2ClientCredentialDto
 	GoogleCalendarOauth2Authorization *CreateGoogleCalendarOAuth2AuthorizationCredentialDto
 	GoogleSheetsOauth2Authorization   *CreateGoogleSheetsOAuth2AuthorizationCredentialDto
@@ -4533,6 +13619,13 @@ func (u *UpdateAssistantDtoCredentialsItem) GetGohighlevel() *CreateGoHighLevelC
 	return u.Gohighlevel
 }
 
+func (u *UpdateAssistantDtoCredentialsItem) GetGoogleVertex() *CreateGoogleVertexCredentialDto {
+	if u == nil {
+		return nil
+	}
+	return u.GoogleVertex
+}
+
 func (u *UpdateAssistantDtoCredentialsItem) GetGoogle() *CreateGoogleCredentialDto {
 	if u == nil {
 		return nil
@@ -4624,6 +13717,13 @@ func (u *UpdateAssistantDtoCredentialsItem) GetS3() *CreateS3CredentialDto {
 	return u.S3
 }
 
+func (u *UpdateAssistantDtoCredentialsItem) GetS3Compatible() *CreateS3CompatibleCredentialDto {
+	if u == nil {
+		return nil
+	}
+	return u.S3Compatible
+}
+
 func (u *UpdateAssistantDtoCredentialsItem) GetSupabase() *CreateSupabaseCredentialDto {
 	if u == nil {
 		return nil
@@ -4687,6 +13787,13 @@ func (u *UpdateAssistantDtoCredentialsItem) GetXai() *CreateXAiCredentialDto {
 	return u.Xai
 }
 
+func (u *UpdateAssistantDtoCredentialsItem) GetMicrosoft() *CreateMicrosoftCredentialDto {
+	if u == nil {
+		return nil
+	}
+	return u.Microsoft
+}
+
 func (u *UpdateAssistantDtoCredentialsItem) GetNeuphonic() *CreateNeuphonicCredentialDto {
 	if u == nil {
 		return nil
@@ -4722,11 +13829,11 @@ func (u *UpdateAssistantDtoCredentialsItem) GetSoniox() *CreateSonioxCredentialD
 	return u.Soniox
 }
 
-func (u *UpdateAssistantDtoCredentialsItem) GetTrieve() *CreateTrieveCredentialDto {
+func (u *UpdateAssistantDtoCredentialsItem) GetReson8() *CreateReson8CredentialDto {
 	if u == nil {
 		return nil
 	}
-	return u.Trieve
+	return u.Reson8
 }
 
 func (u *UpdateAssistantDtoCredentialsItem) GetGoogleCalendarOauth2Client() *CreateGoogleCalendarOAuth2ClientCredentialDto {
@@ -4919,6 +14026,12 @@ func (u *UpdateAssistantDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Gohighlevel = value
+	case "google-vertex":
+		value := new(CreateGoogleVertexCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.GoogleVertex = value
 	case "google":
 		value := new(CreateGoogleCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -4997,6 +14110,12 @@ func (u *UpdateAssistantDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.S3 = value
+	case "s3-compatible":
+		value := new(CreateS3CompatibleCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.S3Compatible = value
 	case "supabase":
 		value := new(CreateSupabaseCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -5051,6 +14170,12 @@ func (u *UpdateAssistantDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Xai = value
+	case "microsoft":
+		value := new(CreateMicrosoftCredentialDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Microsoft = value
 	case "neuphonic":
 		value := new(CreateNeuphonicCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -5081,12 +14206,12 @@ func (u *UpdateAssistantDtoCredentialsItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Soniox = value
-	case "trieve":
-		value := new(CreateTrieveCredentialDto)
+	case "reson8":
+		value := new(CreateReson8CredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
-		u.Trieve = value
+		u.Reson8 = value
 	case "google.calendar.oauth2-client":
 		value := new(CreateGoogleCalendarOAuth2ClientCredentialDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -5209,6 +14334,9 @@ func (u UpdateAssistantDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if u.Gohighlevel != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Gohighlevel, "provider", "gohighlevel")
 	}
+	if u.GoogleVertex != nil {
+		return internal.MarshalJSONWithExtraProperty(u.GoogleVertex, "provider", "google-vertex")
+	}
 	if u.Google != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Google, "provider", "google")
 	}
@@ -5248,6 +14376,9 @@ func (u UpdateAssistantDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if u.S3 != nil {
 		return internal.MarshalJSONWithExtraProperty(u.S3, "provider", "s3")
 	}
+	if u.S3Compatible != nil {
+		return internal.MarshalJSONWithExtraProperty(u.S3Compatible, "provider", "s3-compatible")
+	}
 	if u.Supabase != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Supabase, "provider", "supabase")
 	}
@@ -5275,6 +14406,9 @@ func (u UpdateAssistantDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if u.Xai != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Xai, "provider", "xai")
 	}
+	if u.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Microsoft, "provider", "microsoft")
+	}
 	if u.Neuphonic != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Neuphonic, "provider", "neuphonic")
 	}
@@ -5290,8 +14424,8 @@ func (u UpdateAssistantDtoCredentialsItem) MarshalJSON() ([]byte, error) {
 	if u.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Soniox, "provider", "soniox")
 	}
-	if u.Trieve != nil {
-		return internal.MarshalJSONWithExtraProperty(u.Trieve, "provider", "trieve")
+	if u.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Reson8, "provider", "reson8")
 	}
 	if u.GoogleCalendarOauth2Client != nil {
 		return internal.MarshalJSONWithExtraProperty(u.GoogleCalendarOauth2Client, "provider", "google.calendar.oauth2-client")
@@ -5345,6 +14479,7 @@ type UpdateAssistantDtoCredentialsItemVisitor interface {
 	VisitGcp(*CreateGcpCredentialDto) error
 	VisitGladia(*CreateGladiaCredentialDto) error
 	VisitGohighlevel(*CreateGoHighLevelCredentialDto) error
+	VisitGoogleVertex(*CreateGoogleVertexCredentialDto) error
 	VisitGoogle(*CreateGoogleCredentialDto) error
 	VisitGroq(*CreateGroqCredentialDto) error
 	VisitInflectionAi(*CreateInflectionAiCredentialDto) error
@@ -5358,6 +14493,7 @@ type UpdateAssistantDtoCredentialsItemVisitor interface {
 	VisitRimeAi(*CreateRimeAiCredentialDto) error
 	VisitRunpod(*CreateRunpodCredentialDto) error
 	VisitS3(*CreateS3CredentialDto) error
+	VisitS3Compatible(*CreateS3CompatibleCredentialDto) error
 	VisitSupabase(*CreateSupabaseCredentialDto) error
 	VisitSmallestAi(*CreateSmallestAiCredentialDto) error
 	VisitTavus(*CreateTavusCredentialDto) error
@@ -5367,12 +14503,13 @@ type UpdateAssistantDtoCredentialsItemVisitor interface {
 	VisitWebhook(*CreateWebhookCredentialDto) error
 	VisitCustomCredential(*CreateCustomCredentialDto) error
 	VisitXai(*CreateXAiCredentialDto) error
+	VisitMicrosoft(*CreateMicrosoftCredentialDto) error
 	VisitNeuphonic(*CreateNeuphonicCredentialDto) error
 	VisitHume(*CreateHumeCredentialDto) error
 	VisitMistral(*CreateMistralCredentialDto) error
 	VisitSpeechmatics(*CreateSpeechmaticsCredentialDto) error
 	VisitSoniox(*CreateSonioxCredentialDto) error
-	VisitTrieve(*CreateTrieveCredentialDto) error
+	VisitReson8(*CreateReson8CredentialDto) error
 	VisitGoogleCalendarOauth2Client(*CreateGoogleCalendarOAuth2ClientCredentialDto) error
 	VisitGoogleCalendarOauth2Authorization(*CreateGoogleCalendarOAuth2AuthorizationCredentialDto) error
 	VisitGoogleSheetsOauth2Authorization(*CreateGoogleSheetsOAuth2AuthorizationCredentialDto) error
@@ -5440,6 +14577,9 @@ func (u *UpdateAssistantDtoCredentialsItem) Accept(visitor UpdateAssistantDtoCre
 	if u.Gohighlevel != nil {
 		return visitor.VisitGohighlevel(u.Gohighlevel)
 	}
+	if u.GoogleVertex != nil {
+		return visitor.VisitGoogleVertex(u.GoogleVertex)
+	}
 	if u.Google != nil {
 		return visitor.VisitGoogle(u.Google)
 	}
@@ -5479,6 +14619,9 @@ func (u *UpdateAssistantDtoCredentialsItem) Accept(visitor UpdateAssistantDtoCre
 	if u.S3 != nil {
 		return visitor.VisitS3(u.S3)
 	}
+	if u.S3Compatible != nil {
+		return visitor.VisitS3Compatible(u.S3Compatible)
+	}
 	if u.Supabase != nil {
 		return visitor.VisitSupabase(u.Supabase)
 	}
@@ -5506,6 +14649,9 @@ func (u *UpdateAssistantDtoCredentialsItem) Accept(visitor UpdateAssistantDtoCre
 	if u.Xai != nil {
 		return visitor.VisitXai(u.Xai)
 	}
+	if u.Microsoft != nil {
+		return visitor.VisitMicrosoft(u.Microsoft)
+	}
 	if u.Neuphonic != nil {
 		return visitor.VisitNeuphonic(u.Neuphonic)
 	}
@@ -5521,8 +14667,8 @@ func (u *UpdateAssistantDtoCredentialsItem) Accept(visitor UpdateAssistantDtoCre
 	if u.Soniox != nil {
 		return visitor.VisitSoniox(u.Soniox)
 	}
-	if u.Trieve != nil {
-		return visitor.VisitTrieve(u.Trieve)
+	if u.Reson8 != nil {
+		return visitor.VisitReson8(u.Reson8)
 	}
 	if u.GoogleCalendarOauth2Client != nil {
 		return visitor.VisitGoogleCalendarOauth2Client(u.GoogleCalendarOauth2Client)
@@ -5616,6 +14762,9 @@ func (u *UpdateAssistantDtoCredentialsItem) validate() error {
 	if u.Gohighlevel != nil {
 		fields = append(fields, "gohighlevel")
 	}
+	if u.GoogleVertex != nil {
+		fields = append(fields, "google-vertex")
+	}
 	if u.Google != nil {
 		fields = append(fields, "google")
 	}
@@ -5655,6 +14804,9 @@ func (u *UpdateAssistantDtoCredentialsItem) validate() error {
 	if u.S3 != nil {
 		fields = append(fields, "s3")
 	}
+	if u.S3Compatible != nil {
+		fields = append(fields, "s3-compatible")
+	}
 	if u.Supabase != nil {
 		fields = append(fields, "supabase")
 	}
@@ -5682,6 +14834,9 @@ func (u *UpdateAssistantDtoCredentialsItem) validate() error {
 	if u.Xai != nil {
 		fields = append(fields, "xai")
 	}
+	if u.Microsoft != nil {
+		fields = append(fields, "microsoft")
+	}
 	if u.Neuphonic != nil {
 		fields = append(fields, "neuphonic")
 	}
@@ -5697,8 +14852,8 @@ func (u *UpdateAssistantDtoCredentialsItem) validate() error {
 	if u.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
-	if u.Trieve != nil {
-		fields = append(fields, "trieve")
+	if u.Reson8 != nil {
+		fields = append(fields, "reson8")
 	}
 	if u.GoogleCalendarOauth2Client != nil {
 		fields = append(fields, "google.calendar.oauth2-client")
@@ -5928,8 +15083,11 @@ type UpdateAssistantDtoModel struct {
 	Openai           *OpenAiModel
 	Openrouter       *OpenRouterModel
 	PerplexityAi     *PerplexityAiModel
+	Phonic           *PhonicModel
+	RimeAi           *RimeAiModel
 	TogetherAi       *TogetherAiModel
 	Xai              *XaiModel
+	Vapi             *VapiModel
 }
 
 func (u *UpdateAssistantDtoModel) GetProvider() string {
@@ -6037,6 +15195,20 @@ func (u *UpdateAssistantDtoModel) GetPerplexityAi() *PerplexityAiModel {
 	return u.PerplexityAi
 }
 
+func (u *UpdateAssistantDtoModel) GetPhonic() *PhonicModel {
+	if u == nil {
+		return nil
+	}
+	return u.Phonic
+}
+
+func (u *UpdateAssistantDtoModel) GetRimeAi() *RimeAiModel {
+	if u == nil {
+		return nil
+	}
+	return u.RimeAi
+}
+
 func (u *UpdateAssistantDtoModel) GetTogetherAi() *TogetherAiModel {
 	if u == nil {
 		return nil
@@ -6049,6 +15221,13 @@ func (u *UpdateAssistantDtoModel) GetXai() *XaiModel {
 		return nil
 	}
 	return u.Xai
+}
+
+func (u *UpdateAssistantDtoModel) GetVapi() *VapiModel {
+	if u == nil {
+		return nil
+	}
+	return u.Vapi
 }
 
 func (u *UpdateAssistantDtoModel) UnmarshalJSON(data []byte) error {
@@ -6147,6 +15326,18 @@ func (u *UpdateAssistantDtoModel) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.PerplexityAi = value
+	case "phonic":
+		value := new(PhonicModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Phonic = value
+	case "rime-ai":
+		value := new(RimeAiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RimeAi = value
 	case "together-ai":
 		value := new(TogetherAiModel)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -6159,6 +15350,12 @@ func (u *UpdateAssistantDtoModel) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Xai = value
+	case "vapi":
+		value := new(VapiModel)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Vapi = value
 	}
 	return nil
 }
@@ -6209,11 +15406,20 @@ func (u UpdateAssistantDtoModel) MarshalJSON() ([]byte, error) {
 	if u.PerplexityAi != nil {
 		return internal.MarshalJSONWithExtraProperty(u.PerplexityAi, "provider", "perplexity-ai")
 	}
+	if u.Phonic != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Phonic, "provider", "phonic")
+	}
+	if u.RimeAi != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RimeAi, "provider", "rime-ai")
+	}
 	if u.TogetherAi != nil {
 		return internal.MarshalJSONWithExtraProperty(u.TogetherAi, "provider", "together-ai")
 	}
 	if u.Xai != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Xai, "provider", "xai")
+	}
+	if u.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Vapi, "provider", "vapi")
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
 }
@@ -6233,8 +15439,11 @@ type UpdateAssistantDtoModelVisitor interface {
 	VisitOpenai(*OpenAiModel) error
 	VisitOpenrouter(*OpenRouterModel) error
 	VisitPerplexityAi(*PerplexityAiModel) error
+	VisitPhonic(*PhonicModel) error
+	VisitRimeAi(*RimeAiModel) error
 	VisitTogetherAi(*TogetherAiModel) error
 	VisitXai(*XaiModel) error
+	VisitVapi(*VapiModel) error
 }
 
 func (u *UpdateAssistantDtoModel) Accept(visitor UpdateAssistantDtoModelVisitor) error {
@@ -6280,11 +15489,20 @@ func (u *UpdateAssistantDtoModel) Accept(visitor UpdateAssistantDtoModelVisitor)
 	if u.PerplexityAi != nil {
 		return visitor.VisitPerplexityAi(u.PerplexityAi)
 	}
+	if u.Phonic != nil {
+		return visitor.VisitPhonic(u.Phonic)
+	}
+	if u.RimeAi != nil {
+		return visitor.VisitRimeAi(u.RimeAi)
+	}
 	if u.TogetherAi != nil {
 		return visitor.VisitTogetherAi(u.TogetherAi)
 	}
 	if u.Xai != nil {
 		return visitor.VisitXai(u.Xai)
+	}
+	if u.Vapi != nil {
+		return visitor.VisitVapi(u.Vapi)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", u)
 }
@@ -6336,11 +15554,20 @@ func (u *UpdateAssistantDtoModel) validate() error {
 	if u.PerplexityAi != nil {
 		fields = append(fields, "perplexity-ai")
 	}
+	if u.Phonic != nil {
+		fields = append(fields, "phonic")
+	}
+	if u.RimeAi != nil {
+		fields = append(fields, "rime-ai")
+	}
 	if u.TogetherAi != nil {
 		fields = append(fields, "together-ai")
 	}
 	if u.Xai != nil {
 		fields = append(fields, "xai")
+	}
+	if u.Vapi != nil {
+		fields = append(fields, "vapi")
 	}
 	if len(fields) == 0 {
 		if u.Provider != "" {
@@ -6378,6 +15605,7 @@ const (
 	UpdateAssistantDtoServerMessagesItemLanguageChangeDetected        UpdateAssistantDtoServerMessagesItem = "language-change-detected"
 	UpdateAssistantDtoServerMessagesItemModelOutput                   UpdateAssistantDtoServerMessagesItem = "model-output"
 	UpdateAssistantDtoServerMessagesItemPhoneCallControl              UpdateAssistantDtoServerMessagesItem = "phone-call-control"
+	UpdateAssistantDtoServerMessagesItemProviderFailed                UpdateAssistantDtoServerMessagesItem = "provider.failed"
 	UpdateAssistantDtoServerMessagesItemSpeechUpdate                  UpdateAssistantDtoServerMessagesItem = "speech-update"
 	UpdateAssistantDtoServerMessagesItemStatusUpdate                  UpdateAssistantDtoServerMessagesItem = "status-update"
 	UpdateAssistantDtoServerMessagesItemTranscript                    UpdateAssistantDtoServerMessagesItem = "transcript"
@@ -6395,6 +15623,7 @@ const (
 	UpdateAssistantDtoServerMessagesItemSessionDeleted                UpdateAssistantDtoServerMessagesItem = "session.deleted"
 	UpdateAssistantDtoServerMessagesItemCallDeleted                   UpdateAssistantDtoServerMessagesItem = "call.deleted"
 	UpdateAssistantDtoServerMessagesItemCallDeleteFailed              UpdateAssistantDtoServerMessagesItem = "call.delete.failed"
+	UpdateAssistantDtoServerMessagesItemCallArtifactUpload            UpdateAssistantDtoServerMessagesItem = "call.artifact.upload"
 )
 
 func NewUpdateAssistantDtoServerMessagesItemFromString(s string) (UpdateAssistantDtoServerMessagesItem, error) {
@@ -6419,6 +15648,8 @@ func NewUpdateAssistantDtoServerMessagesItemFromString(s string) (UpdateAssistan
 		return UpdateAssistantDtoServerMessagesItemModelOutput, nil
 	case "phone-call-control":
 		return UpdateAssistantDtoServerMessagesItemPhoneCallControl, nil
+	case "provider.failed":
+		return UpdateAssistantDtoServerMessagesItemProviderFailed, nil
 	case "speech-update":
 		return UpdateAssistantDtoServerMessagesItemSpeechUpdate, nil
 	case "status-update":
@@ -6453,6 +15684,8 @@ func NewUpdateAssistantDtoServerMessagesItemFromString(s string) (UpdateAssistan
 		return UpdateAssistantDtoServerMessagesItemCallDeleted, nil
 	case "call.delete.failed":
 		return UpdateAssistantDtoServerMessagesItemCallDeleteFailed, nil
+	case "call.artifact.upload":
+		return UpdateAssistantDtoServerMessagesItemCallArtifactUpload, nil
 	}
 	var t UpdateAssistantDtoServerMessagesItem
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -6477,6 +15710,9 @@ type UpdateAssistantDtoTranscriber struct {
 	Openai            *OpenAiTranscriber
 	Cartesia          *CartesiaTranscriber
 	Soniox            *SonioxTranscriber
+	Xai               *XaiTranscriber
+	Reson8            *Reson8Transcriber
+	Vapi              *VapiTranscriber
 }
 
 func (u *UpdateAssistantDtoTranscriber) GetProvider() string {
@@ -6570,6 +15806,27 @@ func (u *UpdateAssistantDtoTranscriber) GetSoniox() *SonioxTranscriber {
 	return u.Soniox
 }
 
+func (u *UpdateAssistantDtoTranscriber) GetXai() *XaiTranscriber {
+	if u == nil {
+		return nil
+	}
+	return u.Xai
+}
+
+func (u *UpdateAssistantDtoTranscriber) GetReson8() *Reson8Transcriber {
+	if u == nil {
+		return nil
+	}
+	return u.Reson8
+}
+
+func (u *UpdateAssistantDtoTranscriber) GetVapi() *VapiTranscriber {
+	if u == nil {
+		return nil
+	}
+	return u.Vapi
+}
+
 func (u *UpdateAssistantDtoTranscriber) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -6654,6 +15911,24 @@ func (u *UpdateAssistantDtoTranscriber) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Soniox = value
+	case "xai":
+		value := new(XaiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Xai = value
+	case "reson8":
+		value := new(Reson8Transcriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Reson8 = value
+	case "vapi":
+		value := new(VapiTranscriber)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Vapi = value
 	}
 	return nil
 }
@@ -6698,6 +15973,15 @@ func (u UpdateAssistantDtoTranscriber) MarshalJSON() ([]byte, error) {
 	if u.Soniox != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Soniox, "provider", "soniox")
 	}
+	if u.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Xai, "provider", "xai")
+	}
+	if u.Reson8 != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Reson8, "provider", "reson8")
+	}
+	if u.Vapi != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Vapi, "provider", "vapi")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -6714,6 +15998,9 @@ type UpdateAssistantDtoTranscriberVisitor interface {
 	VisitOpenai(*OpenAiTranscriber) error
 	VisitCartesia(*CartesiaTranscriber) error
 	VisitSoniox(*SonioxTranscriber) error
+	VisitXai(*XaiTranscriber) error
+	VisitReson8(*Reson8Transcriber) error
+	VisitVapi(*VapiTranscriber) error
 }
 
 func (u *UpdateAssistantDtoTranscriber) Accept(visitor UpdateAssistantDtoTranscriberVisitor) error {
@@ -6752,6 +16039,15 @@ func (u *UpdateAssistantDtoTranscriber) Accept(visitor UpdateAssistantDtoTranscr
 	}
 	if u.Soniox != nil {
 		return visitor.VisitSoniox(u.Soniox)
+	}
+	if u.Xai != nil {
+		return visitor.VisitXai(u.Xai)
+	}
+	if u.Reson8 != nil {
+		return visitor.VisitReson8(u.Reson8)
+	}
+	if u.Vapi != nil {
+		return visitor.VisitVapi(u.Vapi)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", u)
 }
@@ -6797,6 +16093,15 @@ func (u *UpdateAssistantDtoTranscriber) validate() error {
 	if u.Soniox != nil {
 		fields = append(fields, "soniox")
 	}
+	if u.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if u.Reson8 != nil {
+		fields = append(fields, "reson8")
+	}
+	if u.Vapi != nil {
+		fields = append(fields, "vapi")
+	}
 	if len(fields) == 0 {
 		if u.Provider != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Provider)
@@ -6823,6 +16128,7 @@ func (u *UpdateAssistantDtoTranscriber) validate() error {
 // These are the options for the assistant's voice.
 type UpdateAssistantDtoVoice struct {
 	Provider    string
+	AssemblyAi  *AssemblyAiVoice
 	Azure       *AzureVoice
 	Cartesia    *CartesiaVoice
 	CustomVoice *CustomVoice
@@ -6836,11 +16142,12 @@ type UpdateAssistantDtoVoice struct {
 	Wellsaid    *WellSaidVoice
 	RimeAi      *RimeAiVoice
 	SmallestAi  *SmallestAiVoice
-	Tavus       *TavusVoice
 	Vapi        *VapiVoice
 	Sesame      *SesameVoice
 	Inworld     *InworldVoice
 	Minimax     *MinimaxVoice
+	Xai         *XaiVoice
+	Microsoft   *MicrosoftVoice
 }
 
 func (u *UpdateAssistantDtoVoice) GetProvider() string {
@@ -6848,6 +16155,13 @@ func (u *UpdateAssistantDtoVoice) GetProvider() string {
 		return ""
 	}
 	return u.Provider
+}
+
+func (u *UpdateAssistantDtoVoice) GetAssemblyAi() *AssemblyAiVoice {
+	if u == nil {
+		return nil
+	}
+	return u.AssemblyAi
 }
 
 func (u *UpdateAssistantDtoVoice) GetAzure() *AzureVoice {
@@ -6941,13 +16255,6 @@ func (u *UpdateAssistantDtoVoice) GetSmallestAi() *SmallestAiVoice {
 	return u.SmallestAi
 }
 
-func (u *UpdateAssistantDtoVoice) GetTavus() *TavusVoice {
-	if u == nil {
-		return nil
-	}
-	return u.Tavus
-}
-
 func (u *UpdateAssistantDtoVoice) GetVapi() *VapiVoice {
 	if u == nil {
 		return nil
@@ -6976,6 +16283,20 @@ func (u *UpdateAssistantDtoVoice) GetMinimax() *MinimaxVoice {
 	return u.Minimax
 }
 
+func (u *UpdateAssistantDtoVoice) GetXai() *XaiVoice {
+	if u == nil {
+		return nil
+	}
+	return u.Xai
+}
+
+func (u *UpdateAssistantDtoVoice) GetMicrosoft() *MicrosoftVoice {
+	if u == nil {
+		return nil
+	}
+	return u.Microsoft
+}
+
 func (u *UpdateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Provider string `json:"provider"`
@@ -6988,6 +16309,12 @@ func (u *UpdateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("%T did not include discriminant provider", u)
 	}
 	switch unmarshaler.Provider {
+	case "assembly-ai":
+		value := new(AssemblyAiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.AssemblyAi = value
 	case "azure":
 		value := new(AzureVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -7066,12 +16393,6 @@ func (u *UpdateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.SmallestAi = value
-	case "tavus":
-		value := new(TavusVoice)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		u.Tavus = value
 	case "vapi":
 		value := new(VapiVoice)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -7096,6 +16417,18 @@ func (u *UpdateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Minimax = value
+	case "xai":
+		value := new(XaiVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Xai = value
+	case "microsoft":
+		value := new(MicrosoftVoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Microsoft = value
 	}
 	return nil
 }
@@ -7103,6 +16436,9 @@ func (u *UpdateAssistantDtoVoice) UnmarshalJSON(data []byte) error {
 func (u UpdateAssistantDtoVoice) MarshalJSON() ([]byte, error) {
 	if err := u.validate(); err != nil {
 		return nil, err
+	}
+	if u.AssemblyAi != nil {
+		return internal.MarshalJSONWithExtraProperty(u.AssemblyAi, "provider", "assembly-ai")
 	}
 	if u.Azure != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Azure, "provider", "azure")
@@ -7143,9 +16479,6 @@ func (u UpdateAssistantDtoVoice) MarshalJSON() ([]byte, error) {
 	if u.SmallestAi != nil {
 		return internal.MarshalJSONWithExtraProperty(u.SmallestAi, "provider", "smallest-ai")
 	}
-	if u.Tavus != nil {
-		return internal.MarshalJSONWithExtraProperty(u.Tavus, "provider", "tavus")
-	}
 	if u.Vapi != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Vapi, "provider", "vapi")
 	}
@@ -7158,10 +16491,17 @@ func (u UpdateAssistantDtoVoice) MarshalJSON() ([]byte, error) {
 	if u.Minimax != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Minimax, "provider", "minimax")
 	}
+	if u.Xai != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Xai, "provider", "xai")
+	}
+	if u.Microsoft != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Microsoft, "provider", "microsoft")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
 type UpdateAssistantDtoVoiceVisitor interface {
+	VisitAssemblyAi(*AssemblyAiVoice) error
 	VisitAzure(*AzureVoice) error
 	VisitCartesia(*CartesiaVoice) error
 	VisitCustomVoice(*CustomVoice) error
@@ -7175,14 +16515,18 @@ type UpdateAssistantDtoVoiceVisitor interface {
 	VisitWellsaid(*WellSaidVoice) error
 	VisitRimeAi(*RimeAiVoice) error
 	VisitSmallestAi(*SmallestAiVoice) error
-	VisitTavus(*TavusVoice) error
 	VisitVapi(*VapiVoice) error
 	VisitSesame(*SesameVoice) error
 	VisitInworld(*InworldVoice) error
 	VisitMinimax(*MinimaxVoice) error
+	VisitXai(*XaiVoice) error
+	VisitMicrosoft(*MicrosoftVoice) error
 }
 
 func (u *UpdateAssistantDtoVoice) Accept(visitor UpdateAssistantDtoVoiceVisitor) error {
+	if u.AssemblyAi != nil {
+		return visitor.VisitAssemblyAi(u.AssemblyAi)
+	}
 	if u.Azure != nil {
 		return visitor.VisitAzure(u.Azure)
 	}
@@ -7222,9 +16566,6 @@ func (u *UpdateAssistantDtoVoice) Accept(visitor UpdateAssistantDtoVoiceVisitor)
 	if u.SmallestAi != nil {
 		return visitor.VisitSmallestAi(u.SmallestAi)
 	}
-	if u.Tavus != nil {
-		return visitor.VisitTavus(u.Tavus)
-	}
 	if u.Vapi != nil {
 		return visitor.VisitVapi(u.Vapi)
 	}
@@ -7237,6 +16578,12 @@ func (u *UpdateAssistantDtoVoice) Accept(visitor UpdateAssistantDtoVoiceVisitor)
 	if u.Minimax != nil {
 		return visitor.VisitMinimax(u.Minimax)
 	}
+	if u.Xai != nil {
+		return visitor.VisitXai(u.Xai)
+	}
+	if u.Microsoft != nil {
+		return visitor.VisitMicrosoft(u.Microsoft)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -7245,6 +16592,9 @@ func (u *UpdateAssistantDtoVoice) validate() error {
 		return fmt.Errorf("type %T is nil", u)
 	}
 	var fields []string
+	if u.AssemblyAi != nil {
+		fields = append(fields, "assembly-ai")
+	}
 	if u.Azure != nil {
 		fields = append(fields, "azure")
 	}
@@ -7284,9 +16634,6 @@ func (u *UpdateAssistantDtoVoice) validate() error {
 	if u.SmallestAi != nil {
 		fields = append(fields, "smallest-ai")
 	}
-	if u.Tavus != nil {
-		fields = append(fields, "tavus")
-	}
 	if u.Vapi != nil {
 		fields = append(fields, "vapi")
 	}
@@ -7298,6 +16645,12 @@ func (u *UpdateAssistantDtoVoice) validate() error {
 	}
 	if u.Minimax != nil {
 		fields = append(fields, "minimax")
+	}
+	if u.Xai != nil {
+		fields = append(fields, "xai")
+	}
+	if u.Microsoft != nil {
+		fields = append(fields, "microsoft")
 	}
 	if len(fields) == 0 {
 		if u.Provider != "" {
@@ -7504,6 +16857,7 @@ var (
 )
 
 type UpdateAssistantDto struct {
+	// The unique identifier of the assistant.
 	Id string `json:"-" url:"-"`
 	// These are the options for the assistant's transcriber.
 	Transcriber *UpdateAssistantDtoTranscriber `json:"transcriber,omitempty" url:"-"`
@@ -7514,8 +16868,9 @@ type UpdateAssistantDto struct {
 	// This is the first message that the assistant will say. This can also be a URL to a containerized audio file (mp3, wav, etc.).
 	//
 	// If unspecified, assistant will wait for user to speak and use the model to respond once they speak.
-	FirstMessage                     *string `json:"firstMessage,omitempty" url:"-"`
-	FirstMessageInterruptionsEnabled *bool   `json:"firstMessageInterruptionsEnabled,omitempty" url:"-"`
+	FirstMessage *string `json:"firstMessage,omitempty" url:"-"`
+	// Set to `true` to allow the user to interrupt the assistant while it speaks the first message. Default is `false`.
+	FirstMessageInterruptionsEnabled *bool `json:"firstMessageInterruptionsEnabled,omitempty" url:"-"`
 	// This is the mode for the first message. Default is 'assistant-speaks-first'.
 	//
 	// Use:
@@ -7537,6 +16892,7 @@ type UpdateAssistantDto struct {
 	// @default 600 (10 minutes)
 	MaxDurationSeconds *float64 `json:"maxDurationSeconds,omitempty" url:"-"`
 	// This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.
+	// Bundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.
 	// You can also provide a custom sound by providing a URL to an audio file.
 	BackgroundSound *UpdateAssistantDtoBackgroundSound `json:"backgroundSound,omitempty" url:"-"`
 	// This determines whether the model's output is used in conversation history rather than the transcription of assistant's speech.
@@ -7561,12 +16917,11 @@ type UpdateAssistantDto struct {
 	//
 	// If unspecified, it will hang up.
 	VoicemailMessage *string `json:"voicemailMessage,omitempty" url:"-"`
-	// This is the message that the assistant will say if it ends the call.
-	//
-	// If unspecified, it will hang up without saying anything.
+	// The message the assistant says when it ends the call with the Hang Up tool (`endCall`) and that tool has no messages. If the tool has a `request-start` message, the assistant says that message instead. If this field is unspecified or empty, the assistant says "Goodbye" in the transcriber's language. When an assistant hook runs `endCall`, this field isn't used and the assistant says "Goodbye" in English.
 	EndCallMessage *string `json:"endCallMessage,omitempty" url:"-"`
 	// This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.
-	EndCallPhrases []string        `json:"endCallPhrases,omitempty" url:"-"`
+	EndCallPhrases []string `json:"endCallPhrases,omitempty" url:"-"`
+	// Compliance settings for the assistant, including HIPAA and PCI behavior, security filtering, and recording consent.
 	CompliancePlan *CompliancePlan `json:"compliancePlan,omitempty" url:"-"`
 	// This is for metadata you want to store on the assistant.
 	Metadata map[string]any `json:"metadata,omitempty" url:"-"`
@@ -7618,7 +16973,8 @@ type UpdateAssistantDto struct {
 	// 1. assistant.server.url
 	// 2. phoneNumber.serverUrl
 	// 3. org.serverUrl
-	Server          *Server          `json:"server,omitempty" url:"-"`
+	Server *Server `json:"server,omitempty" url:"-"`
+	// Configuration for collecting and processing DTMF keypad input during calls.
 	KeypadInputPlan *KeypadInputPlan `json:"keypadInputPlan,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
