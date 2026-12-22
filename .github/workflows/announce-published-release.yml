@@ -1,0 +1,14 @@
+name: Announce published release
+
+on:
+  push:
+    tags: ['[0-9]*', 'v[0-9]*']
+
+jobs:
+  announce-published-release:
+    permissions:
+      contents: read
+      statuses: write
+    uses: VapiAI/docs/.github/workflows/announce-published-release.yml@main
+    secrets:
+      webhook: ${{ secrets.PRODUCTION_RELEASE_OBSERVABILITY_SLACK_WEBHOOK }}
