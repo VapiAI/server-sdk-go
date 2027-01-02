@@ -13,6 +13,10 @@ import (
 
 type CreateFileDto struct {
 	File io.Reader `json:"-" url:"-"`
+	// Optional product flow that owns the uploaded file.
+	Purpose *CreateFilesRequestPurpose `json:"purpose,omitempty" url:"-"`
+	// Optional JSON-encoded metadata for multipart uploads.
+	Metadata *string `json:"metadata,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -30,6 +34,7 @@ var (
 )
 
 type DeleteFilesRequest struct {
+	// The unique identifier of the file.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -55,6 +60,7 @@ var (
 )
 
 type GetFilesRequest struct {
+	// The unique identifier of the file.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -75,6 +81,33 @@ func (g *GetFilesRequest) SetId(id string) {
 	g.require(getFilesRequestFieldId)
 }
 
+var (
+	listFilesRequestFieldPurpose = big.NewInt(1 << 0)
+)
+
+type ListFilesRequest struct {
+	// Only return files with this purpose. When omitted, files of every purpose except composer attachments are returned.
+	Purpose *ListFilesRequestPurpose `json:"-" url:"purpose,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListFilesRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetPurpose sets the Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListFilesRequest) SetPurpose(purpose *ListFilesRequestPurpose) {
+	l.Purpose = purpose
+	l.require(listFilesRequestFieldPurpose)
+}
+
+// An uploaded file record, including its processing status, storage details, extracted-text location, metadata, and lifecycle timestamps.
 var (
 	fileFieldObject          = big.NewInt(1 << 0)
 	fileFieldStatus          = big.NewInt(1 << 1)
@@ -97,21 +130,34 @@ var (
 )
 
 type File struct {
+	// The object type. This is always `file`.
 	Object *FileObject `json:"object,omitempty" url:"object,omitempty"`
+	// The current processing status of the uploaded file.
 	Status *FileStatus `json:"status,omitempty" url:"status,omitempty"`
 	// This is the name of the file. This is just for your own reference.
-	Name            *string        `json:"name,omitempty" url:"name,omitempty"`
-	OriginalName    *string        `json:"originalName,omitempty" url:"originalName,omitempty"`
-	Bytes           *float64       `json:"bytes,omitempty" url:"bytes,omitempty"`
-	Purpose         *string        `json:"purpose,omitempty" url:"purpose,omitempty"`
-	Mimetype        *string        `json:"mimetype,omitempty" url:"mimetype,omitempty"`
-	Key             *string        `json:"key,omitempty" url:"key,omitempty"`
-	Path            *string        `json:"path,omitempty" url:"path,omitempty"`
-	Bucket          *string        `json:"bucket,omitempty" url:"bucket,omitempty"`
-	Url             *string        `json:"url,omitempty" url:"url,omitempty"`
-	ParsedTextUrl   *string        `json:"parsedTextUrl,omitempty" url:"parsedTextUrl,omitempty"`
-	ParsedTextBytes *float64       `json:"parsedTextBytes,omitempty" url:"parsedTextBytes,omitempty"`
-	Metadata        map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The original name of the uploaded file.
+	OriginalName *string `json:"originalName,omitempty" url:"originalName,omitempty"`
+	// The size of the uploaded file in bytes.
+	Bytes *float64 `json:"bytes,omitempty" url:"bytes,omitempty"`
+	// The intended use assigned to the uploaded file.
+	Purpose *string `json:"purpose,omitempty" url:"purpose,omitempty"`
+	// The MIME type of the uploaded file.
+	Mimetype *string `json:"mimetype,omitempty" url:"mimetype,omitempty"`
+	// The object-storage key for the uploaded file.
+	Key *string `json:"key,omitempty" url:"key,omitempty"`
+	// The object-storage path for the uploaded file.
+	Path *string `json:"path,omitempty" url:"path,omitempty"`
+	// The object-storage bucket containing the uploaded file.
+	Bucket *string `json:"bucket,omitempty" url:"bucket,omitempty"`
+	// The URL used to access the uploaded file.
+	Url *string `json:"url,omitempty" url:"url,omitempty"`
+	// The URL used to access text extracted from the file.
+	ParsedTextUrl *string `json:"parsedTextUrl,omitempty" url:"parsedTextUrl,omitempty"`
+	// The size of the extracted text in bytes.
+	ParsedTextBytes *float64 `json:"parsedTextBytes,omitempty" url:"parsedTextBytes,omitempty"`
+	// Additional metadata associated with the uploaded file.
+	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
 	// This is the unique identifier for the file.
 	Id string `json:"id" url:"id"`
 	// This is the unique identifier for the org that this file belongs to.
@@ -448,6 +494,7 @@ func (f *File) String() string {
 	return fmt.Sprintf("%#v", f)
 }
 
+// The object type. This is always `file`.
 type FileObject string
 
 const (
@@ -467,6 +514,7 @@ func (f FileObject) Ptr() *FileObject {
 	return &f
 }
 
+// The current processing status of the uploaded file.
 type FileStatus string
 
 const (
@@ -492,12 +540,64 @@ func (f FileStatus) Ptr() *FileStatus {
 	return &f
 }
 
+// Optional product flow that owns the uploaded file.
+type CreateFilesRequestPurpose string
+
+const (
+	CreateFilesRequestPurposeAssistant          CreateFilesRequestPurpose = "assistant"
+	CreateFilesRequestPurposeComposerAttachment CreateFilesRequestPurpose = "composer-attachment"
+	CreateFilesRequestPurposeKnowledgeBaseV2    CreateFilesRequestPurpose = "knowledge-base-v2"
+)
+
+func NewCreateFilesRequestPurposeFromString(s string) (CreateFilesRequestPurpose, error) {
+	switch s {
+	case "assistant":
+		return CreateFilesRequestPurposeAssistant, nil
+	case "composer-attachment":
+		return CreateFilesRequestPurposeComposerAttachment, nil
+	case "knowledge-base-v2":
+		return CreateFilesRequestPurposeKnowledgeBaseV2, nil
+	}
+	var t CreateFilesRequestPurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateFilesRequestPurpose) Ptr() *CreateFilesRequestPurpose {
+	return &c
+}
+
+type ListFilesRequestPurpose string
+
+const (
+	ListFilesRequestPurposeAssistant          ListFilesRequestPurpose = "assistant"
+	ListFilesRequestPurposeComposerAttachment ListFilesRequestPurpose = "composer-attachment"
+	ListFilesRequestPurposeKnowledgeBaseV2    ListFilesRequestPurpose = "knowledge-base-v2"
+)
+
+func NewListFilesRequestPurposeFromString(s string) (ListFilesRequestPurpose, error) {
+	switch s {
+	case "assistant":
+		return ListFilesRequestPurposeAssistant, nil
+	case "composer-attachment":
+		return ListFilesRequestPurposeComposerAttachment, nil
+	case "knowledge-base-v2":
+		return ListFilesRequestPurposeKnowledgeBaseV2, nil
+	}
+	var t ListFilesRequestPurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListFilesRequestPurpose) Ptr() *ListFilesRequestPurpose {
+	return &l
+}
+
 var (
 	updateFileDtoFieldId   = big.NewInt(1 << 0)
 	updateFileDtoFieldName = big.NewInt(1 << 1)
 )
 
 type UpdateFileDto struct {
+	// The unique identifier of the file.
 	Id string `json:"-" url:"-"`
 	// This is the name of the file. This is just for your own reference.
 	Name *string `json:"name,omitempty" url:"-"`

@@ -15,6 +15,7 @@ var (
 )
 
 type DeleteToolsRequest struct {
+	// The unique identifier of the tool.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -40,6 +41,7 @@ var (
 )
 
 type GetToolsRequest struct {
+	// The unique identifier of the tool.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -166,33 +168,42 @@ func (l *ListToolsRequest) SetUpdatedAtLe(updatedAtLe *time.Time) {
 	l.require(listToolsRequestFieldUpdatedAtLe)
 }
 
+// A reusable tool that sends HTTP requests to an API and supports authentication and response variable extraction.
 var (
-	apiRequestToolFieldMessages               = big.NewInt(1 << 0)
-	apiRequestToolFieldMethod                 = big.NewInt(1 << 1)
-	apiRequestToolFieldTimeoutSeconds         = big.NewInt(1 << 2)
-	apiRequestToolFieldCredentialId           = big.NewInt(1 << 3)
-	apiRequestToolFieldEncryptedPaths         = big.NewInt(1 << 4)
-	apiRequestToolFieldParameters             = big.NewInt(1 << 5)
-	apiRequestToolFieldId                     = big.NewInt(1 << 6)
-	apiRequestToolFieldOrgId                  = big.NewInt(1 << 7)
-	apiRequestToolFieldCreatedAt              = big.NewInt(1 << 8)
-	apiRequestToolFieldUpdatedAt              = big.NewInt(1 << 9)
-	apiRequestToolFieldRejectionPlan          = big.NewInt(1 << 10)
-	apiRequestToolFieldName                   = big.NewInt(1 << 11)
-	apiRequestToolFieldDescription            = big.NewInt(1 << 12)
-	apiRequestToolFieldUrl                    = big.NewInt(1 << 13)
-	apiRequestToolFieldBody                   = big.NewInt(1 << 14)
-	apiRequestToolFieldHeaders                = big.NewInt(1 << 15)
-	apiRequestToolFieldBackoffPlan            = big.NewInt(1 << 16)
-	apiRequestToolFieldVariableExtractionPlan = big.NewInt(1 << 17)
+	apiRequestToolFieldLatestVersion          = big.NewInt(1 << 0)
+	apiRequestToolFieldBaselineVersion        = big.NewInt(1 << 1)
+	apiRequestToolFieldMessages               = big.NewInt(1 << 2)
+	apiRequestToolFieldName                   = big.NewInt(1 << 3)
+	apiRequestToolFieldMethod                 = big.NewInt(1 << 4)
+	apiRequestToolFieldTimeoutSeconds         = big.NewInt(1 << 5)
+	apiRequestToolFieldCredentialId           = big.NewInt(1 << 6)
+	apiRequestToolFieldEncryptedPaths         = big.NewInt(1 << 7)
+	apiRequestToolFieldParameters             = big.NewInt(1 << 8)
+	apiRequestToolFieldId                     = big.NewInt(1 << 9)
+	apiRequestToolFieldOrgId                  = big.NewInt(1 << 10)
+	apiRequestToolFieldCreatedAt              = big.NewInt(1 << 11)
+	apiRequestToolFieldUpdatedAt              = big.NewInt(1 << 12)
+	apiRequestToolFieldRejectionPlan          = big.NewInt(1 << 13)
+	apiRequestToolFieldDescription            = big.NewInt(1 << 14)
+	apiRequestToolFieldUrl                    = big.NewInt(1 << 15)
+	apiRequestToolFieldBody                   = big.NewInt(1 << 16)
+	apiRequestToolFieldHeaders                = big.NewInt(1 << 17)
+	apiRequestToolFieldBackoffPlan            = big.NewInt(1 << 18)
+	apiRequestToolFieldVariableExtractionPlan = big.NewInt(1 << 19)
 )
 
 type ApiRequestTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*ApiRequestToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
-	Method   ApiRequestToolMethod          `json:"method" url:"method"`
+	// This is the name of the tool. This will be passed to the model.
+	//
+	// Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The HTTP method used for the API request.
+	Method ApiRequestToolMethod `json:"method" url:"method"`
 	// This is the timeout in seconds for the request. Defaults to 20 seconds.
 	//
 	// @default 20
@@ -312,10 +323,6 @@ type ApiRequestTool struct {
 	//
 	// ```
 	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
-	// This is the name of the tool. This will be passed to the model.
-	//
-	// Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// This is the description of the tool. This will be passed to the model.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// This is where the request will be sent.
@@ -324,9 +331,7 @@ type ApiRequestTool struct {
 	Body *JsonSchema `json:"body,omitempty" url:"body,omitempty"`
 	// These are the headers to send with the request.
 	Headers *JsonSchema `json:"headers,omitempty" url:"headers,omitempty"`
-	// This is the backoff plan if the request fails. Defaults to undefined (the request will not be retried).
-	//
-	// @default undefined (the request will not be retried)
+	// A backoff plan can be saved on an API Request Tool, but API Request Tools do not currently retry after a non-2xx response or a timeout.
 	BackoffPlan *BackoffPlan `json:"backoffPlan,omitempty" url:"backoffPlan,omitempty"`
 	// This is the plan to extract variables from the tool's response. These will be accessible during the call and stored in `call.artifact.variableValues` after the call.
 	//
@@ -504,11 +509,32 @@ type ApiRequestTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (a *ApiRequestTool) GetLatestVersion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LatestVersion
+}
+
+func (a *ApiRequestTool) GetBaselineVersion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.BaselineVersion
+}
+
 func (a *ApiRequestTool) GetMessages() []*ApiRequestToolMessagesItem {
 	if a == nil {
 		return nil
 	}
 	return a.Messages
+}
+
+func (a *ApiRequestTool) GetName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Name
 }
 
 func (a *ApiRequestTool) GetMethod() ApiRequestToolMethod {
@@ -581,13 +607,6 @@ func (a *ApiRequestTool) GetRejectionPlan() *ToolRejectionPlan {
 	return a.RejectionPlan
 }
 
-func (a *ApiRequestTool) GetName() *string {
-	if a == nil {
-		return nil
-	}
-	return a.Name
-}
-
 func (a *ApiRequestTool) GetDescription() *string {
 	if a == nil {
 		return nil
@@ -644,11 +663,32 @@ func (a *ApiRequestTool) require(field *big.Int) {
 	a.explicitFields.Or(a.explicitFields, field)
 }
 
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApiRequestTool) SetLatestVersion(latestVersion *string) {
+	a.LatestVersion = latestVersion
+	a.require(apiRequestToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApiRequestTool) SetBaselineVersion(baselineVersion *string) {
+	a.BaselineVersion = baselineVersion
+	a.require(apiRequestToolFieldBaselineVersion)
+}
+
 // SetMessages sets the Messages field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *ApiRequestTool) SetMessages(messages []*ApiRequestToolMessagesItem) {
 	a.Messages = messages
 	a.require(apiRequestToolFieldMessages)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApiRequestTool) SetName(name *string) {
+	a.Name = name
+	a.require(apiRequestToolFieldName)
 }
 
 // SetMethod sets the Method field and marks it as non-optional;
@@ -719,13 +759,6 @@ func (a *ApiRequestTool) SetUpdatedAt(updatedAt time.Time) {
 func (a *ApiRequestTool) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
 	a.RejectionPlan = rejectionPlan
 	a.require(apiRequestToolFieldRejectionPlan)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (a *ApiRequestTool) SetName(name *string) {
-	a.Name = name
-	a.require(apiRequestToolFieldName)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -989,6 +1022,7 @@ func (a *ApiRequestToolMessagesItem) validate() error {
 	return nil
 }
 
+// The HTTP method used for the API request.
 type ApiRequestToolMethod string
 
 const (
@@ -1020,22 +1054,26 @@ func (a ApiRequestToolMethod) Ptr() *ApiRequestToolMethod {
 	return &a
 }
 
+// A reusable tool that executes shell commands in a configured environment.
 var (
-	bashToolFieldMessages      = big.NewInt(1 << 0)
-	bashToolFieldSubType       = big.NewInt(1 << 1)
-	bashToolFieldServer        = big.NewInt(1 << 2)
-	bashToolFieldId            = big.NewInt(1 << 3)
-	bashToolFieldOrgId         = big.NewInt(1 << 4)
-	bashToolFieldCreatedAt     = big.NewInt(1 << 5)
-	bashToolFieldUpdatedAt     = big.NewInt(1 << 6)
-	bashToolFieldRejectionPlan = big.NewInt(1 << 7)
-	bashToolFieldName          = big.NewInt(1 << 8)
+	bashToolFieldLatestVersion   = big.NewInt(1 << 0)
+	bashToolFieldBaselineVersion = big.NewInt(1 << 1)
+	bashToolFieldMessages        = big.NewInt(1 << 2)
+	bashToolFieldSubType         = big.NewInt(1 << 3)
+	bashToolFieldServer          = big.NewInt(1 << 4)
+	bashToolFieldId              = big.NewInt(1 << 5)
+	bashToolFieldOrgId           = big.NewInt(1 << 6)
+	bashToolFieldCreatedAt       = big.NewInt(1 << 7)
+	bashToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	bashToolFieldRejectionPlan   = big.NewInt(1 << 9)
+	bashToolFieldName            = big.NewInt(1 << 10)
 )
 
 type BashTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*BashToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType BashToolSubType `json:"subType" url:"subType"`
@@ -1167,6 +1205,20 @@ type BashTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (b *BashTool) GetLatestVersion() *string {
+	if b == nil {
+		return nil
+	}
+	return b.LatestVersion
+}
+
+func (b *BashTool) GetBaselineVersion() *string {
+	if b == nil {
+		return nil
+	}
+	return b.BaselineVersion
+}
+
 func (b *BashTool) GetMessages() []*BashToolMessagesItem {
 	if b == nil {
 		return nil
@@ -1242,6 +1294,20 @@ func (b *BashTool) require(field *big.Int) {
 		b.explicitFields = big.NewInt(0)
 	}
 	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BashTool) SetLatestVersion(latestVersion *string) {
+	b.LatestVersion = latestVersion
+	b.require(bashToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BashTool) SetBaselineVersion(baselineVersion *string) {
+	b.BaselineVersion = baselineVersion
+	b.require(bashToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -1566,27 +1632,31 @@ func (b BashToolSubType) Ptr() *BashToolSubType {
 	return &b
 }
 
+// A reusable tool that executes TypeScript code with configured credentials, environment variables, and timeout.
 var (
-	codeToolFieldMessages               = big.NewInt(1 << 0)
-	codeToolFieldAsync                  = big.NewInt(1 << 1)
-	codeToolFieldServer                 = big.NewInt(1 << 2)
-	codeToolFieldCode                   = big.NewInt(1 << 3)
-	codeToolFieldEnvironmentVariables   = big.NewInt(1 << 4)
-	codeToolFieldTimeoutSeconds         = big.NewInt(1 << 5)
-	codeToolFieldCredentialId           = big.NewInt(1 << 6)
-	codeToolFieldVariableExtractionPlan = big.NewInt(1 << 7)
-	codeToolFieldId                     = big.NewInt(1 << 8)
-	codeToolFieldOrgId                  = big.NewInt(1 << 9)
-	codeToolFieldCreatedAt              = big.NewInt(1 << 10)
-	codeToolFieldUpdatedAt              = big.NewInt(1 << 11)
-	codeToolFieldRejectionPlan          = big.NewInt(1 << 12)
-	codeToolFieldFunction               = big.NewInt(1 << 13)
+	codeToolFieldLatestVersion          = big.NewInt(1 << 0)
+	codeToolFieldBaselineVersion        = big.NewInt(1 << 1)
+	codeToolFieldMessages               = big.NewInt(1 << 2)
+	codeToolFieldAsync                  = big.NewInt(1 << 3)
+	codeToolFieldServer                 = big.NewInt(1 << 4)
+	codeToolFieldCode                   = big.NewInt(1 << 5)
+	codeToolFieldEnvironmentVariables   = big.NewInt(1 << 6)
+	codeToolFieldTimeoutSeconds         = big.NewInt(1 << 7)
+	codeToolFieldCredentialId           = big.NewInt(1 << 8)
+	codeToolFieldVariableExtractionPlan = big.NewInt(1 << 9)
+	codeToolFieldId                     = big.NewInt(1 << 10)
+	codeToolFieldOrgId                  = big.NewInt(1 << 11)
+	codeToolFieldCreatedAt              = big.NewInt(1 << 12)
+	codeToolFieldUpdatedAt              = big.NewInt(1 << 13)
+	codeToolFieldRejectionPlan          = big.NewInt(1 << 14)
+	codeToolFieldFunction               = big.NewInt(1 << 15)
 )
 
 type CodeTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*CodeToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This determines if the tool is async.
 	//
@@ -1740,6 +1810,20 @@ type CodeTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (c *CodeTool) GetLatestVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.LatestVersion
+}
+
+func (c *CodeTool) GetBaselineVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BaselineVersion
+}
+
 func (c *CodeTool) GetMessages() []*CodeToolMessagesItem {
 	if c == nil {
 		return nil
@@ -1850,6 +1934,20 @@ func (c *CodeTool) require(field *big.Int) {
 		c.explicitFields = big.NewInt(0)
 	}
 	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CodeTool) SetLatestVersion(latestVersion *string) {
+	c.LatestVersion = latestVersion
+	c.require(codeToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CodeTool) SetBaselineVersion(baselineVersion *string) {
+	c.BaselineVersion = baselineVersion
+	c.require(codeToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -2169,25 +2267,29 @@ func (c *CodeToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that lets the model interact with a computer display through screen, pointer, and keyboard actions.
 var (
-	computerToolFieldMessages        = big.NewInt(1 << 0)
-	computerToolFieldSubType         = big.NewInt(1 << 1)
-	computerToolFieldServer          = big.NewInt(1 << 2)
-	computerToolFieldId              = big.NewInt(1 << 3)
-	computerToolFieldOrgId           = big.NewInt(1 << 4)
-	computerToolFieldCreatedAt       = big.NewInt(1 << 5)
-	computerToolFieldUpdatedAt       = big.NewInt(1 << 6)
-	computerToolFieldRejectionPlan   = big.NewInt(1 << 7)
-	computerToolFieldName            = big.NewInt(1 << 8)
-	computerToolFieldDisplayWidthPx  = big.NewInt(1 << 9)
-	computerToolFieldDisplayHeightPx = big.NewInt(1 << 10)
-	computerToolFieldDisplayNumber   = big.NewInt(1 << 11)
+	computerToolFieldLatestVersion   = big.NewInt(1 << 0)
+	computerToolFieldBaselineVersion = big.NewInt(1 << 1)
+	computerToolFieldMessages        = big.NewInt(1 << 2)
+	computerToolFieldSubType         = big.NewInt(1 << 3)
+	computerToolFieldServer          = big.NewInt(1 << 4)
+	computerToolFieldId              = big.NewInt(1 << 5)
+	computerToolFieldOrgId           = big.NewInt(1 << 6)
+	computerToolFieldCreatedAt       = big.NewInt(1 << 7)
+	computerToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	computerToolFieldRejectionPlan   = big.NewInt(1 << 9)
+	computerToolFieldName            = big.NewInt(1 << 10)
+	computerToolFieldDisplayWidthPx  = big.NewInt(1 << 11)
+	computerToolFieldDisplayHeightPx = big.NewInt(1 << 12)
+	computerToolFieldDisplayNumber   = big.NewInt(1 << 13)
 )
 
 type ComputerTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*ComputerToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType ComputerToolSubType `json:"subType" url:"subType"`
@@ -2325,6 +2427,20 @@ type ComputerTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (c *ComputerTool) GetLatestVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.LatestVersion
+}
+
+func (c *ComputerTool) GetBaselineVersion() *string {
+	if c == nil {
+		return nil
+	}
+	return c.BaselineVersion
+}
+
 func (c *ComputerTool) GetMessages() []*ComputerToolMessagesItem {
 	if c == nil {
 		return nil
@@ -2421,6 +2537,20 @@ func (c *ComputerTool) require(field *big.Int) {
 		c.explicitFields = big.NewInt(0)
 	}
 	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ComputerTool) SetLatestVersion(latestVersion *string) {
+	c.LatestVersion = latestVersion
+	c.require(computerToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ComputerTool) SetBaselineVersion(baselineVersion *string) {
+	c.BaselineVersion = baselineVersion
+	c.require(computerToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -2766,20 +2896,24 @@ func (c ComputerToolSubType) Ptr() *ComputerToolSubType {
 	return &c
 }
 
+// A reusable tool that lets an assistant send DTMF keypad tones during a call.
 var (
-	dtmfToolFieldMessages           = big.NewInt(1 << 0)
-	dtmfToolFieldSipInfoDtmfEnabled = big.NewInt(1 << 1)
-	dtmfToolFieldId                 = big.NewInt(1 << 2)
-	dtmfToolFieldOrgId              = big.NewInt(1 << 3)
-	dtmfToolFieldCreatedAt          = big.NewInt(1 << 4)
-	dtmfToolFieldUpdatedAt          = big.NewInt(1 << 5)
-	dtmfToolFieldRejectionPlan      = big.NewInt(1 << 6)
+	dtmfToolFieldLatestVersion      = big.NewInt(1 << 0)
+	dtmfToolFieldBaselineVersion    = big.NewInt(1 << 1)
+	dtmfToolFieldMessages           = big.NewInt(1 << 2)
+	dtmfToolFieldSipInfoDtmfEnabled = big.NewInt(1 << 3)
+	dtmfToolFieldId                 = big.NewInt(1 << 4)
+	dtmfToolFieldOrgId              = big.NewInt(1 << 5)
+	dtmfToolFieldCreatedAt          = big.NewInt(1 << 6)
+	dtmfToolFieldUpdatedAt          = big.NewInt(1 << 7)
+	dtmfToolFieldRejectionPlan      = big.NewInt(1 << 8)
 )
 
 type DtmfTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*DtmfToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This enables sending DTMF tones via SIP INFO messages instead of RFC 2833 (RTP events). When enabled, DTMF digits will be sent using the SIP INFO method, which can be more reliable in some network configurations. Only relevant when using the `vapi.sip` transport.
 	SipInfoDtmfEnabled *bool `json:"sipInfoDtmfEnabled,omitempty" url:"sipInfoDtmfEnabled,omitempty"`
@@ -2900,6 +3034,20 @@ type DtmfTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (d *DtmfTool) GetLatestVersion() *string {
+	if d == nil {
+		return nil
+	}
+	return d.LatestVersion
+}
+
+func (d *DtmfTool) GetBaselineVersion() *string {
+	if d == nil {
+		return nil
+	}
+	return d.BaselineVersion
+}
+
 func (d *DtmfTool) GetMessages() []*DtmfToolMessagesItem {
 	if d == nil {
 		return nil
@@ -2961,6 +3109,20 @@ func (d *DtmfTool) require(field *big.Int) {
 		d.explicitFields = big.NewInt(0)
 	}
 	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DtmfTool) SetLatestVersion(latestVersion *string) {
+	d.LatestVersion = latestVersion
+	d.require(dtmfToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DtmfTool) SetBaselineVersion(baselineVersion *string) {
+	d.BaselineVersion = baselineVersion
+	d.require(dtmfToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -3231,19 +3393,23 @@ func (d *DtmfToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that lets an assistant end the active call.
 var (
-	endCallToolFieldMessages      = big.NewInt(1 << 0)
-	endCallToolFieldId            = big.NewInt(1 << 1)
-	endCallToolFieldOrgId         = big.NewInt(1 << 2)
-	endCallToolFieldCreatedAt     = big.NewInt(1 << 3)
-	endCallToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	endCallToolFieldRejectionPlan = big.NewInt(1 << 5)
+	endCallToolFieldLatestVersion   = big.NewInt(1 << 0)
+	endCallToolFieldBaselineVersion = big.NewInt(1 << 1)
+	endCallToolFieldMessages        = big.NewInt(1 << 2)
+	endCallToolFieldId              = big.NewInt(1 << 3)
+	endCallToolFieldOrgId           = big.NewInt(1 << 4)
+	endCallToolFieldCreatedAt       = big.NewInt(1 << 5)
+	endCallToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	endCallToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type EndCallTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*EndCallToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -3362,6 +3528,20 @@ type EndCallTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (e *EndCallTool) GetLatestVersion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.LatestVersion
+}
+
+func (e *EndCallTool) GetBaselineVersion() *string {
+	if e == nil {
+		return nil
+	}
+	return e.BaselineVersion
+}
+
 func (e *EndCallTool) GetMessages() []*EndCallToolMessagesItem {
 	if e == nil {
 		return nil
@@ -3416,6 +3596,20 @@ func (e *EndCallTool) require(field *big.Int) {
 		e.explicitFields = big.NewInt(0)
 	}
 	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EndCallTool) SetLatestVersion(latestVersion *string) {
+	e.LatestVersion = latestVersion
+	e.require(endCallToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EndCallTool) SetBaselineVersion(baselineVersion *string) {
+	e.BaselineVersion = baselineVersion
+	e.require(endCallToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -3679,24 +3873,28 @@ func (e *EndCallToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable custom function tool that sends model-generated arguments to a configured server and returns the result to the assistant.
 var (
-	functionToolFieldMessages               = big.NewInt(1 << 0)
-	functionToolFieldAsync                  = big.NewInt(1 << 1)
-	functionToolFieldServer                 = big.NewInt(1 << 2)
-	functionToolFieldVariableExtractionPlan = big.NewInt(1 << 3)
-	functionToolFieldParameters             = big.NewInt(1 << 4)
-	functionToolFieldId                     = big.NewInt(1 << 5)
-	functionToolFieldOrgId                  = big.NewInt(1 << 6)
-	functionToolFieldCreatedAt              = big.NewInt(1 << 7)
-	functionToolFieldUpdatedAt              = big.NewInt(1 << 8)
-	functionToolFieldRejectionPlan          = big.NewInt(1 << 9)
-	functionToolFieldFunction               = big.NewInt(1 << 10)
+	functionToolFieldLatestVersion          = big.NewInt(1 << 0)
+	functionToolFieldBaselineVersion        = big.NewInt(1 << 1)
+	functionToolFieldMessages               = big.NewInt(1 << 2)
+	functionToolFieldAsync                  = big.NewInt(1 << 3)
+	functionToolFieldServer                 = big.NewInt(1 << 4)
+	functionToolFieldVariableExtractionPlan = big.NewInt(1 << 5)
+	functionToolFieldParameters             = big.NewInt(1 << 6)
+	functionToolFieldId                     = big.NewInt(1 << 7)
+	functionToolFieldOrgId                  = big.NewInt(1 << 8)
+	functionToolFieldCreatedAt              = big.NewInt(1 << 9)
+	functionToolFieldUpdatedAt              = big.NewInt(1 << 10)
+	functionToolFieldRejectionPlan          = big.NewInt(1 << 11)
+	functionToolFieldFunction               = big.NewInt(1 << 12)
 )
 
 type FunctionTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*FunctionToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This determines if the tool is async.
 	//
@@ -3838,6 +4036,20 @@ type FunctionTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (f *FunctionTool) GetLatestVersion() *string {
+	if f == nil {
+		return nil
+	}
+	return f.LatestVersion
+}
+
+func (f *FunctionTool) GetBaselineVersion() *string {
+	if f == nil {
+		return nil
+	}
+	return f.BaselineVersion
+}
+
 func (f *FunctionTool) GetMessages() []*FunctionToolMessagesItem {
 	if f == nil {
 		return nil
@@ -3927,6 +4139,20 @@ func (f *FunctionTool) require(field *big.Int) {
 		f.explicitFields = big.NewInt(0)
 	}
 	f.explicitFields.Or(f.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FunctionTool) SetLatestVersion(latestVersion *string) {
+	f.LatestVersion = latestVersion
+	f.require(functionToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FunctionTool) SetBaselineVersion(baselineVersion *string) {
+	f.BaselineVersion = baselineVersion
+	f.require(functionToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -4226,18 +4452,620 @@ func (f *FunctionToolMessagesItem) validate() error {
 }
 
 var (
-	goHighLevelCalendarAvailabilityToolFieldMessages      = big.NewInt(1 << 0)
-	goHighLevelCalendarAvailabilityToolFieldId            = big.NewInt(1 << 1)
-	goHighLevelCalendarAvailabilityToolFieldOrgId         = big.NewInt(1 << 2)
-	goHighLevelCalendarAvailabilityToolFieldCreatedAt     = big.NewInt(1 << 3)
-	goHighLevelCalendarAvailabilityToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	goHighLevelCalendarAvailabilityToolFieldRejectionPlan = big.NewInt(1 << 5)
+	ghlToolFieldLatestVersion   = big.NewInt(1 << 0)
+	ghlToolFieldBaselineVersion = big.NewInt(1 << 1)
+	ghlToolFieldMessages        = big.NewInt(1 << 2)
+	ghlToolFieldId              = big.NewInt(1 << 3)
+	ghlToolFieldOrgId           = big.NewInt(1 << 4)
+	ghlToolFieldCreatedAt       = big.NewInt(1 << 5)
+	ghlToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	ghlToolFieldRejectionPlan   = big.NewInt(1 << 7)
+	ghlToolFieldMetadata        = big.NewInt(1 << 8)
+)
+
+type GhlTool struct {
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
+	Messages []*GhlToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
+	// This is the unique identifier for the tool.
+	Id string `json:"id" url:"id"`
+	// This is the unique identifier for the organization that this tool belongs to.
+	OrgId string `json:"orgId" url:"orgId"`
+	// This is the ISO 8601 date-time string of when the tool was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// This is the ISO 8601 date-time string of when the tool was last updated.
+	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// This is the plan to reject a tool call based on the conversation state.
+	//
+	// // Example 1: Reject endCall if user didn't say goodbye
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '(?i)\\b(bye|goodbye|farewell|see you later|take care)\\b',
+	//	    target: { position: -1, role: 'user' },
+	//	    negate: true  // Reject if pattern does NOT match
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 2: Reject transfer if user is actually asking a question
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '\\?',
+	//	    target: { position: -1, role: 'user' }
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 3: Reject transfer if user didn't mention transfer recently
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 5 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' %}
+	// {% assign mentioned = false %}
+	// {% for msg in userMessages %}
+	//
+	//	{% if msg.content contains 'transfer' or msg.content contains 'connect' or msg.content contains 'speak to' %}
+	//	  {% assign mentioned = true %}
+	//	  {% break %}
+	//	{% endif %}
+	//
+	// {% endfor %}
+	// {% if mentioned %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	true
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 4: Reject endCall if the bot is looping and trying to exit
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 6 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' | reverse %}
+	// {% if userMessages.size < 3 %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	{% assign msg1 = userMessages[0].content | downcase %}
+	//	{% assign msg2 = userMessages[1].content | downcase %}
+	//	{% assign msg3 = userMessages[2].content | downcase %}
+	//	{% comment %} Check for repetitive messages {% endcomment %}
+	//	{% if msg1 == msg2 or msg1 == msg3 or msg2 == msg3 %}
+	//	  true
+	//	{% comment %} Check for common loop phrases {% endcomment %}
+	//	{% elsif msg1 contains 'cool thanks' or msg2 contains 'cool thanks' or msg3 contains 'cool thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'okay thanks' or msg2 contains 'okay thanks' or msg3 contains 'okay thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'got it' or msg2 contains 'got it' or msg3 contains 'got it' %}
+	//	  true
+	//	{% else %}
+	//	  false
+	//	{% endif %}
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
+	Metadata      *GhlToolMetadata   `json:"metadata" url:"metadata"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GhlTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GhlTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
+func (g *GhlTool) GetMessages() []*GhlToolMessagesItem {
+	if g == nil {
+		return nil
+	}
+	return g.Messages
+}
+
+func (g *GhlTool) GetId() string {
+	if g == nil {
+		return ""
+	}
+	return g.Id
+}
+
+func (g *GhlTool) GetOrgId() string {
+	if g == nil {
+		return ""
+	}
+	return g.OrgId
+}
+
+func (g *GhlTool) GetCreatedAt() time.Time {
+	if g == nil {
+		return time.Time{}
+	}
+	return g.CreatedAt
+}
+
+func (g *GhlTool) GetUpdatedAt() time.Time {
+	if g == nil {
+		return time.Time{}
+	}
+	return g.UpdatedAt
+}
+
+func (g *GhlTool) GetRejectionPlan() *ToolRejectionPlan {
+	if g == nil {
+		return nil
+	}
+	return g.RejectionPlan
+}
+
+func (g *GhlTool) GetMetadata() *GhlToolMetadata {
+	if g == nil {
+		return nil
+	}
+	return g.Metadata
+}
+
+func (g *GhlTool) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GhlTool) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(ghlToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(ghlToolFieldBaselineVersion)
+}
+
+// SetMessages sets the Messages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetMessages(messages []*GhlToolMessagesItem) {
+	g.Messages = messages
+	g.require(ghlToolFieldMessages)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetId(id string) {
+	g.Id = id
+	g.require(ghlToolFieldId)
+}
+
+// SetOrgId sets the OrgId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetOrgId(orgId string) {
+	g.OrgId = orgId
+	g.require(ghlToolFieldOrgId)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetCreatedAt(createdAt time.Time) {
+	g.CreatedAt = createdAt
+	g.require(ghlToolFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetUpdatedAt(updatedAt time.Time) {
+	g.UpdatedAt = updatedAt
+	g.require(ghlToolFieldUpdatedAt)
+}
+
+// SetRejectionPlan sets the RejectionPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
+	g.RejectionPlan = rejectionPlan
+	g.require(ghlToolFieldRejectionPlan)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlTool) SetMetadata(metadata *GhlToolMetadata) {
+	g.Metadata = metadata
+	g.require(ghlToolFieldMetadata)
+}
+
+func (g *GhlTool) UnmarshalJSON(data []byte) error {
+	type embed GhlTool
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*g),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*g = GhlTool(unmarshaler.embed)
+	g.CreatedAt = unmarshaler.CreatedAt.Time()
+	g.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GhlTool) MarshalJSON() ([]byte, error) {
+	type embed GhlTool
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:     embed(*g),
+		CreatedAt: internal.NewDateTime(g.CreatedAt),
+		UpdatedAt: internal.NewDateTime(g.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GhlTool) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+type GhlToolMessagesItem struct {
+	Type                   string
+	RequestStart           *ToolMessageStart
+	RequestComplete        *ToolMessageComplete
+	RequestFailed          *ToolMessageFailed
+	RequestResponseDelayed *ToolMessageDelayed
+}
+
+func (g *GhlToolMessagesItem) GetType() string {
+	if g == nil {
+		return ""
+	}
+	return g.Type
+}
+
+func (g *GhlToolMessagesItem) GetRequestStart() *ToolMessageStart {
+	if g == nil {
+		return nil
+	}
+	return g.RequestStart
+}
+
+func (g *GhlToolMessagesItem) GetRequestComplete() *ToolMessageComplete {
+	if g == nil {
+		return nil
+	}
+	return g.RequestComplete
+}
+
+func (g *GhlToolMessagesItem) GetRequestFailed() *ToolMessageFailed {
+	if g == nil {
+		return nil
+	}
+	return g.RequestFailed
+}
+
+func (g *GhlToolMessagesItem) GetRequestResponseDelayed() *ToolMessageDelayed {
+	if g == nil {
+		return nil
+	}
+	return g.RequestResponseDelayed
+}
+
+func (g *GhlToolMessagesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	g.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", g)
+	}
+	switch unmarshaler.Type {
+	case "request-start":
+		value := new(ToolMessageStart)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.RequestStart = value
+	case "request-complete":
+		value := new(ToolMessageComplete)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.RequestComplete = value
+	case "request-failed":
+		value := new(ToolMessageFailed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.RequestFailed = value
+	case "request-response-delayed":
+		value := new(ToolMessageDelayed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.RequestResponseDelayed = value
+	}
+	return nil
+}
+
+func (g GhlToolMessagesItem) MarshalJSON() ([]byte, error) {
+	if err := g.validate(); err != nil {
+		return nil, err
+	}
+	if g.RequestStart != nil {
+		return internal.MarshalJSONWithExtraProperty(g.RequestStart, "type", "request-start")
+	}
+	if g.RequestComplete != nil {
+		return internal.MarshalJSONWithExtraProperty(g.RequestComplete, "type", "request-complete")
+	}
+	if g.RequestFailed != nil {
+		return internal.MarshalJSONWithExtraProperty(g.RequestFailed, "type", "request-failed")
+	}
+	if g.RequestResponseDelayed != nil {
+		return internal.MarshalJSONWithExtraProperty(g.RequestResponseDelayed, "type", "request-response-delayed")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", g)
+}
+
+type GhlToolMessagesItemVisitor interface {
+	VisitRequestStart(*ToolMessageStart) error
+	VisitRequestComplete(*ToolMessageComplete) error
+	VisitRequestFailed(*ToolMessageFailed) error
+	VisitRequestResponseDelayed(*ToolMessageDelayed) error
+}
+
+func (g *GhlToolMessagesItem) Accept(visitor GhlToolMessagesItemVisitor) error {
+	if g.RequestStart != nil {
+		return visitor.VisitRequestStart(g.RequestStart)
+	}
+	if g.RequestComplete != nil {
+		return visitor.VisitRequestComplete(g.RequestComplete)
+	}
+	if g.RequestFailed != nil {
+		return visitor.VisitRequestFailed(g.RequestFailed)
+	}
+	if g.RequestResponseDelayed != nil {
+		return visitor.VisitRequestResponseDelayed(g.RequestResponseDelayed)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", g)
+}
+
+func (g *GhlToolMessagesItem) validate() error {
+	if g == nil {
+		return fmt.Errorf("type %T is nil", g)
+	}
+	var fields []string
+	if g.RequestStart != nil {
+		fields = append(fields, "request-start")
+	}
+	if g.RequestComplete != nil {
+		fields = append(fields, "request-complete")
+	}
+	if g.RequestFailed != nil {
+		fields = append(fields, "request-failed")
+	}
+	if g.RequestResponseDelayed != nil {
+		fields = append(fields, "request-response-delayed")
+	}
+	if len(fields) == 0 {
+		if g.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", g, g.Type)
+		}
+		return fmt.Errorf("type %T is empty", g)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", g, fields)
+	}
+	if g.Type != "" {
+		field := fields[0]
+		if g.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				g,
+				g.Type,
+				g,
+			)
+		}
+	}
+	return nil
+}
+
+// GHL workflow and location identifiers attached to a tool.
+var (
+	ghlToolMetadataFieldWorkflowId = big.NewInt(1 << 0)
+	ghlToolMetadataFieldLocationId = big.NewInt(1 << 1)
+)
+
+type GhlToolMetadata struct {
+	// GHL workflow identifier associated with the tool.
+	WorkflowId *string `json:"workflowId,omitempty" url:"workflowId,omitempty"`
+	// GHL location identifier associated with the tool.
+	LocationId *string `json:"locationId,omitempty" url:"locationId,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GhlToolMetadata) GetWorkflowId() *string {
+	if g == nil {
+		return nil
+	}
+	return g.WorkflowId
+}
+
+func (g *GhlToolMetadata) GetLocationId() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LocationId
+}
+
+func (g *GhlToolMetadata) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GhlToolMetadata) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlToolMetadata) SetWorkflowId(workflowId *string) {
+	g.WorkflowId = workflowId
+	g.require(ghlToolMetadataFieldWorkflowId)
+}
+
+// SetLocationId sets the LocationId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GhlToolMetadata) SetLocationId(locationId *string) {
+	g.LocationId = locationId
+	g.require(ghlToolMetadataFieldLocationId)
+}
+
+func (g *GhlToolMetadata) UnmarshalJSON(data []byte) error {
+	type unmarshaler GhlToolMetadata
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GhlToolMetadata(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GhlToolMetadata) MarshalJSON() ([]byte, error) {
+	type embed GhlToolMetadata
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GhlToolMetadata) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// A reusable tool that checks calendar availability in a connected GoHighLevel account.
+var (
+	goHighLevelCalendarAvailabilityToolFieldLatestVersion   = big.NewInt(1 << 0)
+	goHighLevelCalendarAvailabilityToolFieldBaselineVersion = big.NewInt(1 << 1)
+	goHighLevelCalendarAvailabilityToolFieldMessages        = big.NewInt(1 << 2)
+	goHighLevelCalendarAvailabilityToolFieldId              = big.NewInt(1 << 3)
+	goHighLevelCalendarAvailabilityToolFieldOrgId           = big.NewInt(1 << 4)
+	goHighLevelCalendarAvailabilityToolFieldCreatedAt       = big.NewInt(1 << 5)
+	goHighLevelCalendarAvailabilityToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	goHighLevelCalendarAvailabilityToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoHighLevelCalendarAvailabilityTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoHighLevelCalendarAvailabilityToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -4356,6 +5184,20 @@ type GoHighLevelCalendarAvailabilityTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoHighLevelCalendarAvailabilityTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoHighLevelCalendarAvailabilityTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoHighLevelCalendarAvailabilityTool) GetMessages() []*GoHighLevelCalendarAvailabilityToolMessagesItem {
 	if g == nil {
 		return nil
@@ -4410,6 +5252,20 @@ func (g *GoHighLevelCalendarAvailabilityTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelCalendarAvailabilityTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(goHighLevelCalendarAvailabilityToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelCalendarAvailabilityTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(goHighLevelCalendarAvailabilityToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -4673,19 +5529,23 @@ func (g *GoHighLevelCalendarAvailabilityToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that adds calendar events to a connected GoHighLevel account.
 var (
-	goHighLevelCalendarEventCreateToolFieldMessages      = big.NewInt(1 << 0)
-	goHighLevelCalendarEventCreateToolFieldId            = big.NewInt(1 << 1)
-	goHighLevelCalendarEventCreateToolFieldOrgId         = big.NewInt(1 << 2)
-	goHighLevelCalendarEventCreateToolFieldCreatedAt     = big.NewInt(1 << 3)
-	goHighLevelCalendarEventCreateToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	goHighLevelCalendarEventCreateToolFieldRejectionPlan = big.NewInt(1 << 5)
+	goHighLevelCalendarEventCreateToolFieldLatestVersion   = big.NewInt(1 << 0)
+	goHighLevelCalendarEventCreateToolFieldBaselineVersion = big.NewInt(1 << 1)
+	goHighLevelCalendarEventCreateToolFieldMessages        = big.NewInt(1 << 2)
+	goHighLevelCalendarEventCreateToolFieldId              = big.NewInt(1 << 3)
+	goHighLevelCalendarEventCreateToolFieldOrgId           = big.NewInt(1 << 4)
+	goHighLevelCalendarEventCreateToolFieldCreatedAt       = big.NewInt(1 << 5)
+	goHighLevelCalendarEventCreateToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	goHighLevelCalendarEventCreateToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoHighLevelCalendarEventCreateTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoHighLevelCalendarEventCreateToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -4804,6 +5664,20 @@ type GoHighLevelCalendarEventCreateTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoHighLevelCalendarEventCreateTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoHighLevelCalendarEventCreateTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoHighLevelCalendarEventCreateTool) GetMessages() []*GoHighLevelCalendarEventCreateToolMessagesItem {
 	if g == nil {
 		return nil
@@ -4858,6 +5732,20 @@ func (g *GoHighLevelCalendarEventCreateTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelCalendarEventCreateTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(goHighLevelCalendarEventCreateToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelCalendarEventCreateTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(goHighLevelCalendarEventCreateToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -5121,19 +6009,23 @@ func (g *GoHighLevelCalendarEventCreateToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that adds contacts to a connected GoHighLevel account.
 var (
-	goHighLevelContactCreateToolFieldMessages      = big.NewInt(1 << 0)
-	goHighLevelContactCreateToolFieldId            = big.NewInt(1 << 1)
-	goHighLevelContactCreateToolFieldOrgId         = big.NewInt(1 << 2)
-	goHighLevelContactCreateToolFieldCreatedAt     = big.NewInt(1 << 3)
-	goHighLevelContactCreateToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	goHighLevelContactCreateToolFieldRejectionPlan = big.NewInt(1 << 5)
+	goHighLevelContactCreateToolFieldLatestVersion   = big.NewInt(1 << 0)
+	goHighLevelContactCreateToolFieldBaselineVersion = big.NewInt(1 << 1)
+	goHighLevelContactCreateToolFieldMessages        = big.NewInt(1 << 2)
+	goHighLevelContactCreateToolFieldId              = big.NewInt(1 << 3)
+	goHighLevelContactCreateToolFieldOrgId           = big.NewInt(1 << 4)
+	goHighLevelContactCreateToolFieldCreatedAt       = big.NewInt(1 << 5)
+	goHighLevelContactCreateToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	goHighLevelContactCreateToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoHighLevelContactCreateTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoHighLevelContactCreateToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -5252,6 +6144,20 @@ type GoHighLevelContactCreateTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoHighLevelContactCreateTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoHighLevelContactCreateTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoHighLevelContactCreateTool) GetMessages() []*GoHighLevelContactCreateToolMessagesItem {
 	if g == nil {
 		return nil
@@ -5306,6 +6212,20 @@ func (g *GoHighLevelContactCreateTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelContactCreateTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(goHighLevelContactCreateToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelContactCreateTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(goHighLevelContactCreateToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -5569,19 +6489,23 @@ func (g *GoHighLevelContactCreateToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that retrieves contacts from a connected GoHighLevel account.
 var (
-	goHighLevelContactGetToolFieldMessages      = big.NewInt(1 << 0)
-	goHighLevelContactGetToolFieldId            = big.NewInt(1 << 1)
-	goHighLevelContactGetToolFieldOrgId         = big.NewInt(1 << 2)
-	goHighLevelContactGetToolFieldCreatedAt     = big.NewInt(1 << 3)
-	goHighLevelContactGetToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	goHighLevelContactGetToolFieldRejectionPlan = big.NewInt(1 << 5)
+	goHighLevelContactGetToolFieldLatestVersion   = big.NewInt(1 << 0)
+	goHighLevelContactGetToolFieldBaselineVersion = big.NewInt(1 << 1)
+	goHighLevelContactGetToolFieldMessages        = big.NewInt(1 << 2)
+	goHighLevelContactGetToolFieldId              = big.NewInt(1 << 3)
+	goHighLevelContactGetToolFieldOrgId           = big.NewInt(1 << 4)
+	goHighLevelContactGetToolFieldCreatedAt       = big.NewInt(1 << 5)
+	goHighLevelContactGetToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	goHighLevelContactGetToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoHighLevelContactGetTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoHighLevelContactGetToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -5700,6 +6624,20 @@ type GoHighLevelContactGetTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoHighLevelContactGetTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoHighLevelContactGetTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoHighLevelContactGetTool) GetMessages() []*GoHighLevelContactGetToolMessagesItem {
 	if g == nil {
 		return nil
@@ -5754,6 +6692,20 @@ func (g *GoHighLevelContactGetTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelContactGetTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(goHighLevelContactGetToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoHighLevelContactGetTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(goHighLevelContactGetToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -6017,19 +6969,23 @@ func (g *GoHighLevelContactGetToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that checks availability in a connected Google Calendar.
 var (
-	googleCalendarCheckAvailabilityToolFieldMessages      = big.NewInt(1 << 0)
-	googleCalendarCheckAvailabilityToolFieldId            = big.NewInt(1 << 1)
-	googleCalendarCheckAvailabilityToolFieldOrgId         = big.NewInt(1 << 2)
-	googleCalendarCheckAvailabilityToolFieldCreatedAt     = big.NewInt(1 << 3)
-	googleCalendarCheckAvailabilityToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	googleCalendarCheckAvailabilityToolFieldRejectionPlan = big.NewInt(1 << 5)
+	googleCalendarCheckAvailabilityToolFieldLatestVersion   = big.NewInt(1 << 0)
+	googleCalendarCheckAvailabilityToolFieldBaselineVersion = big.NewInt(1 << 1)
+	googleCalendarCheckAvailabilityToolFieldMessages        = big.NewInt(1 << 2)
+	googleCalendarCheckAvailabilityToolFieldId              = big.NewInt(1 << 3)
+	googleCalendarCheckAvailabilityToolFieldOrgId           = big.NewInt(1 << 4)
+	googleCalendarCheckAvailabilityToolFieldCreatedAt       = big.NewInt(1 << 5)
+	googleCalendarCheckAvailabilityToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	googleCalendarCheckAvailabilityToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoogleCalendarCheckAvailabilityTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoogleCalendarCheckAvailabilityToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -6148,6 +7104,20 @@ type GoogleCalendarCheckAvailabilityTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoogleCalendarCheckAvailabilityTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoogleCalendarCheckAvailabilityTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoogleCalendarCheckAvailabilityTool) GetMessages() []*GoogleCalendarCheckAvailabilityToolMessagesItem {
 	if g == nil {
 		return nil
@@ -6202,6 +7172,20 @@ func (g *GoogleCalendarCheckAvailabilityTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleCalendarCheckAvailabilityTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(googleCalendarCheckAvailabilityToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleCalendarCheckAvailabilityTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(googleCalendarCheckAvailabilityToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -6465,19 +7449,23 @@ func (g *GoogleCalendarCheckAvailabilityToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that adds events to a connected Google Calendar.
 var (
-	googleCalendarCreateEventToolFieldMessages      = big.NewInt(1 << 0)
-	googleCalendarCreateEventToolFieldId            = big.NewInt(1 << 1)
-	googleCalendarCreateEventToolFieldOrgId         = big.NewInt(1 << 2)
-	googleCalendarCreateEventToolFieldCreatedAt     = big.NewInt(1 << 3)
-	googleCalendarCreateEventToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	googleCalendarCreateEventToolFieldRejectionPlan = big.NewInt(1 << 5)
+	googleCalendarCreateEventToolFieldLatestVersion   = big.NewInt(1 << 0)
+	googleCalendarCreateEventToolFieldBaselineVersion = big.NewInt(1 << 1)
+	googleCalendarCreateEventToolFieldMessages        = big.NewInt(1 << 2)
+	googleCalendarCreateEventToolFieldId              = big.NewInt(1 << 3)
+	googleCalendarCreateEventToolFieldOrgId           = big.NewInt(1 << 4)
+	googleCalendarCreateEventToolFieldCreatedAt       = big.NewInt(1 << 5)
+	googleCalendarCreateEventToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	googleCalendarCreateEventToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoogleCalendarCreateEventTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoogleCalendarCreateEventToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -6596,6 +7584,20 @@ type GoogleCalendarCreateEventTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoogleCalendarCreateEventTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoogleCalendarCreateEventTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoogleCalendarCreateEventTool) GetMessages() []*GoogleCalendarCreateEventToolMessagesItem {
 	if g == nil {
 		return nil
@@ -6650,6 +7652,20 @@ func (g *GoogleCalendarCreateEventTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleCalendarCreateEventTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(googleCalendarCreateEventToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleCalendarCreateEventTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(googleCalendarCreateEventToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -6913,19 +7929,23 @@ func (g *GoogleCalendarCreateEventToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that appends rows to a connected Google Sheet.
 var (
-	googleSheetsRowAppendToolFieldMessages      = big.NewInt(1 << 0)
-	googleSheetsRowAppendToolFieldId            = big.NewInt(1 << 1)
-	googleSheetsRowAppendToolFieldOrgId         = big.NewInt(1 << 2)
-	googleSheetsRowAppendToolFieldCreatedAt     = big.NewInt(1 << 3)
-	googleSheetsRowAppendToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	googleSheetsRowAppendToolFieldRejectionPlan = big.NewInt(1 << 5)
+	googleSheetsRowAppendToolFieldLatestVersion   = big.NewInt(1 << 0)
+	googleSheetsRowAppendToolFieldBaselineVersion = big.NewInt(1 << 1)
+	googleSheetsRowAppendToolFieldMessages        = big.NewInt(1 << 2)
+	googleSheetsRowAppendToolFieldId              = big.NewInt(1 << 3)
+	googleSheetsRowAppendToolFieldOrgId           = big.NewInt(1 << 4)
+	googleSheetsRowAppendToolFieldCreatedAt       = big.NewInt(1 << 5)
+	googleSheetsRowAppendToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	googleSheetsRowAppendToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type GoogleSheetsRowAppendTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*GoogleSheetsRowAppendToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -7044,6 +8064,20 @@ type GoogleSheetsRowAppendTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (g *GoogleSheetsRowAppendTool) GetLatestVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.LatestVersion
+}
+
+func (g *GoogleSheetsRowAppendTool) GetBaselineVersion() *string {
+	if g == nil {
+		return nil
+	}
+	return g.BaselineVersion
+}
+
 func (g *GoogleSheetsRowAppendTool) GetMessages() []*GoogleSheetsRowAppendToolMessagesItem {
 	if g == nil {
 		return nil
@@ -7098,6 +8132,20 @@ func (g *GoogleSheetsRowAppendTool) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleSheetsRowAppendTool) SetLatestVersion(latestVersion *string) {
+	g.LatestVersion = latestVersion
+	g.require(googleSheetsRowAppendToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GoogleSheetsRowAppendTool) SetBaselineVersion(baselineVersion *string) {
+	g.BaselineVersion = baselineVersion
+	g.require(googleSheetsRowAppendToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -7361,22 +8409,26 @@ func (g *GoogleSheetsRowAppendToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that hands a conversation to another assistant, squad, or dynamically selected destination.
 var (
-	handoffToolFieldMessages      = big.NewInt(1 << 0)
-	handoffToolFieldDefaultResult = big.NewInt(1 << 1)
-	handoffToolFieldDestinations  = big.NewInt(1 << 2)
-	handoffToolFieldId            = big.NewInt(1 << 3)
-	handoffToolFieldOrgId         = big.NewInt(1 << 4)
-	handoffToolFieldCreatedAt     = big.NewInt(1 << 5)
-	handoffToolFieldUpdatedAt     = big.NewInt(1 << 6)
-	handoffToolFieldRejectionPlan = big.NewInt(1 << 7)
-	handoffToolFieldFunction      = big.NewInt(1 << 8)
+	handoffToolFieldLatestVersion   = big.NewInt(1 << 0)
+	handoffToolFieldBaselineVersion = big.NewInt(1 << 1)
+	handoffToolFieldMessages        = big.NewInt(1 << 2)
+	handoffToolFieldDefaultResult   = big.NewInt(1 << 3)
+	handoffToolFieldDestinations    = big.NewInt(1 << 4)
+	handoffToolFieldId              = big.NewInt(1 << 5)
+	handoffToolFieldOrgId           = big.NewInt(1 << 6)
+	handoffToolFieldCreatedAt       = big.NewInt(1 << 7)
+	handoffToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	handoffToolFieldRejectionPlan   = big.NewInt(1 << 9)
+	handoffToolFieldFunction        = big.NewInt(1 << 10)
 )
 
 type HandoffTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*HandoffToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the default local tool result message used when no runtime handoff result override is returned.
 	DefaultResult *string `json:"defaultResult,omitempty" url:"defaultResult,omitempty"`
@@ -7782,6 +8834,20 @@ type HandoffTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (h *HandoffTool) GetLatestVersion() *string {
+	if h == nil {
+		return nil
+	}
+	return h.LatestVersion
+}
+
+func (h *HandoffTool) GetBaselineVersion() *string {
+	if h == nil {
+		return nil
+	}
+	return h.BaselineVersion
+}
+
 func (h *HandoffTool) GetMessages() []*HandoffToolMessagesItem {
 	if h == nil {
 		return nil
@@ -7857,6 +8923,20 @@ func (h *HandoffTool) require(field *big.Int) {
 		h.explicitFields = big.NewInt(0)
 	}
 	h.explicitFields.Or(h.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HandoffTool) SetLatestVersion(latestVersion *string) {
+	h.LatestVersion = latestVersion
+	h.require(handoffToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (h *HandoffTool) SetBaselineVersion(baselineVersion *string) {
+	h.BaselineVersion = baselineVersion
+	h.require(handoffToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -8283,21 +9363,681 @@ func (h *HandoffToolMessagesItem) validate() error {
 }
 
 var (
-	mcpToolFieldMessages      = big.NewInt(1 << 0)
-	mcpToolFieldServer        = big.NewInt(1 << 1)
-	mcpToolFieldToolMessages  = big.NewInt(1 << 2)
-	mcpToolFieldId            = big.NewInt(1 << 3)
-	mcpToolFieldOrgId         = big.NewInt(1 << 4)
-	mcpToolFieldCreatedAt     = big.NewInt(1 << 5)
-	mcpToolFieldUpdatedAt     = big.NewInt(1 << 6)
-	mcpToolFieldRejectionPlan = big.NewInt(1 << 7)
-	mcpToolFieldMetadata      = big.NewInt(1 << 8)
+	knowledgeBaseToolFieldLatestVersion   = big.NewInt(1 << 0)
+	knowledgeBaseToolFieldBaselineVersion = big.NewInt(1 << 1)
+	knowledgeBaseToolFieldMessages        = big.NewInt(1 << 2)
+	knowledgeBaseToolFieldKnowledgeBaseId = big.NewInt(1 << 3)
+	knowledgeBaseToolFieldFunction        = big.NewInt(1 << 4)
+	knowledgeBaseToolFieldId              = big.NewInt(1 << 5)
+	knowledgeBaseToolFieldOrgId           = big.NewInt(1 << 6)
+	knowledgeBaseToolFieldCreatedAt       = big.NewInt(1 << 7)
+	knowledgeBaseToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	knowledgeBaseToolFieldRejectionPlan   = big.NewInt(1 << 9)
+)
+
+type KnowledgeBaseTool struct {
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
+	Messages []*KnowledgeBaseToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
+	// The knowledge base this tool searches. At most one search tool references a knowledge base. Deleting the base also deletes its generated tool; null references are retained only for backward compatibility and are inert.
+	KnowledgeBaseId *string                    `json:"knowledgeBaseId,omitempty" url:"knowledgeBaseId,omitempty"`
+	Function        *KnowledgeBaseToolFunction `json:"function" url:"function"`
+	// This is the unique identifier for the tool.
+	Id string `json:"id" url:"id"`
+	// This is the unique identifier for the organization that this tool belongs to.
+	OrgId string `json:"orgId" url:"orgId"`
+	// This is the ISO 8601 date-time string of when the tool was created.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// This is the ISO 8601 date-time string of when the tool was last updated.
+	UpdatedAt time.Time `json:"updatedAt" url:"updatedAt"`
+	// This is the plan to reject a tool call based on the conversation state.
+	//
+	// // Example 1: Reject endCall if user didn't say goodbye
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '(?i)\\b(bye|goodbye|farewell|see you later|take care)\\b',
+	//	    target: { position: -1, role: 'user' },
+	//	    negate: true  // Reject if pattern does NOT match
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 2: Reject transfer if user is actually asking a question
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '\\?',
+	//	    target: { position: -1, role: 'user' }
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 3: Reject transfer if user didn't mention transfer recently
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 5 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' %}
+	// {% assign mentioned = false %}
+	// {% for msg in userMessages %}
+	//
+	//	{% if msg.content contains 'transfer' or msg.content contains 'connect' or msg.content contains 'speak to' %}
+	//	  {% assign mentioned = true %}
+	//	  {% break %}
+	//	{% endif %}
+	//
+	// {% endfor %}
+	// {% if mentioned %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	true
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 4: Reject endCall if the bot is looping and trying to exit
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 6 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' | reverse %}
+	// {% if userMessages.size < 3 %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	{% assign msg1 = userMessages[0].content | downcase %}
+	//	{% assign msg2 = userMessages[1].content | downcase %}
+	//	{% assign msg3 = userMessages[2].content | downcase %}
+	//	{% comment %} Check for repetitive messages {% endcomment %}
+	//	{% if msg1 == msg2 or msg1 == msg3 or msg2 == msg3 %}
+	//	  true
+	//	{% comment %} Check for common loop phrases {% endcomment %}
+	//	{% elsif msg1 contains 'cool thanks' or msg2 contains 'cool thanks' or msg3 contains 'cool thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'okay thanks' or msg2 contains 'okay thanks' or msg3 contains 'okay thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'got it' or msg2 contains 'got it' or msg3 contains 'got it' %}
+	//	  true
+	//	{% else %}
+	//	  false
+	//	{% endif %}
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (k *KnowledgeBaseTool) GetLatestVersion() *string {
+	if k == nil {
+		return nil
+	}
+	return k.LatestVersion
+}
+
+func (k *KnowledgeBaseTool) GetBaselineVersion() *string {
+	if k == nil {
+		return nil
+	}
+	return k.BaselineVersion
+}
+
+func (k *KnowledgeBaseTool) GetMessages() []*KnowledgeBaseToolMessagesItem {
+	if k == nil {
+		return nil
+	}
+	return k.Messages
+}
+
+func (k *KnowledgeBaseTool) GetKnowledgeBaseId() *string {
+	if k == nil {
+		return nil
+	}
+	return k.KnowledgeBaseId
+}
+
+func (k *KnowledgeBaseTool) GetFunction() *KnowledgeBaseToolFunction {
+	if k == nil {
+		return nil
+	}
+	return k.Function
+}
+
+func (k *KnowledgeBaseTool) GetId() string {
+	if k == nil {
+		return ""
+	}
+	return k.Id
+}
+
+func (k *KnowledgeBaseTool) GetOrgId() string {
+	if k == nil {
+		return ""
+	}
+	return k.OrgId
+}
+
+func (k *KnowledgeBaseTool) GetCreatedAt() time.Time {
+	if k == nil {
+		return time.Time{}
+	}
+	return k.CreatedAt
+}
+
+func (k *KnowledgeBaseTool) GetUpdatedAt() time.Time {
+	if k == nil {
+		return time.Time{}
+	}
+	return k.UpdatedAt
+}
+
+func (k *KnowledgeBaseTool) GetRejectionPlan() *ToolRejectionPlan {
+	if k == nil {
+		return nil
+	}
+	return k.RejectionPlan
+}
+
+func (k *KnowledgeBaseTool) GetExtraProperties() map[string]interface{} {
+	if k == nil {
+		return nil
+	}
+	return k.extraProperties
+}
+
+func (k *KnowledgeBaseTool) require(field *big.Int) {
+	if k.explicitFields == nil {
+		k.explicitFields = big.NewInt(0)
+	}
+	k.explicitFields.Or(k.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetLatestVersion(latestVersion *string) {
+	k.LatestVersion = latestVersion
+	k.require(knowledgeBaseToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetBaselineVersion(baselineVersion *string) {
+	k.BaselineVersion = baselineVersion
+	k.require(knowledgeBaseToolFieldBaselineVersion)
+}
+
+// SetMessages sets the Messages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetMessages(messages []*KnowledgeBaseToolMessagesItem) {
+	k.Messages = messages
+	k.require(knowledgeBaseToolFieldMessages)
+}
+
+// SetKnowledgeBaseId sets the KnowledgeBaseId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetKnowledgeBaseId(knowledgeBaseId *string) {
+	k.KnowledgeBaseId = knowledgeBaseId
+	k.require(knowledgeBaseToolFieldKnowledgeBaseId)
+}
+
+// SetFunction sets the Function field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetFunction(function *KnowledgeBaseToolFunction) {
+	k.Function = function
+	k.require(knowledgeBaseToolFieldFunction)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetId(id string) {
+	k.Id = id
+	k.require(knowledgeBaseToolFieldId)
+}
+
+// SetOrgId sets the OrgId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetOrgId(orgId string) {
+	k.OrgId = orgId
+	k.require(knowledgeBaseToolFieldOrgId)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetCreatedAt(createdAt time.Time) {
+	k.CreatedAt = createdAt
+	k.require(knowledgeBaseToolFieldCreatedAt)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetUpdatedAt(updatedAt time.Time) {
+	k.UpdatedAt = updatedAt
+	k.require(knowledgeBaseToolFieldUpdatedAt)
+}
+
+// SetRejectionPlan sets the RejectionPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseTool) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
+	k.RejectionPlan = rejectionPlan
+	k.require(knowledgeBaseToolFieldRejectionPlan)
+}
+
+func (k *KnowledgeBaseTool) UnmarshalJSON(data []byte) error {
+	type embed KnowledgeBaseTool
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*k),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*k = KnowledgeBaseTool(unmarshaler.embed)
+	k.CreatedAt = unmarshaler.CreatedAt.Time()
+	k.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *k)
+	if err != nil {
+		return err
+	}
+	k.extraProperties = extraProperties
+	k.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (k *KnowledgeBaseTool) MarshalJSON() ([]byte, error) {
+	type embed KnowledgeBaseTool
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+		UpdatedAt *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:     embed(*k),
+		CreatedAt: internal.NewDateTime(k.CreatedAt),
+		UpdatedAt: internal.NewDateTime(k.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, k.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (k *KnowledgeBaseTool) String() string {
+	if k == nil {
+		return "<nil>"
+	}
+	if len(k.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(k.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(k); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", k)
+}
+
+var (
+	knowledgeBaseToolFunctionFieldName        = big.NewInt(1 << 0)
+	knowledgeBaseToolFunctionFieldStrict      = big.NewInt(1 << 1)
+	knowledgeBaseToolFunctionFieldDescription = big.NewInt(1 << 2)
+	knowledgeBaseToolFunctionFieldParameters  = big.NewInt(1 << 3)
+)
+
+type KnowledgeBaseToolFunction struct {
+	// This is the the name of the function to be called.
+	//
+	// Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.
+	Name string `json:"name" url:"name"`
+	// This is a boolean that controls whether to enable strict schema adherence when generating the function call. If set to true, the model will follow the exact schema defined in the parameters field. Only a subset of JSON Schema is supported when strict is true. Learn more about Structured Outputs in the [OpenAI guide](https://openai.com/index/introducing-structured-outputs-in-the-api/).
+	//
+	// @default false
+	Strict *bool `json:"strict,omitempty" url:"strict,omitempty"`
+	// This is the description of what the function does, used by the AI to choose when and how to call the function.
+	Description string `json:"description" url:"description"`
+	// These are the parameters the functions accepts, described as a JSON Schema object.
+	//
+	// See the [OpenAI guide](https://platform.openai.com/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema) for documentation about the format.
+	//
+	// Omitting parameters defines a function with an empty parameter list.
+	Parameters *OpenAiFunctionParameters `json:"parameters" url:"parameters"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (k *KnowledgeBaseToolFunction) GetName() string {
+	if k == nil {
+		return ""
+	}
+	return k.Name
+}
+
+func (k *KnowledgeBaseToolFunction) GetStrict() *bool {
+	if k == nil {
+		return nil
+	}
+	return k.Strict
+}
+
+func (k *KnowledgeBaseToolFunction) GetDescription() string {
+	if k == nil {
+		return ""
+	}
+	return k.Description
+}
+
+func (k *KnowledgeBaseToolFunction) GetParameters() *OpenAiFunctionParameters {
+	if k == nil {
+		return nil
+	}
+	return k.Parameters
+}
+
+func (k *KnowledgeBaseToolFunction) GetExtraProperties() map[string]interface{} {
+	if k == nil {
+		return nil
+	}
+	return k.extraProperties
+}
+
+func (k *KnowledgeBaseToolFunction) require(field *big.Int) {
+	if k.explicitFields == nil {
+		k.explicitFields = big.NewInt(0)
+	}
+	k.explicitFields.Or(k.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseToolFunction) SetName(name string) {
+	k.Name = name
+	k.require(knowledgeBaseToolFunctionFieldName)
+}
+
+// SetStrict sets the Strict field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseToolFunction) SetStrict(strict *bool) {
+	k.Strict = strict
+	k.require(knowledgeBaseToolFunctionFieldStrict)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseToolFunction) SetDescription(description string) {
+	k.Description = description
+	k.require(knowledgeBaseToolFunctionFieldDescription)
+}
+
+// SetParameters sets the Parameters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (k *KnowledgeBaseToolFunction) SetParameters(parameters *OpenAiFunctionParameters) {
+	k.Parameters = parameters
+	k.require(knowledgeBaseToolFunctionFieldParameters)
+}
+
+func (k *KnowledgeBaseToolFunction) UnmarshalJSON(data []byte) error {
+	type unmarshaler KnowledgeBaseToolFunction
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*k = KnowledgeBaseToolFunction(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *k)
+	if err != nil {
+		return err
+	}
+	k.extraProperties = extraProperties
+	k.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (k *KnowledgeBaseToolFunction) MarshalJSON() ([]byte, error) {
+	type embed KnowledgeBaseToolFunction
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*k),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, k.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (k *KnowledgeBaseToolFunction) String() string {
+	if k == nil {
+		return "<nil>"
+	}
+	if len(k.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(k.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(k); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", k)
+}
+
+type KnowledgeBaseToolMessagesItem struct {
+	Type                   string
+	RequestStart           *ToolMessageStart
+	RequestComplete        *ToolMessageComplete
+	RequestFailed          *ToolMessageFailed
+	RequestResponseDelayed *ToolMessageDelayed
+}
+
+func (k *KnowledgeBaseToolMessagesItem) GetType() string {
+	if k == nil {
+		return ""
+	}
+	return k.Type
+}
+
+func (k *KnowledgeBaseToolMessagesItem) GetRequestStart() *ToolMessageStart {
+	if k == nil {
+		return nil
+	}
+	return k.RequestStart
+}
+
+func (k *KnowledgeBaseToolMessagesItem) GetRequestComplete() *ToolMessageComplete {
+	if k == nil {
+		return nil
+	}
+	return k.RequestComplete
+}
+
+func (k *KnowledgeBaseToolMessagesItem) GetRequestFailed() *ToolMessageFailed {
+	if k == nil {
+		return nil
+	}
+	return k.RequestFailed
+}
+
+func (k *KnowledgeBaseToolMessagesItem) GetRequestResponseDelayed() *ToolMessageDelayed {
+	if k == nil {
+		return nil
+	}
+	return k.RequestResponseDelayed
+}
+
+func (k *KnowledgeBaseToolMessagesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	k.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", k)
+	}
+	switch unmarshaler.Type {
+	case "request-start":
+		value := new(ToolMessageStart)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		k.RequestStart = value
+	case "request-complete":
+		value := new(ToolMessageComplete)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		k.RequestComplete = value
+	case "request-failed":
+		value := new(ToolMessageFailed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		k.RequestFailed = value
+	case "request-response-delayed":
+		value := new(ToolMessageDelayed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		k.RequestResponseDelayed = value
+	}
+	return nil
+}
+
+func (k KnowledgeBaseToolMessagesItem) MarshalJSON() ([]byte, error) {
+	if err := k.validate(); err != nil {
+		return nil, err
+	}
+	if k.RequestStart != nil {
+		return internal.MarshalJSONWithExtraProperty(k.RequestStart, "type", "request-start")
+	}
+	if k.RequestComplete != nil {
+		return internal.MarshalJSONWithExtraProperty(k.RequestComplete, "type", "request-complete")
+	}
+	if k.RequestFailed != nil {
+		return internal.MarshalJSONWithExtraProperty(k.RequestFailed, "type", "request-failed")
+	}
+	if k.RequestResponseDelayed != nil {
+		return internal.MarshalJSONWithExtraProperty(k.RequestResponseDelayed, "type", "request-response-delayed")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", k)
+}
+
+type KnowledgeBaseToolMessagesItemVisitor interface {
+	VisitRequestStart(*ToolMessageStart) error
+	VisitRequestComplete(*ToolMessageComplete) error
+	VisitRequestFailed(*ToolMessageFailed) error
+	VisitRequestResponseDelayed(*ToolMessageDelayed) error
+}
+
+func (k *KnowledgeBaseToolMessagesItem) Accept(visitor KnowledgeBaseToolMessagesItemVisitor) error {
+	if k.RequestStart != nil {
+		return visitor.VisitRequestStart(k.RequestStart)
+	}
+	if k.RequestComplete != nil {
+		return visitor.VisitRequestComplete(k.RequestComplete)
+	}
+	if k.RequestFailed != nil {
+		return visitor.VisitRequestFailed(k.RequestFailed)
+	}
+	if k.RequestResponseDelayed != nil {
+		return visitor.VisitRequestResponseDelayed(k.RequestResponseDelayed)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", k)
+}
+
+func (k *KnowledgeBaseToolMessagesItem) validate() error {
+	if k == nil {
+		return fmt.Errorf("type %T is nil", k)
+	}
+	var fields []string
+	if k.RequestStart != nil {
+		fields = append(fields, "request-start")
+	}
+	if k.RequestComplete != nil {
+		fields = append(fields, "request-complete")
+	}
+	if k.RequestFailed != nil {
+		fields = append(fields, "request-failed")
+	}
+	if k.RequestResponseDelayed != nil {
+		fields = append(fields, "request-response-delayed")
+	}
+	if len(fields) == 0 {
+		if k.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", k, k.Type)
+		}
+		return fmt.Errorf("type %T is empty", k)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", k, fields)
+	}
+	if k.Type != "" {
+		field := fields[0]
+		if k.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				k,
+				k.Type,
+				k,
+			)
+		}
+	}
+	return nil
+}
+
+// A reusable tool that connects an assistant to a Model Context Protocol server and exposes its available tools.
+var (
+	mcpToolFieldLatestVersion   = big.NewInt(1 << 0)
+	mcpToolFieldBaselineVersion = big.NewInt(1 << 1)
+	mcpToolFieldMessages        = big.NewInt(1 << 2)
+	mcpToolFieldServer          = big.NewInt(1 << 3)
+	mcpToolFieldToolMessages    = big.NewInt(1 << 4)
+	mcpToolFieldId              = big.NewInt(1 << 5)
+	mcpToolFieldOrgId           = big.NewInt(1 << 6)
+	mcpToolFieldCreatedAt       = big.NewInt(1 << 7)
+	mcpToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	mcpToolFieldRejectionPlan   = big.NewInt(1 << 9)
+	mcpToolFieldMetadata        = big.NewInt(1 << 10)
 )
 
 type McpTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*McpToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the server where a `tool-calls` webhook will be sent.
 	//
@@ -8419,13 +10159,28 @@ type McpTool struct {
 	//
 	// ```
 	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
-	Metadata      *McpToolMetadata   `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Connection metadata for the MCP server, including its communication protocol.
+	Metadata *McpToolMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (m *McpTool) GetLatestVersion() *string {
+	if m == nil {
+		return nil
+	}
+	return m.LatestVersion
+}
+
+func (m *McpTool) GetBaselineVersion() *string {
+	if m == nil {
+		return nil
+	}
+	return m.BaselineVersion
 }
 
 func (m *McpTool) GetMessages() []*McpToolMessagesItem {
@@ -8503,6 +10258,20 @@ func (m *McpTool) require(field *big.Int) {
 		m.explicitFields = big.NewInt(0)
 	}
 	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *McpTool) SetLatestVersion(latestVersion *string) {
+	m.LatestVersion = latestVersion
+	m.require(mcpToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *McpTool) SetBaselineVersion(baselineVersion *string) {
+	m.BaselineVersion = baselineVersion
+	m.require(mcpToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -8787,20 +10556,24 @@ func (m *McpToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that searches configured knowledge bases and returns relevant content to the assistant.
 var (
-	queryToolFieldMessages       = big.NewInt(1 << 0)
-	queryToolFieldKnowledgeBases = big.NewInt(1 << 1)
-	queryToolFieldId             = big.NewInt(1 << 2)
-	queryToolFieldOrgId          = big.NewInt(1 << 3)
-	queryToolFieldCreatedAt      = big.NewInt(1 << 4)
-	queryToolFieldUpdatedAt      = big.NewInt(1 << 5)
-	queryToolFieldRejectionPlan  = big.NewInt(1 << 6)
+	queryToolFieldLatestVersion   = big.NewInt(1 << 0)
+	queryToolFieldBaselineVersion = big.NewInt(1 << 1)
+	queryToolFieldMessages        = big.NewInt(1 << 2)
+	queryToolFieldKnowledgeBases  = big.NewInt(1 << 3)
+	queryToolFieldId              = big.NewInt(1 << 4)
+	queryToolFieldOrgId           = big.NewInt(1 << 5)
+	queryToolFieldCreatedAt       = big.NewInt(1 << 6)
+	queryToolFieldUpdatedAt       = big.NewInt(1 << 7)
+	queryToolFieldRejectionPlan   = big.NewInt(1 << 8)
 )
 
 type QueryTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*QueryToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The knowledge bases to query
 	KnowledgeBases []*KnowledgeBase `json:"knowledgeBases,omitempty" url:"knowledgeBases,omitempty"`
@@ -8921,6 +10694,20 @@ type QueryTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (q *QueryTool) GetLatestVersion() *string {
+	if q == nil {
+		return nil
+	}
+	return q.LatestVersion
+}
+
+func (q *QueryTool) GetBaselineVersion() *string {
+	if q == nil {
+		return nil
+	}
+	return q.BaselineVersion
+}
+
 func (q *QueryTool) GetMessages() []*QueryToolMessagesItem {
 	if q == nil {
 		return nil
@@ -8982,6 +10769,20 @@ func (q *QueryTool) require(field *big.Int) {
 		q.explicitFields = big.NewInt(0)
 	}
 	q.explicitFields.Or(q.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (q *QueryTool) SetLatestVersion(latestVersion *string) {
+	q.LatestVersion = latestVersion
+	q.require(queryToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (q *QueryTool) SetBaselineVersion(baselineVersion *string) {
+	q.BaselineVersion = baselineVersion
+	q.require(queryToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -9252,22 +11053,26 @@ func (q *QueryToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that sends SIP `INFO`, `MESSAGE`, or `NOTIFY` requests with configured headers and body.
 var (
-	sipRequestToolFieldMessages      = big.NewInt(1 << 0)
-	sipRequestToolFieldVerb          = big.NewInt(1 << 1)
-	sipRequestToolFieldHeaders       = big.NewInt(1 << 2)
-	sipRequestToolFieldBody          = big.NewInt(1 << 3)
-	sipRequestToolFieldId            = big.NewInt(1 << 4)
-	sipRequestToolFieldOrgId         = big.NewInt(1 << 5)
-	sipRequestToolFieldCreatedAt     = big.NewInt(1 << 6)
-	sipRequestToolFieldUpdatedAt     = big.NewInt(1 << 7)
-	sipRequestToolFieldRejectionPlan = big.NewInt(1 << 8)
+	sipRequestToolFieldLatestVersion   = big.NewInt(1 << 0)
+	sipRequestToolFieldBaselineVersion = big.NewInt(1 << 1)
+	sipRequestToolFieldMessages        = big.NewInt(1 << 2)
+	sipRequestToolFieldVerb            = big.NewInt(1 << 3)
+	sipRequestToolFieldHeaders         = big.NewInt(1 << 4)
+	sipRequestToolFieldBody            = big.NewInt(1 << 5)
+	sipRequestToolFieldId              = big.NewInt(1 << 6)
+	sipRequestToolFieldOrgId           = big.NewInt(1 << 7)
+	sipRequestToolFieldCreatedAt       = big.NewInt(1 << 8)
+	sipRequestToolFieldUpdatedAt       = big.NewInt(1 << 9)
+	sipRequestToolFieldRejectionPlan   = big.NewInt(1 << 10)
 )
 
 type SipRequestTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*SipRequestToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The SIP method to send.
 	Verb SipRequestToolVerb `json:"verb" url:"verb"`
@@ -9392,6 +11197,20 @@ type SipRequestTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (s *SipRequestTool) GetLatestVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LatestVersion
+}
+
+func (s *SipRequestTool) GetBaselineVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BaselineVersion
+}
+
 func (s *SipRequestTool) GetMessages() []*SipRequestToolMessagesItem {
 	if s == nil {
 		return nil
@@ -9467,6 +11286,20 @@ func (s *SipRequestTool) require(field *big.Int) {
 		s.explicitFields = big.NewInt(0)
 	}
 	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SipRequestTool) SetLatestVersion(latestVersion *string) {
+	s.LatestVersion = latestVersion
+	s.require(sipRequestToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SipRequestTool) SetBaselineVersion(baselineVersion *string) {
+	s.BaselineVersion = baselineVersion
+	s.require(sipRequestToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -9840,19 +11673,23 @@ func (s SipRequestToolVerb) Ptr() *SipRequestToolVerb {
 	return &s
 }
 
+// A reusable tool that lets an assistant send a message to Slack.
 var (
-	slackSendMessageToolFieldMessages      = big.NewInt(1 << 0)
-	slackSendMessageToolFieldId            = big.NewInt(1 << 1)
-	slackSendMessageToolFieldOrgId         = big.NewInt(1 << 2)
-	slackSendMessageToolFieldCreatedAt     = big.NewInt(1 << 3)
-	slackSendMessageToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	slackSendMessageToolFieldRejectionPlan = big.NewInt(1 << 5)
+	slackSendMessageToolFieldLatestVersion   = big.NewInt(1 << 0)
+	slackSendMessageToolFieldBaselineVersion = big.NewInt(1 << 1)
+	slackSendMessageToolFieldMessages        = big.NewInt(1 << 2)
+	slackSendMessageToolFieldId              = big.NewInt(1 << 3)
+	slackSendMessageToolFieldOrgId           = big.NewInt(1 << 4)
+	slackSendMessageToolFieldCreatedAt       = big.NewInt(1 << 5)
+	slackSendMessageToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	slackSendMessageToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type SlackSendMessageTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*SlackSendMessageToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -9971,6 +11808,20 @@ type SlackSendMessageTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (s *SlackSendMessageTool) GetLatestVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LatestVersion
+}
+
+func (s *SlackSendMessageTool) GetBaselineVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BaselineVersion
+}
+
 func (s *SlackSendMessageTool) GetMessages() []*SlackSendMessageToolMessagesItem {
 	if s == nil {
 		return nil
@@ -10025,6 +11876,20 @@ func (s *SlackSendMessageTool) require(field *big.Int) {
 		s.explicitFields = big.NewInt(0)
 	}
 	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackSendMessageTool) SetLatestVersion(latestVersion *string) {
+	s.LatestVersion = latestVersion
+	s.require(slackSendMessageToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SlackSendMessageTool) SetBaselineVersion(baselineVersion *string) {
+	s.BaselineVersion = baselineVersion
+	s.require(slackSendMessageToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -10288,19 +12153,23 @@ func (s *SlackSendMessageToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that lets an assistant send an SMS message during a call.
 var (
-	smsToolFieldMessages      = big.NewInt(1 << 0)
-	smsToolFieldId            = big.NewInt(1 << 1)
-	smsToolFieldOrgId         = big.NewInt(1 << 2)
-	smsToolFieldCreatedAt     = big.NewInt(1 << 3)
-	smsToolFieldUpdatedAt     = big.NewInt(1 << 4)
-	smsToolFieldRejectionPlan = big.NewInt(1 << 5)
+	smsToolFieldLatestVersion   = big.NewInt(1 << 0)
+	smsToolFieldBaselineVersion = big.NewInt(1 << 1)
+	smsToolFieldMessages        = big.NewInt(1 << 2)
+	smsToolFieldId              = big.NewInt(1 << 3)
+	smsToolFieldOrgId           = big.NewInt(1 << 4)
+	smsToolFieldCreatedAt       = big.NewInt(1 << 5)
+	smsToolFieldUpdatedAt       = big.NewInt(1 << 6)
+	smsToolFieldRejectionPlan   = big.NewInt(1 << 7)
 )
 
 type SmsTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*SmsToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the unique identifier for the tool.
 	Id string `json:"id" url:"id"`
@@ -10419,6 +12288,20 @@ type SmsTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (s *SmsTool) GetLatestVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LatestVersion
+}
+
+func (s *SmsTool) GetBaselineVersion() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BaselineVersion
+}
+
 func (s *SmsTool) GetMessages() []*SmsToolMessagesItem {
 	if s == nil {
 		return nil
@@ -10473,6 +12356,20 @@ func (s *SmsTool) require(field *big.Int) {
 		s.explicitFields = big.NewInt(0)
 	}
 	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SmsTool) SetLatestVersion(latestVersion *string) {
+	s.LatestVersion = latestVersion
+	s.require(smsToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SmsTool) SetBaselineVersion(baselineVersion *string) {
+	s.BaselineVersion = baselineVersion
+	s.require(smsToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -10736,22 +12633,26 @@ func (s *SmsToolMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable tool that reads and edits text files in a configured environment.
 var (
-	textEditorToolFieldMessages      = big.NewInt(1 << 0)
-	textEditorToolFieldSubType       = big.NewInt(1 << 1)
-	textEditorToolFieldServer        = big.NewInt(1 << 2)
-	textEditorToolFieldId            = big.NewInt(1 << 3)
-	textEditorToolFieldOrgId         = big.NewInt(1 << 4)
-	textEditorToolFieldCreatedAt     = big.NewInt(1 << 5)
-	textEditorToolFieldUpdatedAt     = big.NewInt(1 << 6)
-	textEditorToolFieldRejectionPlan = big.NewInt(1 << 7)
-	textEditorToolFieldName          = big.NewInt(1 << 8)
+	textEditorToolFieldLatestVersion   = big.NewInt(1 << 0)
+	textEditorToolFieldBaselineVersion = big.NewInt(1 << 1)
+	textEditorToolFieldMessages        = big.NewInt(1 << 2)
+	textEditorToolFieldSubType         = big.NewInt(1 << 3)
+	textEditorToolFieldServer          = big.NewInt(1 << 4)
+	textEditorToolFieldId              = big.NewInt(1 << 5)
+	textEditorToolFieldOrgId           = big.NewInt(1 << 6)
+	textEditorToolFieldCreatedAt       = big.NewInt(1 << 7)
+	textEditorToolFieldUpdatedAt       = big.NewInt(1 << 8)
+	textEditorToolFieldRejectionPlan   = big.NewInt(1 << 9)
+	textEditorToolFieldName            = big.NewInt(1 << 10)
 )
 
 type TextEditorTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*TextEditorToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType TextEditorToolSubType `json:"subType" url:"subType"`
@@ -10883,6 +12784,20 @@ type TextEditorTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (t *TextEditorTool) GetLatestVersion() *string {
+	if t == nil {
+		return nil
+	}
+	return t.LatestVersion
+}
+
+func (t *TextEditorTool) GetBaselineVersion() *string {
+	if t == nil {
+		return nil
+	}
+	return t.BaselineVersion
+}
+
 func (t *TextEditorTool) GetMessages() []*TextEditorToolMessagesItem {
 	if t == nil {
 		return nil
@@ -10958,6 +12873,20 @@ func (t *TextEditorTool) require(field *big.Int) {
 		t.explicitFields = big.NewInt(0)
 	}
 	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TextEditorTool) SetLatestVersion(latestVersion *string) {
+	t.LatestVersion = latestVersion
+	t.require(textEditorToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TextEditorTool) SetBaselineVersion(baselineVersion *string) {
+	t.BaselineVersion = baselineVersion
+	t.require(textEditorToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -11282,20 +13211,24 @@ func (t TextEditorToolSubType) Ptr() *TextEditorToolSubType {
 	return &t
 }
 
+// A reusable tool that transfers the active call to one of its configured destinations.
 var (
-	transferCallToolFieldMessages      = big.NewInt(1 << 0)
-	transferCallToolFieldDestinations  = big.NewInt(1 << 1)
-	transferCallToolFieldId            = big.NewInt(1 << 2)
-	transferCallToolFieldOrgId         = big.NewInt(1 << 3)
-	transferCallToolFieldCreatedAt     = big.NewInt(1 << 4)
-	transferCallToolFieldUpdatedAt     = big.NewInt(1 << 5)
-	transferCallToolFieldRejectionPlan = big.NewInt(1 << 6)
+	transferCallToolFieldLatestVersion   = big.NewInt(1 << 0)
+	transferCallToolFieldBaselineVersion = big.NewInt(1 << 1)
+	transferCallToolFieldMessages        = big.NewInt(1 << 2)
+	transferCallToolFieldDestinations    = big.NewInt(1 << 3)
+	transferCallToolFieldId              = big.NewInt(1 << 4)
+	transferCallToolFieldOrgId           = big.NewInt(1 << 5)
+	transferCallToolFieldCreatedAt       = big.NewInt(1 << 6)
+	transferCallToolFieldUpdatedAt       = big.NewInt(1 << 7)
+	transferCallToolFieldRejectionPlan   = big.NewInt(1 << 8)
 )
 
 type TransferCallTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*TransferCallToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// These are the destinations that the call can be transferred to. If no destinations are provided, server.url will be used to get the transfer destination once the tool is called.
 	Destinations []*TransferCallToolDestinationsItem `json:"destinations,omitempty" url:"destinations,omitempty"`
@@ -11416,6 +13349,20 @@ type TransferCallTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (t *TransferCallTool) GetLatestVersion() *string {
+	if t == nil {
+		return nil
+	}
+	return t.LatestVersion
+}
+
+func (t *TransferCallTool) GetBaselineVersion() *string {
+	if t == nil {
+		return nil
+	}
+	return t.BaselineVersion
+}
+
 func (t *TransferCallTool) GetMessages() []*TransferCallToolMessagesItem {
 	if t == nil {
 		return nil
@@ -11477,6 +13424,20 @@ func (t *TransferCallTool) require(field *big.Int) {
 		t.explicitFields = big.NewInt(0)
 	}
 	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransferCallTool) SetLatestVersion(latestVersion *string) {
+	t.LatestVersion = latestVersion
+	t.require(transferCallToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransferCallTool) SetBaselineVersion(baselineVersion *string) {
+	t.BaselineVersion = baselineVersion
+	t.require(transferCallToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -11888,15 +13849,16 @@ func (t *TransferCallToolMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update an API Request Tool, including its URL, HTTP method, authentication, request data, and response handling.
 var (
 	updateApiRequestToolDtoFieldMessages               = big.NewInt(1 << 0)
-	updateApiRequestToolDtoFieldMethod                 = big.NewInt(1 << 1)
-	updateApiRequestToolDtoFieldTimeoutSeconds         = big.NewInt(1 << 2)
-	updateApiRequestToolDtoFieldCredentialId           = big.NewInt(1 << 3)
-	updateApiRequestToolDtoFieldEncryptedPaths         = big.NewInt(1 << 4)
-	updateApiRequestToolDtoFieldParameters             = big.NewInt(1 << 5)
-	updateApiRequestToolDtoFieldRejectionPlan          = big.NewInt(1 << 6)
-	updateApiRequestToolDtoFieldName                   = big.NewInt(1 << 7)
+	updateApiRequestToolDtoFieldName                   = big.NewInt(1 << 1)
+	updateApiRequestToolDtoFieldMethod                 = big.NewInt(1 << 2)
+	updateApiRequestToolDtoFieldTimeoutSeconds         = big.NewInt(1 << 3)
+	updateApiRequestToolDtoFieldCredentialId           = big.NewInt(1 << 4)
+	updateApiRequestToolDtoFieldEncryptedPaths         = big.NewInt(1 << 5)
+	updateApiRequestToolDtoFieldParameters             = big.NewInt(1 << 6)
+	updateApiRequestToolDtoFieldRejectionPlan          = big.NewInt(1 << 7)
 	updateApiRequestToolDtoFieldDescription            = big.NewInt(1 << 8)
 	updateApiRequestToolDtoFieldUrl                    = big.NewInt(1 << 9)
 	updateApiRequestToolDtoFieldBody                   = big.NewInt(1 << 10)
@@ -11906,11 +13868,14 @@ var (
 )
 
 type UpdateApiRequestToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateApiRequestToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
-	Method   *UpdateApiRequestToolDtoMethod         `json:"method,omitempty" url:"method,omitempty"`
+	// This is the name of the tool. This will be passed to the model.
+	//
+	// Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The HTTP method used for the API request.
+	Method *UpdateApiRequestToolDtoMethod `json:"method,omitempty" url:"method,omitempty"`
 	// This is the timeout in seconds for the request. Defaults to 20 seconds.
 	//
 	// @default 20
@@ -12022,10 +13987,6 @@ type UpdateApiRequestToolDto struct {
 	//
 	// ```
 	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
-	// This is the name of the tool. This will be passed to the model.
-	//
-	// Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.
-	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// This is the description of the tool. This will be passed to the model.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// This is where the request will be sent.
@@ -12034,9 +13995,7 @@ type UpdateApiRequestToolDto struct {
 	Body *JsonSchema `json:"body,omitempty" url:"body,omitempty"`
 	// These are the headers to send with the request.
 	Headers *JsonSchema `json:"headers,omitempty" url:"headers,omitempty"`
-	// This is the backoff plan if the request fails. Defaults to undefined (the request will not be retried).
-	//
-	// @default undefined (the request will not be retried)
+	// A backoff plan can be saved on an API Request Tool, but API Request Tools do not currently retry after a non-2xx response or a timeout.
 	BackoffPlan *BackoffPlan `json:"backoffPlan,omitempty" url:"backoffPlan,omitempty"`
 	// This is the plan to extract variables from the tool's response. These will be accessible during the call and stored in `call.artifact.variableValues` after the call.
 	//
@@ -12221,6 +14180,13 @@ func (u *UpdateApiRequestToolDto) GetMessages() []*UpdateApiRequestToolDtoMessag
 	return u.Messages
 }
 
+func (u *UpdateApiRequestToolDto) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
 func (u *UpdateApiRequestToolDto) GetMethod() *UpdateApiRequestToolDtoMethod {
 	if u == nil {
 		return nil
@@ -12261,13 +14227,6 @@ func (u *UpdateApiRequestToolDto) GetRejectionPlan() *ToolRejectionPlan {
 		return nil
 	}
 	return u.RejectionPlan
-}
-
-func (u *UpdateApiRequestToolDto) GetName() *string {
-	if u == nil {
-		return nil
-	}
-	return u.Name
 }
 
 func (u *UpdateApiRequestToolDto) GetDescription() *string {
@@ -12333,6 +14292,13 @@ func (u *UpdateApiRequestToolDto) SetMessages(messages []*UpdateApiRequestToolDt
 	u.require(updateApiRequestToolDtoFieldMessages)
 }
 
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateApiRequestToolDto) SetName(name *string) {
+	u.Name = name
+	u.require(updateApiRequestToolDtoFieldName)
+}
+
 // SetMethod sets the Method field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateApiRequestToolDto) SetMethod(method *UpdateApiRequestToolDtoMethod) {
@@ -12373,13 +14339,6 @@ func (u *UpdateApiRequestToolDto) SetParameters(parameters []*ToolParameter) {
 func (u *UpdateApiRequestToolDto) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
 	u.RejectionPlan = rejectionPlan
 	u.require(updateApiRequestToolDtoFieldRejectionPlan)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateApiRequestToolDto) SetName(name *string) {
-	u.Name = name
-	u.require(updateApiRequestToolDtoFieldName)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
@@ -12631,6 +14590,7 @@ func (u *UpdateApiRequestToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// The HTTP method used for the API request.
 type UpdateApiRequestToolDtoMethod string
 
 const (
@@ -12662,6 +14622,7 @@ func (u UpdateApiRequestToolDtoMethod) Ptr() *UpdateApiRequestToolDtoMethod {
 	return &u
 }
 
+// Fields used to update a Bash tool, including its name, environment subtype, server, messages, and rejection plan.
 var (
 	updateBashToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateBashToolDtoFieldSubType       = big.NewInt(1 << 1)
@@ -12671,9 +14632,7 @@ var (
 )
 
 type UpdateBashToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateBashToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType *UpdateBashToolDtoSubType `json:"subType,omitempty" url:"subType,omitempty"`
@@ -13129,6 +15088,528 @@ func (u UpdateBashToolDtoSubType) Ptr() *UpdateBashToolDtoSubType {
 }
 
 var (
+	updateCodeToolDtoFieldMessages               = big.NewInt(1 << 0)
+	updateCodeToolDtoFieldAsync                  = big.NewInt(1 << 1)
+	updateCodeToolDtoFieldServer                 = big.NewInt(1 << 2)
+	updateCodeToolDtoFieldCode                   = big.NewInt(1 << 3)
+	updateCodeToolDtoFieldEnvironmentVariables   = big.NewInt(1 << 4)
+	updateCodeToolDtoFieldTimeoutSeconds         = big.NewInt(1 << 5)
+	updateCodeToolDtoFieldCredentialId           = big.NewInt(1 << 6)
+	updateCodeToolDtoFieldVariableExtractionPlan = big.NewInt(1 << 7)
+	updateCodeToolDtoFieldRejectionPlan          = big.NewInt(1 << 8)
+	updateCodeToolDtoFieldFunction               = big.NewInt(1 << 9)
+)
+
+type UpdateCodeToolDto struct {
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
+	Messages []*UpdateCodeToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
+	// This determines if the tool is async.
+	//
+	//	If async, the assistant will move forward without waiting for your server to respond. This is useful if you just want to trigger something on your server.
+	//
+	//	If sync, the assistant will wait for your server to respond. This is useful if want assistant to respond with the result from your server.
+	//
+	//	Defaults to synchronous (`false`).
+	Async *bool `json:"async,omitempty" url:"async,omitempty"`
+	// This is the server where a `tool-calls` webhook will be sent.
+	//
+	// Notes:
+	// - Webhook is sent to this server when a tool call is made.
+	// - Webhook contains the call, assistant, and phone number objects.
+	// - Webhook contains the variables set on the assistant.
+	// - Webhook is sent to the first available URL in this order: {{tool.server.url}}, {{assistant.server.url}}, {{phoneNumber.server.url}}, {{org.server.url}}.
+	// - Webhook expects a response with tool call result.
+	Server *Server `json:"server,omitempty" url:"server,omitempty"`
+	// TypeScript code to execute when the tool is called
+	Code *string `json:"code,omitempty" url:"code,omitempty"`
+	// Environment variables available in code via `env` object
+	EnvironmentVariables []*CodeToolEnvironmentVariable `json:"environmentVariables,omitempty" url:"environmentVariables,omitempty"`
+	// This is the timeout in seconds for the code execution. Defaults to 10 seconds.
+	// Maximum is 30 seconds to prevent abuse.
+	//
+	// @default 10
+	TimeoutSeconds *float64 `json:"timeoutSeconds,omitempty" url:"timeoutSeconds,omitempty"`
+	// Credential ID containing the Val Town API key
+	CredentialId *string `json:"credentialId,omitempty" url:"credentialId,omitempty"`
+	// Plan to extract variables from the tool response
+	VariableExtractionPlan *VariableExtractionPlan `json:"variableExtractionPlan,omitempty" url:"variableExtractionPlan,omitempty"`
+	// This is the plan to reject a tool call based on the conversation state.
+	//
+	// // Example 1: Reject endCall if user didn't say goodbye
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '(?i)\\b(bye|goodbye|farewell|see you later|take care)\\b',
+	//	    target: { position: -1, role: 'user' },
+	//	    negate: true  // Reject if pattern does NOT match
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 2: Reject transfer if user is actually asking a question
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '\\?',
+	//	    target: { position: -1, role: 'user' }
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 3: Reject transfer if user didn't mention transfer recently
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 5 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' %}
+	// {% assign mentioned = false %}
+	// {% for msg in userMessages %}
+	//
+	//	{% if msg.content contains 'transfer' or msg.content contains 'connect' or msg.content contains 'speak to' %}
+	//	  {% assign mentioned = true %}
+	//	  {% break %}
+	//	{% endif %}
+	//
+	// {% endfor %}
+	// {% if mentioned %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	true
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 4: Reject endCall if the bot is looping and trying to exit
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 6 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' | reverse %}
+	// {% if userMessages.size < 3 %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	{% assign msg1 = userMessages[0].content | downcase %}
+	//	{% assign msg2 = userMessages[1].content | downcase %}
+	//	{% assign msg3 = userMessages[2].content | downcase %}
+	//	{% comment %} Check for repetitive messages {% endcomment %}
+	//	{% if msg1 == msg2 or msg1 == msg3 or msg2 == msg3 %}
+	//	  true
+	//	{% comment %} Check for common loop phrases {% endcomment %}
+	//	{% elsif msg1 contains 'cool thanks' or msg2 contains 'cool thanks' or msg3 contains 'cool thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'okay thanks' or msg2 contains 'okay thanks' or msg3 contains 'okay thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'got it' or msg2 contains 'got it' or msg3 contains 'got it' %}
+	//	  true
+	//	{% else %}
+	//	  false
+	//	{% endif %}
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
+	// This is the function definition of the tool.
+	//
+	// For the Code tool, this defines the name, description, and parameters that the model
+	// will use to understand when and how to call this tool.
+	Function *OpenAiFunction `json:"function,omitempty" url:"function,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateCodeToolDto) GetMessages() []*UpdateCodeToolDtoMessagesItem {
+	if u == nil {
+		return nil
+	}
+	return u.Messages
+}
+
+func (u *UpdateCodeToolDto) GetAsync() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Async
+}
+
+func (u *UpdateCodeToolDto) GetServer() *Server {
+	if u == nil {
+		return nil
+	}
+	return u.Server
+}
+
+func (u *UpdateCodeToolDto) GetCode() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Code
+}
+
+func (u *UpdateCodeToolDto) GetEnvironmentVariables() []*CodeToolEnvironmentVariable {
+	if u == nil {
+		return nil
+	}
+	return u.EnvironmentVariables
+}
+
+func (u *UpdateCodeToolDto) GetTimeoutSeconds() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.TimeoutSeconds
+}
+
+func (u *UpdateCodeToolDto) GetCredentialId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CredentialId
+}
+
+func (u *UpdateCodeToolDto) GetVariableExtractionPlan() *VariableExtractionPlan {
+	if u == nil {
+		return nil
+	}
+	return u.VariableExtractionPlan
+}
+
+func (u *UpdateCodeToolDto) GetRejectionPlan() *ToolRejectionPlan {
+	if u == nil {
+		return nil
+	}
+	return u.RejectionPlan
+}
+
+func (u *UpdateCodeToolDto) GetFunction() *OpenAiFunction {
+	if u == nil {
+		return nil
+	}
+	return u.Function
+}
+
+func (u *UpdateCodeToolDto) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateCodeToolDto) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetMessages sets the Messages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetMessages(messages []*UpdateCodeToolDtoMessagesItem) {
+	u.Messages = messages
+	u.require(updateCodeToolDtoFieldMessages)
+}
+
+// SetAsync sets the Async field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetAsync(async *bool) {
+	u.Async = async
+	u.require(updateCodeToolDtoFieldAsync)
+}
+
+// SetServer sets the Server field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetServer(server *Server) {
+	u.Server = server
+	u.require(updateCodeToolDtoFieldServer)
+}
+
+// SetCode sets the Code field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetCode(code *string) {
+	u.Code = code
+	u.require(updateCodeToolDtoFieldCode)
+}
+
+// SetEnvironmentVariables sets the EnvironmentVariables field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetEnvironmentVariables(environmentVariables []*CodeToolEnvironmentVariable) {
+	u.EnvironmentVariables = environmentVariables
+	u.require(updateCodeToolDtoFieldEnvironmentVariables)
+}
+
+// SetTimeoutSeconds sets the TimeoutSeconds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetTimeoutSeconds(timeoutSeconds *float64) {
+	u.TimeoutSeconds = timeoutSeconds
+	u.require(updateCodeToolDtoFieldTimeoutSeconds)
+}
+
+// SetCredentialId sets the CredentialId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetCredentialId(credentialId *string) {
+	u.CredentialId = credentialId
+	u.require(updateCodeToolDtoFieldCredentialId)
+}
+
+// SetVariableExtractionPlan sets the VariableExtractionPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetVariableExtractionPlan(variableExtractionPlan *VariableExtractionPlan) {
+	u.VariableExtractionPlan = variableExtractionPlan
+	u.require(updateCodeToolDtoFieldVariableExtractionPlan)
+}
+
+// SetRejectionPlan sets the RejectionPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
+	u.RejectionPlan = rejectionPlan
+	u.require(updateCodeToolDtoFieldRejectionPlan)
+}
+
+// SetFunction sets the Function field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCodeToolDto) SetFunction(function *OpenAiFunction) {
+	u.Function = function
+	u.require(updateCodeToolDtoFieldFunction)
+}
+
+func (u *UpdateCodeToolDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateCodeToolDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateCodeToolDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateCodeToolDto) MarshalJSON() ([]byte, error) {
+	type embed UpdateCodeToolDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateCodeToolDto) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UpdateCodeToolDtoMessagesItem struct {
+	Type                   string
+	RequestStart           *ToolMessageStart
+	RequestComplete        *ToolMessageComplete
+	RequestFailed          *ToolMessageFailed
+	RequestResponseDelayed *ToolMessageDelayed
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) GetType() string {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) GetRequestStart() *ToolMessageStart {
+	if u == nil {
+		return nil
+	}
+	return u.RequestStart
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) GetRequestComplete() *ToolMessageComplete {
+	if u == nil {
+		return nil
+	}
+	return u.RequestComplete
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) GetRequestFailed() *ToolMessageFailed {
+	if u == nil {
+		return nil
+	}
+	return u.RequestFailed
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) GetRequestResponseDelayed() *ToolMessageDelayed {
+	if u == nil {
+		return nil
+	}
+	return u.RequestResponseDelayed
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	u.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", u)
+	}
+	switch unmarshaler.Type {
+	case "request-start":
+		value := new(ToolMessageStart)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestStart = value
+	case "request-complete":
+		value := new(ToolMessageComplete)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestComplete = value
+	case "request-failed":
+		value := new(ToolMessageFailed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestFailed = value
+	case "request-response-delayed":
+		value := new(ToolMessageDelayed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestResponseDelayed = value
+	}
+	return nil
+}
+
+func (u UpdateCodeToolDtoMessagesItem) MarshalJSON() ([]byte, error) {
+	if err := u.validate(); err != nil {
+		return nil, err
+	}
+	if u.RequestStart != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestStart, "type", "request-start")
+	}
+	if u.RequestComplete != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestComplete, "type", "request-complete")
+	}
+	if u.RequestFailed != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestFailed, "type", "request-failed")
+	}
+	if u.RequestResponseDelayed != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestResponseDelayed, "type", "request-response-delayed")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+type UpdateCodeToolDtoMessagesItemVisitor interface {
+	VisitRequestStart(*ToolMessageStart) error
+	VisitRequestComplete(*ToolMessageComplete) error
+	VisitRequestFailed(*ToolMessageFailed) error
+	VisitRequestResponseDelayed(*ToolMessageDelayed) error
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) Accept(visitor UpdateCodeToolDtoMessagesItemVisitor) error {
+	if u.RequestStart != nil {
+		return visitor.VisitRequestStart(u.RequestStart)
+	}
+	if u.RequestComplete != nil {
+		return visitor.VisitRequestComplete(u.RequestComplete)
+	}
+	if u.RequestFailed != nil {
+		return visitor.VisitRequestFailed(u.RequestFailed)
+	}
+	if u.RequestResponseDelayed != nil {
+		return visitor.VisitRequestResponseDelayed(u.RequestResponseDelayed)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+func (u *UpdateCodeToolDtoMessagesItem) validate() error {
+	if u == nil {
+		return fmt.Errorf("type %T is nil", u)
+	}
+	var fields []string
+	if u.RequestStart != nil {
+		fields = append(fields, "request-start")
+	}
+	if u.RequestComplete != nil {
+		fields = append(fields, "request-complete")
+	}
+	if u.RequestFailed != nil {
+		fields = append(fields, "request-failed")
+	}
+	if u.RequestResponseDelayed != nil {
+		fields = append(fields, "request-response-delayed")
+	}
+	if len(fields) == 0 {
+		if u.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
+		}
+		return fmt.Errorf("type %T is empty", u)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", u, fields)
+	}
+	if u.Type != "" {
+		field := fields[0]
+		if u.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				u,
+				u.Type,
+				u,
+			)
+		}
+	}
+	return nil
+}
+
+// Fields used to update a computer tool, including its display settings, environment subtype, server, messages, and rejection plan.
+var (
 	updateComputerToolDtoFieldMessages        = big.NewInt(1 << 0)
 	updateComputerToolDtoFieldSubType         = big.NewInt(1 << 1)
 	updateComputerToolDtoFieldServer          = big.NewInt(1 << 2)
@@ -13140,9 +15621,7 @@ var (
 )
 
 type UpdateComputerToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateComputerToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType *UpdateComputerToolDtoSubType `json:"subType,omitempty" url:"subType,omitempty"`
@@ -13645,6 +16124,7 @@ func (u UpdateComputerToolDtoSubType) Ptr() *UpdateComputerToolDtoSubType {
 	return &u
 }
 
+// Fields used to update a DTMF tool, including its spoken messages, rejection plan, and SIP INFO behavior.
 var (
 	updateDtmfToolDtoFieldMessages           = big.NewInt(1 << 0)
 	updateDtmfToolDtoFieldSipInfoDtmfEnabled = big.NewInt(1 << 1)
@@ -13652,9 +16132,7 @@ var (
 )
 
 type UpdateDtmfToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateDtmfToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This enables sending DTMF tones via SIP INFO messages instead of RFC 2833 (RTP events). When enabled, DTMF digits will be sent using the SIP INFO method, which can be more reliable in some network configurations. Only relevant when using the `vapi.sip` transport.
 	SipInfoDtmfEnabled *bool `json:"sipInfoDtmfEnabled,omitempty" url:"sipInfoDtmfEnabled,omitempty"`
@@ -14030,15 +16508,14 @@ func (u *UpdateDtmfToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update an end-call tool, including its spoken messages and rejection plan.
 var (
 	updateEndCallToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateEndCallToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateEndCallToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateEndCallToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -14398,6 +16875,7 @@ func (u *UpdateEndCallToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a custom function tool, including its function definition, server, parameters, messages, and execution behavior.
 var (
 	updateFunctionToolDtoFieldMessages               = big.NewInt(1 << 0)
 	updateFunctionToolDtoFieldAsync                  = big.NewInt(1 << 1)
@@ -14409,9 +16887,7 @@ var (
 )
 
 type UpdateFunctionToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateFunctionToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This determines if the tool is async.
 	//
@@ -14864,15 +17340,14 @@ func (u *UpdateFunctionToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a GoHighLevel calendar-availability tool, including its spoken messages and rejection plan.
 var (
 	updateGoHighLevelCalendarAvailabilityToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoHighLevelCalendarAvailabilityToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoHighLevelCalendarAvailabilityToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoHighLevelCalendarAvailabilityToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -15232,15 +17707,14 @@ func (u *UpdateGoHighLevelCalendarAvailabilityToolDtoMessagesItem) validate() er
 	return nil
 }
 
+// Fields used to update a GoHighLevel calendar-event tool, including its spoken messages and rejection plan.
 var (
 	updateGoHighLevelCalendarEventCreateToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoHighLevelCalendarEventCreateToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoHighLevelCalendarEventCreateToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoHighLevelCalendarEventCreateToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -15600,15 +18074,14 @@ func (u *UpdateGoHighLevelCalendarEventCreateToolDtoMessagesItem) validate() err
 	return nil
 }
 
+// Fields used to update a GoHighLevel contact-creation tool, including its spoken messages and rejection plan.
 var (
 	updateGoHighLevelContactCreateToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoHighLevelContactCreateToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoHighLevelContactCreateToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoHighLevelContactCreateToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -15968,15 +18441,14 @@ func (u *UpdateGoHighLevelContactCreateToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a GoHighLevel contact-retrieval tool, including its spoken messages and rejection plan.
 var (
 	updateGoHighLevelContactGetToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoHighLevelContactGetToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoHighLevelContactGetToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoHighLevelContactGetToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -16336,15 +18808,14 @@ func (u *UpdateGoHighLevelContactGetToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Google Calendar availability tool, including its spoken messages and rejection plan.
 var (
 	updateGoogleCalendarCheckAvailabilityToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoogleCalendarCheckAvailabilityToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoogleCalendarCheckAvailabilityToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoogleCalendarCheckAvailabilityToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -16704,15 +19175,14 @@ func (u *UpdateGoogleCalendarCheckAvailabilityToolDtoMessagesItem) validate() er
 	return nil
 }
 
+// Fields used to update a Google Calendar event-creation tool, including its spoken messages and rejection plan.
 var (
 	updateGoogleCalendarCreateEventToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoogleCalendarCreateEventToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoogleCalendarCreateEventToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoogleCalendarCreateEventToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -17072,15 +19542,14 @@ func (u *UpdateGoogleCalendarCreateEventToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a Google Sheets row-append tool, including its spoken messages and rejection plan.
 var (
 	updateGoogleSheetsRowAppendToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateGoogleSheetsRowAppendToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateGoogleSheetsRowAppendToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateGoogleSheetsRowAppendToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -17440,6 +19909,7 @@ func (u *UpdateGoogleSheetsRowAppendToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a handoff tool, including its destinations, function definition, default result, messages, and rejection plan.
 var (
 	updateHandoffToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateHandoffToolDtoFieldDefaultResult = big.NewInt(1 << 1)
@@ -17449,9 +19919,7 @@ var (
 )
 
 type UpdateHandoffToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateHandoffToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the default local tool result message used when no runtime handoff result override is returned.
 	DefaultResult *string `json:"defaultResult,omitempty" url:"defaultResult,omitempty"`
@@ -18282,6 +20750,406 @@ func (u *UpdateHandoffToolDtoMessagesItem) validate() error {
 }
 
 var (
+	updateKnowledgeBaseToolDtoFieldMessages        = big.NewInt(1 << 0)
+	updateKnowledgeBaseToolDtoFieldKnowledgeBaseId = big.NewInt(1 << 1)
+	updateKnowledgeBaseToolDtoFieldFunction        = big.NewInt(1 << 2)
+	updateKnowledgeBaseToolDtoFieldRejectionPlan   = big.NewInt(1 << 3)
+)
+
+type UpdateKnowledgeBaseToolDto struct {
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
+	Messages []*UpdateKnowledgeBaseToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
+	// The knowledge base this tool searches. At most one search tool references a knowledge base. Deleting the base also deletes its generated tool; null references are retained only for backward compatibility and are inert.
+	KnowledgeBaseId *string                    `json:"knowledgeBaseId,omitempty" url:"knowledgeBaseId,omitempty"`
+	Function        *KnowledgeBaseToolFunction `json:"function,omitempty" url:"function,omitempty"`
+	// This is the plan to reject a tool call based on the conversation state.
+	//
+	// // Example 1: Reject endCall if user didn't say goodbye
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '(?i)\\b(bye|goodbye|farewell|see you later|take care)\\b',
+	//	    target: { position: -1, role: 'user' },
+	//	    negate: true  // Reject if pattern does NOT match
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 2: Reject transfer if user is actually asking a question
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'regex',
+	//	    regex: '\\?',
+	//	    target: { position: -1, role: 'user' }
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 3: Reject transfer if user didn't mention transfer recently
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 5 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' %}
+	// {% assign mentioned = false %}
+	// {% for msg in userMessages %}
+	//
+	//	{% if msg.content contains 'transfer' or msg.content contains 'connect' or msg.content contains 'speak to' %}
+	//	  {% assign mentioned = true %}
+	//	  {% break %}
+	//	{% endif %}
+	//
+	// {% endfor %}
+	// {% if mentioned %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	true
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	//
+	// // Example 4: Reject endCall if the bot is looping and trying to exit
+	// ```json
+	//
+	//	{
+	//	  conditions: [{
+	//	    type: 'liquid',
+	//	    liquid: `{% assign recentMessages = messages | last: 6 %}
+	//
+	// {% assign userMessages = recentMessages | where: 'role', 'user' | reverse %}
+	// {% if userMessages.size < 3 %}
+	//
+	//	false
+	//
+	// {% else %}
+	//
+	//	{% assign msg1 = userMessages[0].content | downcase %}
+	//	{% assign msg2 = userMessages[1].content | downcase %}
+	//	{% assign msg3 = userMessages[2].content | downcase %}
+	//	{% comment %} Check for repetitive messages {% endcomment %}
+	//	{% if msg1 == msg2 or msg1 == msg3 or msg2 == msg3 %}
+	//	  true
+	//	{% comment %} Check for common loop phrases {% endcomment %}
+	//	{% elsif msg1 contains 'cool thanks' or msg2 contains 'cool thanks' or msg3 contains 'cool thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'okay thanks' or msg2 contains 'okay thanks' or msg3 contains 'okay thanks' %}
+	//	  true
+	//	{% elsif msg1 contains 'got it' or msg2 contains 'got it' or msg3 contains 'got it' %}
+	//	  true
+	//	{% else %}
+	//	  false
+	//	{% endif %}
+	//
+	// {% endif %}`
+	//
+	//	  }]
+	//	}
+	//
+	// ```
+	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateKnowledgeBaseToolDto) GetMessages() []*UpdateKnowledgeBaseToolDtoMessagesItem {
+	if u == nil {
+		return nil
+	}
+	return u.Messages
+}
+
+func (u *UpdateKnowledgeBaseToolDto) GetKnowledgeBaseId() *string {
+	if u == nil {
+		return nil
+	}
+	return u.KnowledgeBaseId
+}
+
+func (u *UpdateKnowledgeBaseToolDto) GetFunction() *KnowledgeBaseToolFunction {
+	if u == nil {
+		return nil
+	}
+	return u.Function
+}
+
+func (u *UpdateKnowledgeBaseToolDto) GetRejectionPlan() *ToolRejectionPlan {
+	if u == nil {
+		return nil
+	}
+	return u.RejectionPlan
+}
+
+func (u *UpdateKnowledgeBaseToolDto) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateKnowledgeBaseToolDto) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetMessages sets the Messages field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateKnowledgeBaseToolDto) SetMessages(messages []*UpdateKnowledgeBaseToolDtoMessagesItem) {
+	u.Messages = messages
+	u.require(updateKnowledgeBaseToolDtoFieldMessages)
+}
+
+// SetKnowledgeBaseId sets the KnowledgeBaseId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateKnowledgeBaseToolDto) SetKnowledgeBaseId(knowledgeBaseId *string) {
+	u.KnowledgeBaseId = knowledgeBaseId
+	u.require(updateKnowledgeBaseToolDtoFieldKnowledgeBaseId)
+}
+
+// SetFunction sets the Function field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateKnowledgeBaseToolDto) SetFunction(function *KnowledgeBaseToolFunction) {
+	u.Function = function
+	u.require(updateKnowledgeBaseToolDtoFieldFunction)
+}
+
+// SetRejectionPlan sets the RejectionPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateKnowledgeBaseToolDto) SetRejectionPlan(rejectionPlan *ToolRejectionPlan) {
+	u.RejectionPlan = rejectionPlan
+	u.require(updateKnowledgeBaseToolDtoFieldRejectionPlan)
+}
+
+func (u *UpdateKnowledgeBaseToolDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateKnowledgeBaseToolDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateKnowledgeBaseToolDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateKnowledgeBaseToolDto) MarshalJSON() ([]byte, error) {
+	type embed UpdateKnowledgeBaseToolDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateKnowledgeBaseToolDto) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UpdateKnowledgeBaseToolDtoMessagesItem struct {
+	Type                   string
+	RequestStart           *ToolMessageStart
+	RequestComplete        *ToolMessageComplete
+	RequestFailed          *ToolMessageFailed
+	RequestResponseDelayed *ToolMessageDelayed
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) GetType() string {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) GetRequestStart() *ToolMessageStart {
+	if u == nil {
+		return nil
+	}
+	return u.RequestStart
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) GetRequestComplete() *ToolMessageComplete {
+	if u == nil {
+		return nil
+	}
+	return u.RequestComplete
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) GetRequestFailed() *ToolMessageFailed {
+	if u == nil {
+		return nil
+	}
+	return u.RequestFailed
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) GetRequestResponseDelayed() *ToolMessageDelayed {
+	if u == nil {
+		return nil
+	}
+	return u.RequestResponseDelayed
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	u.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", u)
+	}
+	switch unmarshaler.Type {
+	case "request-start":
+		value := new(ToolMessageStart)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestStart = value
+	case "request-complete":
+		value := new(ToolMessageComplete)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestComplete = value
+	case "request-failed":
+		value := new(ToolMessageFailed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestFailed = value
+	case "request-response-delayed":
+		value := new(ToolMessageDelayed)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.RequestResponseDelayed = value
+	}
+	return nil
+}
+
+func (u UpdateKnowledgeBaseToolDtoMessagesItem) MarshalJSON() ([]byte, error) {
+	if err := u.validate(); err != nil {
+		return nil, err
+	}
+	if u.RequestStart != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestStart, "type", "request-start")
+	}
+	if u.RequestComplete != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestComplete, "type", "request-complete")
+	}
+	if u.RequestFailed != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestFailed, "type", "request-failed")
+	}
+	if u.RequestResponseDelayed != nil {
+		return internal.MarshalJSONWithExtraProperty(u.RequestResponseDelayed, "type", "request-response-delayed")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+type UpdateKnowledgeBaseToolDtoMessagesItemVisitor interface {
+	VisitRequestStart(*ToolMessageStart) error
+	VisitRequestComplete(*ToolMessageComplete) error
+	VisitRequestFailed(*ToolMessageFailed) error
+	VisitRequestResponseDelayed(*ToolMessageDelayed) error
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) Accept(visitor UpdateKnowledgeBaseToolDtoMessagesItemVisitor) error {
+	if u.RequestStart != nil {
+		return visitor.VisitRequestStart(u.RequestStart)
+	}
+	if u.RequestComplete != nil {
+		return visitor.VisitRequestComplete(u.RequestComplete)
+	}
+	if u.RequestFailed != nil {
+		return visitor.VisitRequestFailed(u.RequestFailed)
+	}
+	if u.RequestResponseDelayed != nil {
+		return visitor.VisitRequestResponseDelayed(u.RequestResponseDelayed)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+func (u *UpdateKnowledgeBaseToolDtoMessagesItem) validate() error {
+	if u == nil {
+		return fmt.Errorf("type %T is nil", u)
+	}
+	var fields []string
+	if u.RequestStart != nil {
+		fields = append(fields, "request-start")
+	}
+	if u.RequestComplete != nil {
+		fields = append(fields, "request-complete")
+	}
+	if u.RequestFailed != nil {
+		fields = append(fields, "request-failed")
+	}
+	if u.RequestResponseDelayed != nil {
+		fields = append(fields, "request-response-delayed")
+	}
+	if len(fields) == 0 {
+		if u.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
+		}
+		return fmt.Errorf("type %T is empty", u)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", u, fields)
+	}
+	if u.Type != "" {
+		field := fields[0]
+		if u.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				u,
+				u.Type,
+				u,
+			)
+		}
+	}
+	return nil
+}
+
+// Fields used to update an MCP tool, including its server, connection metadata, exposed tool messages, and rejection plan.
+var (
 	updateMcpToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateMcpToolDtoFieldServer        = big.NewInt(1 << 1)
 	updateMcpToolDtoFieldToolMessages  = big.NewInt(1 << 2)
@@ -18290,9 +21158,7 @@ var (
 )
 
 type UpdateMcpToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateMcpToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the server where a `tool-calls` webhook will be sent.
 	//
@@ -18406,7 +21272,8 @@ type UpdateMcpToolDto struct {
 	//
 	// ```
 	RejectionPlan *ToolRejectionPlan `json:"rejectionPlan,omitempty" url:"rejectionPlan,omitempty"`
-	Metadata      *McpToolMetadata   `json:"metadata,omitempty" url:"metadata,omitempty"`
+	// Connection metadata for the MCP server, including its communication protocol.
+	Metadata *McpToolMetadata `json:"metadata,omitempty" url:"metadata,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -18706,6 +21573,7 @@ func (u *UpdateMcpToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a query tool, including its knowledge bases, spoken messages, and rejection plan.
 var (
 	updateQueryToolDtoFieldMessages       = big.NewInt(1 << 0)
 	updateQueryToolDtoFieldKnowledgeBases = big.NewInt(1 << 1)
@@ -18713,9 +21581,7 @@ var (
 )
 
 type UpdateQueryToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateQueryToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The knowledge bases to query
 	KnowledgeBases []*KnowledgeBase `json:"knowledgeBases,omitempty" url:"knowledgeBases,omitempty"`
@@ -19091,6 +21957,7 @@ func (u *UpdateQueryToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a SIP-request tool, including its method, headers, body, spoken messages, and rejection plan.
 var (
 	updateSipRequestToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateSipRequestToolDtoFieldVerb          = big.NewInt(1 << 1)
@@ -19100,9 +21967,7 @@ var (
 )
 
 type UpdateSipRequestToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateSipRequestToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The SIP method to send.
 	Verb *UpdateSipRequestToolDtoVerb `json:"verb,omitempty" url:"verb,omitempty"`
@@ -19599,15 +22464,14 @@ func (u UpdateSipRequestToolDtoVerb) Ptr() *UpdateSipRequestToolDtoVerb {
 	return &u
 }
 
+// Fields used to update a Slack message tool, including its spoken messages and rejection plan.
 var (
 	updateSlackSendMessageToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateSlackSendMessageToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateSlackSendMessageToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateSlackSendMessageToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -19967,15 +22831,14 @@ func (u *UpdateSlackSendMessageToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update an SMS tool, including its spoken messages and rejection plan.
 var (
 	updateSmsToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateSmsToolDtoFieldRejectionPlan = big.NewInt(1 << 1)
 )
 
 type UpdateSmsToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateSmsToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the plan to reject a tool call based on the conversation state.
 	//
@@ -20335,6 +23198,7 @@ func (u *UpdateSmsToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a text-editor tool, including its name, environment subtype, server, messages, and rejection plan.
 var (
 	updateTextEditorToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateTextEditorToolDtoFieldSubType       = big.NewInt(1 << 1)
@@ -20344,9 +23208,7 @@ var (
 )
 
 type UpdateTextEditorToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateTextEditorToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// The sub type of tool.
 	SubType *UpdateTextEditorToolDtoSubType `json:"subType,omitempty" url:"subType,omitempty"`
@@ -20801,6 +23663,7 @@ func (u UpdateTextEditorToolDtoSubType) Ptr() *UpdateTextEditorToolDtoSubType {
 	return &u
 }
 
+// Fields used to update a call-transfer tool, including its destinations, spoken messages, and rejection plan.
 var (
 	updateTransferCallToolDtoFieldMessages      = big.NewInt(1 << 0)
 	updateTransferCallToolDtoFieldDestinations  = big.NewInt(1 << 1)
@@ -20808,9 +23671,7 @@ var (
 )
 
 type UpdateTransferCallToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateTransferCallToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// These are the destinations that the call can be transferred to. If no destinations are provided, server.url will be used to get the transfer destination once the tool is called.
 	Destinations []*UpdateTransferCallToolDtoDestinationsItem `json:"destinations,omitempty" url:"destinations,omitempty"`
@@ -21327,6 +24188,7 @@ func (u *UpdateTransferCallToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// Fields used to update a voicemail-detection tool, including beep detection, spoken messages, and rejection plan.
 var (
 	updateVoicemailToolDtoFieldMessages             = big.NewInt(1 << 0)
 	updateVoicemailToolDtoFieldBeepDetectionEnabled = big.NewInt(1 << 1)
@@ -21334,9 +24196,7 @@ var (
 )
 
 type UpdateVoicemailToolDto struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*UpdateVoicemailToolDtoMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the flag that enables beep detection for voicemail detection and applies only for twilio based calls.
 	//
@@ -21714,20 +24574,24 @@ func (u *UpdateVoicemailToolDtoMessagesItem) validate() error {
 	return nil
 }
 
+// A reusable voicemail-detection tool with optional beep detection for supported calls.
 var (
-	voicemailToolFieldMessages             = big.NewInt(1 << 0)
-	voicemailToolFieldBeepDetectionEnabled = big.NewInt(1 << 1)
-	voicemailToolFieldId                   = big.NewInt(1 << 2)
-	voicemailToolFieldOrgId                = big.NewInt(1 << 3)
-	voicemailToolFieldCreatedAt            = big.NewInt(1 << 4)
-	voicemailToolFieldUpdatedAt            = big.NewInt(1 << 5)
-	voicemailToolFieldRejectionPlan        = big.NewInt(1 << 6)
+	voicemailToolFieldLatestVersion        = big.NewInt(1 << 0)
+	voicemailToolFieldBaselineVersion      = big.NewInt(1 << 1)
+	voicemailToolFieldMessages             = big.NewInt(1 << 2)
+	voicemailToolFieldBeepDetectionEnabled = big.NewInt(1 << 3)
+	voicemailToolFieldId                   = big.NewInt(1 << 4)
+	voicemailToolFieldOrgId                = big.NewInt(1 << 5)
+	voicemailToolFieldCreatedAt            = big.NewInt(1 << 6)
+	voicemailToolFieldUpdatedAt            = big.NewInt(1 << 7)
+	voicemailToolFieldRejectionPlan        = big.NewInt(1 << 8)
 )
 
 type VoicemailTool struct {
-	// These are the messages that will be spoken to the user as the tool is running.
-	//
-	// For some tools, this is auto-filled based on special fields like `tool.destinations`. For others like the function tool, these can be custom configured.
+	LatestVersion *string `json:"latestVersion,omitempty" url:"latestVersion,omitempty"`
+	// Display-only baseline label returned by the tool list before a version is stored. Fetch version history to initialize it before using it as a pin.
+	BaselineVersion *string `json:"baselineVersion,omitempty" url:"baselineVersion,omitempty"`
+	// Messages spoken while the tool is running. Multiple request-start messages are variants. For request-response-delayed, same timing means variants and different timings mean staged updates.
 	Messages []*VoicemailToolMessagesItem `json:"messages,omitempty" url:"messages,omitempty"`
 	// This is the flag that enables beep detection for voicemail detection and applies only for twilio based calls.
 	//
@@ -21850,6 +24714,20 @@ type VoicemailTool struct {
 	rawJSON         json.RawMessage
 }
 
+func (v *VoicemailTool) GetLatestVersion() *string {
+	if v == nil {
+		return nil
+	}
+	return v.LatestVersion
+}
+
+func (v *VoicemailTool) GetBaselineVersion() *string {
+	if v == nil {
+		return nil
+	}
+	return v.BaselineVersion
+}
+
 func (v *VoicemailTool) GetMessages() []*VoicemailToolMessagesItem {
 	if v == nil {
 		return nil
@@ -21911,6 +24789,20 @@ func (v *VoicemailTool) require(field *big.Int) {
 		v.explicitFields = big.NewInt(0)
 	}
 	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetLatestVersion sets the LatestVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoicemailTool) SetLatestVersion(latestVersion *string) {
+	v.LatestVersion = latestVersion
+	v.require(voicemailToolFieldLatestVersion)
+}
+
+// SetBaselineVersion sets the BaselineVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VoicemailTool) SetBaselineVersion(baselineVersion *string) {
+	v.BaselineVersion = baselineVersion
+	v.require(voicemailToolFieldBaselineVersion)
 }
 
 // SetMessages sets the Messages field and marks it as non-optional;
@@ -22205,6 +25097,7 @@ type CreateToolsRequest struct {
 	GohighlevelContactGet                *CreateGoHighLevelContactGetToolDto
 	SipRequest                           *CreateSipRequestToolDto
 	Voicemail                            *CreateVoicemailToolDto
+	Code                                 *CreateCodeToolDto
 }
 
 func (c *CreateToolsRequest) GetType() string {
@@ -22368,6 +25261,13 @@ func (c *CreateToolsRequest) GetVoicemail() *CreateVoicemailToolDto {
 	return c.Voicemail
 }
 
+func (c *CreateToolsRequest) GetCode() *CreateCodeToolDto {
+	if c == nil {
+		return nil
+	}
+	return c.Code
+}
+
 func (c *CreateToolsRequest) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -22512,6 +25412,12 @@ func (c *CreateToolsRequest) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Voicemail = value
+	case "code":
+		value := new(CreateCodeToolDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Code = value
 	}
 	return nil
 }
@@ -22586,6 +25492,9 @@ func (c CreateToolsRequest) MarshalJSON() ([]byte, error) {
 	if c.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Voicemail, "type", "voicemail")
 	}
+	if c.Code != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Code, "type", "code")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
@@ -22612,6 +25521,7 @@ type CreateToolsRequestVisitor interface {
 	VisitGohighlevelContactGet(*CreateGoHighLevelContactGetToolDto) error
 	VisitSipRequest(*CreateSipRequestToolDto) error
 	VisitVoicemail(*CreateVoicemailToolDto) error
+	VisitCode(*CreateCodeToolDto) error
 }
 
 func (c *CreateToolsRequest) Accept(visitor CreateToolsRequestVisitor) error {
@@ -22680,6 +25590,9 @@ func (c *CreateToolsRequest) Accept(visitor CreateToolsRequestVisitor) error {
 	}
 	if c.Voicemail != nil {
 		return visitor.VisitVoicemail(c.Voicemail)
+	}
+	if c.Code != nil {
+		return visitor.VisitCode(c.Code)
 	}
 	return fmt.Errorf("type %T does not define a non-empty union type", c)
 }
@@ -22755,6 +25668,9 @@ func (c *CreateToolsRequest) validate() error {
 	if c.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if c.Code != nil {
+		fields = append(fields, "code")
+	}
 	if len(fields) == 0 {
 		if c.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
@@ -22785,6 +25701,7 @@ type CreateToolsResponse struct {
 	Dtmf                                 *DtmfTool
 	EndCall                              *EndCallTool
 	Function                             *FunctionTool
+	KnowledgeBase                        *KnowledgeBaseTool
 	TransferCall                         *TransferCallTool
 	Handoff                              *HandoffTool
 	Bash                                 *BashTool
@@ -22803,6 +25720,7 @@ type CreateToolsResponse struct {
 	GohighlevelContactGet                *GoHighLevelContactGetTool
 	SipRequest                           *SipRequestTool
 	Voicemail                            *VoicemailTool
+	Ghl                                  *GhlTool
 }
 
 func (c *CreateToolsResponse) GetType() string {
@@ -22845,6 +25763,13 @@ func (c *CreateToolsResponse) GetFunction() *FunctionTool {
 		return nil
 	}
 	return c.Function
+}
+
+func (c *CreateToolsResponse) GetKnowledgeBase() *KnowledgeBaseTool {
+	if c == nil {
+		return nil
+	}
+	return c.KnowledgeBase
 }
 
 func (c *CreateToolsResponse) GetTransferCall() *TransferCallTool {
@@ -22973,6 +25898,13 @@ func (c *CreateToolsResponse) GetVoicemail() *VoicemailTool {
 	return c.Voicemail
 }
 
+func (c *CreateToolsResponse) GetGhl() *GhlTool {
+	if c == nil {
+		return nil
+	}
+	return c.Ghl
+}
+
 func (c *CreateToolsResponse) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -23015,6 +25947,12 @@ func (c *CreateToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Function = value
+	case "knowledgeBase":
+		value := new(KnowledgeBaseTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.KnowledgeBase = value
 	case "transferCall":
 		value := new(TransferCallTool)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -23123,6 +26061,12 @@ func (c *CreateToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		c.Voicemail = value
+	case "ghl":
+		value := new(GhlTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Ghl = value
 	}
 	return nil
 }
@@ -23145,6 +26089,9 @@ func (c CreateToolsResponse) MarshalJSON() ([]byte, error) {
 	}
 	if c.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Function, "type", "function")
+	}
+	if c.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(c.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if c.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(c.TransferCall, "type", "transferCall")
@@ -23200,6 +26147,9 @@ func (c CreateToolsResponse) MarshalJSON() ([]byte, error) {
 	if c.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Voicemail, "type", "voicemail")
 	}
+	if c.Ghl != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Ghl, "type", "ghl")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
@@ -23209,6 +26159,7 @@ type CreateToolsResponseVisitor interface {
 	VisitDtmf(*DtmfTool) error
 	VisitEndCall(*EndCallTool) error
 	VisitFunction(*FunctionTool) error
+	VisitKnowledgeBase(*KnowledgeBaseTool) error
 	VisitTransferCall(*TransferCallTool) error
 	VisitHandoff(*HandoffTool) error
 	VisitBash(*BashTool) error
@@ -23227,6 +26178,7 @@ type CreateToolsResponseVisitor interface {
 	VisitGohighlevelContactGet(*GoHighLevelContactGetTool) error
 	VisitSipRequest(*SipRequestTool) error
 	VisitVoicemail(*VoicemailTool) error
+	VisitGhl(*GhlTool) error
 }
 
 func (c *CreateToolsResponse) Accept(visitor CreateToolsResponseVisitor) error {
@@ -23244,6 +26196,9 @@ func (c *CreateToolsResponse) Accept(visitor CreateToolsResponseVisitor) error {
 	}
 	if c.Function != nil {
 		return visitor.VisitFunction(c.Function)
+	}
+	if c.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(c.KnowledgeBase)
 	}
 	if c.TransferCall != nil {
 		return visitor.VisitTransferCall(c.TransferCall)
@@ -23299,6 +26254,9 @@ func (c *CreateToolsResponse) Accept(visitor CreateToolsResponseVisitor) error {
 	if c.Voicemail != nil {
 		return visitor.VisitVoicemail(c.Voicemail)
 	}
+	if c.Ghl != nil {
+		return visitor.VisitGhl(c.Ghl)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", c)
 }
 
@@ -23321,6 +26279,9 @@ func (c *CreateToolsResponse) validate() error {
 	}
 	if c.Function != nil {
 		fields = append(fields, "function")
+	}
+	if c.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if c.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -23376,6 +26337,9 @@ func (c *CreateToolsResponse) validate() error {
 	if c.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if c.Ghl != nil {
+		fields = append(fields, "ghl")
+	}
 	if len(fields) == 0 {
 		if c.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
@@ -23406,6 +26370,7 @@ type DeleteToolsResponse struct {
 	Dtmf                                 *DtmfTool
 	EndCall                              *EndCallTool
 	Function                             *FunctionTool
+	KnowledgeBase                        *KnowledgeBaseTool
 	TransferCall                         *TransferCallTool
 	Handoff                              *HandoffTool
 	Bash                                 *BashTool
@@ -23424,6 +26389,7 @@ type DeleteToolsResponse struct {
 	GohighlevelContactGet                *GoHighLevelContactGetTool
 	SipRequest                           *SipRequestTool
 	Voicemail                            *VoicemailTool
+	Ghl                                  *GhlTool
 }
 
 func (d *DeleteToolsResponse) GetType() string {
@@ -23466,6 +26432,13 @@ func (d *DeleteToolsResponse) GetFunction() *FunctionTool {
 		return nil
 	}
 	return d.Function
+}
+
+func (d *DeleteToolsResponse) GetKnowledgeBase() *KnowledgeBaseTool {
+	if d == nil {
+		return nil
+	}
+	return d.KnowledgeBase
 }
 
 func (d *DeleteToolsResponse) GetTransferCall() *TransferCallTool {
@@ -23594,6 +26567,13 @@ func (d *DeleteToolsResponse) GetVoicemail() *VoicemailTool {
 	return d.Voicemail
 }
 
+func (d *DeleteToolsResponse) GetGhl() *GhlTool {
+	if d == nil {
+		return nil
+	}
+	return d.Ghl
+}
+
 func (d *DeleteToolsResponse) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -23636,6 +26616,12 @@ func (d *DeleteToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		d.Function = value
+	case "knowledgeBase":
+		value := new(KnowledgeBaseTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		d.KnowledgeBase = value
 	case "transferCall":
 		value := new(TransferCallTool)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -23744,6 +26730,12 @@ func (d *DeleteToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		d.Voicemail = value
+	case "ghl":
+		value := new(GhlTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		d.Ghl = value
 	}
 	return nil
 }
@@ -23766,6 +26758,9 @@ func (d DeleteToolsResponse) MarshalJSON() ([]byte, error) {
 	}
 	if d.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(d.Function, "type", "function")
+	}
+	if d.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(d.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if d.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(d.TransferCall, "type", "transferCall")
@@ -23821,6 +26816,9 @@ func (d DeleteToolsResponse) MarshalJSON() ([]byte, error) {
 	if d.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(d.Voicemail, "type", "voicemail")
 	}
+	if d.Ghl != nil {
+		return internal.MarshalJSONWithExtraProperty(d.Ghl, "type", "ghl")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", d)
 }
 
@@ -23830,6 +26828,7 @@ type DeleteToolsResponseVisitor interface {
 	VisitDtmf(*DtmfTool) error
 	VisitEndCall(*EndCallTool) error
 	VisitFunction(*FunctionTool) error
+	VisitKnowledgeBase(*KnowledgeBaseTool) error
 	VisitTransferCall(*TransferCallTool) error
 	VisitHandoff(*HandoffTool) error
 	VisitBash(*BashTool) error
@@ -23848,6 +26847,7 @@ type DeleteToolsResponseVisitor interface {
 	VisitGohighlevelContactGet(*GoHighLevelContactGetTool) error
 	VisitSipRequest(*SipRequestTool) error
 	VisitVoicemail(*VoicemailTool) error
+	VisitGhl(*GhlTool) error
 }
 
 func (d *DeleteToolsResponse) Accept(visitor DeleteToolsResponseVisitor) error {
@@ -23865,6 +26865,9 @@ func (d *DeleteToolsResponse) Accept(visitor DeleteToolsResponseVisitor) error {
 	}
 	if d.Function != nil {
 		return visitor.VisitFunction(d.Function)
+	}
+	if d.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(d.KnowledgeBase)
 	}
 	if d.TransferCall != nil {
 		return visitor.VisitTransferCall(d.TransferCall)
@@ -23920,6 +26923,9 @@ func (d *DeleteToolsResponse) Accept(visitor DeleteToolsResponseVisitor) error {
 	if d.Voicemail != nil {
 		return visitor.VisitVoicemail(d.Voicemail)
 	}
+	if d.Ghl != nil {
+		return visitor.VisitGhl(d.Ghl)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", d)
 }
 
@@ -23942,6 +26948,9 @@ func (d *DeleteToolsResponse) validate() error {
 	}
 	if d.Function != nil {
 		fields = append(fields, "function")
+	}
+	if d.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if d.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -23997,6 +27006,9 @@ func (d *DeleteToolsResponse) validate() error {
 	if d.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if d.Ghl != nil {
+		fields = append(fields, "ghl")
+	}
 	if len(fields) == 0 {
 		if d.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", d, d.Type)
@@ -24027,6 +27039,7 @@ type GetToolsResponse struct {
 	Dtmf                                 *DtmfTool
 	EndCall                              *EndCallTool
 	Function                             *FunctionTool
+	KnowledgeBase                        *KnowledgeBaseTool
 	TransferCall                         *TransferCallTool
 	Handoff                              *HandoffTool
 	Bash                                 *BashTool
@@ -24045,6 +27058,7 @@ type GetToolsResponse struct {
 	GohighlevelContactGet                *GoHighLevelContactGetTool
 	SipRequest                           *SipRequestTool
 	Voicemail                            *VoicemailTool
+	Ghl                                  *GhlTool
 }
 
 func (g *GetToolsResponse) GetType() string {
@@ -24087,6 +27101,13 @@ func (g *GetToolsResponse) GetFunction() *FunctionTool {
 		return nil
 	}
 	return g.Function
+}
+
+func (g *GetToolsResponse) GetKnowledgeBase() *KnowledgeBaseTool {
+	if g == nil {
+		return nil
+	}
+	return g.KnowledgeBase
 }
 
 func (g *GetToolsResponse) GetTransferCall() *TransferCallTool {
@@ -24215,6 +27236,13 @@ func (g *GetToolsResponse) GetVoicemail() *VoicemailTool {
 	return g.Voicemail
 }
 
+func (g *GetToolsResponse) GetGhl() *GhlTool {
+	if g == nil {
+		return nil
+	}
+	return g.Ghl
+}
+
 func (g *GetToolsResponse) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -24257,6 +27285,12 @@ func (g *GetToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		g.Function = value
+	case "knowledgeBase":
+		value := new(KnowledgeBaseTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.KnowledgeBase = value
 	case "transferCall":
 		value := new(TransferCallTool)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -24365,6 +27399,12 @@ func (g *GetToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		g.Voicemail = value
+	case "ghl":
+		value := new(GhlTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		g.Ghl = value
 	}
 	return nil
 }
@@ -24387,6 +27427,9 @@ func (g GetToolsResponse) MarshalJSON() ([]byte, error) {
 	}
 	if g.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(g.Function, "type", "function")
+	}
+	if g.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(g.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if g.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(g.TransferCall, "type", "transferCall")
@@ -24442,6 +27485,9 @@ func (g GetToolsResponse) MarshalJSON() ([]byte, error) {
 	if g.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(g.Voicemail, "type", "voicemail")
 	}
+	if g.Ghl != nil {
+		return internal.MarshalJSONWithExtraProperty(g.Ghl, "type", "ghl")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", g)
 }
 
@@ -24451,6 +27497,7 @@ type GetToolsResponseVisitor interface {
 	VisitDtmf(*DtmfTool) error
 	VisitEndCall(*EndCallTool) error
 	VisitFunction(*FunctionTool) error
+	VisitKnowledgeBase(*KnowledgeBaseTool) error
 	VisitTransferCall(*TransferCallTool) error
 	VisitHandoff(*HandoffTool) error
 	VisitBash(*BashTool) error
@@ -24469,6 +27516,7 @@ type GetToolsResponseVisitor interface {
 	VisitGohighlevelContactGet(*GoHighLevelContactGetTool) error
 	VisitSipRequest(*SipRequestTool) error
 	VisitVoicemail(*VoicemailTool) error
+	VisitGhl(*GhlTool) error
 }
 
 func (g *GetToolsResponse) Accept(visitor GetToolsResponseVisitor) error {
@@ -24486,6 +27534,9 @@ func (g *GetToolsResponse) Accept(visitor GetToolsResponseVisitor) error {
 	}
 	if g.Function != nil {
 		return visitor.VisitFunction(g.Function)
+	}
+	if g.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(g.KnowledgeBase)
 	}
 	if g.TransferCall != nil {
 		return visitor.VisitTransferCall(g.TransferCall)
@@ -24541,6 +27592,9 @@ func (g *GetToolsResponse) Accept(visitor GetToolsResponseVisitor) error {
 	if g.Voicemail != nil {
 		return visitor.VisitVoicemail(g.Voicemail)
 	}
+	if g.Ghl != nil {
+		return visitor.VisitGhl(g.Ghl)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", g)
 }
 
@@ -24563,6 +27617,9 @@ func (g *GetToolsResponse) validate() error {
 	}
 	if g.Function != nil {
 		fields = append(fields, "function")
+	}
+	if g.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if g.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -24618,6 +27675,9 @@ func (g *GetToolsResponse) validate() error {
 	if g.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if g.Ghl != nil {
+		fields = append(fields, "ghl")
+	}
 	if len(fields) == 0 {
 		if g.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", g, g.Type)
@@ -24648,6 +27708,7 @@ type ListToolsResponseItem struct {
 	Dtmf                                 *DtmfTool
 	EndCall                              *EndCallTool
 	Function                             *FunctionTool
+	KnowledgeBase                        *KnowledgeBaseTool
 	TransferCall                         *TransferCallTool
 	Handoff                              *HandoffTool
 	Bash                                 *BashTool
@@ -24666,6 +27727,7 @@ type ListToolsResponseItem struct {
 	GohighlevelContactGet                *GoHighLevelContactGetTool
 	SipRequest                           *SipRequestTool
 	Voicemail                            *VoicemailTool
+	Ghl                                  *GhlTool
 }
 
 func (l *ListToolsResponseItem) GetType() string {
@@ -24708,6 +27770,13 @@ func (l *ListToolsResponseItem) GetFunction() *FunctionTool {
 		return nil
 	}
 	return l.Function
+}
+
+func (l *ListToolsResponseItem) GetKnowledgeBase() *KnowledgeBaseTool {
+	if l == nil {
+		return nil
+	}
+	return l.KnowledgeBase
 }
 
 func (l *ListToolsResponseItem) GetTransferCall() *TransferCallTool {
@@ -24836,6 +27905,13 @@ func (l *ListToolsResponseItem) GetVoicemail() *VoicemailTool {
 	return l.Voicemail
 }
 
+func (l *ListToolsResponseItem) GetGhl() *GhlTool {
+	if l == nil {
+		return nil
+	}
+	return l.Ghl
+}
+
 func (l *ListToolsResponseItem) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -24878,6 +27954,12 @@ func (l *ListToolsResponseItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		l.Function = value
+	case "knowledgeBase":
+		value := new(KnowledgeBaseTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.KnowledgeBase = value
 	case "transferCall":
 		value := new(TransferCallTool)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -24986,6 +28068,12 @@ func (l *ListToolsResponseItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		l.Voicemail = value
+	case "ghl":
+		value := new(GhlTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.Ghl = value
 	}
 	return nil
 }
@@ -25008,6 +28096,9 @@ func (l ListToolsResponseItem) MarshalJSON() ([]byte, error) {
 	}
 	if l.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(l.Function, "type", "function")
+	}
+	if l.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(l.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if l.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(l.TransferCall, "type", "transferCall")
@@ -25063,6 +28154,9 @@ func (l ListToolsResponseItem) MarshalJSON() ([]byte, error) {
 	if l.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(l.Voicemail, "type", "voicemail")
 	}
+	if l.Ghl != nil {
+		return internal.MarshalJSONWithExtraProperty(l.Ghl, "type", "ghl")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", l)
 }
 
@@ -25072,6 +28166,7 @@ type ListToolsResponseItemVisitor interface {
 	VisitDtmf(*DtmfTool) error
 	VisitEndCall(*EndCallTool) error
 	VisitFunction(*FunctionTool) error
+	VisitKnowledgeBase(*KnowledgeBaseTool) error
 	VisitTransferCall(*TransferCallTool) error
 	VisitHandoff(*HandoffTool) error
 	VisitBash(*BashTool) error
@@ -25090,6 +28185,7 @@ type ListToolsResponseItemVisitor interface {
 	VisitGohighlevelContactGet(*GoHighLevelContactGetTool) error
 	VisitSipRequest(*SipRequestTool) error
 	VisitVoicemail(*VoicemailTool) error
+	VisitGhl(*GhlTool) error
 }
 
 func (l *ListToolsResponseItem) Accept(visitor ListToolsResponseItemVisitor) error {
@@ -25107,6 +28203,9 @@ func (l *ListToolsResponseItem) Accept(visitor ListToolsResponseItemVisitor) err
 	}
 	if l.Function != nil {
 		return visitor.VisitFunction(l.Function)
+	}
+	if l.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(l.KnowledgeBase)
 	}
 	if l.TransferCall != nil {
 		return visitor.VisitTransferCall(l.TransferCall)
@@ -25162,6 +28261,9 @@ func (l *ListToolsResponseItem) Accept(visitor ListToolsResponseItemVisitor) err
 	if l.Voicemail != nil {
 		return visitor.VisitVoicemail(l.Voicemail)
 	}
+	if l.Ghl != nil {
+		return visitor.VisitGhl(l.Ghl)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", l)
 }
 
@@ -25184,6 +28286,9 @@ func (l *ListToolsResponseItem) validate() error {
 	}
 	if l.Function != nil {
 		fields = append(fields, "function")
+	}
+	if l.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if l.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -25239,6 +28344,9 @@ func (l *ListToolsResponseItem) validate() error {
 	if l.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if l.Ghl != nil {
+		fields = append(fields, "ghl")
+	}
 	if len(fields) == 0 {
 		if l.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", l, l.Type)
@@ -25268,6 +28376,7 @@ type UpdateToolsRequestBody struct {
 	Dtmf                                 *UpdateDtmfToolDto
 	EndCall                              *UpdateEndCallToolDto
 	Function                             *UpdateFunctionToolDto
+	KnowledgeBase                        *UpdateKnowledgeBaseToolDto
 	TransferCall                         *UpdateTransferCallToolDto
 	Handoff                              *UpdateHandoffToolDto
 	Bash                                 *UpdateBashToolDto
@@ -25286,6 +28395,7 @@ type UpdateToolsRequestBody struct {
 	GohighlevelContactGet                *UpdateGoHighLevelContactGetToolDto
 	SipRequest                           *UpdateSipRequestToolDto
 	Voicemail                            *UpdateVoicemailToolDto
+	Code                                 *UpdateCodeToolDto
 }
 
 func (u *UpdateToolsRequestBody) GetType() string {
@@ -25321,6 +28431,13 @@ func (u *UpdateToolsRequestBody) GetFunction() *UpdateFunctionToolDto {
 		return nil
 	}
 	return u.Function
+}
+
+func (u *UpdateToolsRequestBody) GetKnowledgeBase() *UpdateKnowledgeBaseToolDto {
+	if u == nil {
+		return nil
+	}
+	return u.KnowledgeBase
 }
 
 func (u *UpdateToolsRequestBody) GetTransferCall() *UpdateTransferCallToolDto {
@@ -25449,6 +28566,13 @@ func (u *UpdateToolsRequestBody) GetVoicemail() *UpdateVoicemailToolDto {
 	return u.Voicemail
 }
 
+func (u *UpdateToolsRequestBody) GetCode() *UpdateCodeToolDto {
+	if u == nil {
+		return nil
+	}
+	return u.Code
+}
+
 func (u *UpdateToolsRequestBody) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -25485,6 +28609,12 @@ func (u *UpdateToolsRequestBody) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Function = value
+	case "knowledgeBase":
+		value := new(UpdateKnowledgeBaseToolDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.KnowledgeBase = value
 	case "transferCall":
 		value := new(UpdateTransferCallToolDto)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -25593,6 +28723,12 @@ func (u *UpdateToolsRequestBody) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Voicemail = value
+	case "code":
+		value := new(UpdateCodeToolDto)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Code = value
 	}
 	return nil
 }
@@ -25612,6 +28748,9 @@ func (u UpdateToolsRequestBody) MarshalJSON() ([]byte, error) {
 	}
 	if u.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Function, "type", "function")
+	}
+	if u.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(u.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if u.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(u.TransferCall, "type", "transferCall")
@@ -25667,6 +28806,9 @@ func (u UpdateToolsRequestBody) MarshalJSON() ([]byte, error) {
 	if u.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Voicemail, "type", "voicemail")
 	}
+	if u.Code != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Code, "type", "code")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -25675,6 +28817,7 @@ type UpdateToolsRequestBodyVisitor interface {
 	VisitDtmf(*UpdateDtmfToolDto) error
 	VisitEndCall(*UpdateEndCallToolDto) error
 	VisitFunction(*UpdateFunctionToolDto) error
+	VisitKnowledgeBase(*UpdateKnowledgeBaseToolDto) error
 	VisitTransferCall(*UpdateTransferCallToolDto) error
 	VisitHandoff(*UpdateHandoffToolDto) error
 	VisitBash(*UpdateBashToolDto) error
@@ -25693,6 +28836,7 @@ type UpdateToolsRequestBodyVisitor interface {
 	VisitGohighlevelContactGet(*UpdateGoHighLevelContactGetToolDto) error
 	VisitSipRequest(*UpdateSipRequestToolDto) error
 	VisitVoicemail(*UpdateVoicemailToolDto) error
+	VisitCode(*UpdateCodeToolDto) error
 }
 
 func (u *UpdateToolsRequestBody) Accept(visitor UpdateToolsRequestBodyVisitor) error {
@@ -25707,6 +28851,9 @@ func (u *UpdateToolsRequestBody) Accept(visitor UpdateToolsRequestBodyVisitor) e
 	}
 	if u.Function != nil {
 		return visitor.VisitFunction(u.Function)
+	}
+	if u.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(u.KnowledgeBase)
 	}
 	if u.TransferCall != nil {
 		return visitor.VisitTransferCall(u.TransferCall)
@@ -25762,6 +28909,9 @@ func (u *UpdateToolsRequestBody) Accept(visitor UpdateToolsRequestBodyVisitor) e
 	if u.Voicemail != nil {
 		return visitor.VisitVoicemail(u.Voicemail)
 	}
+	if u.Code != nil {
+		return visitor.VisitCode(u.Code)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -25781,6 +28931,9 @@ func (u *UpdateToolsRequestBody) validate() error {
 	}
 	if u.Function != nil {
 		fields = append(fields, "function")
+	}
+	if u.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if u.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -25836,6 +28989,9 @@ func (u *UpdateToolsRequestBody) validate() error {
 	if u.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if u.Code != nil {
+		fields = append(fields, "code")
+	}
 	if len(fields) == 0 {
 		if u.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
@@ -25866,6 +29022,7 @@ type UpdateToolsResponse struct {
 	Dtmf                                 *DtmfTool
 	EndCall                              *EndCallTool
 	Function                             *FunctionTool
+	KnowledgeBase                        *KnowledgeBaseTool
 	TransferCall                         *TransferCallTool
 	Handoff                              *HandoffTool
 	Bash                                 *BashTool
@@ -25884,6 +29041,7 @@ type UpdateToolsResponse struct {
 	GohighlevelContactGet                *GoHighLevelContactGetTool
 	SipRequest                           *SipRequestTool
 	Voicemail                            *VoicemailTool
+	Ghl                                  *GhlTool
 }
 
 func (u *UpdateToolsResponse) GetType() string {
@@ -25926,6 +29084,13 @@ func (u *UpdateToolsResponse) GetFunction() *FunctionTool {
 		return nil
 	}
 	return u.Function
+}
+
+func (u *UpdateToolsResponse) GetKnowledgeBase() *KnowledgeBaseTool {
+	if u == nil {
+		return nil
+	}
+	return u.KnowledgeBase
 }
 
 func (u *UpdateToolsResponse) GetTransferCall() *TransferCallTool {
@@ -26054,6 +29219,13 @@ func (u *UpdateToolsResponse) GetVoicemail() *VoicemailTool {
 	return u.Voicemail
 }
 
+func (u *UpdateToolsResponse) GetGhl() *GhlTool {
+	if u == nil {
+		return nil
+	}
+	return u.Ghl
+}
+
 func (u *UpdateToolsResponse) UnmarshalJSON(data []byte) error {
 	var unmarshaler struct {
 		Type string `json:"type"`
@@ -26096,6 +29268,12 @@ func (u *UpdateToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Function = value
+	case "knowledgeBase":
+		value := new(KnowledgeBaseTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.KnowledgeBase = value
 	case "transferCall":
 		value := new(TransferCallTool)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -26204,6 +29382,12 @@ func (u *UpdateToolsResponse) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Voicemail = value
+	case "ghl":
+		value := new(GhlTool)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Ghl = value
 	}
 	return nil
 }
@@ -26226,6 +29410,9 @@ func (u UpdateToolsResponse) MarshalJSON() ([]byte, error) {
 	}
 	if u.Function != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Function, "type", "function")
+	}
+	if u.KnowledgeBase != nil {
+		return internal.MarshalJSONWithExtraProperty(u.KnowledgeBase, "type", "knowledgeBase")
 	}
 	if u.TransferCall != nil {
 		return internal.MarshalJSONWithExtraProperty(u.TransferCall, "type", "transferCall")
@@ -26281,6 +29468,9 @@ func (u UpdateToolsResponse) MarshalJSON() ([]byte, error) {
 	if u.Voicemail != nil {
 		return internal.MarshalJSONWithExtraProperty(u.Voicemail, "type", "voicemail")
 	}
+	if u.Ghl != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Ghl, "type", "ghl")
+	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -26290,6 +29480,7 @@ type UpdateToolsResponseVisitor interface {
 	VisitDtmf(*DtmfTool) error
 	VisitEndCall(*EndCallTool) error
 	VisitFunction(*FunctionTool) error
+	VisitKnowledgeBase(*KnowledgeBaseTool) error
 	VisitTransferCall(*TransferCallTool) error
 	VisitHandoff(*HandoffTool) error
 	VisitBash(*BashTool) error
@@ -26308,6 +29499,7 @@ type UpdateToolsResponseVisitor interface {
 	VisitGohighlevelContactGet(*GoHighLevelContactGetTool) error
 	VisitSipRequest(*SipRequestTool) error
 	VisitVoicemail(*VoicemailTool) error
+	VisitGhl(*GhlTool) error
 }
 
 func (u *UpdateToolsResponse) Accept(visitor UpdateToolsResponseVisitor) error {
@@ -26325,6 +29517,9 @@ func (u *UpdateToolsResponse) Accept(visitor UpdateToolsResponseVisitor) error {
 	}
 	if u.Function != nil {
 		return visitor.VisitFunction(u.Function)
+	}
+	if u.KnowledgeBase != nil {
+		return visitor.VisitKnowledgeBase(u.KnowledgeBase)
 	}
 	if u.TransferCall != nil {
 		return visitor.VisitTransferCall(u.TransferCall)
@@ -26380,6 +29575,9 @@ func (u *UpdateToolsResponse) Accept(visitor UpdateToolsResponseVisitor) error {
 	if u.Voicemail != nil {
 		return visitor.VisitVoicemail(u.Voicemail)
 	}
+	if u.Ghl != nil {
+		return visitor.VisitGhl(u.Ghl)
+	}
 	return fmt.Errorf("type %T does not define a non-empty union type", u)
 }
 
@@ -26402,6 +29600,9 @@ func (u *UpdateToolsResponse) validate() error {
 	}
 	if u.Function != nil {
 		fields = append(fields, "function")
+	}
+	if u.KnowledgeBase != nil {
+		fields = append(fields, "knowledgeBase")
 	}
 	if u.TransferCall != nil {
 		fields = append(fields, "transferCall")
@@ -26457,6 +29658,9 @@ func (u *UpdateToolsResponse) validate() error {
 	if u.Voicemail != nil {
 		fields = append(fields, "voicemail")
 	}
+	if u.Ghl != nil {
+		fields = append(fields, "ghl")
+	}
 	if len(fields) == 0 {
 		if u.Type != "" {
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
@@ -26485,6 +29689,7 @@ var (
 )
 
 type UpdateToolsRequest struct {
+	// The unique identifier of the tool.
 	Id   string                  `json:"-" url:"-"`
 	Body *UpdateToolsRequestBody `json:"-" url:"-"`
 

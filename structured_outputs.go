@@ -15,15 +15,16 @@ var (
 	structuredOutputControllerFindAllRequestFieldName        = big.NewInt(1 << 1)
 	structuredOutputControllerFindAllRequestFieldPage        = big.NewInt(1 << 2)
 	structuredOutputControllerFindAllRequestFieldSortOrder   = big.NewInt(1 << 3)
-	structuredOutputControllerFindAllRequestFieldLimit       = big.NewInt(1 << 4)
-	structuredOutputControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 5)
-	structuredOutputControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 6)
-	structuredOutputControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 7)
-	structuredOutputControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 8)
-	structuredOutputControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 9)
-	structuredOutputControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 10)
-	structuredOutputControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 11)
-	structuredOutputControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 12)
+	structuredOutputControllerFindAllRequestFieldSortBy      = big.NewInt(1 << 4)
+	structuredOutputControllerFindAllRequestFieldLimit       = big.NewInt(1 << 5)
+	structuredOutputControllerFindAllRequestFieldCreatedAtGt = big.NewInt(1 << 6)
+	structuredOutputControllerFindAllRequestFieldCreatedAtLt = big.NewInt(1 << 7)
+	structuredOutputControllerFindAllRequestFieldCreatedAtGe = big.NewInt(1 << 8)
+	structuredOutputControllerFindAllRequestFieldCreatedAtLe = big.NewInt(1 << 9)
+	structuredOutputControllerFindAllRequestFieldUpdatedAtGt = big.NewInt(1 << 10)
+	structuredOutputControllerFindAllRequestFieldUpdatedAtLt = big.NewInt(1 << 11)
+	structuredOutputControllerFindAllRequestFieldUpdatedAtGe = big.NewInt(1 << 12)
+	structuredOutputControllerFindAllRequestFieldUpdatedAtLe = big.NewInt(1 << 13)
 )
 
 type StructuredOutputControllerFindAllRequest struct {
@@ -35,6 +36,8 @@ type StructuredOutputControllerFindAllRequest struct {
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *StructuredOutputControllerFindAllRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *StructuredOutputControllerFindAllRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -91,6 +94,13 @@ func (s *StructuredOutputControllerFindAllRequest) SetPage(page *float64) {
 func (s *StructuredOutputControllerFindAllRequest) SetSortOrder(sortOrder *StructuredOutputControllerFindAllRequestSortOrder) {
 	s.SortOrder = sortOrder
 	s.require(structuredOutputControllerFindAllRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StructuredOutputControllerFindAllRequest) SetSortBy(sortBy *StructuredOutputControllerFindAllRequestSortBy) {
+	s.SortBy = sortBy
+	s.require(structuredOutputControllerFindAllRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -161,6 +171,7 @@ var (
 )
 
 type StructuredOutputControllerFindOneRequest struct {
+	// The unique identifier of the structured output.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -186,6 +197,7 @@ var (
 )
 
 type StructuredOutputControllerRemoveRequest struct {
+	// The unique identifier of the structured output.
 	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -292,17 +304,20 @@ var (
 	updateStructuredOutputDtoFieldSchemaOverride = big.NewInt(1 << 1)
 	updateStructuredOutputDtoFieldType           = big.NewInt(1 << 2)
 	updateStructuredOutputDtoFieldRegex          = big.NewInt(1 << 3)
-	updateStructuredOutputDtoFieldModel          = big.NewInt(1 << 4)
-	updateStructuredOutputDtoFieldCompliancePlan = big.NewInt(1 << 5)
-	updateStructuredOutputDtoFieldName           = big.NewInt(1 << 6)
-	updateStructuredOutputDtoFieldDescription    = big.NewInt(1 << 7)
-	updateStructuredOutputDtoFieldAssistantIds   = big.NewInt(1 << 8)
-	updateStructuredOutputDtoFieldWorkflowIds    = big.NewInt(1 << 9)
-	updateStructuredOutputDtoFieldSchema         = big.NewInt(1 << 10)
+	updateStructuredOutputDtoFieldCompliancePlan = big.NewInt(1 << 4)
+	updateStructuredOutputDtoFieldConditions     = big.NewInt(1 << 5)
+	updateStructuredOutputDtoFieldModel          = big.NewInt(1 << 6)
+	updateStructuredOutputDtoFieldName           = big.NewInt(1 << 7)
+	updateStructuredOutputDtoFieldDescription    = big.NewInt(1 << 8)
+	updateStructuredOutputDtoFieldAssistantIds   = big.NewInt(1 << 9)
+	updateStructuredOutputDtoFieldWorkflowIds    = big.NewInt(1 << 10)
+	updateStructuredOutputDtoFieldSchema         = big.NewInt(1 << 11)
 )
 
 type UpdateStructuredOutputDto struct {
-	Id             string `json:"-" url:"-"`
+	// The unique identifier of the structured output.
+	Id string `json:"-" url:"-"`
+	// Set to the string `true` to allow changing the schema's top-level type. Other values do not enable schema type changes.
 	SchemaOverride string `json:"-" url:"schemaOverride"`
 	// This is the type of structured output.
 	//
@@ -310,6 +325,15 @@ type UpdateStructuredOutputDto struct {
 	// - 'regex': Uses a regex pattern to extract data from the transcript without an LLM.
 	Type *UpdateStructuredOutputDtoType `json:"type,omitempty" url:"-"`
 	// This is the regex pattern to match against the transcript.
+	//
+	// Simulation evaluations use a canonical transcript built from recorded messages:
+	// User: and AI: dialogue, AI: tool_calls: JSON name/arguments records, and
+	// AI: tool_call_results: JSON results. System messages are excluded. These
+	// fixed labels apply even when custom artifact transcript labels are configured.
+	// Tool payloads participate in first-match and all-match extraction in event order.
+	// An empty message array falls back to the supplied transcript verbatim.
+	// Production-call extraction and call preview use their existing transcripts,
+	// so previewing the same output on a simulation's call can return a different result.
 	//
 	// Only used when type is 'regex'. Supports both raw patterns (e.g. '\d+') and
 	// regex literal format (e.g. '/\d+/gi'). Uses RE2 syntax for safety.
@@ -320,10 +344,15 @@ type UpdateStructuredOutputDto struct {
 	// - number/integer: the first match parsed as a number
 	// - array: all matches
 	Regex *string `json:"regex,omitempty" url:"-"`
+	// Compliance configuration for this output. Only enable overrides if no sensitive data will be stored.
+	CompliancePlan *ComplianceOverride `json:"compliancePlan,omitempty" url:"-"`
+	// These are the conditions that gate the execution of this structured output. Every condition must pass for the structured output to run (AND semantics). When omitted or empty, no user-defined conditions gate this output. Send null to clear a previously saved gate.
+	Conditions []*UpdateStructuredOutputDtoConditionsItem `json:"conditions,omitempty" url:"-"`
 	// This is the model that will be used to extract the structured output.
 	//
 	// To provide your own custom system and user prompts for structured output extraction, populate the messages array with your system and user messages. You can specify liquid templating in your system and user messages.
-	// Between the system or user messages, you must reference either 'transcript' or 'messages' with the `{{}}` syntax to access the conversation history.
+	// For text extraction, you must reference 'transcript', 'messages', or 'messagesWithConfidence' with the `{{}}` syntax to access the conversation history.
+	// In structured outputs, `{{messages}}` includes conversation text and tool calls/results but omits caller transcription-confidence fields. Text extraction can use `{{messagesWithConfidence}}` when the output needs the original message history with transcription confidence. These variables also apply in structured-output schema descriptions. Audio-targeted (`messages-with-audio`) extraction ignores custom messages. Stored call artifacts and API messages retain their confidence data.
 	// Between the system or user messages, you must reference a variation of the structured output with the `{{}}` syntax to access the structured output definition.
 	// i.e.:
 	// `{{structuredOutput}}`
@@ -334,8 +363,6 @@ type UpdateStructuredOutputDto struct {
 	// If model is not specified, GPT-4.1 will be used by default for extraction, utilizing default system and user prompts.
 	// If messages or required fields are not specified, the default system and user prompts will be used.
 	Model *UpdateStructuredOutputDtoModel `json:"model,omitempty" url:"-"`
-	// Compliance configuration for this output. Only enable overrides if no sensitive data will be stored.
-	CompliancePlan *ComplianceOverride `json:"compliancePlan,omitempty" url:"-"`
 	// This is the name of the structured output.
 	Name *string `json:"name,omitempty" url:"-"`
 	// This is the description of what the structured output extracts.
@@ -400,18 +427,25 @@ func (u *UpdateStructuredOutputDto) SetRegex(regex *string) {
 	u.require(updateStructuredOutputDtoFieldRegex)
 }
 
-// SetModel sets the Model field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (u *UpdateStructuredOutputDto) SetModel(model *UpdateStructuredOutputDtoModel) {
-	u.Model = model
-	u.require(updateStructuredOutputDtoFieldModel)
-}
-
 // SetCompliancePlan sets the CompliancePlan field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (u *UpdateStructuredOutputDto) SetCompliancePlan(compliancePlan *ComplianceOverride) {
 	u.CompliancePlan = compliancePlan
 	u.require(updateStructuredOutputDtoFieldCompliancePlan)
+}
+
+// SetConditions sets the Conditions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateStructuredOutputDto) SetConditions(conditions []*UpdateStructuredOutputDtoConditionsItem) {
+	u.Conditions = conditions
+	u.require(updateStructuredOutputDtoFieldConditions)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateStructuredOutputDto) SetModel(model *UpdateStructuredOutputDtoModel) {
+	u.Model = model
+	u.require(updateStructuredOutputDtoFieldModel)
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -470,20 +504,22 @@ func (u *UpdateStructuredOutputDto) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
+// A saved structured-output definition containing its extraction schema, execution method, model or regular expression, linked resources, and lifecycle metadata.
 var (
 	structuredOutputFieldType           = big.NewInt(1 << 0)
 	structuredOutputFieldRegex          = big.NewInt(1 << 1)
 	structuredOutputFieldModel          = big.NewInt(1 << 2)
 	structuredOutputFieldCompliancePlan = big.NewInt(1 << 3)
-	structuredOutputFieldId             = big.NewInt(1 << 4)
-	structuredOutputFieldOrgId          = big.NewInt(1 << 5)
-	structuredOutputFieldCreatedAt      = big.NewInt(1 << 6)
-	structuredOutputFieldUpdatedAt      = big.NewInt(1 << 7)
-	structuredOutputFieldName           = big.NewInt(1 << 8)
-	structuredOutputFieldDescription    = big.NewInt(1 << 9)
-	structuredOutputFieldAssistantIds   = big.NewInt(1 << 10)
-	structuredOutputFieldWorkflowIds    = big.NewInt(1 << 11)
-	structuredOutputFieldSchema         = big.NewInt(1 << 12)
+	structuredOutputFieldConditions     = big.NewInt(1 << 4)
+	structuredOutputFieldId             = big.NewInt(1 << 5)
+	structuredOutputFieldOrgId          = big.NewInt(1 << 6)
+	structuredOutputFieldCreatedAt      = big.NewInt(1 << 7)
+	structuredOutputFieldUpdatedAt      = big.NewInt(1 << 8)
+	structuredOutputFieldName           = big.NewInt(1 << 9)
+	structuredOutputFieldDescription    = big.NewInt(1 << 10)
+	structuredOutputFieldAssistantIds   = big.NewInt(1 << 11)
+	structuredOutputFieldWorkflowIds    = big.NewInt(1 << 12)
+	structuredOutputFieldSchema         = big.NewInt(1 << 13)
 )
 
 type StructuredOutput struct {
@@ -493,6 +529,15 @@ type StructuredOutput struct {
 	// - 'regex': Uses a regex pattern to extract data from the transcript without an LLM.
 	Type *StructuredOutputType `json:"type,omitempty" url:"type,omitempty"`
 	// This is the regex pattern to match against the transcript.
+	//
+	// Simulation evaluations use a canonical transcript built from recorded messages:
+	// User: and AI: dialogue, AI: tool_calls: JSON name/arguments records, and
+	// AI: tool_call_results: JSON results. System messages are excluded. These
+	// fixed labels apply even when custom artifact transcript labels are configured.
+	// Tool payloads participate in first-match and all-match extraction in event order.
+	// An empty message array falls back to the supplied transcript verbatim.
+	// Production-call extraction and call preview use their existing transcripts,
+	// so previewing the same output on a simulation's call can return a different result.
 	//
 	// Only used when type is 'regex'. Supports both raw patterns (e.g. '\d+') and
 	// regex literal format (e.g. '/\d+/gi'). Uses RE2 syntax for safety.
@@ -506,7 +551,8 @@ type StructuredOutput struct {
 	// This is the model that will be used to extract the structured output.
 	//
 	// To provide your own custom system and user prompts for structured output extraction, populate the messages array with your system and user messages. You can specify liquid templating in your system and user messages.
-	// Between the system or user messages, you must reference either 'transcript' or 'messages' with the `{{}}` syntax to access the conversation history.
+	// For text extraction, you must reference 'transcript', 'messages', or 'messagesWithConfidence' with the `{{}}` syntax to access the conversation history.
+	// In structured outputs, `{{messages}}` includes conversation text and tool calls/results but omits caller transcription-confidence fields. Text extraction can use `{{messagesWithConfidence}}` when the output needs the original message history with transcription confidence. These variables also apply in structured-output schema descriptions. Audio-targeted (`messages-with-audio`) extraction ignores custom messages. Stored call artifacts and API messages retain their confidence data.
 	// Between the system or user messages, you must reference a variation of the structured output with the `{{}}` syntax to access the structured output definition.
 	// i.e.:
 	// `{{structuredOutput}}`
@@ -519,6 +565,8 @@ type StructuredOutput struct {
 	Model *StructuredOutputModel `json:"model,omitempty" url:"model,omitempty"`
 	// Compliance configuration for this output. Only enable overrides if no sensitive data will be stored.
 	CompliancePlan *ComplianceOverride `json:"compliancePlan,omitempty" url:"compliancePlan,omitempty"`
+	// These are the conditions that gate the execution of this structured output. Every condition must pass for the structured output to run (AND semantics). When omitted or empty, no user-defined conditions gate this output. Send null to clear a previously saved gate.
+	Conditions []*StructuredOutputConditionsItem `json:"conditions,omitempty" url:"conditions,omitempty"`
 	// This is the unique identifier for the structured output.
 	Id string `json:"id" url:"id"`
 	// This is the unique identifier for the org that this structured output belongs to.
@@ -585,6 +633,13 @@ func (s *StructuredOutput) GetCompliancePlan() *ComplianceOverride {
 		return nil
 	}
 	return s.CompliancePlan
+}
+
+func (s *StructuredOutput) GetConditions() []*StructuredOutputConditionsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Conditions
 }
 
 func (s *StructuredOutput) GetId() string {
@@ -690,6 +745,13 @@ func (s *StructuredOutput) SetModel(model *StructuredOutputModel) {
 func (s *StructuredOutput) SetCompliancePlan(compliancePlan *ComplianceOverride) {
 	s.CompliancePlan = compliancePlan
 	s.require(structuredOutputFieldCompliancePlan)
+}
+
+// SetConditions sets the Conditions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StructuredOutput) SetConditions(conditions []*StructuredOutputConditionsItem) {
+	s.Conditions = conditions
+	s.require(structuredOutputFieldConditions)
 }
 
 // SetId sets the Id field and marks it as non-optional;
@@ -809,10 +871,152 @@ func (s *StructuredOutput) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
+type StructuredOutputConditionsItem struct {
+	Type            string
+	MinMessages     *MinMessagesCondition
+	MinCallDuration *MinCallDurationCondition
+	EndedReason     *EndedReasonCondition
+}
+
+func (s *StructuredOutputConditionsItem) GetType() string {
+	if s == nil {
+		return ""
+	}
+	return s.Type
+}
+
+func (s *StructuredOutputConditionsItem) GetMinMessages() *MinMessagesCondition {
+	if s == nil {
+		return nil
+	}
+	return s.MinMessages
+}
+
+func (s *StructuredOutputConditionsItem) GetMinCallDuration() *MinCallDurationCondition {
+	if s == nil {
+		return nil
+	}
+	return s.MinCallDuration
+}
+
+func (s *StructuredOutputConditionsItem) GetEndedReason() *EndedReasonCondition {
+	if s == nil {
+		return nil
+	}
+	return s.EndedReason
+}
+
+func (s *StructuredOutputConditionsItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	s.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", s)
+	}
+	switch unmarshaler.Type {
+	case "minMessages":
+		value := new(MinMessagesCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.MinMessages = value
+	case "minCallDuration":
+		value := new(MinCallDurationCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.MinCallDuration = value
+	case "endedReason":
+		value := new(EndedReasonCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.EndedReason = value
+	}
+	return nil
+}
+
+func (s StructuredOutputConditionsItem) MarshalJSON() ([]byte, error) {
+	if err := s.validate(); err != nil {
+		return nil, err
+	}
+	if s.MinMessages != nil {
+		return internal.MarshalJSONWithExtraProperty(s.MinMessages, "type", "minMessages")
+	}
+	if s.MinCallDuration != nil {
+		return internal.MarshalJSONWithExtraProperty(s.MinCallDuration, "type", "minCallDuration")
+	}
+	if s.EndedReason != nil {
+		return internal.MarshalJSONWithExtraProperty(s.EndedReason, "type", "endedReason")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", s)
+}
+
+type StructuredOutputConditionsItemVisitor interface {
+	VisitMinMessages(*MinMessagesCondition) error
+	VisitMinCallDuration(*MinCallDurationCondition) error
+	VisitEndedReason(*EndedReasonCondition) error
+}
+
+func (s *StructuredOutputConditionsItem) Accept(visitor StructuredOutputConditionsItemVisitor) error {
+	if s.MinMessages != nil {
+		return visitor.VisitMinMessages(s.MinMessages)
+	}
+	if s.MinCallDuration != nil {
+		return visitor.VisitMinCallDuration(s.MinCallDuration)
+	}
+	if s.EndedReason != nil {
+		return visitor.VisitEndedReason(s.EndedReason)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", s)
+}
+
+func (s *StructuredOutputConditionsItem) validate() error {
+	if s == nil {
+		return fmt.Errorf("type %T is nil", s)
+	}
+	var fields []string
+	if s.MinMessages != nil {
+		fields = append(fields, "minMessages")
+	}
+	if s.MinCallDuration != nil {
+		fields = append(fields, "minCallDuration")
+	}
+	if s.EndedReason != nil {
+		fields = append(fields, "endedReason")
+	}
+	if len(fields) == 0 {
+		if s.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", s, s.Type)
+		}
+		return fmt.Errorf("type %T is empty", s)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", s, fields)
+	}
+	if s.Type != "" {
+		field := fields[0]
+		if s.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				s,
+				s.Type,
+				s,
+			)
+		}
+	}
+	return nil
+}
+
 // This is the model that will be used to extract the structured output.
 //
 // To provide your own custom system and user prompts for structured output extraction, populate the messages array with your system and user messages. You can specify liquid templating in your system and user messages.
-// Between the system or user messages, you must reference either 'transcript' or 'messages' with the `{{}}` syntax to access the conversation history.
+// For text extraction, you must reference 'transcript', 'messages', or 'messagesWithConfidence' with the `{{}}` syntax to access the conversation history.
+// In structured outputs, `{{messages}}` includes conversation text and tool calls/results but omits caller transcription-confidence fields. Text extraction can use `{{messagesWithConfidence}}` when the output needs the original message history with transcription confidence. These variables also apply in structured-output schema descriptions. Audio-targeted (`messages-with-audio`) extraction ignores custom messages. Stored call artifacts and API messages retain their confidence data.
 // Between the system or user messages, you must reference a variation of the structured output with the `{{}}` syntax to access the structured output definition.
 // i.e.:
 // `{{structuredOutput}}`
@@ -1011,14 +1215,17 @@ func (s *StructuredOutputModel) validate() error {
 	return nil
 }
 
+// A paginated collection of structured-output definitions and metadata describing the result set.
 var (
 	structuredOutputPaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	structuredOutputPaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type StructuredOutputPaginatedResponse struct {
-	Results  []*StructuredOutput `json:"results" url:"results"`
-	Metadata *PaginationMeta     `json:"metadata" url:"metadata"`
+	// The structured-output definitions returned for the current page.
+	Results []*StructuredOutput `json:"results" url:"results"`
+	// Pagination metadata for the structured-output result set.
+	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1111,6 +1318,107 @@ func (s *StructuredOutputPaginatedResponse) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
+var (
+	structuredOutputRerunResponseFieldWorkflowId = big.NewInt(1 << 0)
+	structuredOutputRerunResponseFieldMessage    = big.NewInt(1 << 1)
+)
+
+type StructuredOutputRerunResponse struct {
+	// This is the id of the workflow processing the rerun.
+	WorkflowId *string `json:"workflowId,omitempty" url:"workflowId,omitempty"`
+	Message    string  `json:"message" url:"message"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StructuredOutputRerunResponse) GetWorkflowId() *string {
+	if s == nil {
+		return nil
+	}
+	return s.WorkflowId
+}
+
+func (s *StructuredOutputRerunResponse) GetMessage() string {
+	if s == nil {
+		return ""
+	}
+	return s.Message
+}
+
+func (s *StructuredOutputRerunResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StructuredOutputRerunResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetWorkflowId sets the WorkflowId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StructuredOutputRerunResponse) SetWorkflowId(workflowId *string) {
+	s.WorkflowId = workflowId
+	s.require(structuredOutputRerunResponseFieldWorkflowId)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StructuredOutputRerunResponse) SetMessage(message string) {
+	s.Message = message
+	s.require(structuredOutputRerunResponseFieldMessage)
+}
+
+func (s *StructuredOutputRerunResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler StructuredOutputRerunResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StructuredOutputRerunResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StructuredOutputRerunResponse) MarshalJSON() ([]byte, error) {
+	type embed StructuredOutputRerunResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StructuredOutputRerunResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
 // This is the type of structured output.
 //
 // - 'ai': Uses an LLM to extract structured data from the conversation (default).
@@ -1137,6 +1445,31 @@ func (s StructuredOutputType) Ptr() *StructuredOutputType {
 	return &s
 }
 
+type StructuredOutputControllerFindAllRequestSortBy string
+
+const (
+	StructuredOutputControllerFindAllRequestSortByCreatedAt StructuredOutputControllerFindAllRequestSortBy = "createdAt"
+	StructuredOutputControllerFindAllRequestSortByDuration  StructuredOutputControllerFindAllRequestSortBy = "duration"
+	StructuredOutputControllerFindAllRequestSortByCost      StructuredOutputControllerFindAllRequestSortBy = "cost"
+)
+
+func NewStructuredOutputControllerFindAllRequestSortByFromString(s string) (StructuredOutputControllerFindAllRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return StructuredOutputControllerFindAllRequestSortByCreatedAt, nil
+	case "duration":
+		return StructuredOutputControllerFindAllRequestSortByDuration, nil
+	case "cost":
+		return StructuredOutputControllerFindAllRequestSortByCost, nil
+	}
+	var t StructuredOutputControllerFindAllRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s StructuredOutputControllerFindAllRequestSortBy) Ptr() *StructuredOutputControllerFindAllRequestSortBy {
+	return &s
+}
+
 type StructuredOutputControllerFindAllRequestSortOrder string
 
 const (
@@ -1159,10 +1492,301 @@ func (s StructuredOutputControllerFindAllRequestSortOrder) Ptr() *StructuredOutp
 	return &s
 }
 
+type StructuredOutputControllerRunResponse struct {
+	StructuredOutputRerunResponse            *StructuredOutputRerunResponse
+	StructuredOutputControllerRunResponseOne *StructuredOutputControllerRunResponseOne
+
+	typ string
+}
+
+func (s *StructuredOutputControllerRunResponse) GetStructuredOutputRerunResponse() *StructuredOutputRerunResponse {
+	if s == nil {
+		return nil
+	}
+	return s.StructuredOutputRerunResponse
+}
+
+func (s *StructuredOutputControllerRunResponse) GetStructuredOutputControllerRunResponseOne() *StructuredOutputControllerRunResponseOne {
+	if s == nil {
+		return nil
+	}
+	return s.StructuredOutputControllerRunResponseOne
+}
+
+func (s *StructuredOutputControllerRunResponse) UnmarshalJSON(data []byte) error {
+	valueStructuredOutputRerunResponse := new(StructuredOutputRerunResponse)
+	if err := json.Unmarshal(data, &valueStructuredOutputRerunResponse); err == nil {
+		s.typ = "StructuredOutputRerunResponse"
+		s.StructuredOutputRerunResponse = valueStructuredOutputRerunResponse
+		return nil
+	}
+	valueStructuredOutputControllerRunResponseOne := new(StructuredOutputControllerRunResponseOne)
+	if err := json.Unmarshal(data, &valueStructuredOutputControllerRunResponseOne); err == nil {
+		s.typ = "StructuredOutputControllerRunResponseOne"
+		s.StructuredOutputControllerRunResponseOne = valueStructuredOutputControllerRunResponseOne
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s StructuredOutputControllerRunResponse) MarshalJSON() ([]byte, error) {
+	if s.typ == "StructuredOutputRerunResponse" || s.StructuredOutputRerunResponse != nil {
+		return json.Marshal(s.StructuredOutputRerunResponse)
+	}
+	if s.typ == "StructuredOutputControllerRunResponseOne" || s.StructuredOutputControllerRunResponseOne != nil {
+		return json.Marshal(s.StructuredOutputControllerRunResponseOne)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type StructuredOutputControllerRunResponseVisitor interface {
+	VisitStructuredOutputRerunResponse(*StructuredOutputRerunResponse) error
+	VisitStructuredOutputControllerRunResponseOne(*StructuredOutputControllerRunResponseOne) error
+}
+
+func (s *StructuredOutputControllerRunResponse) Accept(visitor StructuredOutputControllerRunResponseVisitor) error {
+	if s.typ == "StructuredOutputRerunResponse" || s.StructuredOutputRerunResponse != nil {
+		return visitor.VisitStructuredOutputRerunResponse(s.StructuredOutputRerunResponse)
+	}
+	if s.typ == "StructuredOutputControllerRunResponseOne" || s.StructuredOutputControllerRunResponseOne != nil {
+		return visitor.VisitStructuredOutputControllerRunResponseOne(s.StructuredOutputControllerRunResponseOne)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+var (
+	structuredOutputControllerRunResponseOneFieldSkipped = big.NewInt(1 << 0)
+)
+
+type StructuredOutputControllerRunResponseOne struct {
+	// These are the structured outputs whose conditions gated them, keyed by
+	// structured output id. Absent when nothing was skipped. An entry here means
+	// no extraction ran and no cost was incurred for that output.
+	Skipped map[string]*SkippedStructuredOutput `json:"skipped,omitempty" url:"skipped,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *StructuredOutputControllerRunResponseOne) GetSkipped() map[string]*SkippedStructuredOutput {
+	if s == nil {
+		return nil
+	}
+	return s.Skipped
+}
+
+func (s *StructuredOutputControllerRunResponseOne) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *StructuredOutputControllerRunResponseOne) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSkipped sets the Skipped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StructuredOutputControllerRunResponseOne) SetSkipped(skipped map[string]*SkippedStructuredOutput) {
+	s.Skipped = skipped
+	s.require(structuredOutputControllerRunResponseOneFieldSkipped)
+}
+
+func (s *StructuredOutputControllerRunResponseOne) UnmarshalJSON(data []byte) error {
+	type unmarshaler StructuredOutputControllerRunResponseOne
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = StructuredOutputControllerRunResponseOne(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *StructuredOutputControllerRunResponseOne) MarshalJSON() ([]byte, error) {
+	type embed StructuredOutputControllerRunResponseOne
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *StructuredOutputControllerRunResponseOne) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type UpdateStructuredOutputDtoConditionsItem struct {
+	Type            string
+	MinMessages     *MinMessagesCondition
+	MinCallDuration *MinCallDurationCondition
+	EndedReason     *EndedReasonCondition
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) GetType() string {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) GetMinMessages() *MinMessagesCondition {
+	if u == nil {
+		return nil
+	}
+	return u.MinMessages
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) GetMinCallDuration() *MinCallDurationCondition {
+	if u == nil {
+		return nil
+	}
+	return u.MinCallDuration
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) GetEndedReason() *EndedReasonCondition {
+	if u == nil {
+		return nil
+	}
+	return u.EndedReason
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	u.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", u)
+	}
+	switch unmarshaler.Type {
+	case "minMessages":
+		value := new(MinMessagesCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.MinMessages = value
+	case "minCallDuration":
+		value := new(MinCallDurationCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.MinCallDuration = value
+	case "endedReason":
+		value := new(EndedReasonCondition)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.EndedReason = value
+	}
+	return nil
+}
+
+func (u UpdateStructuredOutputDtoConditionsItem) MarshalJSON() ([]byte, error) {
+	if err := u.validate(); err != nil {
+		return nil, err
+	}
+	if u.MinMessages != nil {
+		return internal.MarshalJSONWithExtraProperty(u.MinMessages, "type", "minMessages")
+	}
+	if u.MinCallDuration != nil {
+		return internal.MarshalJSONWithExtraProperty(u.MinCallDuration, "type", "minCallDuration")
+	}
+	if u.EndedReason != nil {
+		return internal.MarshalJSONWithExtraProperty(u.EndedReason, "type", "endedReason")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+type UpdateStructuredOutputDtoConditionsItemVisitor interface {
+	VisitMinMessages(*MinMessagesCondition) error
+	VisitMinCallDuration(*MinCallDurationCondition) error
+	VisitEndedReason(*EndedReasonCondition) error
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) Accept(visitor UpdateStructuredOutputDtoConditionsItemVisitor) error {
+	if u.MinMessages != nil {
+		return visitor.VisitMinMessages(u.MinMessages)
+	}
+	if u.MinCallDuration != nil {
+		return visitor.VisitMinCallDuration(u.MinCallDuration)
+	}
+	if u.EndedReason != nil {
+		return visitor.VisitEndedReason(u.EndedReason)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+func (u *UpdateStructuredOutputDtoConditionsItem) validate() error {
+	if u == nil {
+		return fmt.Errorf("type %T is nil", u)
+	}
+	var fields []string
+	if u.MinMessages != nil {
+		fields = append(fields, "minMessages")
+	}
+	if u.MinCallDuration != nil {
+		fields = append(fields, "minCallDuration")
+	}
+	if u.EndedReason != nil {
+		fields = append(fields, "endedReason")
+	}
+	if len(fields) == 0 {
+		if u.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
+		}
+		return fmt.Errorf("type %T is empty", u)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", u, fields)
+	}
+	if u.Type != "" {
+		field := fields[0]
+		if u.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				u,
+				u.Type,
+				u,
+			)
+		}
+	}
+	return nil
+}
+
 // This is the model that will be used to extract the structured output.
 //
 // To provide your own custom system and user prompts for structured output extraction, populate the messages array with your system and user messages. You can specify liquid templating in your system and user messages.
-// Between the system or user messages, you must reference either 'transcript' or 'messages' with the `{{}}` syntax to access the conversation history.
+// For text extraction, you must reference 'transcript', 'messages', or 'messagesWithConfidence' with the `{{}}` syntax to access the conversation history.
+// In structured outputs, `{{messages}}` includes conversation text and tool calls/results but omits caller transcription-confidence fields. Text extraction can use `{{messagesWithConfidence}}` when the output needs the original message history with transcription confidence. These variables also apply in structured-output schema descriptions. Audio-targeted (`messages-with-audio`) extraction ignores custom messages. Stored call artifacts and API messages retain their confidence data.
 // Between the system or user messages, you must reference a variation of the structured output with the `{{}}` syntax to access the structured output definition.
 // i.e.:
 // `{{structuredOutput}}`
