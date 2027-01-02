@@ -45,7 +45,7 @@ func TestSettersCreateSessionDto(t *testing.T) {
 
 	t.Run("SetAssistant", func(t *testing.T) {
 		obj := &CreateSessionDto{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 		obj.SetAssistant(fernTestValueAssistant)
 		assert.Equal(t, fernTestValueAssistant, obj.Assistant)
 		assert.NotNil(t, obj.explicitFields)
@@ -246,7 +246,7 @@ func TestSettersMarkExplicitCreateSessionDto(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &CreateSessionDto{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 
 		// Act
 		obj.SetAssistant(fernTestValueAssistant)
@@ -686,6 +686,14 @@ func TestSettersListSessionsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSquadOverrides", func(t *testing.T) {
+		obj := &ListSessionsRequest{}
+		var fernTestValueSquadOverrides *string
+		obj.SetSquadOverrides(fernTestValueSquadOverrides)
+		assert.Equal(t, fernTestValueSquadOverrides, obj.SquadOverrides)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetNumber", func(t *testing.T) {
 		obj := &ListSessionsRequest{}
 		var fernTestValueNumber *string
@@ -726,6 +734,14 @@ func TestSettersListSessionsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetIdAny", func(t *testing.T) {
+		obj := &ListSessionsRequest{}
+		var fernTestValueIdAny *string
+		obj.SetIdAny(fernTestValueIdAny)
+		assert.Equal(t, fernTestValueIdAny, obj.IdAny)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPhoneNumberId", func(t *testing.T) {
 		obj := &ListSessionsRequest{}
 		var fernTestValuePhoneNumberId *string
@@ -755,6 +771,14 @@ func TestSettersListSessionsRequest(t *testing.T) {
 		var fernTestValueSortOrder *ListSessionsRequestSortOrder
 		obj.SetSortOrder(fernTestValueSortOrder)
 		assert.Equal(t, fernTestValueSortOrder, obj.SortOrder)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &ListSessionsRequest{}
+		var fernTestValueSortBy *ListSessionsRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -1112,6 +1136,37 @@ func TestSettersMarkExplicitListSessionsRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSquadOverrides_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListSessionsRequest{}
+		var fernTestValueSquadOverrides *string
+
+		// Act
+		obj.SetSquadOverrides(fernTestValueSquadOverrides)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetNumber_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1267,6 +1322,37 @@ func TestSettersMarkExplicitListSessionsRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetIdAny_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListSessionsRequest{}
+		var fernTestValueIdAny *string
+
+		// Act
+		obj.SetIdAny(fernTestValueIdAny)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPhoneNumberId_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1368,6 +1454,37 @@ func TestSettersMarkExplicitListSessionsRequest(t *testing.T) {
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListSessionsRequest{}
+		var fernTestValueSortBy *ListSessionsRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1755,7 +1872,7 @@ func TestSettersSession(t *testing.T) {
 
 	t.Run("SetAssistant", func(t *testing.T) {
 		obj := &Session{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 		obj.SetAssistant(fernTestValueAssistant)
 		assert.Equal(t, fernTestValueAssistant, obj.Assistant)
 		assert.NotNil(t, obj.explicitFields)
@@ -2130,7 +2247,7 @@ func TestGettersSession(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Session{}
-		var expected *CreateAssistantDto
+		var expected *TransientAssistantDto
 		obj.Assistant = expected
 
 		// Act & Assert
@@ -2773,7 +2890,7 @@ func TestSettersMarkExplicitSession(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Session{}
-		var fernTestValueAssistant *CreateAssistantDto
+		var fernTestValueAssistant *TransientAssistantDto
 
 		// Act
 		obj.SetAssistant(fernTestValueAssistant)
@@ -4304,6 +4421,42 @@ func TestEnumCreateSessionDtoStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCreateSessionDtoStatusFromString("active")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumListSessionsRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListSessionsRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListSessionsRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListSessionsRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListSessionsRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListSessionsRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListSessionsRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewListSessionsRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewListSessionsRequestSortByFromString("createdAt")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

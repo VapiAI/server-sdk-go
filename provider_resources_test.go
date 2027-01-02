@@ -389,6 +389,14 @@ func TestSettersProviderResourceControllerGetProviderResourcesPaginatedRequest(t
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &ProviderResourceControllerGetProviderResourcesPaginatedRequest{}
+		var fernTestValueSortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &ProviderResourceControllerGetProviderResourcesPaginatedRequest{}
 		var fernTestValueLimit *float64
@@ -627,6 +635,37 @@ func TestSettersMarkExplicitProviderResourceControllerGetProviderResourcesPagina
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerGetProviderResourcesPaginatedRequest{}
+		var fernTestValueSortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1054,6 +1093,2367 @@ func TestSettersMarkExplicitProviderResourceControllerUpdateProviderResourceRequ
 
 }
 
+func TestSettersCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("SetText", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictItem{}
+		var fernTestValueText string
+		obj.SetText(fernTestValueText)
+		assert.Equal(t, fernTestValueText, obj.Text)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAlias", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictItem{}
+		var fernTestValueAlias string
+		obj.SetAlias(fernTestValueAlias)
+		assert.Equal(t, fernTestValueAlias, obj.Alias)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("GetText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictItem{}
+		var expected string
+		obj.Text = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetText(), "getter should return the property value")
+	})
+
+	t.Run("GetText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetText() // Should return zero value
+	})
+
+	t.Run("GetAlias", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictItem{}
+		var expected string
+		obj.Alias = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlias(), "getter should return the property value")
+	})
+
+	t.Run("GetAlias_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlias() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("SetText_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictItem{}
+		var fernTestValueText string
+
+		// Act
+		obj.SetText(fernTestValueText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAlias_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictItem{}
+		var fernTestValueAlias string
+
+		// Act
+		obj.SetAlias(fernTestValueAlias)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("SetId", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueId string
+		obj.SetId(fernTestValueId)
+		assert.Equal(t, fernTestValueId, obj.Id)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetName", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueName string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOwnerId", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueOwnerId string
+		obj.SetOwnerId(fernTestValueOwnerId)
+		assert.Equal(t, fernTestValueOwnerId, obj.OwnerId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPinned", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValuePinned bool
+		obj.SetPinned(fernTestValuePinned)
+		assert.Equal(t, fernTestValuePinned, obj.Pinned)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetItems", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueItems []*CartesiaPronunciationDictItem
+		obj.SetItems(fernTestValueItems)
+		assert.Equal(t, fernTestValueItems, obj.Items)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCreatedAt", func(t *testing.T) {
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueCreatedAt string
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+		assert.Equal(t, fernTestValueCreatedAt, obj.CreatedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("GetId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected string
+		obj.Id = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetId(), "getter should return the property value")
+	})
+
+	t.Run("GetId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetId() // Should return zero value
+	})
+
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetOwnerId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected string
+		obj.OwnerId = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOwnerId(), "getter should return the property value")
+	})
+
+	t.Run("GetOwnerId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOwnerId() // Should return zero value
+	})
+
+	t.Run("GetPinned", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected bool
+		obj.Pinned = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPinned(), "getter should return the property value")
+	})
+
+	t.Run("GetPinned_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPinned() // Should return zero value
+	})
+
+	t.Run("GetItems", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected []*CartesiaPronunciationDictItem
+		obj.Items = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetItems(), "getter should return the property value")
+	})
+
+	t.Run("GetItems_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		obj.Items = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetItems(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetItems_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetItems() // Should return zero value
+	})
+
+	t.Run("GetCreatedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var expected string
+		obj.CreatedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreatedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCreatedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreatedAt() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("SetId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueId string
+
+		// Act
+		obj.SetId(fernTestValueId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueName string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOwnerId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueOwnerId string
+
+		// Act
+		obj.SetOwnerId(fernTestValueOwnerId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPinned_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValuePinned bool
+
+		// Act
+		obj.SetPinned(fernTestValuePinned)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetItems_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueItems []*CartesiaPronunciationDictItem
+
+		// Act
+		obj.SetItems(fernTestValueItems)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+		var fernTestValueCreatedAt string
+
+		// Act
+		obj.SetCreatedAt(fernTestValueCreatedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueName string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetItems", func(t *testing.T) {
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItems []*CartesiaPronunciationDictItem
+		obj.SetItems(fernTestValueItems)
+		assert.Equal(t, fernTestValueItems, obj.Items)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var expected string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCartesiaPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetItems", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var expected []*CartesiaPronunciationDictItem
+		obj.Items = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetItems(), "getter should return the property value")
+	})
+
+	t.Run("GetItems_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		obj.Items = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetItems(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetItems_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCartesiaPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetItems() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueName string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetItems_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItems []*CartesiaPronunciationDictItem
+
+		// Act
+		obj.SetItems(fernTestValueItems)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueName string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDescription", func(t *testing.T) {
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueDescription *string
+		obj.SetDescription(fernTestValueDescription)
+		assert.Equal(t, fernTestValueDescription, obj.Description)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWorkspaceAccess", func(t *testing.T) {
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueWorkspaceAccess *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess
+		obj.SetWorkspaceAccess(fernTestValueWorkspaceAccess)
+		assert.Equal(t, fernTestValueWorkspaceAccess, obj.WorkspaceAccess)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRules", func(t *testing.T) {
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueRules []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+		obj.SetRules(fernTestValueRules)
+		assert.Equal(t, fernTestValueRules, obj.Rules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var expected string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetDescription", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var expected *string
+		obj.Description = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDescription(), "getter should return the property value")
+	})
+
+	t.Run("GetDescription_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		obj.Description = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDescription(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetWorkspaceAccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var expected *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess
+		obj.WorkspaceAccess = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWorkspaceAccess(), "getter should return the property value")
+	})
+
+	t.Run("GetWorkspaceAccess_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		obj.WorkspaceAccess = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWorkspaceAccess(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWorkspaceAccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWorkspaceAccess() // Should return zero value
+	})
+
+	t.Run("GetRules", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var expected []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+		obj.Rules = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRules(), "getter should return the property value")
+	})
+
+	t.Run("GetRules_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		obj.Rules = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRules(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRules_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRules() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueName string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueDescription *string
+
+		// Act
+		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWorkspaceAccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueWorkspaceAccess *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess
+
+		// Act
+		obj.SetWorkspaceAccess(fernTestValueWorkspaceAccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRules_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		var fernTestValueRules []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+
+		// Act
+		obj.SetRules(fernTestValueRules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersCreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAlias", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem{}
+		var expected *ElevenLabsAliasRule
+		obj.Alias = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlias(), "getter should return the property value")
+	})
+
+	t.Run("GetAlias_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem{}
+		obj.Alias = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAlias(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAlias_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlias() // Should return zero value
+	})
+
+	t.Run("GetPhoneme", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem{}
+		var expected *ElevenLabsPhonemeRule
+		obj.Phoneme = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhoneme(), "getter should return the property value")
+	})
+
+	t.Run("GetPhoneme_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem{}
+		obj.Phoneme = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhoneme(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhoneme_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhoneme() // Should return zero value
+	})
+
+}
+
+func TestSettersElevenLabsAliasRule(t *testing.T) {
+	t.Run("SetStringToReplace", func(t *testing.T) {
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueStringToReplace string
+		obj.SetStringToReplace(fernTestValueStringToReplace)
+		assert.Equal(t, fernTestValueStringToReplace, obj.StringToReplace)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCaseSensitive", func(t *testing.T) {
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueCaseSensitive *bool
+		obj.SetCaseSensitive(fernTestValueCaseSensitive)
+		assert.Equal(t, fernTestValueCaseSensitive, obj.CaseSensitive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWordBoundaries", func(t *testing.T) {
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueWordBoundaries *bool
+		obj.SetWordBoundaries(fernTestValueWordBoundaries)
+		assert.Equal(t, fernTestValueWordBoundaries, obj.WordBoundaries)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAlias", func(t *testing.T) {
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueAlias string
+		obj.SetAlias(fernTestValueAlias)
+		assert.Equal(t, fernTestValueAlias, obj.Alias)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersElevenLabsAliasRule(t *testing.T) {
+	t.Run("GetStringToReplace", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var expected string
+		obj.StringToReplace = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStringToReplace(), "getter should return the property value")
+	})
+
+	t.Run("GetStringToReplace_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStringToReplace() // Should return zero value
+	})
+
+	t.Run("GetCaseSensitive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var expected *bool
+		obj.CaseSensitive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaseSensitive(), "getter should return the property value")
+	})
+
+	t.Run("GetCaseSensitive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		obj.CaseSensitive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaseSensitive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaseSensitive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaseSensitive() // Should return zero value
+	})
+
+	t.Run("GetWordBoundaries", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var expected *bool
+		obj.WordBoundaries = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWordBoundaries(), "getter should return the property value")
+	})
+
+	t.Run("GetWordBoundaries_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		obj.WordBoundaries = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWordBoundaries(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWordBoundaries_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWordBoundaries() // Should return zero value
+	})
+
+	t.Run("GetAlias", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var expected string
+		obj.Alias = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlias(), "getter should return the property value")
+	})
+
+	t.Run("GetAlias_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlias() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitElevenLabsAliasRule(t *testing.T) {
+	t.Run("SetStringToReplace_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueStringToReplace string
+
+		// Act
+		obj.SetStringToReplace(fernTestValueStringToReplace)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCaseSensitive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueCaseSensitive *bool
+
+		// Act
+		obj.SetCaseSensitive(fernTestValueCaseSensitive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWordBoundaries_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueWordBoundaries *bool
+
+		// Act
+		obj.SetWordBoundaries(fernTestValueWordBoundaries)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAlias_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+		var fernTestValueAlias string
+
+		// Act
+		obj.SetAlias(fernTestValueAlias)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("SetStringToReplace", func(t *testing.T) {
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueStringToReplace string
+		obj.SetStringToReplace(fernTestValueStringToReplace)
+		assert.Equal(t, fernTestValueStringToReplace, obj.StringToReplace)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCaseSensitive", func(t *testing.T) {
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueCaseSensitive *bool
+		obj.SetCaseSensitive(fernTestValueCaseSensitive)
+		assert.Equal(t, fernTestValueCaseSensitive, obj.CaseSensitive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetWordBoundaries", func(t *testing.T) {
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueWordBoundaries *bool
+		obj.SetWordBoundaries(fernTestValueWordBoundaries)
+		assert.Equal(t, fernTestValueWordBoundaries, obj.WordBoundaries)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPhoneme", func(t *testing.T) {
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValuePhoneme string
+		obj.SetPhoneme(fernTestValuePhoneme)
+		assert.Equal(t, fernTestValuePhoneme, obj.Phoneme)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetAlphabet", func(t *testing.T) {
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueAlphabet ElevenLabsPhonemeRuleAlphabet
+		obj.SetAlphabet(fernTestValueAlphabet)
+		assert.Equal(t, fernTestValueAlphabet, obj.Alphabet)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("GetStringToReplace", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var expected string
+		obj.StringToReplace = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStringToReplace(), "getter should return the property value")
+	})
+
+	t.Run("GetStringToReplace_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStringToReplace() // Should return zero value
+	})
+
+	t.Run("GetCaseSensitive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var expected *bool
+		obj.CaseSensitive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaseSensitive(), "getter should return the property value")
+	})
+
+	t.Run("GetCaseSensitive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		obj.CaseSensitive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaseSensitive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaseSensitive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaseSensitive() // Should return zero value
+	})
+
+	t.Run("GetWordBoundaries", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var expected *bool
+		obj.WordBoundaries = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetWordBoundaries(), "getter should return the property value")
+	})
+
+	t.Run("GetWordBoundaries_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		obj.WordBoundaries = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetWordBoundaries(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetWordBoundaries_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetWordBoundaries() // Should return zero value
+	})
+
+	t.Run("GetPhoneme", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var expected string
+		obj.Phoneme = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhoneme(), "getter should return the property value")
+	})
+
+	t.Run("GetPhoneme_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhoneme() // Should return zero value
+	})
+
+	t.Run("GetAlphabet", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var expected ElevenLabsPhonemeRuleAlphabet
+		obj.Alphabet = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlphabet(), "getter should return the property value")
+	})
+
+	t.Run("GetAlphabet_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlphabet() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("SetStringToReplace_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueStringToReplace string
+
+		// Act
+		obj.SetStringToReplace(fernTestValueStringToReplace)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCaseSensitive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueCaseSensitive *bool
+
+		// Act
+		obj.SetCaseSensitive(fernTestValueCaseSensitive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetWordBoundaries_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueWordBoundaries *bool
+
+		// Act
+		obj.SetWordBoundaries(fernTestValueWordBoundaries)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPhoneme_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValuePhoneme string
+
+		// Act
+		obj.SetPhoneme(fernTestValuePhoneme)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAlphabet_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+		var fernTestValueAlphabet ElevenLabsPhonemeRuleAlphabet
+
+		// Act
+		obj.SetAlphabet(fernTestValueAlphabet)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("SetPronunciationDictionaryId", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValuePronunciationDictionaryId string
+		obj.SetPronunciationDictionaryId(fernTestValuePronunciationDictionaryId)
+		assert.Equal(t, fernTestValuePronunciationDictionaryId, obj.PronunciationDictionaryId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDictionaryName", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueDictionaryName string
+		obj.SetDictionaryName(fernTestValueDictionaryName)
+		assert.Equal(t, fernTestValueDictionaryName, obj.DictionaryName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCreationTimeUnix", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueCreationTimeUnix float64
+		obj.SetCreationTimeUnix(fernTestValueCreationTimeUnix)
+		assert.Equal(t, fernTestValueCreationTimeUnix, obj.CreationTimeUnix)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVersionId", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionId string
+		obj.SetVersionId(fernTestValueVersionId)
+		assert.Equal(t, fernTestValueVersionId, obj.VersionId)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVersionRulesNum", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionRulesNum float64
+		obj.SetVersionRulesNum(fernTestValueVersionRulesNum)
+		assert.Equal(t, fernTestValueVersionRulesNum, obj.VersionRulesNum)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPermissionOnResource", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValuePermissionOnResource *ElevenLabsPronunciationDictionaryPermissionOnResource
+		obj.SetPermissionOnResource(fernTestValuePermissionOnResource)
+		assert.Equal(t, fernTestValuePermissionOnResource, obj.PermissionOnResource)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDescription", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueDescription *string
+		obj.SetDescription(fernTestValueDescription)
+		assert.Equal(t, fernTestValueDescription, obj.Description)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVersionName", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionName *string
+		obj.SetVersionName(fernTestValueVersionName)
+		assert.Equal(t, fernTestValueVersionName, obj.VersionName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRules", func(t *testing.T) {
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueRules []*ElevenLabsPronunciationDictionaryRulesItem
+		obj.SetRules(fernTestValueRules)
+		assert.Equal(t, fernTestValueRules, obj.Rules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("GetPronunciationDictionaryId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected string
+		obj.PronunciationDictionaryId = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPronunciationDictionaryId(), "getter should return the property value")
+	})
+
+	t.Run("GetPronunciationDictionaryId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPronunciationDictionaryId() // Should return zero value
+	})
+
+	t.Run("GetDictionaryName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected string
+		obj.DictionaryName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDictionaryName(), "getter should return the property value")
+	})
+
+	t.Run("GetDictionaryName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDictionaryName() // Should return zero value
+	})
+
+	t.Run("GetCreationTimeUnix", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected float64
+		obj.CreationTimeUnix = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreationTimeUnix(), "getter should return the property value")
+	})
+
+	t.Run("GetCreationTimeUnix_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreationTimeUnix() // Should return zero value
+	})
+
+	t.Run("GetVersionId", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected string
+		obj.VersionId = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVersionId(), "getter should return the property value")
+	})
+
+	t.Run("GetVersionId_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVersionId() // Should return zero value
+	})
+
+	t.Run("GetVersionRulesNum", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected float64
+		obj.VersionRulesNum = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVersionRulesNum(), "getter should return the property value")
+	})
+
+	t.Run("GetVersionRulesNum_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVersionRulesNum() // Should return zero value
+	})
+
+	t.Run("GetPermissionOnResource", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected *ElevenLabsPronunciationDictionaryPermissionOnResource
+		obj.PermissionOnResource = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPermissionOnResource(), "getter should return the property value")
+	})
+
+	t.Run("GetPermissionOnResource_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		obj.PermissionOnResource = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPermissionOnResource(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPermissionOnResource_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPermissionOnResource() // Should return zero value
+	})
+
+	t.Run("GetDescription", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected *string
+		obj.Description = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDescription(), "getter should return the property value")
+	})
+
+	t.Run("GetDescription_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		obj.Description = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDescription(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDescription() // Should return zero value
+	})
+
+	t.Run("GetVersionName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected *string
+		obj.VersionName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVersionName(), "getter should return the property value")
+	})
+
+	t.Run("GetVersionName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		obj.VersionName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVersionName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVersionName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVersionName() // Should return zero value
+	})
+
+	t.Run("GetRules", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var expected []*ElevenLabsPronunciationDictionaryRulesItem
+		obj.Rules = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRules(), "getter should return the property value")
+	})
+
+	t.Run("GetRules_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		obj.Rules = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRules(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRules_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRules() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("SetPronunciationDictionaryId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValuePronunciationDictionaryId string
+
+		// Act
+		obj.SetPronunciationDictionaryId(fernTestValuePronunciationDictionaryId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDictionaryName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueDictionaryName string
+
+		// Act
+		obj.SetDictionaryName(fernTestValueDictionaryName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCreationTimeUnix_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueCreationTimeUnix float64
+
+		// Act
+		obj.SetCreationTimeUnix(fernTestValueCreationTimeUnix)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVersionId_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionId string
+
+		// Act
+		obj.SetVersionId(fernTestValueVersionId)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVersionRulesNum_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionRulesNum float64
+
+		// Act
+		obj.SetVersionRulesNum(fernTestValueVersionRulesNum)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPermissionOnResource_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValuePermissionOnResource *ElevenLabsPronunciationDictionaryPermissionOnResource
+
+		// Act
+		obj.SetPermissionOnResource(fernTestValuePermissionOnResource)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueDescription *string
+
+		// Act
+		obj.SetDescription(fernTestValueDescription)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVersionName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueVersionName *string
+
+		// Act
+		obj.SetVersionName(fernTestValueVersionName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRules_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+		var fernTestValueRules []*ElevenLabsPronunciationDictionaryRulesItem
+
+		// Act
+		obj.SetRules(fernTestValueRules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersElevenLabsPronunciationDictionaryRulesItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionaryRulesItem{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionaryRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAlias", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionaryRulesItem{}
+		var expected *ElevenLabsAliasRule
+		obj.Alias = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlias(), "getter should return the property value")
+	})
+
+	t.Run("GetAlias_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionaryRulesItem{}
+		obj.Alias = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAlias(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAlias_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionaryRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlias() // Should return zero value
+	})
+
+	t.Run("GetPhoneme", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionaryRulesItem{}
+		var expected *ElevenLabsPhonemeRule
+		obj.Phoneme = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhoneme(), "getter should return the property value")
+	})
+
+	t.Run("GetPhoneme_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionaryRulesItem{}
+		obj.Phoneme = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhoneme(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhoneme_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionaryRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhoneme() // Should return zero value
+	})
+
+}
+
 func TestSettersProviderResource(t *testing.T) {
 	t.Run("SetId", func(t *testing.T) {
 		obj := &ProviderResource{}
@@ -1113,7 +3513,7 @@ func TestSettersProviderResource(t *testing.T) {
 
 	t.Run("SetResource", func(t *testing.T) {
 		obj := &ProviderResource{}
-		var fernTestValueResource map[string]any
+		var fernTestValueResource *ProviderResourceResource
 		obj.SetResource(fernTestValueResource)
 		assert.Equal(t, fernTestValueResource, obj.Resource)
 		assert.NotNil(t, obj.explicitFields)
@@ -1287,7 +3687,7 @@ func TestGettersProviderResource(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ProviderResource{}
-		var expected map[string]any
+		var expected *ProviderResourceResource
 		obj.Resource = expected
 
 		// Act & Assert
@@ -1540,7 +3940,7 @@ func TestSettersMarkExplicitProviderResource(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ProviderResource{}
-		var fernTestValueResource map[string]any
+		var fernTestValueResource *ProviderResourceResource
 
 		// Act
 		obj.SetResource(fernTestValueResource)
@@ -1722,6 +4122,842 @@ func TestSettersMarkExplicitProviderResourcePaginatedResponse(t *testing.T) {
 
 }
 
+func TestGettersProviderResourceResource(t *testing.T) {
+	t.Run("GetCartesiaPronunciationDictionary", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceResource{}
+		var expected *CartesiaPronunciationDictionary
+		obj.CartesiaPronunciationDictionary = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCartesiaPronunciationDictionary(), "getter should return the property value")
+	})
+
+	t.Run("GetCartesiaPronunciationDictionary_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceResource{}
+		obj.CartesiaPronunciationDictionary = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCartesiaPronunciationDictionary(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCartesiaPronunciationDictionary_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceResource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCartesiaPronunciationDictionary() // Should return zero value
+	})
+
+	t.Run("GetElevenLabsPronunciationDictionary", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceResource{}
+		var expected *ElevenLabsPronunciationDictionary
+		obj.ElevenLabsPronunciationDictionary = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetElevenLabsPronunciationDictionary(), "getter should return the property value")
+	})
+
+	t.Run("GetElevenLabsPronunciationDictionary_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceResource{}
+		obj.ElevenLabsPronunciationDictionary = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetElevenLabsPronunciationDictionary(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetElevenLabsPronunciationDictionary_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceResource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetElevenLabsPronunciationDictionary() // Should return zero value
+	})
+
+}
+
+func TestSettersUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetName", func(t *testing.T) {
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueName *string
+		obj.SetName(fernTestValueName)
+		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetItemsToAdd", func(t *testing.T) {
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItemsToAdd []*CartesiaPronunciationDictItem
+		obj.SetItemsToAdd(fernTestValueItemsToAdd)
+		assert.Equal(t, fernTestValueItemsToAdd, obj.ItemsToAdd)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetItemsToRemove", func(t *testing.T) {
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItemsToRemove []string
+		obj.SetItemsToRemove(fernTestValueItemsToRemove)
+		assert.Equal(t, fernTestValueItemsToRemove, obj.ItemsToRemove)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var expected *string
+		obj.Name = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCartesiaPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetItemsToAdd", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var expected []*CartesiaPronunciationDictItem
+		obj.ItemsToAdd = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetItemsToAdd(), "getter should return the property value")
+	})
+
+	t.Run("GetItemsToAdd_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		obj.ItemsToAdd = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetItemsToAdd(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetItemsToAdd_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCartesiaPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetItemsToAdd() // Should return zero value
+	})
+
+	t.Run("GetItemsToRemove", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var expected []string
+		obj.ItemsToRemove = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetItemsToRemove(), "getter should return the property value")
+	})
+
+	t.Run("GetItemsToRemove_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		obj.ItemsToRemove = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetItemsToRemove(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetItemsToRemove_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCartesiaPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetItemsToRemove() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueName *string
+
+		// Act
+		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetItemsToAdd_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItemsToAdd []*CartesiaPronunciationDictItem
+
+		// Act
+		obj.SetItemsToAdd(fernTestValueItemsToAdd)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetItemsToRemove_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		var fernTestValueItemsToRemove []string
+
+		// Act
+		obj.SetItemsToRemove(fernTestValueItemsToRemove)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetRules", func(t *testing.T) {
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		var fernTestValueRules []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+		obj.SetRules(fernTestValueRules)
+		assert.Equal(t, fernTestValueRules, obj.Rules)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetRules", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		var expected []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+		obj.Rules = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRules(), "getter should return the property value")
+	})
+
+	t.Run("GetRules_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		obj.Rules = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRules(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRules_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRules() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("SetRules_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		var fernTestValueRules []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+
+		// Act
+		obj.SetRules(fernTestValueRules)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersUpdateElevenLabsPronunciationDictionaryDtoRulesItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDtoRulesItem{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAlias", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDtoRulesItem{}
+		var expected *ElevenLabsAliasRule
+		obj.Alias = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAlias(), "getter should return the property value")
+	})
+
+	t.Run("GetAlias_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDtoRulesItem{}
+		obj.Alias = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAlias(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAlias_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAlias() // Should return zero value
+	})
+
+	t.Run("GetPhoneme", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDtoRulesItem{}
+		var expected *ElevenLabsPhonemeRule
+		obj.Phoneme = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPhoneme(), "getter should return the property value")
+	})
+
+	t.Run("GetPhoneme_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDtoRulesItem{}
+		obj.Phoneme = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPhoneme(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPhoneme_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDtoRulesItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPhoneme() // Should return zero value
+	})
+
+}
+
+func TestGettersProviderResourceControllerCreateProviderResourceRequestBody(t *testing.T) {
+	t.Run("GetCreateCartesiaPronunciationDictionaryDto", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerCreateProviderResourceRequestBody{}
+		var expected *CreateCartesiaPronunciationDictionaryDto
+		obj.CreateCartesiaPronunciationDictionaryDto = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreateCartesiaPronunciationDictionaryDto(), "getter should return the property value")
+	})
+
+	t.Run("GetCreateCartesiaPronunciationDictionaryDto_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerCreateProviderResourceRequestBody{}
+		obj.CreateCartesiaPronunciationDictionaryDto = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCreateCartesiaPronunciationDictionaryDto(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCreateCartesiaPronunciationDictionaryDto_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceControllerCreateProviderResourceRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreateCartesiaPronunciationDictionaryDto() // Should return zero value
+	})
+
+	t.Run("GetCreateElevenLabsPronunciationDictionaryFromRulesDto", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerCreateProviderResourceRequestBody{}
+		var expected *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		obj.CreateElevenLabsPronunciationDictionaryFromRulesDto = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCreateElevenLabsPronunciationDictionaryFromRulesDto(), "getter should return the property value")
+	})
+
+	t.Run("GetCreateElevenLabsPronunciationDictionaryFromRulesDto_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerCreateProviderResourceRequestBody{}
+		obj.CreateElevenLabsPronunciationDictionaryFromRulesDto = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCreateElevenLabsPronunciationDictionaryFromRulesDto(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCreateElevenLabsPronunciationDictionaryFromRulesDto_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceControllerCreateProviderResourceRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCreateElevenLabsPronunciationDictionaryFromRulesDto() // Should return zero value
+	})
+
+}
+
+func TestGettersProviderResourceControllerUpdateProviderResourceRequestBody(t *testing.T) {
+	t.Run("GetUpdateCartesiaPronunciationDictionaryDto", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerUpdateProviderResourceRequestBody{}
+		var expected *UpdateCartesiaPronunciationDictionaryDto
+		obj.UpdateCartesiaPronunciationDictionaryDto = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUpdateCartesiaPronunciationDictionaryDto(), "getter should return the property value")
+	})
+
+	t.Run("GetUpdateCartesiaPronunciationDictionaryDto_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerUpdateProviderResourceRequestBody{}
+		obj.UpdateCartesiaPronunciationDictionaryDto = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUpdateCartesiaPronunciationDictionaryDto(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUpdateCartesiaPronunciationDictionaryDto_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceControllerUpdateProviderResourceRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUpdateCartesiaPronunciationDictionaryDto() // Should return zero value
+	})
+
+	t.Run("GetUpdateElevenLabsPronunciationDictionaryDto", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerUpdateProviderResourceRequestBody{}
+		var expected *UpdateElevenLabsPronunciationDictionaryDto
+		obj.UpdateElevenLabsPronunciationDictionaryDto = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUpdateElevenLabsPronunciationDictionaryDto(), "getter should return the property value")
+	})
+
+	t.Run("GetUpdateElevenLabsPronunciationDictionaryDto_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ProviderResourceControllerUpdateProviderResourceRequestBody{}
+		obj.UpdateElevenLabsPronunciationDictionaryDto = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUpdateElevenLabsPronunciationDictionaryDto(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUpdateElevenLabsPronunciationDictionaryDto_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ProviderResourceControllerUpdateProviderResourceRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUpdateElevenLabsPronunciationDictionaryDto() // Should return zero value
+	})
+
+}
+
+func TestJSONMarshalingCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CartesiaPronunciationDictItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CartesiaPronunciationDictItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CartesiaPronunciationDictItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CartesiaPronunciationDictionary{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CartesiaPronunciationDictionary
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CartesiaPronunciationDictionary
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CartesiaPronunciationDictionary
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateCartesiaPronunciationDictionaryDto
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateCartesiaPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateCartesiaPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled CreateElevenLabsPronunciationDictionaryFromRulesDto
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateElevenLabsPronunciationDictionaryFromRulesDto
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj CreateElevenLabsPronunciationDictionaryFromRulesDto
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingElevenLabsAliasRule(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsAliasRule{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ElevenLabsAliasRule
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsAliasRule
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsAliasRule
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPhonemeRule{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ElevenLabsPhonemeRule
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsPhonemeRule
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsPhonemeRule
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ElevenLabsPronunciationDictionary{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ElevenLabsPronunciationDictionary
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsPronunciationDictionary
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ElevenLabsPronunciationDictionary
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingProviderResource(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -1788,6 +5024,184 @@ func TestJSONMarshalingProviderResourcePaginatedResponse(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled UpdateCartesiaPronunciationDictionaryDto
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateCartesiaPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateCartesiaPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled UpdateElevenLabsPronunciationDictionaryDto
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateElevenLabsPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj UpdateElevenLabsPronunciationDictionaryDto
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestStringCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CartesiaPronunciationDictItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CartesiaPronunciationDictionary{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCartesiaPronunciationDictionaryDto
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringElevenLabsAliasRule(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsAliasRule{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsPhonemeRule{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsPronunciationDictionary{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringProviderResource(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -1817,6 +5231,139 @@ func TestStringProviderResourcePaginatedResponse(t *testing.T) {
 		var obj *ProviderResourcePaginatedResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCartesiaPronunciationDictionaryDto
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDto
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess(t *testing.T) {
+	t.Run("NewFromString_admin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString("admin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess("admin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_editor", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString("editor")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess("editor"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_viewer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString("viewer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess("viewer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString("admin")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumElevenLabsPhonemeRuleAlphabet(t *testing.T) {
+	t.Run("NewFromString_ipa", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewElevenLabsPhonemeRuleAlphabetFromString("ipa")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ElevenLabsPhonemeRuleAlphabet("ipa"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cmu_arpabet", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewElevenLabsPhonemeRuleAlphabetFromString("cmu-arpabet")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ElevenLabsPhonemeRuleAlphabet("cmu-arpabet"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewElevenLabsPhonemeRuleAlphabetFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewElevenLabsPhonemeRuleAlphabetFromString("ipa")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumElevenLabsPronunciationDictionaryPermissionOnResource(t *testing.T) {
+	t.Run("NewFromString_admin", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString("admin")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ElevenLabsPronunciationDictionaryPermissionOnResource("admin"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_editor", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString("editor")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ElevenLabsPronunciationDictionaryPermissionOnResource("editor"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_viewer", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString("viewer")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ElevenLabsPronunciationDictionaryPermissionOnResource("viewer"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString("admin")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -2024,6 +5571,42 @@ func TestEnumProviderResourceControllerGetProviderResourcesPaginatedRequestResou
 	})
 }
 
+func TestEnumProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString("createdAt")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder(t *testing.T) {
 	t.Run("NewFromString_ASC", func(t *testing.T) {
 		t.Parallel()
@@ -2155,6 +5738,167 @@ func TestEnumProviderResourceResourceName(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesCartesiaPronunciationDictItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CartesiaPronunciationDictItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCartesiaPronunciationDictionary(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CartesiaPronunciationDictionary{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CartesiaPronunciationDictionary
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCreateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateCartesiaPronunciationDictionaryDto{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCartesiaPronunciationDictionaryDto
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesCreateElevenLabsPronunciationDictionaryFromRulesDto(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &CreateElevenLabsPronunciationDictionaryFromRulesDto{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateElevenLabsPronunciationDictionaryFromRulesDto
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesElevenLabsAliasRule(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsAliasRule{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsAliasRule
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesElevenLabsPhonemeRule(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsPhonemeRule{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPhonemeRule
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesElevenLabsPronunciationDictionary(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ElevenLabsPronunciationDictionary{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ElevenLabsPronunciationDictionary
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesProviderResource(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -2196,6 +5940,52 @@ func TestExtraPropertiesProviderResourcePaginatedResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ProviderResourcePaginatedResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesUpdateCartesiaPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateCartesiaPronunciationDictionaryDto{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCartesiaPronunciationDictionaryDto
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesUpdateElevenLabsPronunciationDictionaryDto(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &UpdateElevenLabsPronunciationDictionaryDto{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateElevenLabsPronunciationDictionaryDto
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

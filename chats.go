@@ -28,7 +28,7 @@ type CreateChatDto struct {
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
 	AssistantId *string `json:"assistantId,omitempty" url:"-"`
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"-"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"-"`
 	// These are the variable values that will be used to replace template variables in the assistant messages.
 	// Only variable substitution is supported in chat contexts - other assistant properties cannot be overridden.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"-"`
@@ -78,7 +78,7 @@ func (c *CreateChatDto) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *CreateChatDto) SetAssistant(assistant *CreateAssistantDto) {
+func (c *CreateChatDto) SetAssistant(assistant *TransientAssistantDto) {
 	c.Assistant = assistant
 	c.require(createChatDtoFieldAssistant)
 }
@@ -185,7 +185,7 @@ type OpenAiResponsesRequest struct {
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
 	AssistantId *string `json:"assistantId,omitempty" url:"-"`
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"-"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"-"`
 	// These are the variable values that will be used to replace template variables in the assistant messages.
 	// Only variable substitution is supported in chat contexts - other assistant properties cannot be overridden.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"-"`
@@ -234,7 +234,7 @@ func (o *OpenAiResponsesRequest) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (o *OpenAiResponsesRequest) SetAssistant(assistant *CreateAssistantDto) {
+func (o *OpenAiResponsesRequest) SetAssistant(assistant *TransientAssistantDto) {
 	o.Assistant = assistant
 	o.require(openAiResponsesRequestFieldAssistant)
 }
@@ -380,17 +380,19 @@ var (
 	listChatsRequestFieldSquadId        = big.NewInt(1 << 3)
 	listChatsRequestFieldSessionId      = big.NewInt(1 << 4)
 	listChatsRequestFieldPreviousChatId = big.NewInt(1 << 5)
-	listChatsRequestFieldPage           = big.NewInt(1 << 6)
-	listChatsRequestFieldSortOrder      = big.NewInt(1 << 7)
-	listChatsRequestFieldLimit          = big.NewInt(1 << 8)
-	listChatsRequestFieldCreatedAtGt    = big.NewInt(1 << 9)
-	listChatsRequestFieldCreatedAtLt    = big.NewInt(1 << 10)
-	listChatsRequestFieldCreatedAtGe    = big.NewInt(1 << 11)
-	listChatsRequestFieldCreatedAtLe    = big.NewInt(1 << 12)
-	listChatsRequestFieldUpdatedAtGt    = big.NewInt(1 << 13)
-	listChatsRequestFieldUpdatedAtLt    = big.NewInt(1 << 14)
-	listChatsRequestFieldUpdatedAtGe    = big.NewInt(1 << 15)
-	listChatsRequestFieldUpdatedAtLe    = big.NewInt(1 << 16)
+	listChatsRequestFieldIdAny          = big.NewInt(1 << 6)
+	listChatsRequestFieldPage           = big.NewInt(1 << 7)
+	listChatsRequestFieldSortOrder      = big.NewInt(1 << 8)
+	listChatsRequestFieldSortBy         = big.NewInt(1 << 9)
+	listChatsRequestFieldLimit          = big.NewInt(1 << 10)
+	listChatsRequestFieldCreatedAtGt    = big.NewInt(1 << 11)
+	listChatsRequestFieldCreatedAtLt    = big.NewInt(1 << 12)
+	listChatsRequestFieldCreatedAtGe    = big.NewInt(1 << 13)
+	listChatsRequestFieldCreatedAtLe    = big.NewInt(1 << 14)
+	listChatsRequestFieldUpdatedAtGt    = big.NewInt(1 << 15)
+	listChatsRequestFieldUpdatedAtLt    = big.NewInt(1 << 16)
+	listChatsRequestFieldUpdatedAtGe    = big.NewInt(1 << 17)
+	listChatsRequestFieldUpdatedAtLe    = big.NewInt(1 << 18)
 )
 
 type ListChatsRequest struct {
@@ -406,10 +408,14 @@ type ListChatsRequest struct {
 	SessionId *string `json:"-" url:"sessionId,omitempty"`
 	// This is the unique identifier for the previous chat to filter by.
 	PreviousChatId *string `json:"-" url:"previousChatId,omitempty"`
+	// Filter by multiple chat IDs. Provide as comma-separated values.
+	IdAny *string `json:"-" url:"idAny,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *ListChatsRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *ListChatsRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -482,6 +488,13 @@ func (l *ListChatsRequest) SetPreviousChatId(previousChatId *string) {
 	l.require(listChatsRequestFieldPreviousChatId)
 }
 
+// SetIdAny sets the IdAny field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChatsRequest) SetIdAny(idAny *string) {
+	l.IdAny = idAny
+	l.require(listChatsRequestFieldIdAny)
+}
+
 // SetPage sets the Page field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListChatsRequest) SetPage(page *float64) {
@@ -494,6 +507,13 @@ func (l *ListChatsRequest) SetPage(page *float64) {
 func (l *ListChatsRequest) SetSortOrder(sortOrder *ListChatsRequestSortOrder) {
 	l.SortOrder = sortOrder
 	l.require(listChatsRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListChatsRequest) SetSortBy(sortBy *ListChatsRequestSortBy) {
+	l.SortBy = sortBy
+	l.require(listChatsRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -584,7 +604,7 @@ type Chat struct {
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
 	AssistantId *string `json:"assistantId,omitempty" url:"assistantId,omitempty"`
 	// This is the assistant that will be used for the chat. To use an existing assistant, use `assistantId` instead.
-	Assistant *CreateAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
+	Assistant *TransientAssistantDto `json:"assistant,omitempty" url:"assistant,omitempty"`
 	// These are the variable values that will be used to replace template variables in the assistant messages.
 	// Only variable substitution is supported in chat contexts - other assistant properties cannot be overridden.
 	AssistantOverrides *AssistantOverrides `json:"assistantOverrides,omitempty" url:"assistantOverrides,omitempty"`
@@ -639,7 +659,7 @@ func (c *Chat) GetAssistantId() *string {
 	return c.AssistantId
 }
 
-func (c *Chat) GetAssistant() *CreateAssistantDto {
+func (c *Chat) GetAssistant() *TransientAssistantDto {
 	if c == nil {
 		return nil
 	}
@@ -781,7 +801,7 @@ func (c *Chat) SetAssistantId(assistantId *string) {
 
 // SetAssistant sets the Assistant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *Chat) SetAssistant(assistant *CreateAssistantDto) {
+func (c *Chat) SetAssistant(assistant *TransientAssistantDto) {
 	c.Assistant = assistant
 	c.require(chatFieldAssistant)
 }
@@ -3642,6 +3662,31 @@ func (c *CreateResponseChatsResponse) Accept(visitor CreateResponseChatsResponse
 		return visitor.VisitResponseErrorEvent(c.ResponseErrorEvent)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type ListChatsRequestSortBy string
+
+const (
+	ListChatsRequestSortByCreatedAt ListChatsRequestSortBy = "createdAt"
+	ListChatsRequestSortByDuration  ListChatsRequestSortBy = "duration"
+	ListChatsRequestSortByCost      ListChatsRequestSortBy = "cost"
+)
+
+func NewListChatsRequestSortByFromString(s string) (ListChatsRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return ListChatsRequestSortByCreatedAt, nil
+	case "duration":
+		return ListChatsRequestSortByDuration, nil
+	case "cost":
+		return ListChatsRequestSortByCost, nil
+	}
+	var t ListChatsRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListChatsRequestSortBy) Ptr() *ListChatsRequestSortBy {
+	return &l
 }
 
 type ListChatsRequestSortOrder string

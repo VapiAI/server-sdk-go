@@ -102,6 +102,7 @@ func (r *RawClient) ProviderResourceControllerCreateProviderResource(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response *serversdkgo.ProviderResource
 	raw, err := r.caller.Call(
 		ctx,
@@ -113,6 +114,7 @@ func (r *RawClient) ProviderResourceControllerCreateProviderResource(
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Request:         request,
 			Response:        &response,
 		},
 	)
@@ -239,6 +241,7 @@ func (r *RawClient) ProviderResourceControllerUpdateProviderResource(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response *serversdkgo.ProviderResource
 	raw, err := r.caller.Call(
 		ctx,
@@ -250,6 +253,7 @@ func (r *RawClient) ProviderResourceControllerUpdateProviderResource(
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Request:         request,
 			Response:        &response,
 			ErrorDecoder:    internal.NewErrorDecoder(serversdkgo.ErrorCodes),
 		},

@@ -35,6 +35,14 @@ func TestSettersPhoneNumberControllerFindAllPaginatedRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSortBy", func(t *testing.T) {
+		obj := &PhoneNumberControllerFindAllPaginatedRequest{}
+		var fernTestValueSortBy *PhoneNumberControllerFindAllPaginatedRequestSortBy
+		obj.SetSortBy(fernTestValueSortBy)
+		assert.Equal(t, fernTestValueSortBy, obj.SortBy)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetLimit", func(t *testing.T) {
 		obj := &PhoneNumberControllerFindAllPaginatedRequest{}
 		var fernTestValueLimit *float64
@@ -180,6 +188,37 @@ func TestSettersMarkExplicitPhoneNumberControllerFindAllPaginatedRequest(t *test
 
 		// Act
 		obj.SetSortOrder(fernTestValueSortOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSortBy_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PhoneNumberControllerFindAllPaginatedRequest{}
+		var fernTestValueSortBy *PhoneNumberControllerFindAllPaginatedRequestSortBy
+
+		// Act
+		obj.SetSortBy(fernTestValueSortBy)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14422,6 +14461,14 @@ func TestSettersVapiPhoneNumber(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNumberDesiredAreaCode", func(t *testing.T) {
+		obj := &VapiPhoneNumber{}
+		var fernTestValueNumberDesiredAreaCode *string
+		obj.SetNumberDesiredAreaCode(fernTestValueNumberDesiredAreaCode)
+		assert.Equal(t, fernTestValueNumberDesiredAreaCode, obj.NumberDesiredAreaCode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetId", func(t *testing.T) {
 		obj := &VapiPhoneNumber{}
 		var fernTestValueId string
@@ -14510,14 +14557,6 @@ func TestSettersVapiPhoneNumber(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetNumberDesiredAreaCode", func(t *testing.T) {
-		obj := &VapiPhoneNumber{}
-		var fernTestValueNumberDesiredAreaCode *string
-		obj.SetNumberDesiredAreaCode(fernTestValueNumberDesiredAreaCode)
-		assert.Equal(t, fernTestValueNumberDesiredAreaCode, obj.NumberDesiredAreaCode)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSipUri", func(t *testing.T) {
 		obj := &VapiPhoneNumber{}
 		var fernTestValueSipUri *string
@@ -14601,6 +14640,39 @@ func TestGettersVapiPhoneNumber(t *testing.T) {
 			}
 		}()
 		_ = obj.GetHooks() // Should return zero value
+	})
+
+	t.Run("GetNumberDesiredAreaCode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VapiPhoneNumber{}
+		var expected *string
+		obj.NumberDesiredAreaCode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNumberDesiredAreaCode(), "getter should return the property value")
+	})
+
+	t.Run("GetNumberDesiredAreaCode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VapiPhoneNumber{}
+		obj.NumberDesiredAreaCode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNumberDesiredAreaCode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNumberDesiredAreaCode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *VapiPhoneNumber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNumberDesiredAreaCode() // Should return zero value
 	})
 
 	t.Run("GetId", func(t *testing.T) {
@@ -14926,39 +14998,6 @@ func TestGettersVapiPhoneNumber(t *testing.T) {
 		_ = obj.GetServer() // Should return zero value
 	})
 
-	t.Run("GetNumberDesiredAreaCode", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &VapiPhoneNumber{}
-		var expected *string
-		obj.NumberDesiredAreaCode = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetNumberDesiredAreaCode(), "getter should return the property value")
-	})
-
-	t.Run("GetNumberDesiredAreaCode_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &VapiPhoneNumber{}
-		obj.NumberDesiredAreaCode = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetNumberDesiredAreaCode(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetNumberDesiredAreaCode_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *VapiPhoneNumber
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetNumberDesiredAreaCode() // Should return zero value
-	})
-
 	t.Run("GetSipUri", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -15067,6 +15106,37 @@ func TestSettersMarkExplicitVapiPhoneNumber(t *testing.T) {
 
 		// Act
 		obj.SetHooks(fernTestValueHooks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNumberDesiredAreaCode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VapiPhoneNumber{}
+		var fernTestValueNumberDesiredAreaCode *string
+
+		// Act
+		obj.SetNumberDesiredAreaCode(fernTestValueNumberDesiredAreaCode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -15408,37 +15478,6 @@ func TestSettersMarkExplicitVapiPhoneNumber(t *testing.T) {
 
 		// Act
 		obj.SetServer(fernTestValueServer)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetNumberDesiredAreaCode_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &VapiPhoneNumber{}
-		var fernTestValueNumberDesiredAreaCode *string
-
-		// Act
-		obj.SetNumberDesiredAreaCode(fernTestValueNumberDesiredAreaCode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19095,6 +19134,42 @@ func TestEnumByoPhoneNumberStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewByoPhoneNumberStatusFromString("active")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumPhoneNumberControllerFindAllPaginatedRequestSortBy(t *testing.T) {
+	t.Run("NewFromString_createdAt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString("createdAt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PhoneNumberControllerFindAllPaginatedRequestSortBy("createdAt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_duration", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString("duration")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PhoneNumberControllerFindAllPaginatedRequestSortBy("duration"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_cost", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString("cost")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, PhoneNumberControllerFindAllPaginatedRequestSortBy("cost"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewPhoneNumberControllerFindAllPaginatedRequestSortByFromString("createdAt")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

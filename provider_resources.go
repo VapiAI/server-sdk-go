@@ -20,6 +20,7 @@ type ProviderResourceControllerCreateProviderResourceRequest struct {
 	Provider ProviderResourceControllerCreateProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerCreateProviderResourceRequestResourceName `json:"-" url:"-"`
+	Body         *ProviderResourceControllerCreateProviderResourceRequestBody        `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -46,6 +47,19 @@ func (p *ProviderResourceControllerCreateProviderResourceRequest) SetResourceNam
 	p.require(providerResourceControllerCreateProviderResourceRequestFieldResourceName)
 }
 
+func (p *ProviderResourceControllerCreateProviderResourceRequest) UnmarshalJSON(data []byte) error {
+	body := new(ProviderResourceControllerCreateProviderResourceRequestBody)
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	p.Body = body
+	return nil
+}
+
+func (p *ProviderResourceControllerCreateProviderResourceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(p.Body)
+}
+
 var (
 	providerResourceControllerDeleteProviderResourceRequestFieldProvider     = big.NewInt(1 << 0)
 	providerResourceControllerDeleteProviderResourceRequestFieldResourceName = big.NewInt(1 << 1)
@@ -57,7 +71,8 @@ type ProviderResourceControllerDeleteProviderResourceRequest struct {
 	Provider ProviderResourceControllerDeleteProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerDeleteProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                              `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -102,7 +117,8 @@ type ProviderResourceControllerGetProviderResourceRequest struct {
 	Provider ProviderResourceControllerGetProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerGetProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                           `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -143,15 +159,16 @@ var (
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldResourceId   = big.NewInt(1 << 3)
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldPage         = big.NewInt(1 << 4)
 	providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortOrder    = big.NewInt(1 << 5)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldLimit        = big.NewInt(1 << 6)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGt  = big.NewInt(1 << 7)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLt  = big.NewInt(1 << 8)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGe  = big.NewInt(1 << 9)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLe  = big.NewInt(1 << 10)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGt  = big.NewInt(1 << 11)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLt  = big.NewInt(1 << 12)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGe  = big.NewInt(1 << 13)
-	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLe  = big.NewInt(1 << 14)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortBy       = big.NewInt(1 << 6)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldLimit        = big.NewInt(1 << 7)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGt  = big.NewInt(1 << 8)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLt  = big.NewInt(1 << 9)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtGe  = big.NewInt(1 << 10)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldCreatedAtLe  = big.NewInt(1 << 11)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGt  = big.NewInt(1 << 12)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLt  = big.NewInt(1 << 13)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtGe  = big.NewInt(1 << 14)
+	providerResourceControllerGetProviderResourcesPaginatedRequestFieldUpdatedAtLe  = big.NewInt(1 << 15)
 )
 
 type ProviderResourceControllerGetProviderResourcesPaginatedRequest struct {
@@ -159,12 +176,16 @@ type ProviderResourceControllerGetProviderResourcesPaginatedRequest struct {
 	Provider ProviderResourceControllerGetProviderResourcesPaginatedRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceName `json:"-" url:"-"`
-	Id           *string                                                                    `json:"-" url:"id,omitempty"`
-	ResourceId   *string                                                                    `json:"-" url:"resourceId,omitempty"`
+	// Filters provider resources by their resource ID.
+	Id *string `json:"-" url:"id,omitempty"`
+	// Filters provider resources by their provider-specific resource ID.
+	ResourceId *string `json:"-" url:"resourceId,omitempty"`
 	// This is the page number to return. Defaults to 1.
 	Page *float64 `json:"-" url:"page,omitempty"`
 	// This is the sort order for pagination. Defaults to 'DESC'.
 	SortOrder *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder `json:"-" url:"sortOrder,omitempty"`
+	// This is the column to sort by. Defaults to 'createdAt'.
+	SortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy `json:"-" url:"sortBy,omitempty"`
 	// This is the maximum number of items to return. Defaults to 100.
 	Limit *float64 `json:"-" url:"limit,omitempty"`
 	// This will return items where the createdAt is greater than the specified value.
@@ -235,6 +256,13 @@ func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetPage
 func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetSortOrder(sortOrder *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder) {
 	p.SortOrder = sortOrder
 	p.require(providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortOrder)
+}
+
+// SetSortBy sets the SortBy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProviderResourceControllerGetProviderResourcesPaginatedRequest) SetSortBy(sortBy *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy) {
+	p.SortBy = sortBy
+	p.require(providerResourceControllerGetProviderResourcesPaginatedRequestFieldSortBy)
 }
 
 // SetLimit sets the Limit field and marks it as non-optional;
@@ -311,7 +339,9 @@ type ProviderResourceControllerUpdateProviderResourceRequest struct {
 	Provider ProviderResourceControllerUpdateProviderResourceRequestProvider `json:"-" url:"-"`
 	// The resource name (e.g., pronunciation-dictionary)
 	ResourceName ProviderResourceControllerUpdateProviderResourceRequestResourceName `json:"-" url:"-"`
-	Id           string                                                              `json:"-" url:"-"`
+	// The unique identifier of the provider resource.
+	Id   string                                                       `json:"-" url:"-"`
+	Body *ProviderResourceControllerUpdateProviderResourceRequestBody `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -345,6 +375,1350 @@ func (p *ProviderResourceControllerUpdateProviderResourceRequest) SetId(id strin
 	p.require(providerResourceControllerUpdateProviderResourceRequestFieldId)
 }
 
+func (p *ProviderResourceControllerUpdateProviderResourceRequest) UnmarshalJSON(data []byte) error {
+	body := new(ProviderResourceControllerUpdateProviderResourceRequestBody)
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	p.Body = body
+	return nil
+}
+
+func (p *ProviderResourceControllerUpdateProviderResourceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(p.Body)
+}
+
+var (
+	cartesiaPronunciationDictItemFieldText  = big.NewInt(1 << 0)
+	cartesiaPronunciationDictItemFieldAlias = big.NewInt(1 << 1)
+)
+
+type CartesiaPronunciationDictItem struct {
+	// The text to be replaced in pronunciation
+	Text string `json:"text" url:"text"`
+	// The pronunciation alias or IPA representation
+	// Can be a "sounds-like" guidance (e.g., "VAH-pee") or IPA notation (e.g., "<<ˈ|v|ɑ|ˈ|p|i>>")
+	Alias string `json:"alias" url:"alias"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CartesiaPronunciationDictItem) GetText() string {
+	if c == nil {
+		return ""
+	}
+	return c.Text
+}
+
+func (c *CartesiaPronunciationDictItem) GetAlias() string {
+	if c == nil {
+		return ""
+	}
+	return c.Alias
+}
+
+func (c *CartesiaPronunciationDictItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CartesiaPronunciationDictItem) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictItem) SetText(text string) {
+	c.Text = text
+	c.require(cartesiaPronunciationDictItemFieldText)
+}
+
+// SetAlias sets the Alias field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictItem) SetAlias(alias string) {
+	c.Alias = alias
+	c.require(cartesiaPronunciationDictItemFieldAlias)
+}
+
+func (c *CartesiaPronunciationDictItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CartesiaPronunciationDictItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CartesiaPronunciationDictItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CartesiaPronunciationDictItem) MarshalJSON() ([]byte, error) {
+	type embed CartesiaPronunciationDictItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CartesiaPronunciationDictItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	cartesiaPronunciationDictionaryFieldId        = big.NewInt(1 << 0)
+	cartesiaPronunciationDictionaryFieldName      = big.NewInt(1 << 1)
+	cartesiaPronunciationDictionaryFieldOwnerId   = big.NewInt(1 << 2)
+	cartesiaPronunciationDictionaryFieldPinned    = big.NewInt(1 << 3)
+	cartesiaPronunciationDictionaryFieldItems     = big.NewInt(1 << 4)
+	cartesiaPronunciationDictionaryFieldCreatedAt = big.NewInt(1 << 5)
+)
+
+type CartesiaPronunciationDictionary struct {
+	// Unique identifier for the pronunciation dictionary
+	Id string `json:"id" url:"id"`
+	// Name of the pronunciation dictionary
+	Name string `json:"name" url:"name"`
+	// ID of the user who owns this dictionary
+	OwnerId string `json:"ownerId" url:"ownerId"`
+	// Whether this dictionary is pinned for the user
+	Pinned bool `json:"pinned" url:"pinned"`
+	// List of text-to-pronunciation mappings
+	Items []*CartesiaPronunciationDictItem `json:"items" url:"items"`
+	// ISO 8601 timestamp of when the dictionary was created
+	CreatedAt string `json:"createdAt" url:"createdAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CartesiaPronunciationDictionary) GetId() string {
+	if c == nil {
+		return ""
+	}
+	return c.Id
+}
+
+func (c *CartesiaPronunciationDictionary) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CartesiaPronunciationDictionary) GetOwnerId() string {
+	if c == nil {
+		return ""
+	}
+	return c.OwnerId
+}
+
+func (c *CartesiaPronunciationDictionary) GetPinned() bool {
+	if c == nil {
+		return false
+	}
+	return c.Pinned
+}
+
+func (c *CartesiaPronunciationDictionary) GetItems() []*CartesiaPronunciationDictItem {
+	if c == nil {
+		return nil
+	}
+	return c.Items
+}
+
+func (c *CartesiaPronunciationDictionary) GetCreatedAt() string {
+	if c == nil {
+		return ""
+	}
+	return c.CreatedAt
+}
+
+func (c *CartesiaPronunciationDictionary) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CartesiaPronunciationDictionary) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetId(id string) {
+	c.Id = id
+	c.require(cartesiaPronunciationDictionaryFieldId)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetName(name string) {
+	c.Name = name
+	c.require(cartesiaPronunciationDictionaryFieldName)
+}
+
+// SetOwnerId sets the OwnerId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetOwnerId(ownerId string) {
+	c.OwnerId = ownerId
+	c.require(cartesiaPronunciationDictionaryFieldOwnerId)
+}
+
+// SetPinned sets the Pinned field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetPinned(pinned bool) {
+	c.Pinned = pinned
+	c.require(cartesiaPronunciationDictionaryFieldPinned)
+}
+
+// SetItems sets the Items field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetItems(items []*CartesiaPronunciationDictItem) {
+	c.Items = items
+	c.require(cartesiaPronunciationDictionaryFieldItems)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CartesiaPronunciationDictionary) SetCreatedAt(createdAt string) {
+	c.CreatedAt = createdAt
+	c.require(cartesiaPronunciationDictionaryFieldCreatedAt)
+}
+
+func (c *CartesiaPronunciationDictionary) UnmarshalJSON(data []byte) error {
+	type unmarshaler CartesiaPronunciationDictionary
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CartesiaPronunciationDictionary(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CartesiaPronunciationDictionary) MarshalJSON() ([]byte, error) {
+	type embed CartesiaPronunciationDictionary
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CartesiaPronunciationDictionary) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createCartesiaPronunciationDictionaryDtoFieldName  = big.NewInt(1 << 0)
+	createCartesiaPronunciationDictionaryDtoFieldItems = big.NewInt(1 << 1)
+)
+
+type CreateCartesiaPronunciationDictionaryDto struct {
+	// Name for the new pronunciation dictionary
+	Name string `json:"name" url:"name"`
+	// Optional initial list of pronunciation mappings
+	Items []*CartesiaPronunciationDictItem `json:"items,omitempty" url:"items,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) GetItems() []*CartesiaPronunciationDictItem {
+	if c == nil {
+		return nil
+	}
+	return c.Items
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCartesiaPronunciationDictionaryDto) SetName(name string) {
+	c.Name = name
+	c.require(createCartesiaPronunciationDictionaryDtoFieldName)
+}
+
+// SetItems sets the Items field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCartesiaPronunciationDictionaryDto) SetItems(items []*CartesiaPronunciationDictItem) {
+	c.Items = items
+	c.require(createCartesiaPronunciationDictionaryDtoFieldItems)
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateCartesiaPronunciationDictionaryDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateCartesiaPronunciationDictionaryDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) MarshalJSON() ([]byte, error) {
+	type embed CreateCartesiaPronunciationDictionaryDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateCartesiaPronunciationDictionaryDto) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createElevenLabsPronunciationDictionaryFromRulesDtoFieldName            = big.NewInt(1 << 0)
+	createElevenLabsPronunciationDictionaryFromRulesDtoFieldDescription     = big.NewInt(1 << 1)
+	createElevenLabsPronunciationDictionaryFromRulesDtoFieldWorkspaceAccess = big.NewInt(1 << 2)
+	createElevenLabsPronunciationDictionaryFromRulesDtoFieldRules           = big.NewInt(1 << 3)
+)
+
+type CreateElevenLabsPronunciationDictionaryFromRulesDto struct {
+	// The name of the pronunciation dictionary, used for identification only
+	Name string `json:"name" url:"name"`
+	// A description of the pronunciation dictionary, used for identification only
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// Workspace access level for the dictionary
+	WorkspaceAccess *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess `json:"workspaceAccess,omitempty" url:"workspaceAccess,omitempty"`
+	// List of pronunciation rules
+	Rules []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem `json:"rules" url:"rules"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) GetDescription() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Description
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) GetWorkspaceAccess() *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess {
+	if c == nil {
+		return nil
+	}
+	return c.WorkspaceAccess
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) GetRules() []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem {
+	if c == nil {
+		return nil
+	}
+	return c.Rules
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) SetName(name string) {
+	c.Name = name
+	c.require(createElevenLabsPronunciationDictionaryFromRulesDtoFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) SetDescription(description *string) {
+	c.Description = description
+	c.require(createElevenLabsPronunciationDictionaryFromRulesDtoFieldDescription)
+}
+
+// SetWorkspaceAccess sets the WorkspaceAccess field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) SetWorkspaceAccess(workspaceAccess *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess) {
+	c.WorkspaceAccess = workspaceAccess
+	c.require(createElevenLabsPronunciationDictionaryFromRulesDtoFieldWorkspaceAccess)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) SetRules(rules []*CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) {
+	c.Rules = rules
+	c.require(createElevenLabsPronunciationDictionaryFromRulesDtoFieldRules)
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateElevenLabsPronunciationDictionaryFromRulesDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateElevenLabsPronunciationDictionaryFromRulesDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) MarshalJSON() ([]byte, error) {
+	type embed CreateElevenLabsPronunciationDictionaryFromRulesDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDto) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem struct {
+	Type    string
+	Alias   *ElevenLabsAliasRule
+	Phoneme *ElevenLabsPhonemeRule
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) GetType() string {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) GetAlias() *ElevenLabsAliasRule {
+	if c == nil {
+		return nil
+	}
+	return c.Alias
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) GetPhoneme() *ElevenLabsPhonemeRule {
+	if c == nil {
+		return nil
+	}
+	return c.Phoneme
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", c)
+	}
+	switch unmarshaler.Type {
+	case "alias":
+		value := new(ElevenLabsAliasRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Alias = value
+	case "phoneme":
+		value := new(ElevenLabsPhonemeRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Phoneme = value
+	}
+	return nil
+}
+
+func (c CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.Alias != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Alias, "type", "alias")
+	}
+	if c.Phoneme != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Phoneme, "type", "phoneme")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItemVisitor interface {
+	VisitAlias(*ElevenLabsAliasRule) error
+	VisitPhoneme(*ElevenLabsPhonemeRule) error
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) Accept(visitor CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItemVisitor) error {
+	if c.Alias != nil {
+		return visitor.VisitAlias(c.Alias)
+	}
+	if c.Phoneme != nil {
+		return visitor.VisitPhoneme(c.Phoneme)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CreateElevenLabsPronunciationDictionaryFromRulesDtoRulesItem) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.Alias != nil {
+		fields = append(fields, "alias")
+	}
+	if c.Phoneme != nil {
+		fields = append(fields, "phoneme")
+	}
+	if len(fields) == 0 {
+		if c.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Type != "" {
+		field := fields[0]
+		if c.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Type,
+				c,
+			)
+		}
+	}
+	return nil
+}
+
+// Workspace access level for the dictionary
+type CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess string
+
+const (
+	CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessAdmin  CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess = "admin"
+	CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessEditor CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess = "editor"
+	CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessViewer CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess = "viewer"
+)
+
+func NewCreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessFromString(s string) (CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess, error) {
+	switch s {
+	case "admin":
+		return CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessAdmin, nil
+	case "editor":
+		return CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessEditor, nil
+	case "viewer":
+		return CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccessViewer, nil
+	}
+	var t CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess) Ptr() *CreateElevenLabsPronunciationDictionaryFromRulesDtoWorkspaceAccess {
+	return &c
+}
+
+var (
+	elevenLabsAliasRuleFieldStringToReplace = big.NewInt(1 << 0)
+	elevenLabsAliasRuleFieldCaseSensitive   = big.NewInt(1 << 1)
+	elevenLabsAliasRuleFieldWordBoundaries  = big.NewInt(1 << 2)
+	elevenLabsAliasRuleFieldAlias           = big.NewInt(1 << 3)
+)
+
+type ElevenLabsAliasRule struct {
+	// The string to be replaced in pronunciation
+	StringToReplace string `json:"stringToReplace" url:"stringToReplace"`
+	// Whether `stringToReplace` matches only with the same letter case.
+	CaseSensitive *bool `json:"caseSensitive,omitempty" url:"caseSensitive,omitempty"`
+	// Whether `stringToReplace` matches only as a whole word, not inside a longer word.
+	WordBoundaries *bool `json:"wordBoundaries,omitempty" url:"wordBoundaries,omitempty"`
+	// The replacement string for alias pronunciation
+	Alias string `json:"alias" url:"alias"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ElevenLabsAliasRule) GetStringToReplace() string {
+	if e == nil {
+		return ""
+	}
+	return e.StringToReplace
+}
+
+func (e *ElevenLabsAliasRule) GetCaseSensitive() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.CaseSensitive
+}
+
+func (e *ElevenLabsAliasRule) GetWordBoundaries() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.WordBoundaries
+}
+
+func (e *ElevenLabsAliasRule) GetAlias() string {
+	if e == nil {
+		return ""
+	}
+	return e.Alias
+}
+
+func (e *ElevenLabsAliasRule) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ElevenLabsAliasRule) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetStringToReplace sets the StringToReplace field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsAliasRule) SetStringToReplace(stringToReplace string) {
+	e.StringToReplace = stringToReplace
+	e.require(elevenLabsAliasRuleFieldStringToReplace)
+}
+
+// SetCaseSensitive sets the CaseSensitive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsAliasRule) SetCaseSensitive(caseSensitive *bool) {
+	e.CaseSensitive = caseSensitive
+	e.require(elevenLabsAliasRuleFieldCaseSensitive)
+}
+
+// SetWordBoundaries sets the WordBoundaries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsAliasRule) SetWordBoundaries(wordBoundaries *bool) {
+	e.WordBoundaries = wordBoundaries
+	e.require(elevenLabsAliasRuleFieldWordBoundaries)
+}
+
+// SetAlias sets the Alias field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsAliasRule) SetAlias(alias string) {
+	e.Alias = alias
+	e.require(elevenLabsAliasRuleFieldAlias)
+}
+
+func (e *ElevenLabsAliasRule) UnmarshalJSON(data []byte) error {
+	type unmarshaler ElevenLabsAliasRule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ElevenLabsAliasRule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ElevenLabsAliasRule) MarshalJSON() ([]byte, error) {
+	type embed ElevenLabsAliasRule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ElevenLabsAliasRule) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	elevenLabsPhonemeRuleFieldStringToReplace = big.NewInt(1 << 0)
+	elevenLabsPhonemeRuleFieldCaseSensitive   = big.NewInt(1 << 1)
+	elevenLabsPhonemeRuleFieldWordBoundaries  = big.NewInt(1 << 2)
+	elevenLabsPhonemeRuleFieldPhoneme         = big.NewInt(1 << 3)
+	elevenLabsPhonemeRuleFieldAlphabet        = big.NewInt(1 << 4)
+)
+
+type ElevenLabsPhonemeRule struct {
+	// The string to be replaced in pronunciation
+	StringToReplace string `json:"stringToReplace" url:"stringToReplace"`
+	// Whether `stringToReplace` matches only with the same letter case.
+	CaseSensitive *bool `json:"caseSensitive,omitempty" url:"caseSensitive,omitempty"`
+	// Whether `stringToReplace` matches only as a whole word, not inside a longer word.
+	WordBoundaries *bool `json:"wordBoundaries,omitempty" url:"wordBoundaries,omitempty"`
+	// The pronunciation in the chosen alphabet. An `ipa` phoneme must be wrapped in forward slashes, e.g. `/həˈloʊ/`; create rejects one without them.
+	Phoneme string `json:"phoneme" url:"phoneme"`
+	// The phonetic alphabet used
+	Alphabet ElevenLabsPhonemeRuleAlphabet `json:"alphabet" url:"alphabet"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ElevenLabsPhonemeRule) GetStringToReplace() string {
+	if e == nil {
+		return ""
+	}
+	return e.StringToReplace
+}
+
+func (e *ElevenLabsPhonemeRule) GetCaseSensitive() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.CaseSensitive
+}
+
+func (e *ElevenLabsPhonemeRule) GetWordBoundaries() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.WordBoundaries
+}
+
+func (e *ElevenLabsPhonemeRule) GetPhoneme() string {
+	if e == nil {
+		return ""
+	}
+	return e.Phoneme
+}
+
+func (e *ElevenLabsPhonemeRule) GetAlphabet() ElevenLabsPhonemeRuleAlphabet {
+	if e == nil {
+		return ""
+	}
+	return e.Alphabet
+}
+
+func (e *ElevenLabsPhonemeRule) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ElevenLabsPhonemeRule) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetStringToReplace sets the StringToReplace field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPhonemeRule) SetStringToReplace(stringToReplace string) {
+	e.StringToReplace = stringToReplace
+	e.require(elevenLabsPhonemeRuleFieldStringToReplace)
+}
+
+// SetCaseSensitive sets the CaseSensitive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPhonemeRule) SetCaseSensitive(caseSensitive *bool) {
+	e.CaseSensitive = caseSensitive
+	e.require(elevenLabsPhonemeRuleFieldCaseSensitive)
+}
+
+// SetWordBoundaries sets the WordBoundaries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPhonemeRule) SetWordBoundaries(wordBoundaries *bool) {
+	e.WordBoundaries = wordBoundaries
+	e.require(elevenLabsPhonemeRuleFieldWordBoundaries)
+}
+
+// SetPhoneme sets the Phoneme field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPhonemeRule) SetPhoneme(phoneme string) {
+	e.Phoneme = phoneme
+	e.require(elevenLabsPhonemeRuleFieldPhoneme)
+}
+
+// SetAlphabet sets the Alphabet field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPhonemeRule) SetAlphabet(alphabet ElevenLabsPhonemeRuleAlphabet) {
+	e.Alphabet = alphabet
+	e.require(elevenLabsPhonemeRuleFieldAlphabet)
+}
+
+func (e *ElevenLabsPhonemeRule) UnmarshalJSON(data []byte) error {
+	type unmarshaler ElevenLabsPhonemeRule
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ElevenLabsPhonemeRule(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ElevenLabsPhonemeRule) MarshalJSON() ([]byte, error) {
+	type embed ElevenLabsPhonemeRule
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ElevenLabsPhonemeRule) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The phonetic alphabet used
+type ElevenLabsPhonemeRuleAlphabet string
+
+const (
+	ElevenLabsPhonemeRuleAlphabetIpa        ElevenLabsPhonemeRuleAlphabet = "ipa"
+	ElevenLabsPhonemeRuleAlphabetCmuArpabet ElevenLabsPhonemeRuleAlphabet = "cmu-arpabet"
+)
+
+func NewElevenLabsPhonemeRuleAlphabetFromString(s string) (ElevenLabsPhonemeRuleAlphabet, error) {
+	switch s {
+	case "ipa":
+		return ElevenLabsPhonemeRuleAlphabetIpa, nil
+	case "cmu-arpabet":
+		return ElevenLabsPhonemeRuleAlphabetCmuArpabet, nil
+	}
+	var t ElevenLabsPhonemeRuleAlphabet
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ElevenLabsPhonemeRuleAlphabet) Ptr() *ElevenLabsPhonemeRuleAlphabet {
+	return &e
+}
+
+var (
+	elevenLabsPronunciationDictionaryFieldPronunciationDictionaryId = big.NewInt(1 << 0)
+	elevenLabsPronunciationDictionaryFieldDictionaryName            = big.NewInt(1 << 1)
+	elevenLabsPronunciationDictionaryFieldCreationTimeUnix          = big.NewInt(1 << 2)
+	elevenLabsPronunciationDictionaryFieldVersionId                 = big.NewInt(1 << 3)
+	elevenLabsPronunciationDictionaryFieldVersionRulesNum           = big.NewInt(1 << 4)
+	elevenLabsPronunciationDictionaryFieldPermissionOnResource      = big.NewInt(1 << 5)
+	elevenLabsPronunciationDictionaryFieldDescription               = big.NewInt(1 << 6)
+	elevenLabsPronunciationDictionaryFieldVersionName               = big.NewInt(1 << 7)
+	elevenLabsPronunciationDictionaryFieldRules                     = big.NewInt(1 << 8)
+)
+
+type ElevenLabsPronunciationDictionary struct {
+	// The ID of the pronunciation dictionary
+	PronunciationDictionaryId string `json:"pronunciationDictionaryId" url:"pronunciationDictionaryId"`
+	// The name of the pronunciation dictionary
+	DictionaryName string `json:"dictionaryName" url:"dictionaryName"`
+	// The creation time in Unix timestamp
+	CreationTimeUnix float64 `json:"creationTimeUnix" url:"creationTimeUnix"`
+	// The version ID of the pronunciation dictionary
+	VersionId string `json:"versionId" url:"versionId"`
+	// The number of rules in this version
+	VersionRulesNum float64 `json:"versionRulesNum" url:"versionRulesNum"`
+	// The permission level on this resource
+	PermissionOnResource *ElevenLabsPronunciationDictionaryPermissionOnResource `json:"permissionOnResource,omitempty" url:"permissionOnResource,omitempty"`
+	// The description of the pronunciation dictionary
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	// The name ElevenLabs gives this version of the dictionary.
+	VersionName *string `json:"versionName,omitempty" url:"versionName,omitempty"`
+	// The rules in this version of the dictionary, in the shape create and update accept.
+	Rules []*ElevenLabsPronunciationDictionaryRulesItem `json:"rules,omitempty" url:"rules,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetPronunciationDictionaryId() string {
+	if e == nil {
+		return ""
+	}
+	return e.PronunciationDictionaryId
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetDictionaryName() string {
+	if e == nil {
+		return ""
+	}
+	return e.DictionaryName
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetCreationTimeUnix() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.CreationTimeUnix
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetVersionId() string {
+	if e == nil {
+		return ""
+	}
+	return e.VersionId
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetVersionRulesNum() float64 {
+	if e == nil {
+		return 0
+	}
+	return e.VersionRulesNum
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetPermissionOnResource() *ElevenLabsPronunciationDictionaryPermissionOnResource {
+	if e == nil {
+		return nil
+	}
+	return e.PermissionOnResource
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetDescription() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Description
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetVersionName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.VersionName
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetRules() []*ElevenLabsPronunciationDictionaryRulesItem {
+	if e == nil {
+		return nil
+	}
+	return e.Rules
+}
+
+func (e *ElevenLabsPronunciationDictionary) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ElevenLabsPronunciationDictionary) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetPronunciationDictionaryId sets the PronunciationDictionaryId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetPronunciationDictionaryId(pronunciationDictionaryId string) {
+	e.PronunciationDictionaryId = pronunciationDictionaryId
+	e.require(elevenLabsPronunciationDictionaryFieldPronunciationDictionaryId)
+}
+
+// SetDictionaryName sets the DictionaryName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetDictionaryName(dictionaryName string) {
+	e.DictionaryName = dictionaryName
+	e.require(elevenLabsPronunciationDictionaryFieldDictionaryName)
+}
+
+// SetCreationTimeUnix sets the CreationTimeUnix field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetCreationTimeUnix(creationTimeUnix float64) {
+	e.CreationTimeUnix = creationTimeUnix
+	e.require(elevenLabsPronunciationDictionaryFieldCreationTimeUnix)
+}
+
+// SetVersionId sets the VersionId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetVersionId(versionId string) {
+	e.VersionId = versionId
+	e.require(elevenLabsPronunciationDictionaryFieldVersionId)
+}
+
+// SetVersionRulesNum sets the VersionRulesNum field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetVersionRulesNum(versionRulesNum float64) {
+	e.VersionRulesNum = versionRulesNum
+	e.require(elevenLabsPronunciationDictionaryFieldVersionRulesNum)
+}
+
+// SetPermissionOnResource sets the PermissionOnResource field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetPermissionOnResource(permissionOnResource *ElevenLabsPronunciationDictionaryPermissionOnResource) {
+	e.PermissionOnResource = permissionOnResource
+	e.require(elevenLabsPronunciationDictionaryFieldPermissionOnResource)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetDescription(description *string) {
+	e.Description = description
+	e.require(elevenLabsPronunciationDictionaryFieldDescription)
+}
+
+// SetVersionName sets the VersionName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetVersionName(versionName *string) {
+	e.VersionName = versionName
+	e.require(elevenLabsPronunciationDictionaryFieldVersionName)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ElevenLabsPronunciationDictionary) SetRules(rules []*ElevenLabsPronunciationDictionaryRulesItem) {
+	e.Rules = rules
+	e.require(elevenLabsPronunciationDictionaryFieldRules)
+}
+
+func (e *ElevenLabsPronunciationDictionary) UnmarshalJSON(data []byte) error {
+	type unmarshaler ElevenLabsPronunciationDictionary
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ElevenLabsPronunciationDictionary(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ElevenLabsPronunciationDictionary) MarshalJSON() ([]byte, error) {
+	type embed ElevenLabsPronunciationDictionary
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ElevenLabsPronunciationDictionary) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// The permission level on this resource
+type ElevenLabsPronunciationDictionaryPermissionOnResource string
+
+const (
+	ElevenLabsPronunciationDictionaryPermissionOnResourceAdmin  ElevenLabsPronunciationDictionaryPermissionOnResource = "admin"
+	ElevenLabsPronunciationDictionaryPermissionOnResourceEditor ElevenLabsPronunciationDictionaryPermissionOnResource = "editor"
+	ElevenLabsPronunciationDictionaryPermissionOnResourceViewer ElevenLabsPronunciationDictionaryPermissionOnResource = "viewer"
+)
+
+func NewElevenLabsPronunciationDictionaryPermissionOnResourceFromString(s string) (ElevenLabsPronunciationDictionaryPermissionOnResource, error) {
+	switch s {
+	case "admin":
+		return ElevenLabsPronunciationDictionaryPermissionOnResourceAdmin, nil
+	case "editor":
+		return ElevenLabsPronunciationDictionaryPermissionOnResourceEditor, nil
+	case "viewer":
+		return ElevenLabsPronunciationDictionaryPermissionOnResourceViewer, nil
+	}
+	var t ElevenLabsPronunciationDictionaryPermissionOnResource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ElevenLabsPronunciationDictionaryPermissionOnResource) Ptr() *ElevenLabsPronunciationDictionaryPermissionOnResource {
+	return &e
+}
+
+type ElevenLabsPronunciationDictionaryRulesItem struct {
+	Type    string
+	Alias   *ElevenLabsAliasRule
+	Phoneme *ElevenLabsPhonemeRule
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) GetType() string {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) GetAlias() *ElevenLabsAliasRule {
+	if e == nil {
+		return nil
+	}
+	return e.Alias
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) GetPhoneme() *ElevenLabsPhonemeRule {
+	if e == nil {
+		return nil
+	}
+	return e.Phoneme
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	e.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", e)
+	}
+	switch unmarshaler.Type {
+	case "alias":
+		value := new(ElevenLabsAliasRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.Alias = value
+	case "phoneme":
+		value := new(ElevenLabsPhonemeRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		e.Phoneme = value
+	}
+	return nil
+}
+
+func (e ElevenLabsPronunciationDictionaryRulesItem) MarshalJSON() ([]byte, error) {
+	if err := e.validate(); err != nil {
+		return nil, err
+	}
+	if e.Alias != nil {
+		return internal.MarshalJSONWithExtraProperty(e.Alias, "type", "alias")
+	}
+	if e.Phoneme != nil {
+		return internal.MarshalJSONWithExtraProperty(e.Phoneme, "type", "phoneme")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", e)
+}
+
+type ElevenLabsPronunciationDictionaryRulesItemVisitor interface {
+	VisitAlias(*ElevenLabsAliasRule) error
+	VisitPhoneme(*ElevenLabsPhonemeRule) error
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) Accept(visitor ElevenLabsPronunciationDictionaryRulesItemVisitor) error {
+	if e.Alias != nil {
+		return visitor.VisitAlias(e.Alias)
+	}
+	if e.Phoneme != nil {
+		return visitor.VisitPhoneme(e.Phoneme)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", e)
+}
+
+func (e *ElevenLabsPronunciationDictionaryRulesItem) validate() error {
+	if e == nil {
+		return fmt.Errorf("type %T is nil", e)
+	}
+	var fields []string
+	if e.Alias != nil {
+		fields = append(fields, "alias")
+	}
+	if e.Phoneme != nil {
+		fields = append(fields, "phoneme")
+	}
+	if len(fields) == 0 {
+		if e.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", e, e.Type)
+		}
+		return fmt.Errorf("type %T is empty", e)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", e, fields)
+	}
+	if e.Type != "" {
+		field := fields[0]
+		if e.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				e,
+				e.Type,
+				e,
+			)
+		}
+	}
+	return nil
+}
+
+// A provider-managed pronunciation-dictionary resource mirrored in Vapi, including its provider identifiers, resource data, and lifecycle information.
 var (
 	providerResourceFieldId           = big.NewInt(1 << 0)
 	providerResourceFieldOrgId        = big.NewInt(1 << 1)
@@ -372,7 +1746,7 @@ type ProviderResource struct {
 	// This is the provider-specific identifier for the resource.
 	ResourceId string `json:"resourceId" url:"resourceId"`
 	// This is the full resource data from the provider's API.
-	Resource map[string]any `json:"resource" url:"resource"`
+	Resource *ProviderResourceResource `json:"resource" url:"resource"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -430,7 +1804,7 @@ func (p *ProviderResource) GetResourceId() string {
 	return p.ResourceId
 }
 
-func (p *ProviderResource) GetResource() map[string]any {
+func (p *ProviderResource) GetResource() *ProviderResourceResource {
 	if p == nil {
 		return nil
 	}
@@ -502,7 +1876,7 @@ func (p *ProviderResource) SetResourceId(resourceId string) {
 
 // SetResource sets the Resource field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *ProviderResource) SetResource(resource map[string]any) {
+func (p *ProviderResource) SetResource(resource *ProviderResourceResource) {
 	p.Resource = resource
 	p.require(providerResourceFieldResource)
 }
@@ -561,14 +1935,17 @@ func (p *ProviderResource) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
+// A paginated collection of provider resources and metadata describing the result set.
 var (
 	providerResourcePaginatedResponseFieldResults  = big.NewInt(1 << 0)
 	providerResourcePaginatedResponseFieldMetadata = big.NewInt(1 << 1)
 )
 
 type ProviderResourcePaginatedResponse struct {
-	Results  []*ProviderResource `json:"results" url:"results"`
-	Metadata *PaginationMeta     `json:"metadata" url:"metadata"`
+	// The provider resources returned for the current page.
+	Results []*ProviderResource `json:"results" url:"results"`
+	// Pagination metadata for the provider-resource result set.
+	Metadata *PaginationMeta `json:"metadata" url:"metadata"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -684,6 +2061,69 @@ func (p ProviderResourceProvider) Ptr() *ProviderResourceProvider {
 	return &p
 }
 
+// This is the full resource data from the provider's API.
+type ProviderResourceResource struct {
+	CartesiaPronunciationDictionary   *CartesiaPronunciationDictionary
+	ElevenLabsPronunciationDictionary *ElevenLabsPronunciationDictionary
+
+	typ string
+}
+
+func (p *ProviderResourceResource) GetCartesiaPronunciationDictionary() *CartesiaPronunciationDictionary {
+	if p == nil {
+		return nil
+	}
+	return p.CartesiaPronunciationDictionary
+}
+
+func (p *ProviderResourceResource) GetElevenLabsPronunciationDictionary() *ElevenLabsPronunciationDictionary {
+	if p == nil {
+		return nil
+	}
+	return p.ElevenLabsPronunciationDictionary
+}
+
+func (p *ProviderResourceResource) UnmarshalJSON(data []byte) error {
+	valueCartesiaPronunciationDictionary := new(CartesiaPronunciationDictionary)
+	if err := json.Unmarshal(data, &valueCartesiaPronunciationDictionary); err == nil {
+		p.typ = "CartesiaPronunciationDictionary"
+		p.CartesiaPronunciationDictionary = valueCartesiaPronunciationDictionary
+		return nil
+	}
+	valueElevenLabsPronunciationDictionary := new(ElevenLabsPronunciationDictionary)
+	if err := json.Unmarshal(data, &valueElevenLabsPronunciationDictionary); err == nil {
+		p.typ = "ElevenLabsPronunciationDictionary"
+		p.ElevenLabsPronunciationDictionary = valueElevenLabsPronunciationDictionary
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, p)
+}
+
+func (p ProviderResourceResource) MarshalJSON() ([]byte, error) {
+	if p.typ == "CartesiaPronunciationDictionary" || p.CartesiaPronunciationDictionary != nil {
+		return json.Marshal(p.CartesiaPronunciationDictionary)
+	}
+	if p.typ == "ElevenLabsPronunciationDictionary" || p.ElevenLabsPronunciationDictionary != nil {
+		return json.Marshal(p.ElevenLabsPronunciationDictionary)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", p)
+}
+
+type ProviderResourceResourceVisitor interface {
+	VisitCartesiaPronunciationDictionary(*CartesiaPronunciationDictionary) error
+	VisitElevenLabsPronunciationDictionary(*ElevenLabsPronunciationDictionary) error
+}
+
+func (p *ProviderResourceResource) Accept(visitor ProviderResourceResourceVisitor) error {
+	if p.typ == "CartesiaPronunciationDictionary" || p.CartesiaPronunciationDictionary != nil {
+		return visitor.VisitCartesiaPronunciationDictionary(p.CartesiaPronunciationDictionary)
+	}
+	if p.typ == "ElevenLabsPronunciationDictionary" || p.ElevenLabsPronunciationDictionary != nil {
+		return visitor.VisitElevenLabsPronunciationDictionary(p.ElevenLabsPronunciationDictionary)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", p)
+}
+
 // This is the name/type of the resource.
 type ProviderResourceResourceName string
 
@@ -702,6 +2142,389 @@ func NewProviderResourceResourceNameFromString(s string) (ProviderResourceResour
 
 func (p ProviderResourceResourceName) Ptr() *ProviderResourceResourceName {
 	return &p
+}
+
+var (
+	updateCartesiaPronunciationDictionaryDtoFieldName          = big.NewInt(1 << 0)
+	updateCartesiaPronunciationDictionaryDtoFieldItemsToAdd    = big.NewInt(1 << 1)
+	updateCartesiaPronunciationDictionaryDtoFieldItemsToRemove = big.NewInt(1 << 2)
+)
+
+type UpdateCartesiaPronunciationDictionaryDto struct {
+	// New name for the pronunciation dictionary
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Items to add to the dictionary
+	ItemsToAdd []*CartesiaPronunciationDictItem `json:"itemsToAdd,omitempty" url:"itemsToAdd,omitempty"`
+	// List of text values to remove from the dictionary
+	ItemsToRemove []string `json:"itemsToRemove,omitempty" url:"itemsToRemove,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) GetItemsToAdd() []*CartesiaPronunciationDictItem {
+	if u == nil {
+		return nil
+	}
+	return u.ItemsToAdd
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) GetItemsToRemove() []string {
+	if u == nil {
+		return nil
+	}
+	return u.ItemsToRemove
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCartesiaPronunciationDictionaryDto) SetName(name *string) {
+	u.Name = name
+	u.require(updateCartesiaPronunciationDictionaryDtoFieldName)
+}
+
+// SetItemsToAdd sets the ItemsToAdd field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCartesiaPronunciationDictionaryDto) SetItemsToAdd(itemsToAdd []*CartesiaPronunciationDictItem) {
+	u.ItemsToAdd = itemsToAdd
+	u.require(updateCartesiaPronunciationDictionaryDtoFieldItemsToAdd)
+}
+
+// SetItemsToRemove sets the ItemsToRemove field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCartesiaPronunciationDictionaryDto) SetItemsToRemove(itemsToRemove []string) {
+	u.ItemsToRemove = itemsToRemove
+	u.require(updateCartesiaPronunciationDictionaryDtoFieldItemsToRemove)
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateCartesiaPronunciationDictionaryDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateCartesiaPronunciationDictionaryDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) MarshalJSON() ([]byte, error) {
+	type embed UpdateCartesiaPronunciationDictionaryDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateCartesiaPronunciationDictionaryDto) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	updateElevenLabsPronunciationDictionaryDtoFieldRules = big.NewInt(1 << 0)
+)
+
+type UpdateElevenLabsPronunciationDictionaryDto struct {
+	// The dictionary's complete rule list, which replaces the current one. An empty list clears it.
+	Rules []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem `json:"rules" url:"rules"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) GetRules() []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem {
+	if u == nil {
+		return nil
+	}
+	return u.Rules
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateElevenLabsPronunciationDictionaryDto) SetRules(rules []*UpdateElevenLabsPronunciationDictionaryDtoRulesItem) {
+	u.Rules = rules
+	u.require(updateElevenLabsPronunciationDictionaryDtoFieldRules)
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateElevenLabsPronunciationDictionaryDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateElevenLabsPronunciationDictionaryDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) MarshalJSON() ([]byte, error) {
+	type embed UpdateElevenLabsPronunciationDictionaryDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDto) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UpdateElevenLabsPronunciationDictionaryDtoRulesItem struct {
+	Type    string
+	Alias   *ElevenLabsAliasRule
+	Phoneme *ElevenLabsPhonemeRule
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) GetType() string {
+	if u == nil {
+		return ""
+	}
+	return u.Type
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) GetAlias() *ElevenLabsAliasRule {
+	if u == nil {
+		return nil
+	}
+	return u.Alias
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) GetPhoneme() *ElevenLabsPhonemeRule {
+	if u == nil {
+		return nil
+	}
+	return u.Phoneme
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	u.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", u)
+	}
+	switch unmarshaler.Type {
+	case "alias":
+		value := new(ElevenLabsAliasRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Alias = value
+	case "phoneme":
+		value := new(ElevenLabsPhonemeRule)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Phoneme = value
+	}
+	return nil
+}
+
+func (u UpdateElevenLabsPronunciationDictionaryDtoRulesItem) MarshalJSON() ([]byte, error) {
+	if err := u.validate(); err != nil {
+		return nil, err
+	}
+	if u.Alias != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Alias, "type", "alias")
+	}
+	if u.Phoneme != nil {
+		return internal.MarshalJSONWithExtraProperty(u.Phoneme, "type", "phoneme")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+type UpdateElevenLabsPronunciationDictionaryDtoRulesItemVisitor interface {
+	VisitAlias(*ElevenLabsAliasRule) error
+	VisitPhoneme(*ElevenLabsPhonemeRule) error
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) Accept(visitor UpdateElevenLabsPronunciationDictionaryDtoRulesItemVisitor) error {
+	if u.Alias != nil {
+		return visitor.VisitAlias(u.Alias)
+	}
+	if u.Phoneme != nil {
+		return visitor.VisitPhoneme(u.Phoneme)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", u)
+}
+
+func (u *UpdateElevenLabsPronunciationDictionaryDtoRulesItem) validate() error {
+	if u == nil {
+		return fmt.Errorf("type %T is nil", u)
+	}
+	var fields []string
+	if u.Alias != nil {
+		fields = append(fields, "alias")
+	}
+	if u.Phoneme != nil {
+		fields = append(fields, "phoneme")
+	}
+	if len(fields) == 0 {
+		if u.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", u, u.Type)
+		}
+		return fmt.Errorf("type %T is empty", u)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", u, fields)
+	}
+	if u.Type != "" {
+		field := fields[0]
+		if u.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				u,
+				u.Type,
+				u,
+			)
+		}
+	}
+	return nil
+}
+
+type ProviderResourceControllerCreateProviderResourceRequestBody struct {
+	CreateCartesiaPronunciationDictionaryDto            *CreateCartesiaPronunciationDictionaryDto
+	CreateElevenLabsPronunciationDictionaryFromRulesDto *CreateElevenLabsPronunciationDictionaryFromRulesDto
+
+	typ string
+}
+
+func (p *ProviderResourceControllerCreateProviderResourceRequestBody) GetCreateCartesiaPronunciationDictionaryDto() *CreateCartesiaPronunciationDictionaryDto {
+	if p == nil {
+		return nil
+	}
+	return p.CreateCartesiaPronunciationDictionaryDto
+}
+
+func (p *ProviderResourceControllerCreateProviderResourceRequestBody) GetCreateElevenLabsPronunciationDictionaryFromRulesDto() *CreateElevenLabsPronunciationDictionaryFromRulesDto {
+	if p == nil {
+		return nil
+	}
+	return p.CreateElevenLabsPronunciationDictionaryFromRulesDto
+}
+
+func (p *ProviderResourceControllerCreateProviderResourceRequestBody) UnmarshalJSON(data []byte) error {
+	valueCreateCartesiaPronunciationDictionaryDto := new(CreateCartesiaPronunciationDictionaryDto)
+	if err := json.Unmarshal(data, &valueCreateCartesiaPronunciationDictionaryDto); err == nil {
+		p.typ = "CreateCartesiaPronunciationDictionaryDto"
+		p.CreateCartesiaPronunciationDictionaryDto = valueCreateCartesiaPronunciationDictionaryDto
+		return nil
+	}
+	valueCreateElevenLabsPronunciationDictionaryFromRulesDto := new(CreateElevenLabsPronunciationDictionaryFromRulesDto)
+	if err := json.Unmarshal(data, &valueCreateElevenLabsPronunciationDictionaryFromRulesDto); err == nil {
+		p.typ = "CreateElevenLabsPronunciationDictionaryFromRulesDto"
+		p.CreateElevenLabsPronunciationDictionaryFromRulesDto = valueCreateElevenLabsPronunciationDictionaryFromRulesDto
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, p)
+}
+
+func (p ProviderResourceControllerCreateProviderResourceRequestBody) MarshalJSON() ([]byte, error) {
+	if p.typ == "CreateCartesiaPronunciationDictionaryDto" || p.CreateCartesiaPronunciationDictionaryDto != nil {
+		return json.Marshal(p.CreateCartesiaPronunciationDictionaryDto)
+	}
+	if p.typ == "CreateElevenLabsPronunciationDictionaryFromRulesDto" || p.CreateElevenLabsPronunciationDictionaryFromRulesDto != nil {
+		return json.Marshal(p.CreateElevenLabsPronunciationDictionaryFromRulesDto)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", p)
+}
+
+type ProviderResourceControllerCreateProviderResourceRequestBodyVisitor interface {
+	VisitCreateCartesiaPronunciationDictionaryDto(*CreateCartesiaPronunciationDictionaryDto) error
+	VisitCreateElevenLabsPronunciationDictionaryFromRulesDto(*CreateElevenLabsPronunciationDictionaryFromRulesDto) error
+}
+
+func (p *ProviderResourceControllerCreateProviderResourceRequestBody) Accept(visitor ProviderResourceControllerCreateProviderResourceRequestBodyVisitor) error {
+	if p.typ == "CreateCartesiaPronunciationDictionaryDto" || p.CreateCartesiaPronunciationDictionaryDto != nil {
+		return visitor.VisitCreateCartesiaPronunciationDictionaryDto(p.CreateCartesiaPronunciationDictionaryDto)
+	}
+	if p.typ == "CreateElevenLabsPronunciationDictionaryFromRulesDto" || p.CreateElevenLabsPronunciationDictionaryFromRulesDto != nil {
+		return visitor.VisitCreateElevenLabsPronunciationDictionaryFromRulesDto(p.CreateElevenLabsPronunciationDictionaryFromRulesDto)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", p)
 }
 
 type ProviderResourceControllerCreateProviderResourceRequestProvider string
@@ -868,6 +2691,31 @@ func (p ProviderResourceControllerGetProviderResourcesPaginatedRequestResourceNa
 	return &p
 }
 
+type ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy string
+
+const (
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCreatedAt ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "createdAt"
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByDuration  ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "duration"
+	ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCost      ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy = "cost"
+)
+
+func NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortByFromString(s string) (ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy, error) {
+	switch s {
+	case "createdAt":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCreatedAt, nil
+	case "duration":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByDuration, nil
+	case "cost":
+		return ProviderResourceControllerGetProviderResourcesPaginatedRequestSortByCost, nil
+	}
+	var t ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy) Ptr() *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortBy {
+	return &p
+}
+
 type ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder string
 
 const (
@@ -888,6 +2736,68 @@ func NewProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrderF
 
 func (p ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder) Ptr() *ProviderResourceControllerGetProviderResourcesPaginatedRequestSortOrder {
 	return &p
+}
+
+type ProviderResourceControllerUpdateProviderResourceRequestBody struct {
+	UpdateCartesiaPronunciationDictionaryDto   *UpdateCartesiaPronunciationDictionaryDto
+	UpdateElevenLabsPronunciationDictionaryDto *UpdateElevenLabsPronunciationDictionaryDto
+
+	typ string
+}
+
+func (p *ProviderResourceControllerUpdateProviderResourceRequestBody) GetUpdateCartesiaPronunciationDictionaryDto() *UpdateCartesiaPronunciationDictionaryDto {
+	if p == nil {
+		return nil
+	}
+	return p.UpdateCartesiaPronunciationDictionaryDto
+}
+
+func (p *ProviderResourceControllerUpdateProviderResourceRequestBody) GetUpdateElevenLabsPronunciationDictionaryDto() *UpdateElevenLabsPronunciationDictionaryDto {
+	if p == nil {
+		return nil
+	}
+	return p.UpdateElevenLabsPronunciationDictionaryDto
+}
+
+func (p *ProviderResourceControllerUpdateProviderResourceRequestBody) UnmarshalJSON(data []byte) error {
+	valueUpdateCartesiaPronunciationDictionaryDto := new(UpdateCartesiaPronunciationDictionaryDto)
+	if err := json.Unmarshal(data, &valueUpdateCartesiaPronunciationDictionaryDto); err == nil {
+		p.typ = "UpdateCartesiaPronunciationDictionaryDto"
+		p.UpdateCartesiaPronunciationDictionaryDto = valueUpdateCartesiaPronunciationDictionaryDto
+		return nil
+	}
+	valueUpdateElevenLabsPronunciationDictionaryDto := new(UpdateElevenLabsPronunciationDictionaryDto)
+	if err := json.Unmarshal(data, &valueUpdateElevenLabsPronunciationDictionaryDto); err == nil {
+		p.typ = "UpdateElevenLabsPronunciationDictionaryDto"
+		p.UpdateElevenLabsPronunciationDictionaryDto = valueUpdateElevenLabsPronunciationDictionaryDto
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, p)
+}
+
+func (p ProviderResourceControllerUpdateProviderResourceRequestBody) MarshalJSON() ([]byte, error) {
+	if p.typ == "UpdateCartesiaPronunciationDictionaryDto" || p.UpdateCartesiaPronunciationDictionaryDto != nil {
+		return json.Marshal(p.UpdateCartesiaPronunciationDictionaryDto)
+	}
+	if p.typ == "UpdateElevenLabsPronunciationDictionaryDto" || p.UpdateElevenLabsPronunciationDictionaryDto != nil {
+		return json.Marshal(p.UpdateElevenLabsPronunciationDictionaryDto)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", p)
+}
+
+type ProviderResourceControllerUpdateProviderResourceRequestBodyVisitor interface {
+	VisitUpdateCartesiaPronunciationDictionaryDto(*UpdateCartesiaPronunciationDictionaryDto) error
+	VisitUpdateElevenLabsPronunciationDictionaryDto(*UpdateElevenLabsPronunciationDictionaryDto) error
+}
+
+func (p *ProviderResourceControllerUpdateProviderResourceRequestBody) Accept(visitor ProviderResourceControllerUpdateProviderResourceRequestBodyVisitor) error {
+	if p.typ == "UpdateCartesiaPronunciationDictionaryDto" || p.UpdateCartesiaPronunciationDictionaryDto != nil {
+		return visitor.VisitUpdateCartesiaPronunciationDictionaryDto(p.UpdateCartesiaPronunciationDictionaryDto)
+	}
+	if p.typ == "UpdateElevenLabsPronunciationDictionaryDto" || p.UpdateElevenLabsPronunciationDictionaryDto != nil {
+		return visitor.VisitUpdateElevenLabsPronunciationDictionaryDto(p.UpdateElevenLabsPronunciationDictionaryDto)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", p)
 }
 
 type ProviderResourceControllerUpdateProviderResourceRequestProvider string
